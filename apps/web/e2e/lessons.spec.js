@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { mkdirSync } from "node:fs";
-import { demo, passGate } from "./helpers.js";
+import { demo, passGate, traceStep } from "./helpers.js";
 import { PRAISE } from "./helpers.js";
 
 // Sprint 1: whole lessons played end to end at phone, tablet and desktop.
@@ -52,12 +52,14 @@ async function playThrough(page, testInfo, prefix, { stopAt } = {}) {
     const answerTile = page.locator('[data-answer="yes"]');
     const pairs = page.locator('[data-side="l"]');
     const order = page.locator("[data-order]");
+    const trace = page.locator("[data-trace]");
     // Wait for the next step to be on screen.
     await expect(
       letsPlay
         .or(answerTile)
         .or(pairs.first())
         .or(order.first())
+        .or(trace)
         .or(page.getByRole("heading", { level: 1, name: DONE })),
     ).toBeVisible();
     const kind = (await letsPlay.isVisible())
@@ -68,7 +70,9 @@ async function playThrough(page, testInfo, prefix, { stopAt } = {}) {
           ? "match"
           : (await order.first().isVisible())
             ? "sequence"
-            : "done";
+            : (await trace.isVisible())
+              ? "trace"
+              : "done";
     if (kind === stopAt) return;
     if (prefix && kind !== "done" && !seen.has(kind)) {
       seen.add(kind);
@@ -78,6 +82,7 @@ async function playThrough(page, testInfo, prefix, { stopAt } = {}) {
     const progress = await page.getByRole("progressbar").first().getAttribute("aria-valuenow");
     if (kind === "intro") await letsPlay.click();
     else if (kind === "choice") await answerTile.click();
+    else if (kind === "trace") await traceStep(page);
     else if (kind === "match") {
       const ids = await pairs.evaluateAll((els) => els.map((e) => e.getAttribute("data-pair")));
       for (const id of ids) {

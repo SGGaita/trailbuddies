@@ -67,3 +67,22 @@ export const PRAISE =
  * reload right after something was recorded (a tap that records happens in memory first).
  */
 export const settled = (page) => page.waitForFunction(() => !globalThis.__tbSaving);
+
+/**
+ * LES-12: trace every stroke of a trace step, if one is showing (tb_e2e puts the strokes on
+ * the canvas as data-trace). Returns true when it traced something.
+ */
+export async function traceStep(page) {
+  const box = page.locator("[data-trace]");
+  if (!(await box.isVisible().catch(() => false))) return false;
+  const strokes = JSON.parse(await box.getAttribute("data-trace"));
+  const b = await box.boundingBox();
+  const at = ([x, y]) => [b.x + (x / 100) * b.width, b.y + (y / 100) * b.height];
+  for (const s of strokes) {
+    await page.mouse.move(...at(s[0]));
+    await page.mouse.down();
+    for (const p of s.slice(1)) await page.mouse.move(...at(p), { steps: 2 });
+    await page.mouse.up();
+  }
+  return true;
+}

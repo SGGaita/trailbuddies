@@ -9,6 +9,7 @@ import { t } from "@trailbuddies/i18n";
 import { speak } from "@/lib/speech";
 import { ItemFace } from "@/components/MediaImage";
 import JigsawStep from "./JigsawStep";
+import Trace from "./Trace";
 
 /**
  * Lesson exercises. Each one is told the hint-ladder state (`hint`) and reports every tap
@@ -982,5 +983,6 @@ export const EXERCISES = {
   "case-match": CaseMatch,
   sort: Sort,
   "build-word": BuildWord,
+  trace: Trace,
   jigsaw: JigsawStep,
 };

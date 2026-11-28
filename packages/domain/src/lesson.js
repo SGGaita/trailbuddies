@@ -6,6 +6,7 @@
  * Exercise types in Sprint 1: listen-tap, name-it, count, match, compare, sequence, odd-one-out.
  * Number-only types fall back to listen-tap for units whose items aren't numbers.
  */
+import { GLYPHS, glyphFor, traceTolerance } from "./trace.js";
 import { shuffle, pick } from "./random.js";
 import { choicesFor } from "./difficulty.js";
 
@@ -37,7 +38,7 @@ import { choicesFor } from "./difficulty.js";
  * @property {Step[]} steps
  */
 
-export const EXERCISE_TYPES = ["listen-tap", "clue-tap", "name-it", "count", "match", "compare", "sequence", "odd-one-out", "sort", "case-match", "build-word"];
+export const EXERCISE_TYPES = ["listen-tap", "clue-tap", "name-it", "count", "match", "compare", "sequence", "odd-one-out", "sort", "case-match", "build-word", "trace"];
 const NUMBER_ONLY = new Set(["count", "compare", "sequence"]);
 const isNumber = (/** @type {Item} */ it) => typeof it.number === "number";
 const isLetter = (/** @type {Item} */ it) => typeof it.letter === "string" && !(it.tags || []).includes("word");
@@ -124,6 +125,8 @@ export function buildExercise(cfg, ctx) {
   if (type === "odd-one-out" && numbers.length < 2 && groupIds.length < 2) type = "listen-tap";
   if (type === "case-match" && letters.length < 2) type = "listen-tap";
   if (type === "build-word" && !wordItems.length) type = "listen-tap";
+  const traceable = pool.filter((i) => glyphFor(i));
+  if (type === "trace" && !traceable.length) type = "listen-tap";
   if (type === "sort" && groupIds.length < 2) type = "listen-tap";
   if (type === "match" && pool.length < 2) type = "listen-tap";
 
@@ -238,6 +241,22 @@ export function buildExercise(cfg, ctx) {
     const items = shuffle([first, ...distractors(first, letters, all.filter(isLetter), pairs - 1, r)], r);
     const prompt = "Match the big and small letters.";
     return { id, type, prompt: cfg.prompt || prompt, say: prompt, items, options: shuffle(items, r), itemIds: items.map((i) => i.id) };
+  }
+
+  if (type === "trace") {
+    // LES-12: trace a letter, number or shape, stroke by stroke from the start dot.
+    const target = nextOf((i) => !!glyphFor(i), traceable);
+    const glyph = glyphFor(target);
+    const what = typeof target.number === "number" ? `the number ${words(target)}` : isLetter(target) ? `the letter ${words(target)}` : `a ${words(target)}`;
+    return {
+      id,
+      type,
+      prompt: cfg.prompt || `Trace ${target.label}!`,
+      say: `Let's trace ${what}. Start at the green dot.`,
+      target,
+      itemIds: [target.id],
+      extra: { glyph, strokes: GLYPHS[glyph], tolerance: traceTolerance(band) },
+    };
   }
 
   if (type === "build-word") {

@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { shot, noSideScroll, watchErrors, demo, passGate } from "./helpers.js";
+import { shot, noSideScroll, watchErrors, demo, passGate, traceStep } from "./helpers.js";
 import { newServer, fakeApi, seedServer } from "./fakeApi.js";
 
 // Sprint 6: content and offline. New subjects with drawn pictures, "Show what you know",
@@ -35,6 +35,7 @@ async function signIn(page, srv) {
 /** Answer whatever step is showing (tb_e2e marks the answers). */
 async function answerStep(page) {
   if (await page.getByRole("heading", { level: 1, name: DONE }).isVisible()) return "done";
+  if (await traceStep(page)) return "trace"; // LES-12
   const go = page.getByRole("button", { name: "Let's play!" });
   if (await go.isVisible()) return go.click().then(() => "intro");
   if (await page.locator('[data-answer="yes"]').isVisible())

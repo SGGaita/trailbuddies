@@ -155,6 +155,9 @@
         },
         {
           "type": "match"
+        },
+        {
+          "type": "trace"
         }
       ],
       "review": [

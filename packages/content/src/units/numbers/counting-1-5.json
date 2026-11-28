@@ -97,7 +97,8 @@
         { "type": "count" },
         { "type": "name-it", "choices": 3 },
         { "type": "count" },
-        { "type": "listen-tap", "choices": 4 }
+        { "type": "listen-tap", "choices": 4 },
+        { "type": "trace" }
       ]
     },
     {
