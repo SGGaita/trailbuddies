@@ -129,6 +129,9 @@
         {
           "type": "listen-tap",
           "choices": 3
+        },
+        {
+          "type": "trace"
         }
       ],
       "review": [

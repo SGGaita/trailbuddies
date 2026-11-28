@@ -1710,4 +1710,9 @@ export default {
   "remix.go": "Remix {unit}",
   "builder.remixNote": "This is your copy of {unit}. Add or take out cards, then save it to your library. The original unit stays as it is.",
   "builder.remixLeft": "The first 12 words were copied ({n} more didn't fit).",
+  "trace.label": "Trace {what}: stroke {n} of {total}",
+  "trace.start": "Start at the green dot.",
+  "trace.direction": "Follow the arrow to the end.",
+  "trace.follow": "Stay on the dotted line.",
+  "trace.strokeN": "Line {n} of {total}",
 };

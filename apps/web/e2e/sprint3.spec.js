@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { shot, noSideScroll, watchErrors, demo, PRAISE } from "./helpers.js";
+import { shot, noSideScroll, watchErrors, demo, PRAISE, traceStep } from "./helpers.js";
 
 // Sprint 3: the new exercises (case-match, build a word, sort, drag-to-order), the buddy's
 // explanations and celebrations, the greeting, Meet the buddies, and unit unlocking.
@@ -23,6 +23,7 @@ const DONE = /Lesson done!|Trophy won!|Practice done!/;
 /** Answer one step by tapping; returns the kind of step it was. */
 async function answerStep(page) {
   if (await page.getByRole("heading", { level: 1, name: DONE }).isVisible()) return "done";
+  if (await traceStep(page)) return "trace"; // LES-12
   const letsPlay = page.getByRole("button", { name: "Let's play!" });
   if (await letsPlay.isVisible()) {
     await letsPlay.click();
@@ -275,6 +276,8 @@ test("locked stones point at their trophy; winning it unlocks the next unit", as
   await page.getByRole("button", { name: /Joseph/ }).click();
   await page.goto("/play/trail/numbers");
   await expect(page.locator(".unlock-in")).toHaveCount(0);
+  // The trail remembers what's open on this visit; leaving before it saves makes the next visit a "first" one.
+  await page.waitForFunction(() => Object.keys(JSON.parse(localStorage.getItem("tb_memory_v1") || "{}").open || {}).includes("joseph:numbers"));
   await page.goto("/play/lesson/counting-1-5/trophy");
   await playThrough(page, testInfo);
   await expect(page.getByRole("heading", { level: 1, name: "Trophy won!" })).toBeVisible();

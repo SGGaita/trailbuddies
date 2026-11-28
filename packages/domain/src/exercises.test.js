@@ -73,6 +73,6 @@ test("compare and number odd-one-out explain themselves", () => {
 
 test("trophies for the new units mix their exercise types", () => {
   const t = buildTrophy(letters, opts(2, 5));
-  expect(new Set(types(t))).toEqual(new Set(["listen-tap", "case-match", "match", "build-word"]));
+  expect(new Set(types(t))).toEqual(new Set(["listen-tap", "case-match", "match", "build-word", "trace"]));
   expect(types(buildTrophy(animals, opts(2, 5)))).toContain("sort");
 });

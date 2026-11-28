@@ -164,6 +164,9 @@
         },
         {
           "type": "case-match"
+        },
+        {
+          "type": "trace"
         }
       ]
     },
@@ -207,6 +210,9 @@
         },
         {
           "type": "build-word"
+        },
+        {
+          "type": "trace"
         }
       ]
     },
