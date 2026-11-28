@@ -276,6 +276,8 @@ test("locked stones point at their trophy; winning it unlocks the next unit", as
   await page.getByRole("button", { name: /Joseph/ }).click();
   await page.goto("/play/trail/numbers");
   await expect(page.locator(".unlock-in")).toHaveCount(0);
+  // The trail remembers what's open on this visit; leaving before it saves makes the next visit a "first" one.
+  await page.waitForFunction(() => Object.keys(JSON.parse(localStorage.getItem("tb_memory_v1") || "{}").open || {}).includes("joseph:numbers"));
   await page.goto("/play/lesson/counting-1-5/trophy");
   await playThrough(page, testInfo);
   await expect(page.getByRole("heading", { level: 1, name: "Trophy won!" })).toBeVisible();
