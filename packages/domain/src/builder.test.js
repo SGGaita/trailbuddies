@@ -1,6 +1,7 @@
 import {
   templateProblem,
   normaliseLesson,
+  remixUnit,
   nextVersion,
   buildCustomLesson,
   customUnit,
@@ -246,5 +247,44 @@ describe("grown-up views (PAR-01, PAR-02)", () => {
     ];
     expect(recentLessons(results, 2).map((r) => r.lessonId)).toEqual(["c", "b"]);
     expect(weekSummary(results, now)).toEqual({ minutes: 7, lessons: 2, stars: 4 });
+  });
+});
+
+describe("BLD-12 remix a built-in unit", () => {
+  const farm = {
+    id: "farm-animals",
+    title: "Farm animals",
+    band: "sprout",
+    items: [
+      { id: "cow", label: "cow", emoji: "🐄", fact: "Cows have four stomachs." },
+      { id: "pig", label: "pig", emoji: "🐖" },
+      { id: "goat", label: "goat", emoji: "🐐", image: "img-goat" },
+    ],
+  };
+  let n = 0;
+  const makeId = () => `C${++n}`;
+
+  test("each item becomes a card with its word, emoji and fact; the unit is untouched", () => {
+    const before = JSON.stringify(farm);
+    const { draft, left } = remixUnit(farm, makeId);
+    expect(draft).toMatchObject({ id: null, title: "Farm animals (my copy)", template: "learn", assigned: [], options: { band: "sprout" } });
+    expect(draft.cards).toEqual([
+      { id: "C1", label: "cow", emoji: "🐄", fact: "Cows have four stomachs." },
+      { id: "C2", label: "pig", emoji: "🐖" },
+      { id: "C3", label: "goat", emoji: "🐐" },
+    ]);
+    expect(left).toBe(0);
+    expect(JSON.stringify(farm)).toBe(before);
+    expect(normaliseLesson({ ...draft, id: "L1" }).cards).toHaveLength(3); // a valid lesson as it is
+  });
+
+  test("long units keep the first 12 items and say how many were left out", () => {
+    const big = { title: "A very long unit title that goes on and on and on forever", items: Array.from({ length: 15 }, (_, i) => ({ label: `w${i}` })) };
+    const { draft, left } = remixUnit(big, makeId);
+    expect(draft.cards).toHaveLength(12);
+    expect(left).toBe(3);
+    expect(draft.title.length).toBeLessThanOrEqual(60);
+    expect(draft.title.endsWith(" (my copy)")).toBe(true);
+    expect(draft.options).toEqual({});
   });
 });

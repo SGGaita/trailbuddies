@@ -55,6 +55,11 @@ export default function BuilderHome() {
       </Card>
       <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
         {editable && (
+          <Button component={Link} href="/family/create/remix" variant="outlined" startIcon={<Icon name="sparkle" size={18} />}>
+            {t("builder.tile.remix")}
+          </Button>
+        )}
+        {editable && (
           <Button component={Link} href="/family/create/badge" variant="outlined">
             {t("builder.tile.badge")}
           </Button>
