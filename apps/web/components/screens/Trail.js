@@ -257,6 +257,13 @@ export default function Trail({ subjectId }) {
           }}
           ref={scrollRef}
         >
+          {subjectId === "shapes" && (
+            <Box sx={{ maxWidth: 520, mx: "auto", mt: 2, textAlign: "center" }}>
+              <Button href="/play/shape-hunt" variant="contained" size="large">
+                Play Shape Hunt
+              </Button>
+            </Box>
+          )}
           {firstVisit && (
             <Box
               sx={{
