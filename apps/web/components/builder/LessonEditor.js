@@ -19,8 +19,10 @@ import {
   HINTS,
   LESSON_GAMES,
   groupsOf,
+  remixUnit,
   templateProblem,
 } from "@trailbuddies/domain";
+import { getUnit } from "@trailbuddies/content";
 
 const BANDS = ["seedling", "sprout", "explorer"];
 import { ulid } from "@trailbuddies/sync";
@@ -37,8 +39,8 @@ import { CardPic, ChoiceChip, Field, Pill, UploadBanner, inputSx } from "./parts
 
 /** P10 shortcuts to the other creation tools. */
 const TILES = [
-  { icon: "sparkle", key: "builder.tile.remix" },
-  { icon: "share", key: "builder.tile.import" },
+  { icon: "sparkle", key: "builder.tile.remix", href: "/family/create/remix" },
+  { icon: "share", key: "builder.tile.import", href: "/family/create/import" },
   { icon: "trail", key: "builder.tile.trail" },
   { icon: "badge", key: "builder.tile.badge", href: "/family/create/badge" },
 ];
@@ -60,15 +62,25 @@ export default function LessonEditor() {
   const params = useSearchParams();
   if (!ready) return <Loading />;
   const id = params.get("id");
-  return <Editor key={id || "new"} id={id} />;
+  const remix = id ? null : params.get("remix");
+  return <Editor key={id || (remix && `remix-${remix}`) || "new"} id={id} remix={remix} />;
 }
 
-function Editor({ id }) {
+function Editor({ id, remix }) {
   const s = useFamily();
   const router = useRouter();
   const existing = id ? s.lessons.find((l) => l.id === id) : null;
+  // BLD-12: ?remix=<unit> starts from a copy of a built-in unit; saving makes a new lesson.
+  const [remixed] = useState(() => {
+    const unit = remix ? getUnit(remix) : null;
+    return unit ? { unit, ...remixUnit(unit, ulid) } : null;
+  });
   const [draft, setDraft] = useState(() =>
-    existing ? { ...blank(), ...structuredClone(existing), question: existing.question || "" } : blank(),
+    existing
+      ? { ...blank(), ...structuredClone(existing), question: existing.question || "" }
+      : remixed
+        ? { ...blank(), ...remixed.draft }
+        : blank(),
   );
   const [step, setStep] = useState(/** @type {"cards" | "play"} */ ("cards"));
   const [editing, setEditing] = useState(/** @type {null | { index: number, card: any }} */ (null));
@@ -188,6 +200,12 @@ function Editor({ id }) {
       }
     >
       <UploadBanner />
+      {remixed && !draft.id && cardsStep && (
+        <Alert severity="info" data-testid="remix-note" sx={{ borderRadius: 4 }}>
+          {t("builder.remixNote", { unit: remixed.unit.title })}
+          {remixed.left > 0 && ` ${t("builder.remixLeft", { n: remixed.left })}`}
+        </Alert>
+      )}
       {error && <Alert severity="warning">{error}</Alert>}
       {cardsStep ? (
         <>

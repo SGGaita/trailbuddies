@@ -122,6 +122,9 @@ export default function ChildLessons() {
                         <IconButton size="small" aria-label={t("plan.later", { unit: u.title })} disabled={ui === units.length - 1} onClick={() => move(u.id, 1)} sx={{ width: 40, height: 40, borderRadius: 4 }}>
                           ↓
                         </IconButton>
+                        <Button component={Link} href={`/family/create/lesson?remix=${encodeURIComponent(u.id)}`} size="small" aria-label={t("remix.go", { unit: u.title })}>
+                          {t("remix.button")}
+                        </Button>
                         <Button
                           size="small"
                           variant="outlined"

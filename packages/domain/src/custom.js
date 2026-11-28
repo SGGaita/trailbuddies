@@ -286,3 +286,36 @@ export const lessonsFor = (lessons, learnerId) =>
     .filter((l) => !l.deleted && (l.assigned || []).includes(learnerId))
     .slice()
     .reverse();
+
+/**
+ * BLD-12: a family's own copy of a built-in unit, as a Lesson Builder draft. Each item becomes a
+ * card (its word, library picture and fun fact); built-in illustrations aren't copied, the emoji
+ * stands in. The copy is the family's to change; the built-in unit is never touched.
+ * @param {{ title: string, band?: string, items: { label: string, emoji?: string, fact?: string }[] }} unit
+ * @param {() => string} makeId new card ids (ulid in the app)
+ * @returns {{ draft: CustomLesson & { id: null }, left: number }} left: items beyond the card limit
+ */
+export function remixUnit(unit, makeId) {
+  const items = unit.items || [];
+  const cards = items.slice(0, CARD_LIMITS.max).map((i) => {
+    const c = { id: makeId(), label: clean(i.label, LIMITS.label) };
+    if (i.emoji) c.emoji = i.emoji;
+    const fact = clean(i.fact, LIMITS.fact);
+    if (fact) c.fact = fact;
+    return c;
+  });
+  const suffix = " (my copy)";
+  const title = `${clean(unit.title, LIMITS.title - suffix.length)}${suffix}`;
+  return {
+    draft: {
+      id: null,
+      title,
+      template: "learn",
+      cards,
+      assigned: [],
+      question: "",
+      options: BANDS.includes(unit.band) ? { band: unit.band } : {},
+    },
+    left: Math.max(0, items.length - CARD_LIMITS.max),
+  };
+}

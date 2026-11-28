@@ -1703,4 +1703,11 @@ export default {
   "plan.moved": "{unit} is now number {n} for {name}.",
   "plan.standardOrder": "Standard order",
   "plan.orderReset": "{trail} is back in the standard order.",
+  "remix.title": "Remix a built-in unit",
+  "remix.intro": "Pick a unit to make your own copy: add local words, take some out, add photos and your voice. The original unit stays as it is for everyone.",
+  "remix.words": "{n} words",
+  "remix.button": "Remix",
+  "remix.go": "Remix {unit}",
+  "builder.remixNote": "This is your copy of {unit}. Add or take out cards, then save it to your library. The original unit stays as it is.",
+  "builder.remixLeft": "The first 12 words were copied ({n} more didn't fit).",
 };
