@@ -2,6 +2,8 @@
 import Box from "@mui/material/Box";
 import { useMediaUrl } from "@/lib/media";
 import { hasArt } from "@/lib/itemArt";
+import { timeFor } from "@trailbuddies/domain";
+import ClockArt from "@/components/art/ClockArt";
 import ItemArt from "@/components/art/ItemArt";
 import UnitImage from "@/components/art/UnitImage";
 
@@ -44,5 +46,8 @@ export function ItemFace({ it, sx, fallback = false }) {
   if (it.photo) return <MediaImage id={it.photo} sx={sx} />;
   if (it.imageSrc) return <UnitImage it={it} />;
   if (hasArt(it)) return <ItemArt it={it} />;
+  // LES-13: a time ("half past three") shows as the clock.
+  const time = timeFor(it);
+  if (time) return <ClockArt time={time} size="2em" />;
   return it.emoji || (fallback ? it.label : null);
 }

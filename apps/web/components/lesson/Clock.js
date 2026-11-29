@@ -5,11 +5,8 @@ import Button from "@mui/material/Button";
 import { angleOf, checkClock, formatTime, handAngles, hourAt, minuteAt, stepClock } from "@trailbuddies/domain";
 import { t } from "@trailbuddies/i18n";
 import { colors } from "@trailbuddies/tokens";
+import { C, Cap, Face, Hand, HOUR_LEN, MIN_LEN } from "@/components/art/ClockArt";
 
-const C = 100; // centre of the 200 x 200 face
-const HOUR_LEN = 46;
-const MIN_LEN = 62;
-const tip = (deg, len) => [C + len * Math.sin((deg * Math.PI) / 180), C - len * Math.cos((deg * Math.PI) / 180)];
 const gap = (a, b) => Math.min(Math.abs(a - b), 360 - Math.abs(a - b));
 
 /**
@@ -44,12 +41,12 @@ export default function Clock({ step, hint, done, onTry, e2e }) {
   const down = (e) => {
     if (done) return;
     const p = pointer(e);
-    if (p.dist > 96) return;
+    if (p.dist > 88) return; // the wooden rim
     // A touch on a hand grabs it; elsewhere the inner ring moves the short hand and the outer
     // ring the long hand (so a tap also works).
     const onH = gap(p.deg, angles.hour) < 14 && p.dist <= HOUR_LEN + 10;
     const onM = gap(p.deg, angles.minute) < 14 && p.dist <= MIN_LEN + 12;
-    const inner = p.dist < 52;
+    const inner = p.dist < 60;
     const which = onH && onM ? (inner ? "h" : "m") : onH ? "h" : onM ? "m" : inner ? "h" : "m";
     e.currentTarget.setPointerCapture?.(e.pointerId);
     setHand(which);
@@ -69,11 +66,7 @@ export default function Clock({ step, hint, done, onTry, e2e }) {
     onTry({ correct: false, finished: false, wrongIds: [] });
   };
 
-  const [hx, hy] = tip(angles.hour, HOUR_LEN);
-  const [mx, my] = tip(angles.minute, MIN_LEN);
   const goal = handAngles(want);
-  const [gx, gy] = tip(goal.minute, MIN_LEN);
-  const [ghx, ghy] = tip(goal.hour, HOUR_LEN);
   const btn = { borderRadius: 3, fontWeight: 800, flex: 1, minHeight: { xs: 44, md: 48 }, whiteSpace: "nowrap", px: 1 };
 
   return (
@@ -91,34 +84,19 @@ export default function Clock({ step, hint, done, onTry, e2e }) {
           onPointerMove={move}
           onPointerUp={() => setHand(null)}
           onPointerCancel={() => setHand(null)}
-          sx={{ width: { xs: "min(60vw, 230px)", sm: "min(40vh, 300px)", md: "min(46vh, 380px)" }, aspectRatio: "1", display: "block", touchAction: "none", userSelect: "none", cursor: done ? "default" : hand ? "grabbing" : "grab" }}
+          sx={{ width: { xs: "min(68vw, 262px)", sm: "min(42vh, 320px)", md: "min(46vh, 380px)" }, aspectRatio: "1", display: "block", touchAction: "none", userSelect: "none", cursor: done ? "default" : hand ? "grabbing" : "grab" }}
         >
-          <circle cx={C} cy={C} r={94} fill="#fff" stroke={colors.ink} strokeWidth={6} />
-          {Array.from({ length: 60 }, (_, i) => {
-            const [x1, y1] = tip(i * 6, i % 5 ? 88 : 84);
-            const [x2, y2] = tip(i * 6, 90);
-            return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={colors.muted} strokeWidth={i % 5 ? 0.8 : 2} />;
-          })}
-          {Array.from({ length: 12 }, (_, i) => {
-            const [x, y] = tip((i + 1) * 30, 72);
-            return (
-              <text key={i} x={x} y={y + 7} textAnchor="middle" fontFamily="var(--font-display), 'Baloo 2', sans-serif" fontWeight={800} fontSize={20} fill={colors.ink}>
-                {i + 1}
-              </text>
-            );
-          })}
+          <Face />
           {/* hint: ghost hands where the answer goes */}
           {showHint && !done && (
-            <g opacity={0.35} data-hint-hands>
-              <line x1={C} y1={C} x2={ghx} y2={ghy} stroke={colors.sun.deep} strokeWidth={9} strokeLinecap="round" />
-              <line x1={C} y1={C} x2={gx} y2={gy} stroke={colors.sun.deep} strokeWidth={6} strokeLinecap="round" />
+            <g opacity={0.4} data-hint-hands>
+              <Hand which="h" deg={goal.hour} />
+              <Hand which="m" deg={goal.minute} />
             </g>
           )}
-          <line x1={C} y1={C} x2={hx} y2={hy} stroke={colors.ink} strokeWidth={9} strokeLinecap="round" data-hand="hour" />
-          <line x1={C} y1={C} x2={mx} y2={my} stroke={colors.sky.main} strokeWidth={6} strokeLinecap="round" data-hand="minute" />
-          <circle cx={mx} cy={my} r={hand === "m" ? 8 : 6} fill={colors.sky.main} />
-          <circle cx={hx} cy={hy} r={hand === "h" ? 8 : 6} fill={colors.ink} />
-          <circle cx={C} cy={C} r={7} fill={colors.ink} />
+          <Hand which="h" deg={angles.hour} data-hand="hour" style={{ filter: hand === "h" ? "drop-shadow(0 0 3px #fff)" : undefined }} />
+          <Hand which="m" deg={angles.minute} data-hand="minute" style={{ filter: hand === "m" ? "drop-shadow(0 0 3px #fff)" : undefined }} />
+          <Cap />
         </Box>
       </Box>
 
@@ -127,7 +105,7 @@ export default function Clock({ step, hint, done, onTry, e2e }) {
           {formatTime(set)}
         </Box>
         <Box sx={{ bgcolor: "background.paper", border: `2px solid ${colors.line}`, borderRadius: 4.5, p: { xs: 1, md: 1.5 } }}>
-          <Box sx={{ fontWeight: 800, mb: 0.75 }}>{t("clock.short")}</Box>
+          <Box sx={{ fontWeight: 800, mb: 0.75, color: colors.sky.deep }}>{t("clock.short")}</Box>
           <Box sx={{ display: "flex", gap: 1 }}>
             <Button variant="outlined" color="inherit" sx={btn} disabled={done} onClick={() => nudge("h", -1)} aria-label={t("clock.hourBack")}>
               {t("clock.back")}
@@ -138,7 +116,7 @@ export default function Clock({ step, hint, done, onTry, e2e }) {
           </Box>
         </Box>
         <Box sx={{ bgcolor: "background.paper", border: `2px solid ${colors.line}`, borderRadius: 4.5, p: { xs: 1, md: 1.5 } }}>
-          <Box sx={{ fontWeight: 800, mb: 0.75, color: colors.sky.deep }}>{t("clock.long")}</Box>
+          <Box sx={{ fontWeight: 800, mb: 0.75, color: colors.coral.deep }}>{t("clock.long")}</Box>
           <Box sx={{ display: "flex", gap: 1 }}>
             <Button variant="outlined" color="inherit" sx={btn} disabled={done} onClick={() => nudge("m", -5)} aria-label={t("clock.minuteBack")}>
               {t("clock.back5")}
