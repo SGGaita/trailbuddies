@@ -4,7 +4,7 @@
  */
 import { shuffle } from "./random.js";
 
-export const GAMES = ["memory", "jigsaw", "race"];
+export const GAMES = ["memory", "jigsaw", "race", "maze"];
 
 /** Memory flip: 6 cards for Seedlings, 8 for Sprouts, 12 for Explorers and up. */
 export const memoryCards = (band) => (band === "seedling" ? 6 : band === "sprout" ? 8 : 12);

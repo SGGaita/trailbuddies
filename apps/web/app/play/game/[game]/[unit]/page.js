@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import Loading from "@/components/Loading";
 import { getSubjects, getReadyUnits, getUnit } from "@trailbuddies/content";
-import { GAMES, canRace } from "@trailbuddies/domain";
+import { GAMES, canMaze, canRace } from "@trailbuddies/domain";
 import GamePlayer from "@/components/games/GamePlayer";
 
 export const dynamicParams = false;
@@ -12,6 +12,7 @@ export const generateStaticParams = () =>
     ...getSubjects().flatMap((s) =>
       getReadyUnits(s.id)
         .filter((u) => game !== "race" || canRace(getUnit(u.id))) // GAM-06: sortable topics only
+        .filter((u) => game !== "maze" || canMaze(getUnit(u.id))) // GAM-07: three different answers
         .map((u) => ({ game, unit: u.id })),
     ),
     // A family lesson's cards (BLD-06): /play/game/memory/family?lesson=<id>
@@ -21,7 +22,7 @@ export const generateStaticParams = () =>
 export async function generateMetadata({ params }) {
   const { game, unit } = await params;
   const what = unit === "family" ? "Family lesson" : getUnit(unit)?.title || "";
-  const name = { memory: "Memory flip", jigsaw: "Jigsaw", race: "Sorting race" }[game] || "Game";
+  const name = { memory: "Memory flip", jigsaw: "Jigsaw", race: "Sorting race", maze: "Maze" }[game] || "Game";
   return { title: `${name} · ${what} · Trailbuddies` };
 }
 
