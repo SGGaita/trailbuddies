@@ -10,7 +10,7 @@ const LETTER_WORDS = {
   f: "fish",
   g: "goat",
   h: "hat",
-  i: "insect",
+  i: "iguana",
   j: "jam",
   k: "kite",
   l: "lion",

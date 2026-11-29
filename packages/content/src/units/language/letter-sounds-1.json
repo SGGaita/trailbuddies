@@ -54,10 +54,10 @@
     {
       "id": "snd-i",
       "label": "I",
-      "say": "i, like in insect",
+      "say": "i, like in iguana",
       "letter": "i",
-      "emoji": "🐜",
-      "fact": "I says i, like at the start of insect.",
+      "emoji": "🦎",
+      "fact": "I says i, like at the start of iguana. An iguana is a big lizard.",
       "tags": [
         "letter"
       ]
