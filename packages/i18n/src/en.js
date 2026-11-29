@@ -280,6 +280,7 @@ export default {
   "settings.levelNow": "Now: {level}",
   "trail.planned": "This part of the trail is coming soon.",
   "trail.locked": "Finish the unit before this one to open it.",
+  "trail.signpost": "Visit {place} first!",
   "family.hello": "Hello, {name}",
   "family.waiting": "Waiting for you",
   "family.todayLine": "Today: {done} of {goal} lessons · {minutes} min",

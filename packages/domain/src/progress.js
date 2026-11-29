@@ -30,10 +30,31 @@ export function unitProgress(unit, progress) {
 export function unitOpen(units, index, progress, start) {
   const u = units[index];
   if (!u || u.status === "planned") return false;
+  // MAP-04: a unit that needs a unit from another trail waits for it (see crossNeeds).
+  if (u.needs?.length) return false;
   if (index === 0) return true;
   // Placement (or a grown-up's shortcut) opens every unit up to the starting one.
   if (start && index <= units.findIndex((x) => x.id === start)) return true;
   return unitProgress(units[index - 1], progress).complete;
+}
+
+/**
+ * MAP-04 Cross-subject signposts: the units from other trails this unit still needs. A unit's
+ * `requires` may name units anywhere; ones in its own trail are left to the trail's order (which
+ * a grown-up may change, PAR-10). A needed unit counts as met once all its lessons are done, or
+ * when this child can't reach it (hidden or not available). A unit the child has already
+ * started is never locked again.
+ * @param {{ id: string, subject: string, requires?: string[], lessonIds: string[] }} unit
+ * @param {(id: string) => ({ id: string, subject: string, title: string, lessonIds: string[] } | null)} find a reachable unit by id, else null
+ * @param {Progress} progress
+ * @returns {{ unitId: string, subjectId: string, title: string }[]}
+ */
+export function crossNeeds(unit, find, progress) {
+  if (!unit.requires?.length || unit.lessonIds.some((id) => progress[id] > 0)) return [];
+  return unit.requires
+    .map((id) => find(id))
+    .filter((other) => other && other.subject !== unit.subject && !unitProgress(other, progress).lessonsDone)
+    .map((other) => ({ unitId: other.id, subjectId: other.subject, title: other.title }));
 }
 
 /**

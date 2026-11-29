@@ -6,6 +6,10 @@
   "band": "sprout",
   "summary": "Meet the hour and minute hands, read o'clock and half past times, and set the clock for your day.",
   "status": "draft",
+  "requires": [
+    "clocks-and-my-day",
+    "numbers-11-20"
+  ],
   "items": [
     {
       "id": "tt-twelve",

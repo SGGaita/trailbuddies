@@ -5,10 +5,11 @@
   "title": "Sides and corners",
   "band": "sprout",
   "status": "ready",
-  "summary": "Count the sides and corners of a shape.",
   "requires": [
-    "more-shapes"
+    "more-shapes",
+    "counting-6-10"
   ],
+  "summary": "Count the sides and corners of a shape.",
   "groups": [
     {
       "id": "three-sides",
