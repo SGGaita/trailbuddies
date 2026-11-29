@@ -126,6 +126,16 @@ export function buildExercise(cfg, ctx) {
   if (type === "clue-tap" && !withClues.length) type = "listen-tap";
   if (NUMBER_ONLY.has(type) && numbers.length < 2) type = "listen-tap";
   if (type === "odd-one-out" && numbers.length < 2 && groupIds.length < 2) type = "listen-tap";
+  // Category odd one out needs a group with two members and another group to pick from.
+  if (type === "odd-one-out" && numbers.length < 2) {
+    const sizes = new Map();
+    for (const i of all) {
+      const g = groupOf(i, groups);
+      if (g) sizes.set(g.id, (sizes.get(g.id) || 0) + 1);
+    }
+    const twoTogether = pool.some((i) => (sizes.get(groupOf(i, groups)?.id) || 0) >= 2);
+    if (!twoTogether || sizes.size < 2) type = "listen-tap";
+  }
   if (type === "case-match" && letters.length < 2) type = "listen-tap";
   if (type === "build-word" && !wordItems.length) type = "listen-tap";
   const traceable = pool.filter((i) => glyphFor(i));
@@ -212,7 +222,9 @@ export function buildExercise(cfg, ctx) {
 
   if (type === "odd-one-out" && numbers.length < 2) {
     // Categories (LES-09): 2-3 from one group and one from another; the buddy says why.
-    const target = nextOf((i) => groupOf(i, groups), grouped);
+    // At least two that belong together and one that doesn't: never a choice of two.
+    const pairable = grouped.filter((i) => all.filter((x) => groupOf(x, groups)?.id === groupOf(i, groups)?.id).length >= 2);
+    const target = nextOf((i) => pairable.includes(i), pairable);
     const base = groupOf(target, groups);
     const sameCount = level >= 2 ? 3 : 2;
     const inBase = all.filter((i) => groupOf(i, groups)?.id === base.id);
