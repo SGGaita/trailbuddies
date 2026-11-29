@@ -17,15 +17,16 @@ test("sorting race: drag or tap into baskets; a wrong basket or a landing only s
   // Play Where animals live lesson 1 so the topic opens in the games corner.
   await page.goto("/play/lesson/where-animals-live/1");
   const done = page.getByRole("heading", { level: 1, name: /Lesson done!/ });
+  // Clicks give up after 3 s: a step can move on mid-click (then the loop just looks again).
   for (let i = 0; i < 40 && !(await done.isVisible()); i++) {
     const go = page.getByRole("button", { name: "Let's play!" });
     const yes = page.locator('[data-answer="yes"]');
-    if (await go.isVisible()) await go.click();
-    else if (await yes.first().isVisible()) await yes.first().click();
+    if (await go.isVisible()) await go.click({ timeout: 3000 }).catch(() => {});
+    else if (await yes.first().isVisible()) await yes.first().click({ timeout: 3000 }).catch(() => {});
     else if (await page.locator('[data-side="l"]').first().isVisible())
       for (const id of await page.locator('[data-side="l"]').evaluateAll((els) => els.map((e) => e.getAttribute("data-pair")))) {
-        await page.locator(`[data-side="l"][data-pair="${id}"]`).click();
-        await page.locator(`[data-side="r"][data-pair="${id}"]`).click();
+        await page.locator(`[data-side="l"][data-pair="${id}"]`).click({ timeout: 3000 }).catch(() => {});
+        await page.locator(`[data-side="r"][data-pair="${id}"]`).click({ timeout: 3000 }).catch(() => {});
       }
     await page
       .getByRole("button", { name: /Next/ })

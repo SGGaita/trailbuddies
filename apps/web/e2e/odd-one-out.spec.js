@@ -12,15 +12,16 @@ test("odd one out keeps three choices after two misses; the answer glows instead
   await page.goto("/play/lesson/where-animals-live/3"); // In the air: its third step is odd one out
 
   const ask = page.getByText("Which one is different?").first();
+  // Clicks give up after 3 s: a step can move on mid-click (then the loop just looks again).
   for (let i = 0; i < 30 && !(await ask.isVisible()); i++) {
     const go = page.getByRole("button", { name: "Let's play!" });
     const yes = page.locator('[data-answer="yes"]');
-    if (await go.isVisible()) await go.click();
-    else if (await yes.first().isVisible()) await yes.first().click();
+    if (await go.isVisible()) await go.click({ timeout: 3000 }).catch(() => {});
+    else if (await yes.first().isVisible()) await yes.first().click({ timeout: 3000 }).catch(() => {});
     else if (await page.locator("[data-item]").first().isVisible())
       for (const [id, bin] of await page.locator("[data-item]").evaluateAll((els) => els.map((e) => [e.getAttribute("data-item"), e.getAttribute("data-bin")]))) {
-        await page.locator(`[data-item="${id}"]`).click();
-        await page.locator(`[data-binid="${bin}"]`).click();
+        await page.locator(`[data-item="${id}"]`).click({ timeout: 3000 }).catch(() => {});
+        await page.locator(`[data-binid="${bin}"]`).click({ timeout: 3000 }).catch(() => {});
       }
     await page.waitForTimeout(400);
   }
