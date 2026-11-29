@@ -12,7 +12,7 @@ import Snackbar from "@mui/material/Snackbar";
 import { colors, subjectFills } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import { getSubject, getUnit, getReadyUnits, buddyLine, buddySays } from "@trailbuddies/content";
-import { layoutTrail, pathData, subjectProgress, currentUnit, newlyOpened, nodesNear } from "@trailbuddies/domain";
+import { layoutTrail, smoothPathData, subjectProgress, currentUnit, newlyOpened, nodesNear } from "@trailbuddies/domain";
 import { useFamily, useHydrated, useLearner } from "@/lib/store";
 import { childSubjects, childTrail, lessonHref } from "@/lib/trail";
 import { speak } from "@/lib/speech";
@@ -345,7 +345,7 @@ export default function Trail({ subjectId }) {
               aria-hidden="true"
             >
               <path
-                d={pathData(trail.path)}
+                d={smoothPathData(trail.path)}
                 fill="none"
                 stroke="#fff"
                 strokeWidth="26"
@@ -353,7 +353,7 @@ export default function Trail({ subjectId }) {
                 strokeLinejoin="round"
               />
               <path
-                d={pathData(trail.path)}
+                d={smoothPathData(trail.path)}
                 fill="none"
                 stroke={colors.leaf.main}
                 strokeWidth="6"

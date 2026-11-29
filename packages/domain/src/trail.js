@@ -129,3 +129,24 @@ export function layoutTrail(units, progress, opts = {}) {
  * @param {Array<[number, number]>} points
  */
 export const pathData = (points) => points.map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join(" ");
+
+/**
+ * A smooth SVG path through the trail points, like a winding road: the road leaves and enters
+ * every stone heading down the trail, so each stretch is a gentle S-bend and there are no
+ * corners. (Each stone's tangent points straight down; neighbouring curves share it, so the
+ * road is smooth through every stone.)
+ * @param {Array<[number, number]>} points
+ * @param {number} [bend] how far the S-bends reach, as a share of each stretch's height (0 = straight)
+ */
+export function smoothPathData(points, bend = 0.55) {
+  if (points.length < 2) return pathData(points);
+  const r = (n) => Math.round(n * 10) / 10;
+  let d = `M${points[0][0]} ${points[0][1]}`;
+  for (let i = 0; i < points.length - 1; i++) {
+    const [x1, y1] = points[i];
+    const [x2, y2] = points[i + 1];
+    const k = (y2 - y1) * bend;
+    d += ` C${x1} ${r(y1 + k)} ${x2} ${r(y2 - k)} ${x2} ${y2}`;
+  }
+  return d;
+}
