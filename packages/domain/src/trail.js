@@ -54,6 +54,7 @@ export function layoutTrail(units, progress, opts = {}) {
       y,
       state: planned ? "planned" : open ? "open" : "locked",
       title: u.title,
+      ...(u.needs?.length && !planned ? { needs: u.needs } : {}),
     });
     y += bannerGap;
 

@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Box from "@mui/material/Box";
 import { ItemFace } from "@/components/MediaImage";
@@ -95,6 +96,9 @@ export default function Trail({ subjectId }) {
   const [memory] = useState(() => (typeof window === "undefined" ? null : readMemory()));
 
   const subject = getSubject(subjectId);
+  // MAP-04: arriving from a signpost (?unit=…), show that unit. Read after hydration, when the
+  // address is the new page's.
+  const focusUnit = ready ? new URLSearchParams(window.location.search).get("unit") : null;
   // PAR-09/10: this child's plan (hidden units, skipped lessons, the grown-up's order).
   const { units, progress, skipped, start } = useMemo(() => childTrail(subjectId, learner), [subjectId, learner]);
   const review = !!learner && learner.reviewDue(subjectId).length > 0;
@@ -113,8 +117,11 @@ export default function Trail({ subjectId }) {
   // result can land just after the trail first renders, and the newly opened unit must be in view.
   const nextId = trail.next?.id || "";
   useEffect(() => {
-    if (ready && nextRef.current) nextRef.current.scrollIntoView({ block: "center" });
-  }, [ready, nextId]);
+    if (!ready) return;
+    const focus = focusUnit && document.querySelector(`[data-banner="${CSS.escape(focusUnit)}"]`);
+    if (focus) focus.scrollIntoView({ block: "center" });
+    else if (nextRef.current) nextRef.current.scrollIntoView({ block: "center" });
+  }, [ready, nextId, focusUnit]);
 
   // MAP-05: only stones near the screen are mounted, so long trails stay smooth on budget
   // tablets. `win` is the visible part of the trail in layout units (null until measured).
@@ -199,7 +206,7 @@ export default function Trail({ subjectId }) {
   }
 
   const sp = subjectProgress(units, learner.progress);
-  const keep = [trail.next?.id, pointAt].filter(Boolean);
+  const keep = [trail.next?.id, pointAt, focusUnit && `${focusUnit}-banner`].filter(Boolean);
   const shown = nodesNear(trail.nodes, { ...(win || { top: 0, bottom: 1600 }), margin: 600, keep });
   const art = SUBJECT_ART[subjectId];
   const unit = currentUnit(units, learner.progress, start) || units[0];
@@ -208,6 +215,13 @@ export default function Trail({ subjectId }) {
   const open = (node) => {
     if (node.state === "planned") return say(t("trail.planned"));
     if (node.state === "locked") {
+      // MAP-04: this unit needs one from another trail first: the signpost says where.
+      const need = units.find((u) => u.id === node.unitId)?.needs?.[0];
+      if (need) {
+        const line = t("trail.signpost", { place: getSubject(need.subjectId)?.place || need.title });
+        setToast(line);
+        return speak(line, { band: learner.band, buddy: learner.buddy, enabled: voice });
+      }
       // Point at the trophy that opens this unit: the one at the end of the unit before.
       const i = units.findIndex((u) => u.id === node.unitId);
       const before = units[i - 1];
@@ -355,11 +369,12 @@ export default function Trail({ subjectId }) {
                   <Box
                     key={node.id}
                     data-banner={node.unitId}
-                    className={fresh.includes(node.unitId) ? "unlock-in" : undefined}
+                    className={[fresh.includes(node.unitId) ? "unlock-in" : "", focusUnit === node.unitId ? "glow" : ""].join(" ").trim() || undefined}
                     sx={{
                       position: "absolute",
                       ...pos,
-                      transform: "translate(-50%, -50%)",
+                      // With a signpost the banner is taller: it grows upwards, clear of the first stone.
+                      transform: node.needs && node.state === "locked" ? "translate(-50%, -78%)" : "translate(-50%, -50%)",
                       bgcolor: "background.paper",
                       border: `3px solid ${colors.line}`,
                       borderRadius: 4,
@@ -369,11 +384,28 @@ export default function Trail({ subjectId }) {
                       fontWeight: 800,
                       fontSize: { xs: 14, sm: 17 },
                       whiteSpace: "nowrap",
-                      opacity: node.state === "open" ? 1 : 0.6,
+                      opacity: node.state === "open" || node.needs ? 1 : 0.6,
+                      textAlign: "center",
                     }}
                   >
                     {node.title}
                     {node.state === "planned" ? " · soon" : node.state === "locked" ? " · locked" : ""}
+                    {node.state === "locked" &&
+                      node.needs?.slice(0, 1).map((need) => (
+                        <Button
+                          key={need.unitId}
+                          component={Link}
+                          href={`/play/trail/${need.subjectId}?unit=${encodeURIComponent(need.unitId)}`}
+                          data-signpost={need.unitId}
+                          size="small"
+                          variant="contained"
+                          color="secondary"
+                          aria-label={`${t("trail.signpost", { place: getSubject(need.subjectId)?.place || need.title })} ${need.title}`}
+                          sx={{ display: "flex", mt: 0.5, mx: "auto", borderRadius: 3, fontWeight: 800, fontSize: { xs: 13, sm: 15 }, whiteSpace: "nowrap", pointerEvents: "auto" }}
+                        >
+                          🪧 {t("trail.signpost", { place: getSubject(need.subjectId)?.place || need.title })}
+                        </Button>
+                      ))}
                   </Box>
                 );
               const label =
