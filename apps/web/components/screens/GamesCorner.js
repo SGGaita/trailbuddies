@@ -7,7 +7,7 @@ import Typography from "@mui/material/Typography";
 import { colors } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import { getSubjects, getReadyUnits, buddyLine } from "@trailbuddies/content";
-import { gameTopics, lessonsFor, LESSON_GAMES } from "@trailbuddies/domain";
+import { canRace, gameTopics, lessonsFor, LESSON_GAMES } from "@trailbuddies/domain";
 import { useFamily, useHydrated, useLearner } from "@/lib/store";
 import { speak } from "@/lib/speech";
 import LearnerShell from "@/components/shell/LearnerShell";
@@ -16,6 +16,7 @@ import Loading from "@/components/Loading";
 const GAMES = [
   { id: "memory", emoji: "🃏", title: "games.memory", sub: "games.memorySub", color: "sky" },
   { id: "jigsaw", emoji: "🧩", title: "games.jigsaw", sub: "games.jigsawSub", color: "berry" },
+  { id: "race", emoji: "🧺", title: "games.race", sub: "games.raceSub", color: "leaf" },
 ];
 
 /**
@@ -34,8 +35,11 @@ export default function GamesCorner() {
     if (ready && !learner) router.replace("/play");
   }, [ready, learner, router]);
   if (!ready || !learner) return <Loading />;
+  // GAM-06: the sorting race lists only topics whose items sort into homes.
   const topics = gameTopics(
-    getSubjects().flatMap((s) => getReadyUnits(s.id)),
+    getSubjects()
+      .flatMap((s) => getReadyUnits(s.id))
+      .filter((u) => game !== "race" || canRace(u)),
     learner.progress,
   );
   const say = (text) => speak(text, { band: learner.band, buddy: learner.buddy, enabled: voice });
@@ -47,7 +51,7 @@ export default function GamesCorner() {
   return (
     <LearnerShell learner={learner} title={t("games.title")} back="/play/map" active="/play/more/games" goal={goal}>
       <Box sx={{ px: { xs: 1.5, sm: 3.25 }, py: { xs: 1.5, sm: 2.25 }, display: "flex", flexDirection: "column", gap: 2.5 }}>
-        <Box role="radiogroup" aria-label={t("games.title")} sx={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: { xs: 1.25, sm: 2 }, maxWidth: 720 }}>
+        <Box role="radiogroup" aria-label={t("games.title")} sx={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: { xs: 1, sm: 2 }, maxWidth: 1000 }}>
           {GAMES.map((g) => {
             const on = game === g.id;
             return (
@@ -63,10 +67,11 @@ export default function GamesCorner() {
                 }}
                 sx={{
                   display: "flex",
+                  flexDirection: { xs: "column", md: "row" },
                   alignItems: "center",
-                  gap: { xs: 1, sm: 1.75 },
-                  p: { xs: 1.5, sm: 2.25 },
-                  textAlign: "left",
+                  gap: { xs: 0.75, sm: 1.75 },
+                  p: { xs: 1.25, sm: 2.25 },
+                  textAlign: { xs: "center", md: "left" },
                   borderRadius: 7,
                   border: `3px solid ${on ? colors[g.color].main : colors.line}`,
                   bgcolor: on ? colors[g.color].soft : "background.paper",

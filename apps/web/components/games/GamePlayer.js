@@ -9,7 +9,7 @@ import Typography from "@mui/material/Typography";
 import { colors } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import { getUnit, buddySays } from "@trailbuddies/content";
-import { gameTopics, customUnit, LESSON_GAMES } from "@trailbuddies/domain";
+import { canRace, gameTopics, customUnit, LESSON_GAMES } from "@trailbuddies/domain";
 import { useFamily, useHydrated, useLearner } from "@/lib/store";
 import { gameEvents } from "@/lib/rewards";
 import { speak } from "@/lib/speech";
@@ -23,8 +23,11 @@ import CountUp from "@/components/rewards/CountUp";
 import BadgeCelebration from "@/components/rewards/BadgeCelebration";
 import Memory from "./Memory";
 import Jigsaw from "./Jigsaw";
+import Race from "./Race";
 
-const GAMES = { memory: Memory, jigsaw: Jigsaw };
+const GAMES = { memory: Memory, jigsaw: Jigsaw, race: Race };
+const TITLE = { memory: "games.memory", jigsaw: "games.jigsaw", race: "games.race" };
+const SUB = { memory: "games.memorySub", jigsaw: "games.jigsawSub", race: "games.raceSub" };
 
 /**
  * Runs one game with one topic's items (GAM-05: any item set works), then pays out and
@@ -46,7 +49,11 @@ export default function GamePlayer({ game, unitId }) {
     lesson.cards.length >= 3;
   const unit = unitId === "family" ? (familyOpen ? customUnit(lesson) : null) : getUnit(unitId);
   const open =
-    !!learner && !!unit && (unitId === "family" ? familyOpen : gameTopics([unit], learner.progress)[0].open);
+    !!learner &&
+    !!unit &&
+    (unitId === "family" ? familyOpen : gameTopics([unit], learner.progress)[0].open) &&
+    // GAM-06: the sorting race needs a topic whose items sort into homes.
+    (game !== "race" || canRace(unit));
   useEffect(() => {
     if (ready && !learner) router.replace("/play");
     else if (ready && learner && !open) router.replace("/play/more/games");
@@ -80,7 +87,7 @@ function Play({ game, unit, learner }) {
 
   if (rest) return <RestScreen reason={rest} learner={learner} />;
   const Game = GAMES[game];
-  const title = game === "memory" ? t("games.memory") : t("games.jigsaw");
+  const title = t(TITLE[game]);
 
   return (
     <Box component="main" sx={{ minHeight: "100dvh", display: "flex", flexDirection: "column", bgcolor: "background.default" }}>
@@ -132,7 +139,7 @@ function Play({ game, unit, learner }) {
             <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, alignSelf: "stretch" }}>
               <Buddy id={learner.buddy} outfit={learner.outfit} size={72} />
               <Bubble small sx={{ flex: 1, maxWidth: 560 }}>
-                {game === "memory" ? t("games.memorySub") : t("games.jigsawSub")}
+                {t(SUB[game])}
               </Bubble>
             </Box>
             <Game key={round} unit={unit} learner={learner} seed={seed + round} say={say} onDone={finish} />
