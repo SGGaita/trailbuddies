@@ -51,6 +51,8 @@ const sameKind = (list, it) => list.filter((x) => kindOf(x) === kindOf(it));
 const groupOf = (/** @type {Item} */ it, /** @type {Group[]} */ groups) =>
   groups.find((g) => (it.tags || []).includes(g.id));
 const words = (/** @type {Item} */ it) => it.say || it.label;
+/** How a letter is said, without a hint that gives the answer away ("c, like in cat" → "c"). */
+const letterSound = (/** @type {Item} */ it) => words(it).split(",")[0].trim();
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 
 /** Items introduced up to and including lesson `index` (plus its review items). */
@@ -143,8 +145,18 @@ export function buildExercise(cfg, ctx) {
     if (type === "clue-tap") {
       return { id, type, prompt: target.clue, say: target.clue, target, options, itemIds: [target.id] };
     }
+    // A letter shown by its key picture (🐈 for C): ask for the picture that starts with it.
+    const byPicture = isLetter(target) && !!target.emoji;
     if (type === "listen-tap") {
+      if (byPicture) {
+        const prompt = `Tap the picture that starts with ${target.label}!`;
+        return { id, type, prompt: cfg.prompt || prompt, say: `Tap the picture that starts with ${letterSound(target)}!`, target, options, itemIds: [target.id] };
+      }
       return { id, type, prompt: cfg.prompt || `Tap ${target.label}!`, say: `Tap ${words(target)}!`, target, options, itemIds: [target.id] };
+    }
+    if (byPicture) {
+      const prompt = "Which letter does this picture start with?";
+      return { id, type, prompt: cfg.prompt || prompt, say: prompt, target, options, itemIds: [target.id] };
     }
     const prompt = isNumber(target) ? `Find the group of ${target.label}.` : `What is this?`;
     const say = isNumber(target) ? `Which group has ${words(target)}?` : `What is this?`;
@@ -166,7 +178,11 @@ export function buildExercise(cfg, ctx) {
     const pairs = matchPairs(level, kin.length, sameKind(all, first).length);
     const items = shuffle([first, ...distractors(first, kin, sameKind(all, first), pairs - 1, r)], r);
     const right = shuffle(items, r);
-    const prompt = isNumber(first) ? "Match each group to its number." : "Match each picture to its name.";
+    const prompt = isNumber(first)
+      ? "Match each group to its number."
+      : isLetter(first) && first.emoji
+        ? "Match each picture to the letter it starts with."
+        : "Match each picture to its name.";
     return { id, type, prompt: cfg.prompt || prompt, say: prompt, items, options: right, itemIds: items.map((i) => i.id) };
   }
 
