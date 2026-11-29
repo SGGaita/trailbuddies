@@ -424,7 +424,7 @@ export function CaseMatch(props) {
  * "Match each group to its number." Drag a tile onto its partner, or tap one then the
  * other (touch, mouse or keyboard). A right pair locks; a wrong one springs back.
  */
-export function Match({ step, hint, done, onTry, e2e, faces, onPair }) {
+export function Match({ step, hint, done, onTry, e2e, faces, onPair, band, voice, buddy }) {
   const [matched, setMatched] = useState(/** @type {string[]} */ ([]));
   const [sel, setSel] = useState(/** @type {{ side: "l" | "r", id: string } | null} */ (null));
   const [drag, setDrag] = useState(
@@ -457,6 +457,12 @@ export function Match({ step, hint, done, onTry, e2e, faces, onPair }) {
       return;
     }
     if (done || matched.includes(id)) return;
+    // A name can be heard before it's matched: tapping it says it.
+    if (side === "r") {
+      const it = step.items.find((x) => x.id === id);
+      // A letter is said on its own ("c", not "c, like in cat", which would give it away).
+      if (it) speak(typeof it.letter === "string" ? words(it).split(",")[0] : words(it), { band, buddy, enabled: voice });
+    }
     if (!sel || sel.side === side) return setSel({ side, id });
     attempt(side, id, sel.id);
   };
