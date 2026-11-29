@@ -1,6 +1,6 @@
 import { bandForAge, ageFrom, needsPin, isAdult } from "./bands.js";
 import { unitProgress, unitOpen, subjectProgress, currentUnit, totalStars, trophyId } from "./progress.js";
-import { layoutTrail, pathData } from "./trail.js";
+import { layoutTrail, pathData, smoothPathData } from "./trail.js";
 
 const unit = (id, status = "ready", n = 3) => ({
   id,
@@ -101,6 +101,15 @@ describe("trail layout", () => {
         [10, 20],
       ]),
     ).toBe("M0 0 L10 20");
+    // The road is a smooth curve through every stone.
+    const pts = narrow.path;
+    const d = smoothPathData(pts);
+    expect(d.startsWith(`M${pts[0][0]} ${pts[0][1]}`)).toBe(true);
+    expect(d.match(/C/g)).toHaveLength(pts.length - 1);
+    for (const [x, y] of pts.slice(1)) expect(d).toContain(` ${x} ${y}`);
+    expect(d).not.toContain("L");
+    // Each stone is left and entered heading down the trail (no corners).
+    expect(smoothPathData([[0, 0], [100, 100], [0, 200]])).toBe("M0 0 C0 55 100 45 100 100 C100 155 0 145 0 200");
     expect(narrow.height).toBeGreaterThan(1000);
   });
 });
