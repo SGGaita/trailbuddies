@@ -1727,6 +1727,8 @@ export default {
   "clock.minuteBack": "Long hand back 5 minutes",
   "clock.minuteForward": "Long hand forward 5 minutes",
   "clock.done": "Done",
+  "tf.true": "True",
+  "tf.false": "Not true",
   "clock.longHand": "Look at the long hand.",
   "clock.shortHand": "Nearly! Now check the short hand.",
 };

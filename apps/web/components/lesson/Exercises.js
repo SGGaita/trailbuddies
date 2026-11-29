@@ -203,6 +203,42 @@ function SingleChoice({ hint, done, onTry, e2e, options, answerId, tileSx, below
   );
 }
 
+/**
+ * LES-14 True or false (C28): the buddy says something about the picture; the child taps
+ * thumbs up (true) or thumbs down (not true). After a right answer the buddy gives the reason
+ * in the speech bubble (the player says `step.explain`).
+ */
+export function TrueFalse(props) {
+  const { step } = props;
+  const truth = step.extra.truth;
+  const options = [
+    { id: "true", label: t("tf.true"), face: <TfFace emoji="👍" text={t("tf.true")} /> },
+    { id: "false", label: t("tf.false"), face: <TfFace emoji="👎" text={t("tf.false")} /> },
+  ];
+  return (
+    <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", gap: { xs: 1.5, sm: 2.5 } }}>
+      <Box aria-hidden="true" sx={{ fontSize: { xs: 72, sm: 104 }, lineHeight: 1 }}>
+        <ItemFace it={step.target} />
+      </Box>
+      <Box component="p" sx={{ m: 0, textAlign: "center", fontFamily: "var(--font-display)", fontWeight: 800, fontSize: { xs: 26, sm: 38 }, lineHeight: 1.15 }}>
+        “{step.extra.claim}”
+      </Box>
+      <SingleChoice {...props} options={options} answerId={truth ? "true" : "false"} tileSx={{ width: { xs: 140, sm: 200 }, height: { xs: 120, sm: 160 } }} />
+    </Box>
+  );
+}
+
+const TfFace = ({ emoji, text }) => (
+  <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 0.5 }}>
+    <Box component="span" sx={{ fontSize: { xs: 48, sm: 64 }, lineHeight: 1 }}>
+      {emoji}
+    </Box>
+    <Box component="span" sx={{ fontSize: { xs: 20, sm: 26 }, fontWeight: 800 }}>
+      {text}
+    </Box>
+  </Box>
+);
+
 /** "Tap 3!" — hear a word or number, tap it. Numbers show numerals; other items show pictures. */
 export function ListenTap(props) {
   const { step } = props;
@@ -986,5 +1022,6 @@ export const EXERCISES = {
   "build-word": BuildWord,
   trace: Trace,
   clock: Clock,
+  "true-false": TrueFalse,
   jigsaw: JigsawStep,
 };

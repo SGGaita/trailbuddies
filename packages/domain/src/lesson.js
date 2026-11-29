@@ -39,7 +39,7 @@ import { choicesFor } from "./difficulty.js";
  * @property {Step[]} steps
  */
 
-export const EXERCISE_TYPES = ["listen-tap", "clue-tap", "name-it", "count", "match", "compare", "sequence", "odd-one-out", "sort", "case-match", "build-word", "trace", "clock"];
+export const EXERCISE_TYPES = ["listen-tap", "clue-tap", "name-it", "count", "match", "compare", "sequence", "odd-one-out", "sort", "case-match", "build-word", "trace", "clock", "true-false"];
 const NUMBER_ONLY = new Set(["count", "compare", "sequence"]);
 const isNumber = (/** @type {Item} */ it) => typeof it.number === "number";
 const isLetter = (/** @type {Item} */ it) => typeof it.letter === "string" && !(it.tags || []).includes("word");
@@ -130,6 +130,8 @@ export function buildExercise(cfg, ctx) {
   if (type === "trace" && !traceable.length) type = "listen-tap";
   const clockable = pool.filter((i) => timeFor(i));
   if (type === "clock" && !clockable.length) type = "listen-tap";
+  const claimable = pool.filter((i) => i.claims?.length);
+  if (type === "true-false" && !claimable.length) type = "listen-tap";
   if (type === "sort" && groupIds.length < 2) type = "listen-tap";
   if (type === "match" && pool.length < 2) type = "listen-tap";
 
@@ -259,6 +261,22 @@ export function buildExercise(cfg, ctx) {
       target,
       itemIds: [target.id],
       extra: { glyph, strokes: GLYPHS[glyph], tolerance: traceTolerance(band) },
+    };
+  }
+
+  if (type === "true-false") {
+    // LES-14: the buddy makes a claim about an item; the child says if it's true, then hears why.
+    const target = nextOf((i) => !!i.claims?.length, claimable);
+    const claim = target.claims[Math.floor(r() * target.claims.length)];
+    return {
+      id,
+      type,
+      prompt: cfg.prompt || "Is that true?",
+      say: `${claim.text} Is that true?`,
+      target,
+      itemIds: [target.id],
+      extra: { claim: claim.text, truth: claim.truth },
+      explain: { event: claim.truth ? "lesson.explain-true" : "lesson.explain-false", vars: { why: claim.why } },
     };
   }
 
