@@ -36,7 +36,7 @@ describe("CNT-02 content packs", () => {
       "meet-the-feelings",
       "watch-the-weather",
     ]);
-    expect(units(prev)).toHaveLength(30);
+    expect(units(prev)).toHaveLength(31);
     expect(prev.manifest).toMatchObject({ schema: "packs/1", release: "2027.03.1", channel: "preview" });
   });
   test("a pack's name carries its content hash, so unchanged content keeps its name", () => {

@@ -1,0 +1,171 @@
+{
+  "schema": "unit/1",
+  "id": "tell-the-time",
+  "subject": "time",
+  "title": "Tell the time",
+  "band": "sprout",
+  "summary": "Meet the hour and minute hands, read o'clock and half past times, and set the clock for your day.",
+  "status": "draft",
+  "items": [
+    {
+      "id": "tt-twelve",
+      "label": "twelve o'clock",
+      "emoji": "🍱",
+      "time": "12:00",
+      "fact": "When the long hand points all the way up to 12, we say o'clock. Twelve o'clock is lunchtime!",
+      "clue": "Lunchtime! Both hands point up to 12. Which clock fits?"
+    },
+    {
+      "id": "tt-seven",
+      "label": "seven o'clock",
+      "emoji": "☀️",
+      "time": "7:00",
+      "fact": "Seven o'clock: wake up! The short hand is on 7 and the long hand points up to 12.",
+      "clue": "Rise and shine! The short hand is on 7 and the long hand points up. Which clock fits?"
+    },
+    {
+      "id": "tt-nine",
+      "label": "nine o'clock",
+      "emoji": "🎒",
+      "time": "9:00",
+      "fact": "Nine o'clock: time for school! The short hand points to 9.",
+      "clue": "Time for school! The short hand points to 9 and the long hand points up. Which clock fits?"
+    },
+    {
+      "id": "tt-three",
+      "label": "three o'clock",
+      "emoji": "🏠",
+      "time": "3:00",
+      "fact": "The short hand is the hour hand. At three o'clock it points to 3, and school is over. Time to go home!",
+      "clue": "Home time! The short hand points to 3 and the long hand points up. Which clock fits?"
+    },
+    {
+      "id": "tt-half-twelve",
+      "label": "half past twelve",
+      "emoji": "🕧",
+      "time": "12:30",
+      "fact": "When the long hand points all the way down to 6, we say half past. This is half past twelve.",
+      "clue": "The long hand points down to 6 and the short hand is just past 12. Which clock fits?"
+    },
+    {
+      "id": "tt-half-eight",
+      "label": "half past eight",
+      "emoji": "🚌",
+      "time": "8:30",
+      "fact": "Half past eight: the school bus is coming! The short hand is between 8 and 9, and the long hand points down to 6.",
+      "clue": "Bus time! The short hand is between 8 and 9 and the long hand points down. Which clock fits?"
+    },
+    {
+      "id": "tt-half-three",
+      "label": "half past three",
+      "emoji": "🍎",
+      "time": "3:30",
+      "fact": "The long hand is the minute hand. At half past three it points to 6: thirty minutes. Snack time!",
+      "clue": "Snack time! The short hand is between 3 and 4 and the long hand points down. Which clock fits?"
+    },
+    {
+      "id": "tt-half-nine",
+      "label": "half past nine",
+      "emoji": "🌙",
+      "time": "9:30",
+      "fact": "Half past nine: nearly bedtime! The short hand is between 9 and 10.",
+      "clue": "Nearly bedtime! The short hand is between 9 and 10 and the long hand points down. Which clock fits?"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "tell-the-time-1",
+      "title": "O'clock times",
+      "focus": [
+        "tt-twelve",
+        "tt-seven",
+        "tt-nine",
+        "tt-three"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "clock"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "clock"
+        }
+      ]
+    },
+    {
+      "id": "tell-the-time-2",
+      "title": "Half past",
+      "focus": [
+        "tt-half-twelve",
+        "tt-half-eight",
+        "tt-half-three",
+        "tt-half-nine"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "clock"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "clock"
+        }
+      ]
+    },
+    {
+      "id": "tell-the-time-3",
+      "title": "Morning to night",
+      "focus": [
+        "tt-seven",
+        "tt-half-eight",
+        "tt-three",
+        "tt-half-nine"
+      ],
+      "exercises": [
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "clock"
+        },
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "clock"
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}

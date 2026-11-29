@@ -27,6 +27,7 @@ import bigSmallShapes from "./shapes/big-small-shapes.json" with { type: "json" 
 import shapesAroundUs from "./shapes/shapes-around-us.json" with { type: "json" };
 import sidesAndCorners from "./shapes/sides-and-corners.json" with { type: "json" };
 import clocksAndMyDay from "./time/clocks-and-my-day.json" with { type: "json" };
+import tellTheTime from "./time/tell-the-time.json" with { type: "json" };
 import myFirstSpaceMission from "./space/my-first-space-mission.json" with { type: "json" };
 import meetTheFeelings from "./feelings/meet-the-feelings.json" with { type: "json" };
 import watchTheWeather from "./weather/watch-the-weather.json" with { type: "json" };
@@ -57,12 +58,13 @@ import bigSmallShapesAssets from "./shapes/big-small-shapes.assets.json" with { 
 import shapesAroundUsAssets from "./shapes/shapes-around-us.assets.json" with { type: "json" };
 import sidesAndCornersAssets from "./shapes/sides-and-corners.assets.json" with { type: "json" };
 import clocksAndMyDayAssets from "./time/clocks-and-my-day.assets.json" with { type: "json" };
+import tellTheTimeAssets from "./time/tell-the-time.assets.json" with { type: "json" };
 import myFirstSpaceMissionAssets from "./space/my-first-space-mission.assets.json" with { type: "json" };
 import meetTheFeelingsAssets from "./feelings/meet-the-feelings.assets.json" with { type: "json" };
 import watchTheWeatherAssets from "./weather/watch-the-weather.assets.json" with { type: "json" };
 
 /** @type {any[]} */
-export const ALL_UNITS = [counting15, counting610, numberShapes010, moreLessSame, numbers1120, lettersAE, letterSounds1, letterSounds2, upperLower, blendingCvc, whereAnimalsLive, animalSounds, domesticAnimals, farmAnimals, animalPatterns, wildAnimals, redYellowBlue, moreColours, coloursOfThings, sameDifferentColour, mixingColours, circleSquareTriangle, moreShapes, bigSmallShapes, shapesAroundUs, sidesAndCorners, clocksAndMyDay, myFirstSpaceMission, meetTheFeelings, watchTheWeather];
+export const ALL_UNITS = [counting15, counting610, numberShapes010, moreLessSame, numbers1120, lettersAE, letterSounds1, letterSounds2, upperLower, blendingCvc, whereAnimalsLive, animalSounds, domesticAnimals, farmAnimals, animalPatterns, wildAnimals, redYellowBlue, moreColours, coloursOfThings, sameDifferentColour, mixingColours, circleSquareTriangle, moreShapes, bigSmallShapes, shapesAroundUs, sidesAndCorners, clocksAndMyDay, tellTheTime, myFirstSpaceMission, meetTheFeelings, watchTheWeather];
 
 /** Each unit's asset manifest (images and recordings with their review status), by unit id. */
 /** @type {Record<string, any>} */
@@ -94,6 +96,7 @@ export const ALL_ASSETS = {
   "shapes-around-us": shapesAroundUsAssets,
   "sides-and-corners": sidesAndCornersAssets,
   "clocks-and-my-day": clocksAndMyDayAssets,
+  "tell-the-time": tellTheTimeAssets,
   "my-first-space-mission": myFirstSpaceMissionAssets,
   "meet-the-feelings": meetTheFeelingsAssets,
   "watch-the-weather": watchTheWeatherAssets,

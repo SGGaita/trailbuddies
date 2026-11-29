@@ -37,7 +37,7 @@ test("set the clock: dragging snaps the long hand, a wrong time says which hand,
   // Drag the long hand from 12 round to about 32 minutes: it snaps to half past.
   const b = await face.boundingBox();
   const at = (deg, r) => [b.x + b.width * (0.5 + (r / 200) * Math.sin((deg * Math.PI) / 180)), b.y + b.height * (0.5 - (r / 200) * Math.cos((deg * Math.PI) / 180))];
-  await page.mouse.move(...at(0, 58));
+  await page.mouse.move(...at(0, 64));
   await page.mouse.down();
   for (const deg of [40, 90, 140, 192]) await page.mouse.move(...at(deg, 76), { steps: 3 });
   await page.mouse.up();
@@ -57,4 +57,24 @@ test("set the clock: dragging snaps the long hand, a wrong time says which hand,
   await clockStep(page);
   for (let i = 0; i < 16 && !(await page.getByRole("heading", { level: 1, name: /Lesson done!/ }).isVisible()); i++) await playOn(page);
   await expect(page.getByRole("heading", { level: 1, name: /Lesson done!/ })).toBeVisible();
+});
+
+test("Tell the time (from kids-clock): clock pictures for o'clock times, and set the clock", async ({ page }, testInfo) => {
+  await demo(page);
+  await page.evaluate(() => localStorage.setItem("tb_e2e", "1"));
+  // A draft unit: grown-ups review it in preview first (no locks, nothing saved).
+  await page.goto("/play/go?unit=tell-the-time&step=1&preview=1&learner=zawadi");
+  const clocks = page.getByRole("img", { name: /^Clock showing (12|7|9|3):00$/ });
+  let seen = false;
+  for (let i = 0; i < 20 && !(await page.getByRole("heading", { level: 1, name: /Lesson done!|Well done/ }).isVisible()); i++) {
+    if (!seen && (await clocks.first().isVisible())) {
+      seen = true;
+      await settled(page);
+      await noSideScroll(page);
+      await shot(page, testInfo, "les13-tell-the-time");
+    }
+    await playOn(page);
+  }
+  expect(seen).toBe(true);
+  await expect(page.getByRole("heading", { level: 1, name: /Lesson done!|Well done/ })).toBeVisible();
 });

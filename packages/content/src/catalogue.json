@@ -235,6 +235,13 @@
           "band": "sprout",
           "status": "ready",
           "lessons": 4
+        },
+        {
+          "id": "tell-the-time",
+          "title": "Tell the time",
+          "band": "sprout",
+          "status": "draft",
+          "lessons": 3
         }
       ]
     },

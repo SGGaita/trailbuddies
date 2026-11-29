@@ -65,6 +65,9 @@ const EXTRAS = [
   ...["zip", "tumi", "jumbo", "kiki", "trail", "world"].map((name) => `/buddy-picker/${name}.webp`),
   ...["zip", "tumi", "jumbo", "kiki"].map((name) => `/buddy-picker/${name}-sm.webp`),
   "/art/number-mountain.webp",
+  "/art/clock/face.webp", // LES-13 clock setter
+  "/art/clock/hour.webp",
+  "/art/clock/minute.webp",
   "/art/world-valley-continuous.webp",
   "/icons/ui/games.webp",
   "/icons/ui/games-on.webp",
