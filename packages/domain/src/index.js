@@ -43,3 +43,4 @@ export * from "./customBadges.js";
 export * from "./wishes.js";
 export * from "./shares.js";
 export * from "./cms.js";
+export * from "./maze.js";

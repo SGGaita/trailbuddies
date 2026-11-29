@@ -7,7 +7,7 @@ import Typography from "@mui/material/Typography";
 import { colors } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import { getSubjects, getReadyUnits, buddyLine } from "@trailbuddies/content";
-import { canRace, gameTopics, lessonsFor, LESSON_GAMES } from "@trailbuddies/domain";
+import { canMaze, canRace, gameTopics, lessonsFor, LESSON_GAMES } from "@trailbuddies/domain";
 import { useFamily, useHydrated, useLearner } from "@/lib/store";
 import { speak } from "@/lib/speech";
 import LearnerShell from "@/components/shell/LearnerShell";
@@ -17,6 +17,7 @@ const GAMES = [
   { id: "memory", emoji: "🃏", title: "games.memory", sub: "games.memorySub", color: "sky" },
   { id: "jigsaw", emoji: "🧩", title: "games.jigsaw", sub: "games.jigsawSub", color: "berry" },
   { id: "race", emoji: "🧺", title: "games.race", sub: "games.raceSub", color: "leaf" },
+  { id: "maze", emoji: "🌀", title: "games.maze", sub: "games.mazeSub", color: "sun" },
 ];
 
 /**
@@ -39,7 +40,8 @@ export default function GamesCorner() {
   const topics = gameTopics(
     getSubjects()
       .flatMap((s) => getReadyUnits(s.id))
-      .filter((u) => game !== "race" || canRace(u)),
+      .filter((u) => game !== "race" || canRace(u))
+      .filter((u) => game !== "maze" || canMaze(u)),
     learner.progress,
   );
   const say = (text) => speak(text, { band: learner.band, buddy: learner.buddy, enabled: voice });
@@ -51,7 +53,7 @@ export default function GamesCorner() {
   return (
     <LearnerShell learner={learner} title={t("games.title")} back="/play/map" active="/play/more/games" goal={goal}>
       <Box sx={{ px: { xs: 1.5, sm: 3.25 }, py: { xs: 1.5, sm: 2.25 }, display: "flex", flexDirection: "column", gap: 2.5 }}>
-        <Box role="radiogroup" aria-label={t("games.title")} sx={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: { xs: 1, sm: 2 }, maxWidth: 1000 }}>
+        <Box role="radiogroup" aria-label={t("games.title")} sx={{ display: "grid", gridTemplateColumns: { xs: "repeat(2, minmax(0, 1fr))", md: "repeat(4, minmax(0, 1fr))" }, gap: { xs: 1, sm: 2 }, maxWidth: 1200 }}>
           {GAMES.map((g) => {
             const on = game === g.id;
             return (

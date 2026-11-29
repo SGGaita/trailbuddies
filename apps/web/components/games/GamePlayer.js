@@ -9,7 +9,7 @@ import Typography from "@mui/material/Typography";
 import { colors } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import { getUnit, buddySays } from "@trailbuddies/content";
-import { canRace, gameTopics, customUnit, LESSON_GAMES } from "@trailbuddies/domain";
+import { canMaze, canRace, gameTopics, customUnit, LESSON_GAMES } from "@trailbuddies/domain";
 import { useFamily, useHydrated, useLearner } from "@/lib/store";
 import { gameEvents } from "@/lib/rewards";
 import { speak } from "@/lib/speech";
@@ -24,10 +24,11 @@ import BadgeCelebration from "@/components/rewards/BadgeCelebration";
 import Memory from "./Memory";
 import Jigsaw from "./Jigsaw";
 import Race from "./Race";
+import Maze from "./Maze";
 
-const GAMES = { memory: Memory, jigsaw: Jigsaw, race: Race };
-const TITLE = { memory: "games.memory", jigsaw: "games.jigsaw", race: "games.race" };
-const SUB = { memory: "games.memorySub", jigsaw: "games.jigsawSub", race: "games.raceSub" };
+const GAMES = { memory: Memory, jigsaw: Jigsaw, race: Race, maze: Maze };
+const TITLE = { memory: "games.memory", jigsaw: "games.jigsaw", race: "games.race", maze: "games.maze" };
+const SUB = { memory: "games.memorySub", jigsaw: "games.jigsawSub", race: "games.raceSub", maze: "games.mazeSub" };
 
 /**
  * Runs one game with one topic's items (GAM-05: any item set works), then pays out and
@@ -53,7 +54,8 @@ export default function GamePlayer({ game, unitId }) {
     !!unit &&
     (unitId === "family" ? familyOpen : gameTopics([unit], learner.progress)[0].open) &&
     // GAM-06: the sorting race needs a topic whose items sort into homes.
-    (game !== "race" || canRace(unit));
+    (game !== "race" || canRace(unit)) &&
+    (game !== "maze" || canMaze(unit));
   useEffect(() => {
     if (ready && !learner) router.replace("/play");
     else if (ready && learner && !open) router.replace("/play/more/games");
