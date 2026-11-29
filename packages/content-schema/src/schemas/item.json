@@ -29,6 +29,21 @@
     },
     "tags": { "type": "array", "items": { "$ref": "common.json#/$defs/id" }, "uniqueItems": true },
     "fact": { "$ref": "common.json#/$defs/text" },
+    "claims": {
+      "type": "array",
+      "maxItems": 6,
+      "description": "Things the buddy says about this item for true-or-false steps (LES-14)",
+      "items": {
+        "type": "object",
+        "required": ["text", "truth", "why"],
+        "additionalProperties": false,
+        "properties": {
+          "text": { "$ref": "common.json#/$defs/text", "description": "The buddy's claim, e.g. A bat is a bird!" },
+          "truth": { "type": "boolean" },
+          "why": { "$ref": "common.json#/$defs/text", "description": "The reason, said after the child answers" }
+        }
+      }
+    },
     "clue": { "$ref": "common.json#/$defs/text" }
   }
 }

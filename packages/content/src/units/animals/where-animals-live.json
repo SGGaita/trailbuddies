@@ -34,6 +34,13 @@
       "fact": "A dog can run fast.",
       "tags": [
         "land"
+      ],
+      "claims": [
+        {
+          "text": "A dog lives in the water!",
+          "truth": false,
+          "why": "A dog lives on the land."
+        }
       ]
     },
     {
@@ -43,6 +50,13 @@
       "fact": "A cow says moo.",
       "tags": [
         "land"
+      ],
+      "claims": [
+        {
+          "text": "A cow says moo!",
+          "truth": true,
+          "why": "Cows moo to call to each other."
+        }
       ]
     },
     {
@@ -52,6 +66,13 @@
       "fact": "A lion has a big mane.",
       "tags": [
         "land"
+      ],
+      "claims": [
+        {
+          "text": "A lion lives in the sea!",
+          "truth": false,
+          "why": "Lions live on the land, in grassy places."
+        }
       ]
     },
     {
@@ -61,6 +82,13 @@
       "fact": "A fish breathes under water.",
       "tags": [
         "water"
+      ],
+      "claims": [
+        {
+          "text": "A fish breathes air like us!",
+          "truth": false,
+          "why": "Fish breathe in the water using gills."
+        }
       ]
     },
     {
@@ -70,6 +98,13 @@
       "fact": "A whale is very, very big.",
       "tags": [
         "water"
+      ],
+      "claims": [
+        {
+          "text": "A whale is a fish!",
+          "truth": false,
+          "why": "A whale lives in the water, but it breathes air and feeds its babies milk."
+        }
       ]
     },
     {
@@ -79,6 +114,13 @@
       "fact": "An octopus has eight arms.",
       "tags": [
         "water"
+      ],
+      "claims": [
+        {
+          "text": "An octopus has eight arms!",
+          "truth": true,
+          "why": "Octo means eight."
+        }
       ]
     },
     {
@@ -88,6 +130,13 @@
       "fact": "A bird has feathers.",
       "tags": [
         "air"
+      ],
+      "claims": [
+        {
+          "text": "A bird has feathers!",
+          "truth": true,
+          "why": "Birds are the only animals with feathers."
+        }
       ]
     },
     {
@@ -97,6 +146,13 @@
       "fact": "A bee buzzes from flower to flower.",
       "tags": [
         "air"
+      ],
+      "claims": [
+        {
+          "text": "A bee makes honey!",
+          "truth": true,
+          "why": "Honey bees make honey from the nectar in flowers."
+        }
       ]
     },
     {
@@ -106,6 +162,18 @@
       "fact": "A bat flies at night.",
       "tags": [
         "air"
+      ],
+      "claims": [
+        {
+          "text": "A bat is a bird!",
+          "truth": false,
+          "why": "Bats fly, but they are mammals. They have fur and feed their babies milk."
+        },
+        {
+          "text": "A bat flies at night!",
+          "truth": true,
+          "why": "Bats sleep in the day and fly at night."
+        }
       ]
     }
   ],
@@ -152,6 +220,9 @@
           "type": "name-it"
         },
         {
+          "type": "true-false"
+        },
+        {
           "type": "sort"
         }
       ]
@@ -176,6 +247,9 @@
         },
         {
           "type": "sort"
+        },
+        {
+          "type": "true-false"
         }
       ]
     },
@@ -200,6 +274,9 @@
         },
         {
           "type": "odd-one-out"
+        },
+        {
+          "type": "true-false"
         },
         {
           "type": "match"
