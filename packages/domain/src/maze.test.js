@@ -12,16 +12,18 @@ describe("GAM-07 maze to the answer", () => {
     }
   });
 
-  test("a start at the bottom and three distinct exits on the top, left and right", () => {
-    for (let s = 1; s <= 30; s++) {
-      const m = makeMaze(6, rng(s));
-      expect(m.start).toEqual([3, 5]);
-      expect(m.exits.map((e) => e.side)).toEqual(["top", "left", "right"]);
-      expect(m.exits[0].cell[1]).toBe(0);
-      expect(m.exits[1].cell[0]).toBe(0);
-      expect(m.exits[2].cell[0]).toBe(5);
-      expect(new Set(m.exits.map((e) => e.cell.join())).size).toBe(3);
-      for (const e of m.exits) expect(e.cell[1]).toBeLessThan(3);
+  test("a start at the bottom and three gates along the top: left, middle, right", () => {
+    for (let s = 1; s <= 60; s++) {
+      const n = 5 + (s % 3);
+      const m = makeMaze(n, rng(s));
+      expect(m.start).toEqual([Math.floor(n / 2), n - 1]);
+      expect(m.exits.map((e) => e.side)).toEqual(["left", "middle", "right"]);
+      for (const e of m.exits) expect(e.cell[1]).toBe(0);
+      const [l, mid, r] = m.exits.map((e) => e.cell[0]);
+      expect(mid - l).toBeGreaterThanOrEqual(2); // bubbles never touch
+      expect(r - mid).toBeGreaterThanOrEqual(2);
+      expect(l).toBeGreaterThanOrEqual(0);
+      expect(r).toBeLessThan(n);
     }
   });
 

@@ -17,8 +17,8 @@ const edge = (a, b) => [key(a), key(b)].sort().join("|");
 const same = (a, b) => !!a && !!b && a[0] === b[0] && a[1] === b[1];
 
 /**
- * A maze with a start (bottom middle) and three exits: one in the top row, one on the left
- * edge and one on the right edge (both in the top half), each opening to the outside.
+ * A maze with a start (bottom middle) and three exits along the top (left, middle, right),
+ * each opening to the outside.
  * @param {number} n side
  * @param {() => number} r
  */
@@ -69,17 +69,20 @@ function carve(n, r) {
   return { n, open: [...open], start: [Math.floor(n / 2), n - 1], exits: [] };
 }
 
-/** Three exits: top row, left edge and right edge (both in the top half), all different. */
+/**
+ * Three exits along the top, like a hedge maze with three gates: left, middle and right,
+ * at least two cells apart.
+ */
 function pickExits(n, r) {
-  const half = Math.max(1, Math.floor(n / 2));
-  const exits = [
-    { cell: [Math.floor(r() * n), 0], side: "top" },
-    { cell: [0, Math.floor(r() * half)], side: "left" },
-    { cell: [n - 1, Math.floor(r() * half)], side: "right" },
+  // At least two cells apart, so their answer bubbles never touch.
+  const middle = n % 2 ? Math.floor(n / 2) : n / 2 - Math.floor(r() * 2);
+  const left = Math.floor(r() * (middle - 1));
+  const right = middle + 2 + Math.floor(r() * (n - middle - 2));
+  return [
+    { cell: [left, 0], side: "left" },
+    { cell: [middle, 0], side: "middle" },
+    { cell: [right, 0], side: "right" },
   ];
-  if (exits[0].cell[0] === 0 && exits[1].cell[1] === 0) exits[0].cell = [1, 0];
-  if (exits[0].cell[0] === n - 1 && exits[2].cell[1] === 0) exits[0].cell = [n - 2, 0];
-  return exits;
 }
 
 /** Whether you can step from cell a to cell b (next to each other, no wall between). */

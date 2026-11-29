@@ -10,7 +10,12 @@ import Buddy from "@/components/art/Buddy";
 import { playSound } from "@/lib/sounds";
 
 const CELL = 100;
-const PAD = 90; // room outside the maze for the answers
+const SIDE = 46; // grass beside the maze
+const TOP = 160; // room above the maze for the answer bubbles
+const BOTTOM = 130; // room below for the buddy at the entrance
+const HEDGE = { dark: "#3f8f24", main: "#6cc23a", leaf: "#a6e05e" };
+const GRASS = "#a8dc55";
+const SAND = "#f6e4b5";
 const words = (it) => it.say || it.label;
 const isE2e = () => {
   try {
@@ -46,9 +51,12 @@ export default function Maze({ unit, learner, seed, say, onDone }) {
   const [note, setNote] = useState("");
   const board = useRef(/** @type {HTMLElement | null} */ (null));
   const tracing = useRef(false);
-  const T = maze.n * CELL + 2 * PAD;
-  const pct = (v) => `${(v / T) * 100}%`;
-  const centre = ([x, y]) => [PAD + x * CELL + CELL / 2, PAD + y * CELL + CELL / 2];
+  const W = maze.n * CELL + 2 * SIDE;
+  const H = TOP + maze.n * CELL + BOTTOM;
+  const px = (v) => `${(v / W) * 100}%`;
+  const py = (v) => `${(v / H) * 100}%`;
+  const centre = ([x, y]) => [SIDE + x * CELL + CELL / 2, TOP + y * CELL + CELL / 2];
+  const entrance = [centre(maze.start)[0], TOP + maze.n * CELL + BOTTOM * 0.42];
   const busy = walk !== null;
 
   // Say each question as it appears.
@@ -112,8 +120,8 @@ export default function Maze({ unit, learner, seed, say, onDone }) {
   };
   const cellAt = (e) => {
     const r = board.current.getBoundingClientRect();
-    const u = ((e.clientX - r.left) / r.width) * T - PAD;
-    const v = ((e.clientY - r.top) / r.height) * T - PAD;
+    const u = ((e.clientX - r.left) / r.width) * W - SIDE;
+    const v = ((e.clientY - r.top) / r.height) * H - TOP;
     const x = Math.floor(u / CELL);
     const y = Math.floor(v / CELL);
     return x >= 0 && y >= 0 && x < maze.n && y < maze.n ? [x, y] : null;
@@ -145,35 +153,44 @@ export default function Maze({ unit, learner, seed, say, onDone }) {
     return () => window.removeEventListener("keydown", h);
   }, []);
 
-  // Walls: the outside edge (with openings at the exits and the start) and the inside walls.
+  // Hedges: the outside edge (with gates at the exits and the entrance) and the inside walls.
   const openSet = new Set(maze.open);
   const isOpen = (a, b) => openSet.has([a.join(), b.join()].sort().join("|"));
   const lines = [];
   for (let x = 0; x < maze.n; x++)
     for (let y = 0; y < maze.n; y++) {
-      const X = PAD + x * CELL;
-      const Y = PAD + y * CELL;
+      const X = SIDE + x * CELL;
+      const Y = TOP + y * CELL;
       if (x < maze.n - 1 && !isOpen([x, y], [x + 1, y])) lines.push([X + CELL, Y, X + CELL, Y + CELL]);
       if (y < maze.n - 1 && !isOpen([x, y], [x, y + 1])) lines.push([X, Y + CELL, X + CELL, Y + CELL]);
     }
-  const gapAt = (side, i) => maze.exits.some((e) => e.side === side && (side === "top" ? e.cell[0] : e.cell[1]) === i);
+  const gate = (i) => maze.exits.some((e) => e.cell[0] === i);
+  const R = SIDE + maze.n * CELL;
+  const B = TOP + maze.n * CELL;
   for (let i = 0; i < maze.n; i++) {
-    const A = PAD + i * CELL;
-    const B = PAD + maze.n * CELL;
-    if (!gapAt("top", i)) lines.push([A, PAD, A + CELL, PAD]);
-    if (i !== maze.start[0]) lines.push([A, B, A + CELL, B]);
-    if (!gapAt("left", i)) lines.push([PAD, A, PAD, A + CELL]);
-    if (!gapAt("right", i)) lines.push([B, A, B, A + CELL]);
+    if (!gate(i)) lines.push([SIDE + i * CELL, TOP, SIDE + (i + 1) * CELL, TOP]);
+    if (i !== maze.start[0]) lines.push([SIDE + i * CELL, B, SIDE + (i + 1) * CELL, B]);
+    lines.push([SIDE, TOP + i * CELL, SIDE, TOP + (i + 1) * CELL]);
+    lines.push([R, TOP + i * CELL, R, TOP + (i + 1) * CELL]);
   }
   const hint = misses >= 2 && !busy ? solveMaze(maze, maze.start, maze.exits[q.answer].cell) : null;
   const shown = walk === null ? path : path.slice(0, walk + 1);
-  const at = centre(walk === null ? maze.start : path[Math.min(walk, path.length - 1)]);
-  const where = (e) => {
-    const [cx, cy] = centre(e.cell);
-    if (e.side === "top") return [cx, PAD / 2];
-    if (e.side === "left") return [PAD / 2, cy];
-    return [T - PAD / 2, cy];
-  };
+  // The buddy waits at the entrance while the path is drawn, then walks it.
+  const at = walk === null ? entrance : centre(path[Math.min(walk, path.length - 1)]);
+  const bubbleAt = (e) => [centre(e.cell)[0], TOP * 0.46];
+  const BUBBLE = Math.min(CELL * 1.15, TOP * 0.82);
+  const hedge = (stroke, width, dash) =>
+    lines.map(([x1, y1, x2, y2], i) => (
+      <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={stroke} strokeWidth={width} strokeLinecap="round" strokeDasharray={dash} />
+    ));
+  const flower = (x, y, k) => (
+    <g key={k} transform={`translate(${x} ${y})`}>
+      {[0, 72, 144, 216, 288].map((a) => (
+        <circle key={a} cx={9 * Math.sin((a * Math.PI) / 180)} cy={-9 * Math.cos((a * Math.PI) / 180)} r={7} fill={k % 2 ? "#ffb3c8" : "#ffffff"} />
+      ))}
+      <circle r={5} fill={colors.sun.main} />
+    </g>
+  );
 
   return (
     <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 1.25, width: "100%" }}>
@@ -188,28 +205,81 @@ export default function Maze({ unit, learner, seed, say, onDone }) {
         key={q.id}
         data-maze
         data-n={maze.n}
-        data-pad={PAD / T}
+        data-geom={JSON.stringify({ left: SIDE / W, top: TOP / H, cw: CELL / W, ch: CELL / H })}
         data-route={e2e ? JSON.stringify(solveMaze(maze, maze.start, maze.exits[q.answer].cell)) : undefined}
         data-wrong={e2e ? JSON.stringify(solveMaze(maze, maze.start, maze.exits[(q.answer + 1) % 3].cell)) : undefined}
         onPointerDown={down}
         onPointerMove={move}
         onPointerUp={() => (tracing.current = false)}
         onPointerCancel={() => (tracing.current = false)}
-        sx={{ position: "relative", width: { xs: "min(94vw, 420px)", sm: "min(62vh, 540px)" }, aspectRatio: "1", touchAction: "none", userSelect: "none" }}
+        sx={{
+          position: "relative",
+          width: { xs: "min(94vw, 430px)", sm: `min(${((66 * W) / H).toFixed(1)}vh, 560px)` },
+          aspectRatio: `${W} / ${H}`,
+          touchAction: "none",
+          userSelect: "none",
+          borderRadius: 5.5,
+          overflow: "hidden",
+        }}
       >
-        <svg viewBox={`0 0 ${T} ${T}`} width="100%" height="100%" style={{ position: "absolute", inset: 0 }} aria-hidden="true">
-          <rect x={PAD} y={PAD} width={maze.n * CELL} height={maze.n * CELL} rx={18} fill={colors.leaf.soft} />
-          {hint && (
-            <polyline points={hint.map((c) => centre(c).join(",")).join(" ")} fill="none" stroke={colors.sun.main} strokeWidth={30} strokeLinecap="round" strokeLinejoin="round" opacity={0.55} data-maze-hint />
-          )}
-          <polyline points={shown.map((c) => centre(c).join(",")).join(" ")} fill="none" stroke={colors.sky.main} strokeWidth={22} strokeLinecap="round" strokeLinejoin="round" />
-          {lines.map(([x1, y1, x2, y2], i) => (
-            <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={colors.leaf.deep} strokeWidth={12} strokeLinecap="round" />
+        <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{ position: "absolute", inset: 0 }} aria-hidden="true">
+          <defs>
+            <pattern id="tb-hedge-leaves" width="26" height="26" patternUnits="userSpaceOnUse">
+              <rect width="26" height="26" fill={HEDGE.main} />
+              <circle cx="6" cy="7" r="4" fill={HEDGE.leaf} />
+              <circle cx="19" cy="18" r="4" fill={HEDGE.leaf} />
+              <circle cx="20" cy="5" r="2.5" fill={HEDGE.leaf} opacity="0.8" />
+              <circle cx="7" cy="20" r="2.5" fill={HEDGE.leaf} opacity="0.8" />
+            </pattern>
+          </defs>
+          {/* grass, tufts and flowers */}
+          <rect width={W} height={H} fill={GRASS} />
+          {[
+            [0.12, 0.06],
+            [0.42, 0.04],
+            [0.86, 0.07],
+            [0.3, 0.97],
+            [0.7, 0.95],
+          ].map(([fx, fy], i) => (
+            <path key={i} d={`M${fx * W - 10} ${fy * H + 8} l5 -14 l5 14 l5 -12 l5 12`} fill="none" stroke={HEDGE.dark} strokeWidth="3" strokeLinecap="round" opacity="0.45" />
           ))}
+          {flower(26, 26, 1)}
+          {flower(W - 28, 30, 2)}
+          {flower(30, H - 30, 3)}
+          {flower(W - 30, H - 34, 4)}
+          {/* the sandy paths */}
+          <rect x={SIDE} y={TOP} width={maze.n * CELL} height={maze.n * CELL} fill={SAND} />
+          <rect x={centre(maze.start)[0] - CELL * 0.32} y={B} width={CELL * 0.64} height={BOTTOM * 0.42} fill={SAND} />
+          {maze.exits.map((e) => (
+            <rect key={e.side} x={centre(e.cell)[0] - CELL * 0.32} y={TOP * 0.6} width={CELL * 0.64} height={TOP * 0.4} fill={SAND} />
+          ))}
+          {hint && (
+            <polyline points={hint.map((c) => centre(c).join(",")).join(" ")} fill="none" stroke={colors.sun.main} strokeWidth={34} strokeLinecap="round" strokeLinejoin="round" opacity={0.6} data-maze-hint />
+          )}
+          <polyline points={shown.map((c) => centre(c).join(",")).join(" ")} fill="none" stroke={colors.sky.main} strokeWidth={24} strokeLinecap="round" strokeLinejoin="round" opacity={0.85} />
+          {/* hedges: bumpy bush edges, a dark edge, the bush, then leaves */}
+          {hedge(HEDGE.dark, 56, "0 17")}
+          {hedge(HEDGE.main, 50, "0 17")}
+          {hedge(HEDGE.dark, 46)}
+          {hedge("url(#tb-hedge-leaves)", 40)}
+          {/* scalloped bubbles for the answers */}
+          {maze.exits.map((e) => {
+            const [cx, cy] = bubbleAt(e);
+            const rr = BUBBLE / 2;
+            return (
+              <g key={e.side}>
+                {Array.from({ length: 14 }, (_, k) => {
+                  const a = (k / 14) * 2 * Math.PI;
+                  return <circle key={k} cx={cx + rr * Math.cos(a)} cy={cy + rr * Math.sin(a)} r={rr * 0.24} fill="#fff" stroke={colors.sun.main} strokeWidth="5" />;
+                })}
+                <circle cx={cx} cy={cy} r={rr} fill="#fff" />
+              </g>
+            );
+          })}
         </svg>
-        {/* The answers at the exits. */}
+        {/* The answers at the gates. */}
         {maze.exits.map((e, i) => {
-          const [x, y] = where(e);
+          const [x, y] = bubbleAt(e);
           return (
             <Box
               key={e.side}
@@ -219,19 +289,17 @@ export default function Maze({ unit, learner, seed, say, onDone }) {
               role="img"
               sx={{
                 position: "absolute",
-                left: pct(x),
-                top: pct(y),
+                left: px(x),
+                top: py(y),
                 transform: "translate(-50%, -50%)",
-                width: pct(PAD * 0.95),
+                width: px(BUBBLE * 0.9),
                 aspectRatio: "1",
                 display: "grid",
                 placeItems: "center",
-                bgcolor: "background.paper",
-                border: `3px solid ${colors.sun.main}`,
-                borderRadius: 4,
                 fontFamily: "var(--font-display)",
                 fontWeight: 800,
-                fontSize: { xs: 24, sm: 34 },
+                fontSize: { xs: 26, sm: 38 },
+                lineHeight: 1,
                 pointerEvents: "none",
               }}
             >
@@ -242,7 +310,7 @@ export default function Maze({ unit, learner, seed, say, onDone }) {
         {/* The buddy. */}
         <Box
           aria-hidden="true"
-          sx={{ position: "absolute", left: pct(at[0]), top: pct(at[1]), transform: "translate(-50%, -62%)", width: pct(CELL * 1.05), pointerEvents: "none", transition: "left .13s linear, top .13s linear", "& > *": { width: "100%", height: "auto" } }}
+          sx={{ position: "absolute", left: px(at[0]), top: py(at[1]), transform: "translate(-50%, -62%)", width: px(CELL * 1.05), pointerEvents: "none", transition: "left .13s linear, top .13s linear", "& > *": { width: "100%", height: "auto" } }}
         >
           <Buddy id={learner.buddy} outfit={learner.outfit} mood={mood} size={64} still />
         </Box>

@@ -8,10 +8,8 @@ test.describe.configure({ timeout: 150_000 });
 async function trace(page, route, { drag = false } = {}) {
   const board = page.locator("[data-maze]");
   const box = await board.boundingBox();
-  const n = Number(await board.getAttribute("data-n"));
-  const pad = Number(await board.getAttribute("data-pad"));
-  const cell = (1 - 2 * pad) / n;
-  const at = ([x, y]) => [box.x + box.width * (pad + (x + 0.5) * cell), box.y + box.height * (pad + (y + 0.5) * cell)];
+  const g = JSON.parse(await board.getAttribute("data-geom"));
+  const at = ([x, y]) => [box.x + box.width * (g.left + (x + 0.5) * g.cw), box.y + box.height * (g.top + (y + 0.5) * g.ch)];
   if (drag) {
     await page.mouse.move(...at(route[0]));
     await page.mouse.down();
