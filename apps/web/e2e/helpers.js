@@ -86,3 +86,24 @@ export async function traceStep(page) {
   }
   return true;
 }
+
+/**
+ * LES-13: set a clock step with its buttons, if one is showing (tb_e2e puts the answer on the
+ * face as data-clock), then tap Done. Returns true when it set a clock.
+ */
+export async function clockStep(page) {
+  const face = page.locator("[data-clock]");
+  if (!(await face.isVisible().catch(() => false))) return false;
+  const done = page.getByRole("button", { name: "Done", exact: true });
+  if (await done.isDisabled()) return false; // already set: the step is waiting for Next
+  const want = await face.getAttribute("data-clock");
+  const [wh, wm] = want.split(":").map(Number);
+  for (let i = 0; i < 40; i++) {
+    const [h, m] = (await face.getAttribute("data-set")).split(":").map(Number);
+    if (h === wh && m === wm) break;
+    if (m !== wm) await page.getByRole("button", { name: "Long hand forward 5 minutes" }).click();
+    else await page.getByRole("button", { name: h < wh ? "Short hand forward one hour" : "Short hand back one hour" }).click();
+  }
+  await done.click();
+  return true;
+}

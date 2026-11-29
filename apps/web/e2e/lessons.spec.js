@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { mkdirSync } from "node:fs";
-import { demo, passGate, traceStep } from "./helpers.js";
+import { clockStep, demo, passGate, traceStep } from "./helpers.js";
 import { PRAISE } from "./helpers.js";
 
 // Sprint 1: whole lessons played end to end at phone, tablet and desktop.
@@ -72,7 +72,9 @@ async function playThrough(page, testInfo, prefix, { stopAt } = {}) {
             ? "sequence"
             : (await trace.isVisible())
               ? "trace"
-              : "done";
+              : (await page.locator("[data-clock]").isVisible())
+                ? "clock"
+                : "done";
     if (kind === stopAt) return;
     if (prefix && kind !== "done" && !seen.has(kind)) {
       seen.add(kind);
@@ -83,6 +85,7 @@ async function playThrough(page, testInfo, prefix, { stopAt } = {}) {
     if (kind === "intro") await letsPlay.click();
     else if (kind === "choice") await answerTile.click();
     else if (kind === "trace") await traceStep(page);
+    else if (kind === "clock") await clockStep(page);
     else if (kind === "match") {
       const ids = await pairs.evaluateAll((els) => els.map((e) => e.getAttribute("data-pair")));
       for (const id of ids) {

@@ -102,6 +102,11 @@
    "shape": {
     "type": "string"
    },
+   "time": {
+    "type": "string",
+    "pattern": "^(1[0-2]|[1-9]):[0-5][05]$",
+    "description": "A time on a 12-hour clock in 5-minute steps, e.g. 3:30 (clock exercises)"
+   },
    "tags": {
     "type": "array",
     "items": {

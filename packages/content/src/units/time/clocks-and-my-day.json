@@ -59,21 +59,40 @@
       "label": "one o'clock",
       "emoji": "🕐",
       "fact": "At one o'clock, the short hand points to one. The long hand points to twelve.",
-      "clue": "The short hand points to one and the long hand points to twelve. Which clock fits?"
+      "clue": "The short hand points to one and the long hand points to twelve. Which clock fits?",
+      "time": "1:00"
     },
     {
       "id": "time-three",
       "label": "three o'clock",
       "emoji": "🕒",
       "fact": "At three o'clock, the short hand points to three. The long hand points to twelve.",
-      "clue": "The short hand points to three and the long hand points to twelve. Which clock fits?"
+      "clue": "The short hand points to three and the long hand points to twelve. Which clock fits?",
+      "time": "3:00"
     },
     {
       "id": "time-six",
       "label": "six o'clock",
       "emoji": "🕕",
       "fact": "At six o'clock, the short hand points to six. The long hand points to twelve.",
-      "clue": "The short hand points to six and the long hand points to twelve. Which clock fits?"
+      "clue": "The short hand points to six and the long hand points to twelve. Which clock fits?",
+      "time": "6:00"
+    },
+    {
+      "id": "time-half-three",
+      "label": "half past three",
+      "emoji": "🕞",
+      "time": "3:30",
+      "fact": "At half past three, the long hand points to six. The short hand is between three and four.",
+      "clue": "The long hand points to six and the short hand is between three and four. Which clock fits?"
+    },
+    {
+      "id": "time-half-six",
+      "label": "half past six",
+      "emoji": "🕡",
+      "time": "6:30",
+      "fact": "At half past six, the long hand points to six. The short hand is between six and seven.",
+      "clue": "The long hand points to six and the short hand is between six and seven. Which clock fits?"
     },
     {
       "id": "time-breakfast",
@@ -187,6 +206,35 @@
         {
           "type": "sort",
           "bins": 3
+        }
+      ]
+    },
+    {
+      "id": "clocks-and-my-day-4",
+      "title": "Set the clock",
+      "focus": [
+        "time-three",
+        "time-six",
+        "time-half-three",
+        "time-half-six"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "clock"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "clock"
+        },
+        {
+          "type": "clock"
         }
       ]
     }
