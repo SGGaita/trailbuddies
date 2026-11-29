@@ -11,8 +11,8 @@ describe("letter questions with key pictures", () => {
 
   test("listen and tap: the picture that starts with the letter (the spoken hint doesn't give it away)", () => {
     const step = buildExercise({ type: "listen-tap" }, ctx);
-    expect(step.prompt).toBe("Tap the picture that starts with C!");
-    expect(step.say).toBe("Tap the picture that starts with c!");
+    expect(step.prompt).toBe("Tap the picture that starts with the letter C!");
+    expect(step.say).toBe("Tap the picture that starts with the letter c!");
   });
 
   test("name it: which letter the picture starts with", () => {

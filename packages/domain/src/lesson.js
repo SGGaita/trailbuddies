@@ -149,8 +149,8 @@ export function buildExercise(cfg, ctx) {
     const byPicture = isLetter(target) && !!target.emoji;
     if (type === "listen-tap") {
       if (byPicture) {
-        const prompt = `Tap the picture that starts with ${target.label}!`;
-        return { id, type, prompt: cfg.prompt || prompt, say: `Tap the picture that starts with ${letterSound(target)}!`, target, options, itemIds: [target.id] };
+        const prompt = `Tap the picture that starts with the letter ${target.label}!`;
+        return { id, type, prompt: cfg.prompt || prompt, say: `Tap the picture that starts with the letter ${letterSound(target)}!`, target, options, itemIds: [target.id] };
       }
       return { id, type, prompt: cfg.prompt || `Tap ${target.label}!`, say: `Tap ${words(target)}!`, target, options, itemIds: [target.id] };
     }

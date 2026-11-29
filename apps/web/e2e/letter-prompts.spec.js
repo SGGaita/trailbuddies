@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { demo, shot } from "./helpers.js";
 
-// Letters shown by their key pictures (🐈 for C) ask for "the picture that starts with C",
+// Letters shown by their key pictures (🐈 for C) ask for "the picture that starts with the letter C",
 // and a name in a match can be heard before it's matched (Steve, 29 Nov 2026).
 test.describe.configure({ timeout: 120_000 });
 
@@ -23,7 +23,7 @@ test("letter questions name the starting letter; tapping a name in a match says 
 
   // The lesson meets C, D and E first.
   await page.getByRole("button", { name: "Let's play!" }).click();
-  await expect(page.getByText(/^Tap the picture that starts with [CDE]!$/).first()).toBeVisible();
+  await expect(page.getByText(/^Tap the picture that starts with the letter [CDE]!$/).first()).toBeVisible();
   await expect(page.getByText(/^Tap [CDE]!$/)).toHaveCount(0);
   await shot(page, testInfo, "letters-tap-picture");
 
