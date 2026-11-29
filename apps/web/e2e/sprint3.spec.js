@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { shot, noSideScroll, watchErrors, demo, PRAISE, traceStep } from "./helpers.js";
+import { shot, noSideScroll, watchErrors, demo, PRAISE, traceStep, clockStep } from "./helpers.js";
 
 // Sprint 3: the new exercises (case-match, build a word, sort, drag-to-order), the buddy's
 // explanations and celebrations, the greeting, Meet the buddies, and unit unlocking.
@@ -24,6 +24,7 @@ const DONE = /Lesson done!|Trophy won!|Practice done!/;
 async function answerStep(page) {
   if (await page.getByRole("heading", { level: 1, name: DONE }).isVisible()) return "done";
   if (await traceStep(page)) return "trace"; // LES-12
+  if (await clockStep(page)) return "clock"; // LES-13
   const letsPlay = page.getByRole("button", { name: "Let's play!" });
   if (await letsPlay.isVisible()) {
     await letsPlay.click();

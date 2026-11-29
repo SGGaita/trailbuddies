@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { shot, noSideScroll, watchErrors, demo, passGate, traceStep } from "./helpers.js";
+import { shot, noSideScroll, watchErrors, demo, passGate, traceStep, clockStep } from "./helpers.js";
 
 // Sprint 4: the treasure wallet and shop, badges, the week strip, the daily cap and the
 // games corner (memory flip and jigsaw), at phone, tablet and desktop.
@@ -97,6 +97,7 @@ test("a lesson earns badges, celebrated after the end screen, and they fill the 
     ).toBeVisible();
     if (await go.isVisible()) await go.click();
     else if (await traceStep(page)) continue; // LES-12
+    else if (await clockStep(page)) continue; // LES-13
     else if (await yes.isVisible()) await yes.click();
     else if (await left.first().isVisible()) {
       for (const id of await left.evaluateAll((els) => els.map((e) => e.getAttribute("data-pair")))) {

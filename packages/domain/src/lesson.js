@@ -7,6 +7,7 @@
  * Number-only types fall back to listen-tap for units whose items aren't numbers.
  */
 import { GLYPHS, glyphFor, traceTolerance } from "./trace.js";
+import { clockHint, clockStart, timeFor, timeWords } from "./clock.js";
 import { shuffle, pick } from "./random.js";
 import { choicesFor } from "./difficulty.js";
 
@@ -38,7 +39,7 @@ import { choicesFor } from "./difficulty.js";
  * @property {Step[]} steps
  */
 
-export const EXERCISE_TYPES = ["listen-tap", "clue-tap", "name-it", "count", "match", "compare", "sequence", "odd-one-out", "sort", "case-match", "build-word", "trace"];
+export const EXERCISE_TYPES = ["listen-tap", "clue-tap", "name-it", "count", "match", "compare", "sequence", "odd-one-out", "sort", "case-match", "build-word", "trace", "clock"];
 const NUMBER_ONLY = new Set(["count", "compare", "sequence"]);
 const isNumber = (/** @type {Item} */ it) => typeof it.number === "number";
 const isLetter = (/** @type {Item} */ it) => typeof it.letter === "string" && !(it.tags || []).includes("word");
@@ -127,6 +128,8 @@ export function buildExercise(cfg, ctx) {
   if (type === "build-word" && !wordItems.length) type = "listen-tap";
   const traceable = pool.filter((i) => glyphFor(i));
   if (type === "trace" && !traceable.length) type = "listen-tap";
+  const clockable = pool.filter((i) => timeFor(i));
+  if (type === "clock" && !clockable.length) type = "listen-tap";
   if (type === "sort" && groupIds.length < 2) type = "listen-tap";
   if (type === "match" && pool.length < 2) type = "listen-tap";
 
@@ -256,6 +259,22 @@ export function buildExercise(cfg, ctx) {
       target,
       itemIds: [target.id],
       extra: { glyph, strokes: GLYPHS[glyph], tolerance: traceTolerance(band) },
+    };
+  }
+
+  if (type === "clock") {
+    // LES-13: drag the hands to show the time; the long hand snaps to 5 minutes.
+    const target = nextOf((i) => !!timeFor(i), clockable);
+    const time = timeFor(target);
+    const words = timeWords(time);
+    return {
+      id,
+      type,
+      prompt: cfg.prompt || `Show ${words}!`,
+      say: `Show ${words} on the clock. Move the hands, then tap Done.`,
+      target,
+      itemIds: [target.id],
+      extra: { time, start: clockStart(time), hint: clockHint(time).text },
     };
   }
 

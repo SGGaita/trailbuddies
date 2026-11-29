@@ -9,6 +9,7 @@ import { t } from "@trailbuddies/i18n";
 import { speak } from "@/lib/speech";
 import { ItemFace } from "@/components/MediaImage";
 import JigsawStep from "./JigsawStep";
+import Clock from "./Clock";
 import Trace from "./Trace";
 
 /**
@@ -984,5 +985,6 @@ export const EXERCISES = {
   sort: Sort,
   "build-word": BuildWord,
   trace: Trace,
+  clock: Clock,
   jigsaw: JigsawStep,
 };

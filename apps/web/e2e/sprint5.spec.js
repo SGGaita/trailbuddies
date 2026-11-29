@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
-import { shot, noSideScroll, watchErrors, demo, passGate, traceStep } from "./helpers.js";
+import { shot, noSideScroll, watchErrors, demo, passGate, traceStep, clockStep } from "./helpers.js";
 import { newServer, fakeApi, seedServer } from "./fakeApi.js";
 
 // Sprint 5: the grown-up zone (dashboard, child progress, limits, settings) and the Lesson
@@ -45,6 +45,7 @@ const events = (page, db = "trailbuddies-demo") =>
 async function answerStep(page) {
   if (await page.getByRole("heading", { level: 1, name: DONE }).isVisible()) return "done";
   if (await traceStep(page)) return "trace"; // LES-12
+  if (await clockStep(page)) return "clock"; // LES-13
   const go = page.getByRole("button", { name: "Let's play!" });
   if (await go.isVisible()) return go.click().then(() => "intro");
   if (await page.locator('[data-answer="yes"]').isVisible())

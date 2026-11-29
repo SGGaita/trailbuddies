@@ -3,6 +3,7 @@ export * from "./progress.js";
 export * from "./trail.js";
 export * from "./lessonPlan.js";
 export * from "./trace.js";
+export * from "./clock.js";
 export * from "./random.js";
 export * from "./difficulty.js";
 export * from "./scoring.js";
