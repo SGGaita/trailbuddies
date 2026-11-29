@@ -151,7 +151,7 @@ const Row = ({ children, sx }) => (
  * Shared single-answer logic: listen-tap, name-it, count options, compare and odd-one-out.
  * @param {{ step: any, hint: any, done: boolean, onTry: Function, e2e: boolean, options: Array<{ id: string, label: string, face: React.ReactNode }>, answerId: string, tileSx?: any }} p
  */
-function SingleChoice({ hint, done, onTry, e2e, options, answerId, tileSx, below }) {
+function SingleChoice({ hint, done, onTry, e2e, options, answerId, tileSx, below, keep = 0 }) {
   const [shakeId, shake] = useShake();
   const [picked, setPicked] = useState(null);
   const visible = options.filter((o) => !hint.removed.includes(o.id));
@@ -164,7 +164,9 @@ function SingleChoice({ hint, done, onTry, e2e, options, answerId, tileSx, below
       correct,
       finished: correct,
       chosenId: o.id,
-      wrongIds: options.filter((x) => x.id !== answerId).map((x) => x.id),
+      // The hint ladder may take a wrong option away, but never below `keep` options
+      // ("which one is different?" needs at least three); then it glows the answer instead.
+      wrongIds: visible.length > keep ? options.filter((x) => x.id !== answerId).map((x) => x.id) : [],
     });
   };
   useDigits((n) => visible[n] && choose(visible[n]), !done);
@@ -397,14 +399,14 @@ export function OddOneOut(props) {
         </Box>
       ),
     }));
-    return <SingleChoice {...props} options={options} answerId={step.extra.answer} />;
+    return <SingleChoice {...props} options={options} answerId={step.extra.answer} keep={3} />;
   }
   const options = step.extra.groups.map((g) => ({
     id: g.id,
     label: `${g.count} ${g.emoji}`,
     face: <Group count={g.count} emoji={g.emoji} size={{ xs: 20, sm: 28 }} />,
   }));
-  return <SingleChoice {...props} options={options} answerId={step.extra.answer} />;
+  return <SingleChoice {...props} options={options} answerId={step.extra.answer} keep={3} />;
 }
 
 /** "Match big and small letters" (LES-10): the pair locks and the letter is said. */
