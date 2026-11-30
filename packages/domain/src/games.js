@@ -4,6 +4,7 @@
  */
 import { shuffle } from "./random.js";
 
+/** Games played on any topic. Subject games (GAM-08) are listed in signature.js. */
 export const GAMES = ["memory", "jigsaw", "race", "maze"];
 
 /** Memory flip: 6 cards for Seedlings, 8 for Sprouts, 12 for Explorers and up. */
