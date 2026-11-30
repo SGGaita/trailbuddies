@@ -4,12 +4,12 @@
   "lang": "en",
   "events": {
     "greet.first": [
-      "Hi {name}! Let's start our trail together!",
-      "Hello {name}! I'm so happy to meet you!"
+      "Hi there! Let's start our trail together!",
+      "Hello, friend! I'm so happy to meet you!"
     ],
     "greet.back": [
-      "Hi {name}! Welcome back!",
-      "Hello again, {name}! Ready to explore?"
+      "Hi! Welcome back!",
+      "Hello again! Ready to explore?"
     ],
     "map.pick": [
       "Where shall we go today?",
@@ -48,8 +48,8 @@
       "Look, it is this one. Tap it!"
     ],
     "lesson.done": [
-      "You finished, {name}!",
-      "Lesson done! Super work, {name}!"
+      "You finished!",
+      "Lesson done! Super work!"
     ],
     "lesson.kept-going": [
       "You kept going even when it was tricky. That is how we learn!"
@@ -58,7 +58,7 @@
       "You reached your goal for today!"
     ],
     "lesson.trophy": [
-      "You won the trophy, {name}! A new part of the trail is open!"
+      "You won the trophy! A new part of the trail is open!"
     ],
     "lesson.leave": [
       "Do you want to stop? Your answers so far are saved."
@@ -68,19 +68,19 @@
       "Let's keep going!"
     ],
     "lesson.perfect": [
-      "Every answer right first time! Wow, {name}!",
+      "Every answer right first time! Wow!",
       "Perfect! You didn't miss a single one!"
     ],
     "greet.today": [
-      "Hi {name}! Last time we did {last}. Shall we try {next} today?",
-      "Hello {name}! Remember {last}? Next up: {next}!"
+      "Hi! Last time we did {last}. Shall we try {next} today?",
+      "Hello! Remember {last}? Next up: {next}!"
     ],
     "greet.today-new": [
-      "Hi {name}! Let's start our trail together!"
+      "Hi there! Let's start our trail together!"
     ],
     "greet.again": [
-      "Welcome back, {name}!",
-      "Hi again, {name}!"
+      "Welcome back, friend!",
+      "Hi again!"
     ],
     "trail.unlocked": [
       "Look! A new part of the trail is open!",
@@ -115,11 +115,11 @@
       "Do you want {buddy} as your buddy?"
     ],
     "buddies.chosen": [
-      "Yay! Let's go exploring, {name}!"
+      "Yay! Let's go exploring!"
     ],
     "badge.earned": [
-      "Hooray, {name}! You earned the {badge} badge!",
-      "A new badge! {badge}! I'm so proud of you, {name}!"
+      "Hooray! You earned the {badge} badge!",
+      "A new badge! {badge}! I'm so proud of you!"
     ],
     "shop.need-more": [
       "Just {n} more treasures and it's yours! Shall we save for it?"
@@ -141,8 +141,8 @@
       "{word}!"
     ],
     "game.done": [
-      "You did it! Well played, {name}!",
-      "Game finished! That was fun, {name}!"
+      "You did it! Well played!",
+      "Game finished! That was fun!"
     ],
     "game.picture": [
       "You finished the puzzle! It's {topic}!"
@@ -154,10 +154,10 @@
       "Play a lesson in {topic} first, then you can play it here!"
     ],
     "rest.goodbye": [
-      "That's all for today, {name}! Time for a rest. See you tomorrow!"
+      "That's all for today! Time for a rest. See you tomorrow!"
     ],
     "rest.bedtime": [
-      "Shh, it's sleepy time. Goodnight, {name}!"
+      "Shh, it's sleepy time. Goodnight!"
     ],
     "island.hello": [
       "Here are lessons from your family!"

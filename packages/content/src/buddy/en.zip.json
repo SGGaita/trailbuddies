@@ -12,7 +12,7 @@
       "Computing... brilliant!"
     ],
     "greet.again": [
-      "Beep! Welcome back, {name}!"
+      "Beep! Welcome back!"
     ]
   }
 }
