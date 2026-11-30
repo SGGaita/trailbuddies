@@ -9,13 +9,15 @@ export const generateStaticParams = () =>
     getReadyUnits(s.id).flatMap((u) => [
       ...u.lessons.map((_, i) => ({ unit: u.id, step: String(i + 1) })),
       { unit: u.id, step: "trophy" },
+      { unit: u.id, step: "legendary" }, // ADP-07
     ]),
   );
 
 export async function generateMetadata({ params }) {
   const { unit, step } = await params;
   const u = getUnit(unit);
-  const title = step === "trophy" ? `${u?.title} trophy` : u?.lessons[Number(step) - 1]?.title;
+  const title =
+    step === "trophy" ? `${u?.title} trophy` : step === "legendary" ? `${u?.title}: Legendary` : u?.lessons[Number(step) - 1]?.title;
   return { title: `${title || "Lesson"} · Trailbuddies` };
 }
 
@@ -26,7 +28,7 @@ export default async function LessonPage({ params }) {
   return (
     <LessonPlayer
       key={`${unit}/${step}`}
-      where={{ kind: step === "trophy" ? "trophy" : "lesson", unitId: unit, step }}
+      where={{ kind: step === "trophy" ? "trophy" : step === "legendary" ? "legendary" : "lesson", unitId: unit, step }}
     />
   );
 }

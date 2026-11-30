@@ -18,13 +18,15 @@ export function starsFor(firstTry, total) {
 }
 
 /** Default treasure amounts; the live values come from content/economy.json (RWD-09). */
-export const TREASURE_RULES = { lesson: 10, perfect: 5, dailyGoal: 10, trophy: 15, game: 5, gameNewTopic: 5 };
+export const TREASURE_RULES = { lesson: 10, perfect: 5, dailyGoal: 10, trophy: 15, game: 5, gameNewTopic: 5, legendary: 25 };
 
 /**
- * @param {{ stars: number, perfect: boolean, reachedGoal: boolean, kind?: "lesson" | "trophy" | "review" }} r
+ * @param {{ stars: number, perfect: boolean, reachedGoal: boolean, kind?: "lesson" | "trophy" | "review" | "legendary" }} r
  */
 export function treasuresFor({ perfect, reachedGoal, kind = "lesson" }, rules = TREASURE_RULES) {
-  let n = kind === "trophy" ? rules.trophy : rules.lesson;
+  // ADP-07: a legendary replay pays its own bonus (economies from before it use the default).
+  let n =
+    kind === "trophy" ? rules.trophy : kind === "legendary" ? (rules.legendary ?? TREASURE_RULES.legendary) : rules.lesson;
   if (perfect) n += rules.perfect;
   if (reachedGoal) n += rules.dailyGoal;
   return n;

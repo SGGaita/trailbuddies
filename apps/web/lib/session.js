@@ -2,6 +2,8 @@ import { getUnit, getReadyUnits, SHOW_DRAFTS } from "@trailbuddies/content";
 import {
   buildLesson,
   buildTrophy,
+  buildLegendary,
+  legendaryOpen,
   buildReview,
   buildCustomLesson,
   canPlay,
@@ -59,6 +61,13 @@ export function planLesson(where, learner, seed, lessons = [], { assigned = fals
     : reviewing
       ? "/review"
       : `/play/trail/${unit.subject}`;
+  // ADP-07: a finished unit can be replayed at the next band's settings.
+  if (where.step === "legendary") {
+    const open = reviewing || legendaryOpen(unit, childTrail(unit.subject, learner).progress);
+    if (!open) return { blocked: back };
+    const band = learner.bandFor?.(unit.subject) ?? learner.band;
+    return { lesson: buildLegendary(unit, { band, r }), back };
+  }
   const step = where.step === "trophy" ? "trophy" : Number(where.step);
   if (step !== "trophy" && !(step >= 1 && step <= unit.lessons.length)) return { blocked: back };
   if (
