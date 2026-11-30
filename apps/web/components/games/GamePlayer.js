@@ -9,7 +9,7 @@ import Typography from "@mui/material/Typography";
 import { colors } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import { getUnit, buddySays } from "@trailbuddies/content";
-import { canMaze, canRace, gameTopics, customUnit, LESSON_GAMES, signatureGame, signatureOpen } from "@trailbuddies/domain";
+import { bestQuiz, canMaze, canQuiz, canRace, gameTopics, customUnit, LESSON_GAMES, signatureGame, signatureOpen } from "@trailbuddies/domain";
 import { useFamily, useHydrated, useLearner } from "@/lib/store";
 import { gameEvents } from "@/lib/rewards";
 import { speak } from "@/lib/speech";
@@ -31,8 +31,9 @@ import Planets from "./Planets";
 import Ladder from "./Ladder";
 import Wear from "./Wear";
 import Tangram from "./Tangram";
+import Quiz, { allUnits } from "./Quiz";
 
-const GAMES = { memory: Memory, jigsaw: Jigsaw, race: Race, maze: Maze, mixer: Mixer, feed: Feed, planets: Planets, ladder: Ladder, wear: Wear, tangram: Tangram };
+const GAMES = { memory: Memory, jigsaw: Jigsaw, race: Race, maze: Maze, mixer: Mixer, feed: Feed, planets: Planets, ladder: Ladder, wear: Wear, tangram: Tangram, quiz: Quiz };
 const TITLE = (game) => `games.${game}`;
 const SUB = (game) => `games.${game}Sub`;
 
@@ -54,13 +55,21 @@ export default function GamePlayer({ game, unitId }) {
     (lesson.assigned || []).includes(learner.id) &&
     (lesson.options?.games ?? LESSON_GAMES).includes(game) &&
     lesson.cards.length >= 3;
-  const unit = unitId === "family" ? (familyOpen ? customUnit(lesson) : null) : getUnit(unitId);
+  // GAM-09: the quiz show draws on every finished unit ("all").
+  const unit =
+    unitId === "all" ? { id: "all", title: t("quiz.allUnits") } : unitId === "family" ? (familyOpen ? customUnit(lesson) : null) : getUnit(unitId);
   const sig = signatureGame(game);
   const open =
     !!learner &&
     !!unit &&
     // GAM-08: a subject game opens once its unit's lessons are all played.
-    (sig ? signatureOpen(sig, unit, learner.progress) : unitId === "family" ? familyOpen : gameTopics([unit], learner.progress)[0].open) &&
+    (game === "quiz"
+      ? unitId === "all" && canQuiz(allUnits(), learner.progress)
+      : sig
+        ? signatureOpen(sig, unit, learner.progress)
+        : unitId === "family"
+          ? familyOpen
+          : gameTopics([unit], learner.progress)[0].open) &&
     // GAM-06: the sorting race needs a topic whose items sort into homes.
     (game !== "race" || canRace(unit)) &&
     (game !== "maze" || canMaze(unit));
@@ -84,14 +93,23 @@ function Play({ game, unit, learner }) {
   const [celebrate, setCelebrate] = useState(false);
   const say = (text) => speak(text, { band: learner.band, buddy: learner.buddy, enabled: voice });
 
-  const finish = (line) => {
+  /** @param {string | { score: number, total: number }} [arg] a line to say, or a quiz score */
+  const finish = (arg) => {
     const st = useFamily.getState();
     const profile = st.learners.find((l) => l.id === learner.id);
-    const r = gameEvents(learner, profile, st.events, { game, unitId: unit.id, settings: st.settings, goal });
+    const quiz = arg && typeof arg === "object" ? arg : null;
+    const best = bestQuiz(learner.games);
+    const r = gameEvents(learner, profile, st.events, { game, unitId: unit.id, settings: st.settings, goal, score: quiz?.score, total: quiz?.total });
     record(r.events);
     playSound("done");
+    const newBest = quiz && (best === null || quiz.score > best);
+    const line = quiz
+      ? `${t("quiz.final", { n: quiz.score, total: quiz.total })} ${newBest ? t("quiz.newBest") : t("quiz.best", { n: best })}`
+      : typeof arg === "string"
+        ? arg
+        : null;
     say(line || buddySays("game.done", { buddy: learner.buddy, vars: { name: learner.name } }));
-    setResult(r);
+    setResult({ ...r, quiz: quiz && { ...quiz, best: newBest ? quiz.score : best, record: newBest } });
     if (r.badges.length) setTimeout(() => setCelebrate(true), 1600);
   };
 
@@ -124,6 +142,16 @@ function Play({ game, unit, learner }) {
             <Typography variant="h3" component="h2" sx={{ fontSize: { xs: 32, sm: 40 } }}>
               {t("games.done")}
             </Typography>
+            {result.quiz && (
+              <Box data-quiz-result sx={{ display: "flex", flexDirection: "column", gap: 0.5, alignItems: "center" }}>
+                <Typography sx={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: { xs: 26, sm: 32 } }}>
+                  {t("quiz.final", { n: result.quiz.score, total: result.quiz.total })}
+                </Typography>
+                <Typography data-quiz-best sx={{ fontWeight: 800, color: result.quiz.record ? colors.leaf.deep : "text.secondary", fontSize: 18 }}>
+                  {result.quiz.record ? `🏅 ${t("quiz.newBest")}` : t("quiz.best", { n: result.quiz.best })}
+                </Typography>
+              </Box>
+            )}
             {result.treasures > 0 && (
               <Box sx={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 24 }} aria-label={`+${result.treasures} treasures`}>
                 💎 <CountUp value={result.treasures} prefix="+" />

@@ -85,10 +85,12 @@ export function badgeEvents(profile, allEvents, added, { goal, now = new Date() 
  * @param {any[]} allEvents
  * @param {{ game: string, unitId: string, settings: any, goal: number, now?: Date }} opts
  */
-export function gameEvents(view, profile, allEvents, { game, unitId, settings, goal, now = new Date() }) {
+export function gameEvents(view, profile, allEvents, { game, unitId, settings, goal, score, total, now = new Date() }) {
   const first = !view.games.some((g) => g.game === game && g.unitId === unitId);
   const amount = payable(view, economy.earn.game + (first ? economy.earn.gameNewTopic : 0), settings);
-  const events = [createEvent("game_finished", profile.id, { game, unitId }, now)];
+  // GAM-09: the quiz show keeps its score for the personal best.
+  const data = typeof score === "number" ? { game, unitId, score, total } : { game, unitId };
+  const events = [createEvent("game_finished", profile.id, data, now)];
   if (amount) events.push(createEvent("treasure_earned", profile.id, { amount, reason: "game", game, unitId }, now));
   const won = badgeEvents(profile, allEvents, events, { goal, now });
   return { events: [...events, ...won.events], treasures: amount, badges: won.badges };
