@@ -1,4 +1,4 @@
-import { DAY, FEEDS, FOODS, PAINTS, PLANETS, ladderGame, placeNext, planetsGame, SIGNATURE_GAMES, feedGame, mixPaints, mixerGame, recipeFor, signatureGame, signatureOpen } from "./index.js";
+import { CLOTHES, TANGRAMS, WEATHERS, fitShape, tangramGame, wearGame, DAY, FEEDS, FOODS, PAINTS, PLANETS, ladderGame, placeNext, planetsGame, SIGNATURE_GAMES, feedGame, mixPaints, mixerGame, recipeFor, signatureGame, signatureOpen } from "./index.js";
 import { rng } from "./random.js";
 import mixing from "../../content/src/units/colours/mixing-colours.json" with { type: "json" };
 
@@ -76,5 +76,40 @@ describe("GAM-08 subject games", () => {
       expect(idx).toEqual([...idx].sort((a, b) => a - b));
       expect(g.times).toBe(band === "explorer");
     }
+  });
+
+  test("what to wear: enough clothes suit each day, and nothing that suits it is marked wrong", () => {
+    for (let seed = 1; seed <= 30; seed++)
+      for (const band of ["seedling", "sprout", "explorer"]) {
+        const game = wearGame(band, rng(seed));
+        expect(game).toHaveLength(band === "explorer" ? 4 : 3);
+        for (const day of game) {
+          expect(WEATHERS[day.weather]).toBeTruthy();
+          const fits = day.tray.filter((c) => c.weathers.includes(day.weather));
+          expect(fits.length).toBeGreaterThanOrEqual(day.need);
+          expect(day.tray.length).toBe(6);
+          expect(new Set(day.tray.map((c) => c.id)).size).toBe(6);
+        }
+      }
+    expect(CLOTHES.find((c) => c.id === "coat").weathers).toEqual(["rainy", "cold"]);
+  });
+
+  test("tangram: the tray has every shape a picture needs; a shape fills the next empty piece", () => {
+    for (const pic of TANGRAMS) for (const p of pic.pieces) expect(p.x + p.w).toBeLessThanOrEqual(100);
+    for (let seed = 1; seed <= 20; seed++) {
+      const game = tangramGame("seedling", rng(seed));
+      expect(game).toHaveLength(3);
+      for (const pic of game) {
+        expect(pic.pieces.length).toBeLessThanOrEqual(3);
+        for (const p of pic.pieces) expect(pic.tray).toContain(p.shape);
+        expect(pic.tray.length).toBe(new Set(pic.pieces.map((p) => p.shape)).size + 1);
+      }
+    }
+    expect(tangramGame("explorer", rng(1))).toHaveLength(4);
+    const rocket = TANGRAMS.find((p) => p.id === "rocket");
+    expect(fitShape(rocket, [], "triangle")).toBe(1);
+    expect(fitShape(rocket, [1], "triangle")).toBe(3);
+    expect(fitShape(rocket, [1, 3, 4], "triangle")).toBe(-1);
+    expect(fitShape(rocket, [], "star")).toBe(-1);
   });
 });
