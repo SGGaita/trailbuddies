@@ -46,3 +46,4 @@ export * from "./cms.js";
 export * from "./maze.js";
 export * from "./signature.js";
 export * from "./quiz.js";
+export * from "./legendary.js";
