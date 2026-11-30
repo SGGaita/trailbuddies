@@ -361,7 +361,7 @@ export default function FamilySettings() {
         <OfflineSection />
         <GrownUpsSection />
         <LearnersSection disabled={viewer} />
-        <Section title={t("settings.difficulty")} sub={t("settings.difficultySub")}>
+        <Section title={t("settings.difficulty")} sub={`${t("settings.difficultySub")} ${t("settings.bandsSub")}`}>
           <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
             {learners.map((l) => (
               <Box

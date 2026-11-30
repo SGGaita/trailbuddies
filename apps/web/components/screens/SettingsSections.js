@@ -19,6 +19,9 @@ import {
   DIFFICULTY_SETTINGS,
   SETTING_NAMES,
   deviceCheck,
+  BANDS,
+  bandChoices,
+  setBand,
 } from "@trailbuddies/domain";
 import { useFamily } from "@/lib/store";
 import { changeCountry, listDevices, signOutDevice } from "@/lib/account";
@@ -243,11 +246,17 @@ export function OfflineSection() {
   );
 }
 
-/** ADP-02: lock a learner's level in one subject (or leave it on Auto). */
+/**
+ * ADP-02: lock a learner's level in one subject (or leave it on Auto).
+ * ADP-06: and set the band for one subject; every other subject stays at the age band.
+ */
 export function SubjectLocks({ learner, disabled }) {
   const updateLearner = useFamily((s) => s.updateLearner);
   const subjects = getSubjects().filter((s) => getReadyUnits(s.id).length);
   const levels = learner.levels || {};
+  const ageBand = learner.band;
+  const choices = ageBand ? bandChoices(ageBand) : [];
+  const bandName = (id) => BANDS.find((b) => b.id === id)?.name || id;
   const set = (subject, v) => {
     const next = { ...levels };
     if (v === "auto") delete next[subject];
@@ -258,25 +267,55 @@ export function SubjectLocks({ learner, disabled }) {
     <Box
       role="group"
       aria-label={`Subject levels for ${learner.name}`}
-      sx={{ display: "flex", flexWrap: "wrap", gap: 1, mt: 1, width: "100%" }}
+      sx={{
+        display: "grid",
+        gridTemplateColumns: { xs: "minmax(0, 1fr)", sm: "repeat(auto-fill, minmax(300px, 1fr))" },
+        gap: 1.25,
+        mt: 1,
+        width: "100%",
+      }}
     >
       {subjects.map((s) => (
-        <TextField
+        <Box
           key={s.id}
-          select
-          size="small"
-          label={s.name}
-          value={levels[s.id] || "auto"}
-          onChange={(e) => set(s.id, e.target.value)}
-          disabled={disabled}
-          sx={{ minWidth: 150, flex: { xs: "1 1 140px", sm: "0 0 auto" } }}
+          data-subject-setting={s.id}
+          sx={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)", gap: 1 }}
         >
-          {DIFFICULTY_SETTINGS.map((d) => (
-            <MenuItem key={d} value={d}>
-              {SETTING_NAMES[d]}
-            </MenuItem>
-          ))}
-        </TextField>
+          <TextField
+            select
+            size="small"
+            label={s.name}
+            value={levels[s.id] || "auto"}
+            onChange={(e) => set(s.id, e.target.value)}
+            disabled={disabled}
+            fullWidth
+          >
+            {DIFFICULTY_SETTINGS.map((d) => (
+              <MenuItem key={d} value={d}>
+                {SETTING_NAMES[d]}
+              </MenuItem>
+            ))}
+          </TextField>
+          {ageBand && (
+            <TextField
+              select
+              size="small"
+              label={t("settings.bandFor", { subject: s.name })}
+              value={learner.bands?.[s.id] || ageBand}
+              onChange={(e) =>
+                updateLearner(learner.id, { bands: setBand(learner.bands, s.id, e.target.value, ageBand) })
+              }
+              disabled={disabled}
+              fullWidth
+            >
+              {choices.map((b) => (
+                <MenuItem key={b} value={b}>
+                  {b === ageBand ? t("settings.bandAge", { band: bandName(b) }) : bandName(b)}
+                </MenuItem>
+              ))}
+            </TextField>
+          )}
+        </Box>
       ))}
     </Box>
   );

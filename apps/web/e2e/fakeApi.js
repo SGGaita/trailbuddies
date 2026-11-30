@@ -1875,6 +1875,7 @@ export function seedServer(srv, { pin = null, plan = "family" } = {}) {
     outfit: {},
     interests: [],
     placement: {},
+    bands: {},
     difficulty: "auto",
     wish: null,
     updated_at: "2026-10-01T10:00:00Z",

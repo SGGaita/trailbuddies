@@ -142,6 +142,7 @@ test("a parent signs up, sets up the family in 7 steps and hands over", async ({
   expect(Object.keys(w).sort()).toEqual(
     [
       "avatar_color",
+      "bands", // ADP-06: band ids per subject only
       "birth_month",
       "birth_year",
       "buddy",

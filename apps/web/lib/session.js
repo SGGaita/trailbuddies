@@ -44,7 +44,7 @@ export function planLesson(where, learner, seed, lessons = [], { assigned = fals
     const units = getReadyUnits(where.subjectId);
     const lesson = buildReview(units, learner.reviewDue(where.subjectId), {
       level: learner.levelFor(where.subjectId),
-      band: learner.band,
+      band: learner.bandFor?.(where.subjectId) ?? learner.band,
       r,
     });
     return lesson ? { lesson } : { blocked: `/play/trail/${where.subjectId}` };
@@ -67,7 +67,7 @@ export function planLesson(where, learner, seed, lessons = [], { assigned = fals
     !canPlayFor(learner, unit, step)
   )
     return { blocked: back };
-  const opts = { level: learner.levelFor(unit.subject), band: learner.band, r };
+  const opts = { level: learner.levelFor(unit.subject), band: learner.bandFor?.(unit.subject) ?? learner.band, r };
   const lesson = step === "trophy" ? buildTrophy(unit, opts) : buildLesson(unit, step - 1, opts);
   return { lesson, back };
 }
