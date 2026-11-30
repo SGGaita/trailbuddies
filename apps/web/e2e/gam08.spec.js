@@ -1,0 +1,107 @@
+import { expect, test } from "@playwright/test";
+import { demo, noSideScroll, settled, shot } from "./helpers.js";
+
+// GAM-08: each subject's signature game opens once its unit is finished.
+test.describe.configure({ timeout: 150_000 });
+
+/** Record lessons as played for a learner, as finishing them would (demo family's event log). */
+async function played(page, learnerId, lessonIds) {
+  await page.evaluate(
+    ([id, ids]) =>
+      new Promise((resolve, reject) => {
+        const req = indexedDB.open("trailbuddies-demo");
+        req.onerror = () => reject(req.error);
+        req.onsuccess = () => {
+          const db = req.result;
+          const tx = db.transaction("events", "readwrite");
+          ids.forEach((lessonId, i) =>
+            tx.objectStore("events").put({
+              id: `zz-e2e-${lessonId}-${i}`,
+              type: "lesson_completed",
+              learnerId: id,
+              at: new Date(Date.now() - 3 * 86_400_000).toISOString(), // days ago, so today's play time is untouched
+              data: { lessonId, unitId: lessonId.replace(/-\d+$/, ""), kind: "lesson", stars: 2, durationSec: 120 },
+              sent: 1,
+            }),
+          );
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => reject(tx.error);
+        };
+      }),
+    [learnerId, lessonIds],
+  );
+}
+
+async function openCorner(page) {
+  await page.goto("/play/more/games");
+  await expect(page.locator("[data-subject-games]")).toBeVisible();
+}
+
+test("subject games unlock with their unit; colour mixer and feed the animal play to the end", async ({ page }, testInfo) => {
+  await demo(page);
+  await page.evaluate(() => localStorage.setItem("tb_e2e", "1"));
+  await page.goto("/play");
+  await page.getByRole("button", { name: /Zawadi/ }).click();
+  const zawadi = await page.evaluate(() => JSON.parse(localStorage.getItem("trailbuddies-family-v3")).state.activeId);
+
+  // Locked until the unit is finished: tapping says which unit opens it.
+  await openCorner(page);
+  const mixer = page.locator('[data-subject-game="mixer"]');
+  await expect(mixer).toHaveText(/Finish Mixing colours to unlock/);
+  await page.goto("/play/game/mixer/mixing-colours");
+  await expect(page).toHaveURL(/\/play\/more\/games$/); // a direct link goes back too
+
+  // Finish Mixing colours and Where animals live.
+  await played(page, zawadi, ["mixing-colours-1", "mixing-colours-2", "mixing-colours-3", "mixing-colours-4"]);
+  await played(page, zawadi, ["where-animals-live-1", "where-animals-live-2", "where-animals-live-3", "where-animals-live-4"]);
+  await page.reload();
+  await openCorner(page);
+  await expect(mixer).toHaveAttribute("href", "/play/game/mixer/mixing-colours");
+  await expect(page.locator('[data-subject-game="feed"]')).toHaveAttribute("href", "/play/game/feed/where-animals-live");
+  await page.locator("[data-subject-games]").scrollIntoViewIfNeeded();
+  await settled(page);
+  await noSideScroll(page);
+  await shot(page, testInfo, "gam08-corner");
+
+  // Colour mixer: a wrong mix says what it made; the right pots make the colour.
+  await mixer.click();
+  const board = page.locator("[data-mixer]");
+  await expect(board).toBeVisible();
+  const status = page.getByRole("status").filter({ hasText: /^Question/ });
+  const total = Number((await status.innerText()).match(/of (\d+)/)[1]);
+  const [a, b] = (await board.getAttribute("data-recipe")).split(",");
+  const pots = await page.locator("[data-pot]").evaluateAll((els) => els.map((e) => e.getAttribute("data-pot")));
+  const odd = pots.find((p) => p !== a && p !== b);
+  await page.locator(`[data-pot="${a}"]`).click();
+  await page.locator(`[data-pot="${odd}"]`).click();
+  await expect(page.locator("[data-mixer-note]")).toHaveText(/ make .+\. Let's try again for /);
+  await shot(page, testInfo, "gam08-mixer-wrong");
+  for (let k = 1; k <= total; k++) {
+    await expect(status).toHaveText(`Question ${k} of ${total}`, { timeout: 8000 });
+    await expect(page.locator("[data-pot]").first()).toBeEnabled({ timeout: 6000 });
+    const [x, y] = (await board.getAttribute("data-recipe")).split(",");
+    await page.locator(`[data-pot="${x}"]`).click();
+    await page.locator(`[data-pot="${y}"]`).click();
+    await expect(page.locator("[data-mixer-note]")).toHaveText(/^Yes! /);
+  }
+  await expect(page.getByRole("heading", { name: "Well played!" })).toBeVisible({ timeout: 10_000 });
+
+  // Feed the animal: a wrong food is refused; the right one is eaten.
+  await openCorner(page);
+  await page.locator('[data-subject-game="feed"]').click();
+  const feed = page.locator("[data-feed]");
+  await expect(feed).toBeVisible();
+  await expect(page.locator("[data-feed-ask]")).toHaveText(/^What does the .+ eat\?$/);
+  await shot(page, testInfo, "gam08-feed");
+  const fstatus = page.getByRole("status").filter({ hasText: /^Question/ });
+  const ftotal = Number((await fstatus.innerText()).match(/of (\d+)/)[1]);
+  const right = await feed.getAttribute("data-food");
+  await page.locator(`[data-food-choice]:not([data-food-choice="${right}"])`).first().click();
+  await expect(page.locator("[data-feed-note]")).toHaveText(/^No thank you!/);
+  for (let k = 1; k <= ftotal; k++) {
+    await expect(fstatus).toHaveText(`Question ${k} of ${ftotal}`, { timeout: 8000 });
+    await page.locator(`[data-food-choice="${await feed.getAttribute("data-food")}"]`).click();
+    await expect(page.locator("[data-feed-note]")).toHaveText(/^Yum! /);
+  }
+  await expect(page.getByRole("heading", { name: "Well played!" })).toBeVisible({ timeout: 10_000 });
+});

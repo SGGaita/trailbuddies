@@ -6,8 +6,8 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { colors } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
-import { getSubjects, getReadyUnits, buddyLine } from "@trailbuddies/content";
-import { canMaze, canRace, gameTopics, lessonsFor, LESSON_GAMES } from "@trailbuddies/domain";
+import { getSubject, getSubjects, getReadyUnits, getUnit, buddyLine } from "@trailbuddies/content";
+import { canMaze, canRace, gameTopics, lessonsFor, LESSON_GAMES, SIGNATURE_GAMES, signatureOpen } from "@trailbuddies/domain";
 import { useFamily, useHydrated, useLearner } from "@/lib/store";
 import { speak } from "@/lib/speech";
 import LearnerShell from "@/components/shell/LearnerShell";
@@ -156,8 +156,64 @@ export default function GamesCorner() {
             </li>
           ))}
         </Box>
+        <SubjectGames learner={learner} say={say} />
       </Box>
     </LearnerShell>
+  );
+}
+
+/**
+ * GAM-08 Subject games: each subject's signature game, opened by finishing its unit (all its
+ * lessons). A locked one says which unit opens it.
+ */
+function SubjectGames({ learner, say }) {
+  const games = SIGNATURE_GAMES.map((g) => ({ game: g, unit: getUnit(g.unit) })).filter((x) => x.unit);
+  if (!games.length) return null;
+  return (
+    <>
+      <Typography variant="h6" component="h2" sx={{ mt: 1 }}>
+        {t("games.subject")}
+      </Typography>
+      <Box component="ul" data-subject-games sx={{ listStyle: "none", m: 0, p: 0, display: "grid", gridTemplateColumns: { xs: "repeat(2, minmax(0, 1fr))", sm: "repeat(3, minmax(0, 1fr))", lg: "repeat(4, minmax(0, 1fr))" }, gap: { xs: 1.25, sm: 1.75 } }}>
+        {games.map(({ game: g, unit }) => {
+          const open = signatureOpen(g, unit, learner.progress);
+          const place = getSubject(g.subject)?.place || "";
+          const face = (
+            <>
+              <Box component="span" aria-hidden="true" sx={{ fontSize: 40, lineHeight: 1 }}>
+                {open ? g.emoji : "🔒"}
+              </Box>
+              <Box component="span" sx={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: { xs: 16, sm: 19 } }}>
+                {t(`games.${g.id}`)}
+              </Box>
+              <Box component="span" sx={{ fontWeight: 700, fontSize: 13, color: "text.secondary" }}>
+                {open ? place : t("games.finishUnit", { unit: unit.title })}
+              </Box>
+            </>
+          );
+          return (
+            <li key={g.id}>
+              {open ? (
+                <Box component={Link} href={`/play/game/${g.id}/${unit.id}`} data-subject-game={g.id} aria-label={`${t(`games.${g.id}`)}, ${place}`} sx={tile(true)}>
+                  {face}
+                </Box>
+              ) : (
+                <Box
+                  component="button"
+                  type="button"
+                  data-subject-game={g.id}
+                  aria-label={`${t(`games.${g.id}`)}, ${t("games.finishUnit", { unit: unit.title })}`}
+                  onClick={() => say(t("games.finishUnitSay", { unit: unit.title, game: t(`games.${g.id}`) }))}
+                  sx={tile(false)}
+                >
+                  {face}
+                </Box>
+              )}
+            </li>
+          );
+        })}
+      </Box>
+    </>
   );
 }
 

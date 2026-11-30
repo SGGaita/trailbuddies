@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import Loading from "@/components/Loading";
 import { getSubjects, getReadyUnits, getUnit } from "@trailbuddies/content";
-import { GAMES, canMaze, canRace } from "@trailbuddies/domain";
+import { GAMES, SIGNATURE_GAMES, SIGNATURE_IDS, canMaze, canRace } from "@trailbuddies/domain";
 import GamePlayer from "@/components/games/GamePlayer";
 
 export const dynamicParams = false;
@@ -17,18 +17,18 @@ export const generateStaticParams = () =>
     ),
     // A family lesson's cards (BLD-06): /play/game/memory/family?lesson=<id>
     { game, unit: "family" },
-  ]);
+  ]).concat(SIGNATURE_GAMES.filter((g) => getUnit(g.unit)).map((g) => ({ game: g.id, unit: g.unit }))); // GAM-08
 
 export async function generateMetadata({ params }) {
   const { game, unit } = await params;
   const what = unit === "family" ? "Family lesson" : getUnit(unit)?.title || "";
-  const name = { memory: "Memory flip", jigsaw: "Jigsaw", race: "Sorting race", maze: "Maze" }[game] || "Game";
+  const name = { memory: "Memory flip", jigsaw: "Jigsaw", race: "Sorting race", maze: "Maze", mixer: "Colour mixer", feed: "Feed the animal" }[game] || "Game";
   return { title: `${name} · ${what} · Trailbuddies` };
 }
 
 export default async function GamePage({ params }) {
   const { game, unit } = await params;
-  if ((unit !== "family" && !getUnit(unit)) || !GAMES.includes(game)) notFound();
+  if ((unit !== "family" && !getUnit(unit)) || !(GAMES.includes(game) || SIGNATURE_IDS.includes(game))) notFound();
   return (
     <Suspense fallback={<Loading />}>
       <GamePlayer game={game} unitId={unit} />
