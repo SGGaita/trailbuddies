@@ -27,8 +27,10 @@ import Race from "./Race";
 import Maze from "./Maze";
 import Mixer from "./Mixer";
 import Feed from "./Feed";
+import Planets from "./Planets";
+import Ladder from "./Ladder";
 
-const GAMES = { memory: Memory, jigsaw: Jigsaw, race: Race, maze: Maze, mixer: Mixer, feed: Feed };
+const GAMES = { memory: Memory, jigsaw: Jigsaw, race: Race, maze: Maze, mixer: Mixer, feed: Feed, planets: Planets, ladder: Ladder };
 const TITLE = (game) => `games.${game}`;
 const SUB = (game) => `games.${game}Sub`;
 

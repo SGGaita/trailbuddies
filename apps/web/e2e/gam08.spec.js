@@ -105,3 +105,48 @@ test("subject games unlock with their unit; colour mixer and feed the animal pla
   }
   await expect(page.getByRole("heading", { name: "Well played!" })).toBeVisible({ timeout: 10_000 });
 });
+
+/** Tap the tray in the order the board expects (one wrong tap first). */
+async function playOrder(page) {
+  const board = page.locator("[data-order-board]");
+  await expect(board).toBeVisible();
+  const order = JSON.parse(await board.getAttribute("data-order"));
+  await page.locator(`[data-tray="${order[order.length - 1]}"]`).click();
+  await expect(page.locator("[data-order-note]")).toHaveText(/^Not yet!/);
+  for (const [i, id] of order.entries()) {
+    await page.locator(`[data-tray="${id}"]`).click();
+    await expect(page.locator(`[data-slot="${i}"]`)).toHaveAttribute("data-filled", id);
+  }
+}
+
+test("planet line-up and timeline ladder: put things in order", async ({ page }, testInfo) => {
+  await demo(page);
+  await page.evaluate(() => localStorage.setItem("tb_e2e", "1"));
+  await page.goto("/play");
+  await page.getByRole("button", { name: /Joseph/ }).click(); // an older learner: all 8 planets, times on the ladder
+  const joseph = await page.evaluate(() => JSON.parse(localStorage.getItem("trailbuddies-family-v3")).state.activeId);
+  await openCorner(page);
+  await expect(page.locator('[data-subject-game="planets"]')).toHaveText(/Finish My first space mission to unlock/);
+  await played(page, joseph, ["my-first-space-mission-1", "my-first-space-mission-2", "my-first-space-mission-3"]);
+  await played(page, joseph, ["clocks-and-my-day-1", "clocks-and-my-day-2", "clocks-and-my-day-3", "clocks-and-my-day-4"]);
+  await page.reload();
+  await openCorner(page);
+
+  await page.locator('[data-subject-game="planets"]').click();
+  await expect(page.locator("[data-order-ask]")).toHaveText("Which planet comes next from the Sun?");
+  await settled(page);
+  await noSideScroll(page);
+  await shot(page, testInfo, "gam08-planets");
+  await playOrder(page);
+  await expect(page.locator("[data-order-note]")).toHaveText(/./);
+  await shot(page, testInfo, "gam08-planets-done");
+  await expect(page.getByRole("heading", { name: "Well played!" })).toBeVisible({ timeout: 10_000 });
+
+  await openCorner(page);
+  await page.locator('[data-subject-game="ladder"]').click();
+  await expect(page.locator("[data-ladder]")).toBeVisible();
+  await shot(page, testInfo, "gam08-ladder");
+  await playOrder(page);
+  await shot(page, testInfo, "gam08-ladder-done");
+  await expect(page.getByRole("heading", { name: "Well played!" })).toBeVisible({ timeout: 10_000 });
+});

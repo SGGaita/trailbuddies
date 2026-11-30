@@ -1,4 +1,4 @@
-import { FEEDS, FOODS, PAINTS, SIGNATURE_GAMES, feedGame, mixPaints, mixerGame, recipeFor, signatureGame, signatureOpen } from "./index.js";
+import { DAY, FEEDS, FOODS, PAINTS, PLANETS, ladderGame, placeNext, planetsGame, SIGNATURE_GAMES, feedGame, mixPaints, mixerGame, recipeFor, signatureGame, signatureOpen } from "./index.js";
 import { rng } from "./random.js";
 import mixing from "../../content/src/units/colours/mixing-colours.json" with { type: "json" };
 
@@ -48,6 +48,33 @@ describe("GAM-08 subject games", () => {
         // a hen is never offered worms as a "wrong" answer
         expect(a.foods.filter((f) => a.eats.includes(f.food)).map((f) => f.food)).toEqual([a.food]);
       }
+    }
+  });
+
+  test("putting things in order: only the next one goes in", () => {
+    const order = ["a", "b", "c"];
+    expect(placeNext(order, [], "a")).toEqual(["a"]);
+    expect(placeNext(order, ["a"], "c")).toEqual(["a"]); // not yet
+    expect(placeNext(order, ["a"], "b")).toEqual(["a", "b"]);
+  });
+
+  test("planet line-up: planets from the Sun, as many as the band", () => {
+    expect(PLANETS.map((p) => p.id)).toEqual(["mercury", "venus", "earth", "mars", "jupiter", "saturn", "uranus", "neptune"]);
+    expect(planetsGame("seedling", rng(1)).order.map((p) => p.id)).toEqual(["mercury", "venus", "earth", "mars"]);
+    const g = planetsGame("explorer", rng(2));
+    expect(g.order).toHaveLength(8);
+    expect([...g.tray].sort((a, b) => a.id.localeCompare(b.id))).toEqual([...g.order].sort((a, b) => a.id.localeCompare(b.id)));
+  });
+
+  test("timeline ladder: a day in its real order, from waking up to bed", () => {
+    for (const [band, n] of [["seedling", 4], ["sprout", 6], ["explorer", 8]]) {
+      const g = ladderGame(band, rng(5));
+      expect(g.order).toHaveLength(n);
+      expect(g.order[0].id).toBe("wake");
+      expect(g.order[n - 1].id).toBe("bed");
+      const idx = g.order.map((x) => DAY.indexOf(x));
+      expect(idx).toEqual([...idx].sort((a, b) => a - b));
+      expect(g.times).toBe(band === "explorer");
     }
   });
 });
