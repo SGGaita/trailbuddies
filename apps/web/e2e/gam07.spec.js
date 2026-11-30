@@ -11,9 +11,11 @@ async function trace(page, route, { drag = false } = {}) {
   const g = JSON.parse(await board.getAttribute("data-geom"));
   const at = ([x, y]) => [box.x + box.width * (g.left + (x + 0.5) * g.cw), box.y + box.height * (g.top + (y + 0.5) * g.ch)];
   if (drag) {
-    await page.mouse.move(...at(route[0]));
+    // Like a person on a laptop: press on the buddy below the maze, then sweep along the
+    // corridors quickly (one mouse event per cell, so the game has to fill in between).
+    await page.mouse.move(at(route[0])[0], box.y + box.height * 0.93);
     await page.mouse.down();
-    for (const c of route.slice(1)) await page.mouse.move(...at(c), { steps: 3 });
+    for (const c of route) await page.mouse.move(...at(c), { steps: 1 });
     await page.mouse.up();
   } else for (const c of route) await page.mouse.click(...at(c));
 }
