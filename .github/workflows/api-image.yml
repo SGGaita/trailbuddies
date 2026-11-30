@@ -9,6 +9,11 @@ on:
     paths: ["services/api/**", "infra/**", ".github/workflows/api-image.yml"]
   workflow_dispatch:
 
+# Shares CI's queue: one run at a time across the repo (see ci.yml).
+concurrency:
+  group: trailbuddies-actions
+  cancel-in-progress: false
+
 permissions:
   contents: read
   packages: write
