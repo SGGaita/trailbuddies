@@ -22,7 +22,7 @@ export const generateStaticParams = () =>
 export async function generateMetadata({ params }) {
   const { game, unit } = await params;
   const what = unit === "family" ? "Family lesson" : getUnit(unit)?.title || "";
-  const name = { memory: "Memory flip", jigsaw: "Jigsaw", race: "Sorting race", maze: "Maze", mixer: "Colour mixer", feed: "Feed the animal" }[game] || "Game";
+  const name = { memory: "Memory flip", jigsaw: "Jigsaw", race: "Sorting race", maze: "Maze", mixer: "Colour mixer", feed: "Feed the animal", planets: "Planet line-up", ladder: "Timeline ladder" }[game] || "Game";
   return { title: `${name} · ${what} · Trailbuddies` };
 }
 

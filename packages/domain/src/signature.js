@@ -11,6 +11,8 @@ import { shuffle } from "./random.js";
 export const SIGNATURE_GAMES = [
   { id: "mixer", subject: "colours", unit: "mixing-colours", emoji: "🎨" },
   { id: "feed", subject: "animals", unit: "where-animals-live", emoji: "🥕" },
+  { id: "planets", subject: "space", unit: "my-first-space-mission", emoji: "🪐" },
+  { id: "ladder", subject: "time", unit: "clocks-and-my-day", emoji: "🪜" },
 ];
 
 export const SIGNATURE_IDS = SIGNATURE_GAMES.map((g) => g.id);
@@ -122,4 +124,59 @@ export function feedGame(band, r) {
     ).slice(0, 2);
     return { ...a, foods: shuffle([a.food, ...others], r).map((food) => ({ food, emoji: FOODS[food] })) };
   });
+}
+
+/* ---------- Putting things in order (planet line-up, timeline ladder) ---------- */
+
+/**
+ * Ordering: tapping the next item is right; anything else isn't (and changes nothing).
+ * @param {string[]} order the right order (ids) @param {string[]} placed ids placed so far
+ * @param {string} id the one tapped
+ */
+export function placeNext(order, placed, id) {
+  return order[placed.length] === id ? [...placed, id] : placed;
+}
+
+/** The planets from the Sun outward, with one true fact each. */
+export const PLANETS = [
+  { id: "mercury", label: "Mercury", colour: "#9e9e9e", size: 0.38, fact: "Mercury is closest to the Sun, and it's the smallest planet." },
+  { id: "venus", label: "Venus", colour: "#e8c07d", size: 0.6, fact: "Venus is the hottest planet." },
+  { id: "earth", label: "Earth", colour: "#2f7fd8", size: 0.62, fact: "Earth is our home, the planet where we live." },
+  { id: "mars", label: "Mars", colour: "#c1440e", size: 0.48, fact: "Mars is the red planet." },
+  { id: "jupiter", label: "Jupiter", colour: "#d8a36b", size: 1, fact: "Jupiter is the biggest planet." },
+  { id: "saturn", label: "Saturn", colour: "#e3c16f", size: 0.9, rings: true, fact: "Saturn has the biggest rings." },
+  { id: "uranus", label: "Uranus", colour: "#7fd4e6", size: 0.75, fact: "Uranus spins on its side." },
+  { id: "neptune", label: "Neptune", colour: "#3f6fd8", size: 0.74, fact: "Neptune is the farthest planet from the Sun, and the windiest." },
+];
+
+/** Planet line-up: the first 4, 6 or 8 planets from the Sun (by band), in a shuffled tray. */
+export function planetsGame(band, r) {
+  const order = PLANETS.slice(0, roundsFor(band, [4, 6, 8]));
+  return { order, tray: shuffle(order, r) };
+}
+
+/** A day, in order: what we do and roughly when (12-hour clock, with the part of the day). */
+export const DAY = [
+  { id: "wake", label: "wake up", emoji: "🌅", time: "6:30", part: "morning" },
+  { id: "teeth", label: "brush teeth", emoji: "🪥", time: "6:45", part: "morning" },
+  { id: "breakfast", label: "eat breakfast", emoji: "🥣", time: "7:00", part: "morning" },
+  { id: "school", label: "go to school", emoji: "🎒", time: "7:30", part: "morning" },
+  { id: "lunch", label: "eat lunch", emoji: "🍲", time: "1:00", part: "afternoon" },
+  { id: "play", label: "play outside", emoji: "⚽", time: "4:00", part: "afternoon" },
+  { id: "dinner", label: "eat dinner", emoji: "🍛", time: "7:00", part: "evening" },
+  { id: "bath", label: "have a bath", emoji: "🛁", time: "7:30", part: "evening" },
+  { id: "bed", label: "go to bed", emoji: "🛏️", time: "8:00", part: "evening" },
+];
+
+/**
+ * Timeline ladder: 4, 6 or 8 things from the day (by band), always including waking up and
+ * going to bed, in their real order; Explorers and up also see the times.
+ */
+export function ladderGame(band, r) {
+  const n = roundsFor(band, [4, 6, 8]);
+  const middle = shuffle(DAY.slice(1, -1), r)
+    .slice(0, n - 2)
+    .sort((a, b) => DAY.indexOf(a) - DAY.indexOf(b));
+  const order = [DAY[0], ...middle, DAY[DAY.length - 1]];
+  return { order, tray: shuffle(order, r), times: band !== "seedling" && band !== "sprout" };
 }
