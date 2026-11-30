@@ -50,7 +50,7 @@ export default function Maze({ unit, learner, seed, say, onDone }) {
   const [mood, setMood] = useState("happy");
   const [note, setNote] = useState("");
   const board = useRef(/** @type {HTMLElement | null} */ (null));
-  const tracing = useRef(false);
+  const tracing = useRef(/** @type {null | [number, number]} */ (null)); // last pointer point while drawing
   const W = maze.n * CELL + 2 * SIDE;
   const H = TOP + maze.n * CELL + BOTTOM;
   const px = (v) => `${(v / W) * 100}%`;
@@ -108,35 +108,67 @@ export default function Maze({ unit, learner, seed, say, onDone }) {
     return () => clearTimeout(id);
   }, [walk, path.length]);
 
-  const extend = (cell) => {
-    if (busy) return;
-    const next = extendPath(maze, path, cell);
+  /** Trace through several cells at once (a quick finger can cross more than one). */
+  const extendAll = (cells) => {
+    if (busy || !cells.length) return;
+    let next = path;
+    for (const c of cells) {
+      let after = extendPath(maze, next, c);
+      // A quick sweep can cut a corner across a hedge: if the cell is a few steps away along
+      // the paths, fill those steps in (a real finger loosely following the way).
+      if (after === next && !next.some((p) => p[0] === c[0] && p[1] === c[1])) {
+        const bridge = solveMaze(maze, next[next.length - 1], c);
+        if (bridge.length >= 2 && bridge.length <= 4) for (const b of bridge.slice(1)) after = extendPath(maze, after, b);
+      }
+      next = after;
+      if (exitAt(maze, next[next.length - 1]) >= 0) break;
+    }
     if (next === path) return;
     setPath(next);
     if (exitAt(maze, next[next.length - 1]) >= 0) {
-      tracing.current = false;
+      tracing.current = null;
       setWalk(calm() ? next.length - 1 : 0);
     }
   };
-  const cellAt = (e) => {
+  const extend = (cell) => extendAll([cell]);
+  /** Pointer position in board units. */
+  const pointAt = (e) => {
     const r = board.current.getBoundingClientRect();
-    const u = ((e.clientX - r.left) / r.width) * W - SIDE;
-    const v = ((e.clientY - r.top) / r.height) * H - TOP;
-    const x = Math.floor(u / CELL);
-    const y = Math.floor(v / CELL);
-    return x >= 0 && y >= 0 && x < maze.n && y < maze.n ? [x, y] : null;
+    return [((e.clientX - r.left) / r.width) * W, ((e.clientY - r.top) / r.height) * H];
+  };
+  const cellOf = ([u, v]) => {
+    const x = Math.floor((u - SIDE) / CELL);
+    const y = Math.floor((v - TOP) / CELL);
+    if (x >= 0 && y >= 0 && x < maze.n && y < maze.n) return [x, y];
+    // Below the maze, by the entrance (where the buddy waits): the start.
+    if (v >= TOP + maze.n * CELL && Math.abs(u - centre(maze.start)[0]) < CELL) return maze.start;
+    return null;
+  };
+  /** The cells along the line between two pointer positions, in order. */
+  const cellsBetween = (a, b) => {
+    const steps = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / (CELL / 5)));
+    const out = [];
+    for (let i = 1; i <= steps; i++) {
+      const c = cellOf([a[0] + ((b[0] - a[0]) * i) / steps, a[1] + ((b[1] - a[1]) * i) / steps]);
+      if (c && !(out.length && out[out.length - 1][0] === c[0] && out[out.length - 1][1] === c[1])) out.push(c);
+    }
+    return out;
   };
   const down = (e) => {
-    const c = cellAt(e);
-    if (!c || busy) return;
+    if (busy) return;
+    // Pressing anywhere on the board starts drawing, the buddy and entrance included.
+    e.preventDefault();
     e.currentTarget.setPointerCapture?.(e.pointerId);
-    tracing.current = true;
-    extend(c);
+    const p = pointAt(e);
+    tracing.current = p;
+    const c = cellOf(p);
+    if (c) extend(c);
   };
   const move = (e) => {
     if (!tracing.current) return;
-    const c = cellAt(e);
-    if (c) extend(c);
+    const p = pointAt(e);
+    extendAll(cellsBetween(tracing.current, p));
+    if (tracing.current) tracing.current = p;
   };
 
   // Arrow keys trace from the end of the path.
@@ -210,8 +242,8 @@ export default function Maze({ unit, learner, seed, say, onDone }) {
         data-wrong={e2e ? JSON.stringify(solveMaze(maze, maze.start, maze.exits[(q.answer + 1) % 3].cell)) : undefined}
         onPointerDown={down}
         onPointerMove={move}
-        onPointerUp={() => (tracing.current = false)}
-        onPointerCancel={() => (tracing.current = false)}
+        onPointerUp={() => (tracing.current = null)}
+        onPointerCancel={() => (tracing.current = null)}
         sx={{
           position: "relative",
           width: { xs: "min(94vw, 430px)", sm: `min(${((66 * W) / H).toFixed(1)}vh, 560px)` },
@@ -220,6 +252,9 @@ export default function Maze({ unit, learner, seed, say, onDone }) {
           userSelect: "none",
           borderRadius: 5.5,
           overflow: "hidden",
+          cursor: "crosshair",
+          // Pictures inside mustn't start a browser image drag.
+          "& img": { WebkitUserDrag: "none", userDrag: "none", pointerEvents: "none" },
         }}
       >
         <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{ position: "absolute", inset: 0 }} aria-hidden="true">
