@@ -107,3 +107,20 @@ export async function clockStep(page) {
   await done.click();
   return true;
 }
+
+/**
+ * Close any "New badge!" celebrations (some badges depend on the day or the time of day the
+ * test runs, so one can appear over a finished lesson).
+ */
+export async function dismissBadges(page) {
+  const party = page.getByRole("dialog", { name: "New badge!" });
+  await page.waitForTimeout(1800); // a celebration opens shortly after the lesson ends
+  for (let i = 0; i < 20 && (await party.isVisible()); i++) {
+    await party
+      .getByRole("button")
+      .first()
+      .click({ timeout: 3000 })
+      .catch(() => {});
+    await page.waitForTimeout(900); // the badge flies to the book
+  }
+}

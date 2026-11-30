@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { shot, noSideScroll, watchErrors, demo, PRAISE, traceStep, clockStep } from "./helpers.js";
+import { PRAISE, clockStep, demo, dismissBadges, noSideScroll, shot, traceStep, watchErrors } from "./helpers.js";
 
 // Sprint 3: the new exercises (case-match, build a word, sort, drag-to-order), the buddy's
 // explanations and celebrations, the greeting, Meet the buddies, and unit unlocking.
@@ -282,6 +282,7 @@ test("locked stones point at their trophy; winning it unlocks the next unit", as
   await page.goto("/play/lesson/counting-1-5/trophy");
   await playThrough(page, testInfo);
   await expect(page.getByRole("heading", { level: 1, name: "Trophy won!" })).toBeVisible();
+  await dismissBadges(page);
   await page.getByRole("link", { name: "Back to the trail" }).click();
   await expect(page.locator('[data-unit="counting-6-10"].unlock-in').first()).toBeVisible();
   await shot(page, testInfo, "s8-unlocked");

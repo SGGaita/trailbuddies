@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { mkdirSync } from "node:fs";
-import { clockStep, demo, passGate, traceStep } from "./helpers.js";
+import { clockStep, demo, dismissBadges, passGate, traceStep } from "./helpers.js";
 import { PRAISE } from "./helpers.js";
 
 // Sprint 1: whole lessons played end to end at phone, tablet and desktop.
@@ -123,6 +123,7 @@ test("Zawadi plays lesson 3 from the trail and earns stars and treasures", async
   await expect(page.getByText("Goal reached!")).toBeVisible();
   await noSideScroll(page);
   await shot(page, testInfo, "l3-complete");
+  await dismissBadges(page);
   await page.getByRole("link", { name: "Back to the trail" }).click();
   await expect(page.getByRole("button", { name: "Lesson 3, 3 stars" })).toBeVisible();
 });
@@ -209,6 +210,7 @@ test("a practice stone appears when an item is due, and plays a review", async (
   await expect(page).toHaveURL(/\/play\/review\/numbers$/);
   await playThrough(page, testInfo, "r1");
   await expect(page.getByRole("heading", { level: 1, name: "Practice done!" })).toBeVisible();
+  await dismissBadges(page);
   await page.getByRole("link", { name: "Back to the trail" }).click();
   await expect(page.getByRole("button", { name: "Practice stone" })).toHaveCount(0);
 });
