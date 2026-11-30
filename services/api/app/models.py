@@ -122,6 +122,12 @@ class Learner(Timestamped, Base):
     levels: Mapped[dict] = mapped_column(
         JSON, default=dict, doc="per-subject level lock (ADP-02), e.g. {'numbers': '1'}"
     )
+    bands: Mapped[dict] = mapped_column(
+        JSON,
+        default=dict,
+        server_default="{}",
+        doc="per-subject band (ADP-06), e.g. {'planets': 'voyager'}; other subjects use the age band",
+    )
     lesson_plan: Mapped[dict] = mapped_column(
         JSON,
         default=dict,

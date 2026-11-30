@@ -368,6 +368,10 @@ export default {
     "Auto changes the level after two great or two tricky lessons. Pick a level to keep it fixed.",
   "settings.auto": "Auto",
   "settings.levelNow": "Now: {level}",
+  "settings.bandFor": "{subject} band",
+  "settings.bandAge": "{band} (age)",
+  "settings.bandsSub":
+    "A band per subject changes the questions in that subject only. The look and the voice stay right for their age.",
   "trail.planned": "This part of the trail is coming soon.",
   "trail.locked": "Finish the unit before this one to open it.",
   "trail.signpost": "Visit {place} first!",

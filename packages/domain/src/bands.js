@@ -45,3 +45,43 @@ export const isAdult = (age) => age >= 18;
 
 /** A PIN replaces the arithmetic gate once any learner on the account is 8 or older. */
 export const needsPin = (/** @type {number[]} */ ages) => ages.some((a) => a >= 8);
+
+/**
+ * ADP-06: the band a learner works at in one subject. A grown-up (or a placement) can put a
+ * learner into a different band for one subject; every other subject stays at the age band.
+ * Only the lesson content and the auto level follow it: the look and the voice stay at the
+ * age band, so a 5-year-old placed higher in Numbers still gets read-aloud pictures.
+ * @param {{ bands?: Record<string, string> }} learner
+ * @param {string} subjectId
+ * @param {Band} ageBand
+ * @returns {Band}
+ */
+export function bandFor(learner, subjectId, ageBand) {
+  const own = learner?.bands?.[subjectId];
+  return BANDS.some((b) => b.id === own) ? /** @type {Band} */ (own) : ageBand;
+}
+
+/**
+ * The bands a grown-up can choose for one subject: from one below the age band up to the
+ * top, so a child can be met where they are without skipping to work for teenagers by mistake.
+ * @param {Band} ageBand
+ * @returns {Band[]}
+ */
+export function bandChoices(ageBand) {
+  const i = BANDS.findIndex((b) => b.id === ageBand);
+  return BANDS.slice(Math.max(0, i - 1)).map((b) => b.id);
+}
+
+/**
+ * A learner's bands with one subject changed; choosing the age band clears the override.
+ * @param {Record<string, string> | undefined} bands
+ * @param {string} subjectId
+ * @param {string} band
+ * @param {Band} ageBand
+ */
+export function setBand(bands, subjectId, band, ageBand) {
+  const next = { ...(bands || {}) };
+  if (band === ageBand || !BANDS.some((b) => b.id === band)) delete next[subjectId];
+  else next[subjectId] = band;
+  return next;
+}

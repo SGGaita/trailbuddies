@@ -2,6 +2,7 @@ import { deriveState, activity } from "@trailbuddies/sync";
 import {
   ageFrom,
   bandForAge,
+  bandFor as subjectBand,
   effectiveLevel,
   settingFor,
   foldMastery,
@@ -29,11 +30,13 @@ export function learnerView(learner, events, now = new Date(), { goal = 2 } = {}
   const mastery = foldMastery(state.answers);
   const age = ageFrom(learner.birth, now);
   const band = bandForAge(age);
+  /** ADP-06: the band for one subject's lessons (the look and voice stay at `band`). @param {string} subjectId */
+  const bandFor = (subjectId) => subjectBand(learner, subjectId, band);
   /** @param {string} subjectId */
   const levelFor = (subjectId) =>
     effectiveLevel(
       settingFor(learner, subjectId),
-      band,
+      bandFor(subjectId),
       state.results.filter((r) => r.subjectId === subjectId && r.kind === "lesson").map((r) => r.stars),
     );
   /** Items in a subject that need review now. @param {string} subjectId */
@@ -74,6 +77,7 @@ export function learnerView(learner, events, now = new Date(), { goal = 2 } = {}
     // OFF-02: subjects this learner has played, kept on the device for offline use.
     subjectsStarted: [...new Set(state.results.map((r) => r.subjectId).filter(Boolean))],
     week: act.week,
+    bandFor,
     levelFor,
     reviewDue,
   };

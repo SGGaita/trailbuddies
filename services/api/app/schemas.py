@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator, mo
 AvatarColor = Literal["coral", "sky", "leaf", "berry", "sun", "night"]
 BuddyId = Literal["zip", "tumi", "jumbo", "kiki"]
 Difficulty = Literal["auto", "1", "2", "3"]
+Band = Literal["seedling", "sprout", "explorer", "voyager", "trailblazer"]
 Role = Literal["owner", "parent", "carer", "viewer"]
 EventType = Literal[
     "lesson_completed",
@@ -186,6 +187,9 @@ class LearnerIn(Strict):
     difficulty: Difficulty = "auto"
     levels: dict[str, Difficulty] = Field(
         default_factory=dict, max_length=12, description="per-subject level lock (ADP-02)"
+    )
+    bands: dict[Annotated[str, Field(max_length=60, pattern=ID)], Band] = Field(
+        default_factory=dict, max_length=12, description="per-subject band (ADP-06); others use the age band"
     )
     wish: str | None = Field(default=None, max_length=32, description="shop item the learner is saving for")
     removing_at: datetime | None = Field(

@@ -47,6 +47,7 @@ def test_upgrade_creates_tables_and_downgrade_removes_them(tmp_path):
         "placement",
         "difficulty",
         "levels",
+        "bands",
         "lesson_plan",
         "wish",
         "removing_at",

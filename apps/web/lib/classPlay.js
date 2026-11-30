@@ -74,6 +74,7 @@ export async function startClassPlay(classId, opts = {}) {
       placement: {},
       difficulty: "auto",
       levels: {},
+      bands: {},
       picture_lock: st.pictures?.length === 3 ? await makePictureLock(st.pictures) : null,
       updated_at: now,
     })),

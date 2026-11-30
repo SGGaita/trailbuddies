@@ -138,7 +138,7 @@ test("a grown-up locks one subject's level (ADP-02)", async ({ page }, testInfo)
   await demo(page);
   await page.goto("/family/settings");
   await passGate(page);
-  await page.getByRole("group", { name: "Subject levels for Zawadi" }).getByRole("combobox", { name: "Numbers" }).click();
+  await page.getByRole("group", { name: "Subject levels for Zawadi" }).getByRole("combobox", { name: "Numbers", exact: true }).click();
   await page.getByRole("option", { name: "Locked: easier" }).click();
   await expect(page.getByText(/Numbers: Now: Level 1/).first()).toBeVisible();
   await noSideScroll(page);
