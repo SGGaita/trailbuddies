@@ -54,11 +54,11 @@ test("Legendary: a finished unit replays harder and pays a bonus", async ({ page
   await noSideScroll(page);
   await shot(page, testInfo, "adp07-banner");
 
-  // The replay: 8 questions at level 3 (4 choices on a choice step), all answered right.
+  // The replay: 8 questions at level 3 (up to 4 choices), all answered right.
   await legendary.click();
   await expect(page).toHaveURL(new RegExp(`/play/lesson/${UNIT}/legendary$`));
   await expect(page.getByText(/1 of 8/)).toBeVisible();
-  let checkedChoices = false;
+  const wider = [];
   for (let i = 0; i < 8; i++) {
     await expect(page.getByText(new RegExp(`^${i + 1} of 8$`))).toBeVisible();
     const tile = page.locator('[data-answer="yes"]');
@@ -68,10 +68,8 @@ test("Legendary: a finished unit replays harder and pays a bonus", async ({ page
     if (await traceStep(page)) {
       /* traced */
     } else if (await tile.isVisible()) {
-      if (!checkedChoices) {
-        await expect(page.locator("[data-answer]")).toHaveCount(4);
-        checkedChoices = true;
-      }
+      // Some questions are always two-way (more or fewer); every wider one shows level 3's four.
+      wider.push(await page.locator("[data-answer]").count());
       await tile.click();
     } else if (await left.first().isVisible()) {
       for (const id of await left.evaluateAll((els) => els.map((e) => e.getAttribute("data-pair")))) {
@@ -89,6 +87,7 @@ test("Legendary: a finished unit replays harder and pays a bonus", async ({ page
       .catch(() => {});
   }
   await expect(page.getByRole("heading", { level: 1, name: "Legendary!" })).toBeVisible();
+  expect(wider.filter((n) => n > 2).every((n) => n === 4)).toBe(true);
   // 25 for the legendary round (a trophy pays 15), plus the usual perfect and daily-goal extras.
   const earned = page.locator('[aria-label$=" treasures"]').first();
   await expect(earned).toBeVisible();
