@@ -167,7 +167,9 @@ export function deriveState(events, learnerId) {
       badges.add(d.badgeId);
       if (tiers.indexOf(d.tier) > tiers.indexOf(badgeTiers[d.badgeId])) badgeTiers[d.badgeId] = d.tier;
     }
-    else if (e.type === "game_finished") games.push({ game: d.game, unitId: d.unitId, at });
+    else if (e.type === "game_finished")
+      // GAM-09: the quiz show keeps its score (for the personal best).
+      games.push({ game: d.game, unitId: d.unitId, at, ...(typeof d.score === "number" ? { score: d.score, total: d.total } : {}) });
     else if (e.type === "badge_hidden") {
       if (d.hidden === false) hidden.delete(d.badgeId);
       else hidden.add(d.badgeId);

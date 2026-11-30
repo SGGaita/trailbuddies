@@ -7,7 +7,7 @@ import Typography from "@mui/material/Typography";
 import { colors } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import { getSubject, getSubjects, getReadyUnits, getUnit, buddyLine } from "@trailbuddies/content";
-import { canMaze, canRace, gameTopics, lessonsFor, LESSON_GAMES, SIGNATURE_GAMES, signatureOpen } from "@trailbuddies/domain";
+import { bestQuiz, canMaze, canQuiz, canRace, gameTopics, lessonsFor, LESSON_GAMES, QUIZ_UNITS, quizUnits, SIGNATURE_GAMES, signatureOpen } from "@trailbuddies/domain";
 import { useFamily, useHydrated, useLearner } from "@/lib/store";
 import { speak } from "@/lib/speech";
 import LearnerShell from "@/components/shell/LearnerShell";
@@ -156,9 +156,43 @@ export default function GamesCorner() {
             </li>
           ))}
         </Box>
+        <QuizShow learner={learner} say={say} />
         <SubjectGames learner={learner} say={say} />
       </Box>
     </LearnerShell>
+  );
+}
+
+/** GAM-09 Quiz show: opens after 3 finished units; shows the personal best. */
+function QuizShow({ learner, say }) {
+  const units = getSubjects().flatMap((s) => getReadyUnits(s.id));
+  const open = canQuiz(units, learner.progress);
+  const done = Math.min(QUIZ_UNITS, quizUnits(units, learner.progress).length);
+  const best = bestQuiz(learner.games);
+  const face = (
+    <>
+      <Box component="span" aria-hidden="true" sx={{ fontSize: 44, lineHeight: 1 }}>
+        {open ? "🎤" : "🔒"}
+      </Box>
+      <Box component="span" sx={{ display: "flex", flexDirection: "column", alignItems: { xs: "center", sm: "flex-start" } }}>
+        <Box component="span" sx={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: { xs: 20, sm: 24 } }}>
+          {t("games.quiz")}
+        </Box>
+        <Box component="span" sx={{ fontWeight: 700, fontSize: 14, color: "text.secondary" }}>
+          {open ? (best === null ? t("games.quizSub") : t("games.quizBest", { n: best })) : t("games.quizLocked", { n: done })}
+        </Box>
+      </Box>
+    </>
+  );
+  const sx = { ...tile(open), flexDirection: { xs: "column", sm: "row" }, gap: 2, maxWidth: 640, minHeight: 96 };
+  return open ? (
+    <Box component={Link} href="/play/game/quiz/all" data-quiz-tile sx={sx} aria-label={`${t("games.quiz")}${best === null ? "" : `, ${t("games.quizBest", { n: best })}`}`}>
+      {face}
+    </Box>
+  ) : (
+    <Box component="button" type="button" data-quiz-tile onClick={() => say(t("games.quizLockedSay", { n: done }))} sx={sx} aria-label={`${t("games.quiz")}, ${t("games.quizLocked", { n: done })}`}>
+      {face}
+    </Box>
   );
 }
 
