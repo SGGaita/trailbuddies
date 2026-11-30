@@ -150,3 +150,66 @@ test("planet line-up and timeline ladder: put things in order", async ({ page },
   await shot(page, testInfo, "gam08-ladder-done");
   await expect(page.getByRole("heading", { name: "Well played!" })).toBeVisible({ timeout: 10_000 });
 });
+
+test("what to wear and tangram: dress for the weather, build pictures from shapes", async ({ page }, testInfo) => {
+  await demo(page);
+  await page.evaluate(() => localStorage.setItem("tb_e2e", "1"));
+  await page.goto("/play");
+  await page.getByRole("button", { name: /Zawadi/ }).click();
+  const zawadi = await page.evaluate(() => JSON.parse(localStorage.getItem("trailbuddies-family-v3")).state.activeId);
+  await openCorner(page);
+  await expect(page.locator('[data-subject-game="wear"]')).toHaveText(/Finish Watch the weather to unlock/);
+  await expect(page.locator('[data-subject-game="tangram"]')).toHaveText(/Finish More shapes to unlock/);
+  await played(page, zawadi, ["watch-the-weather-1", "watch-the-weather-2", "watch-the-weather-3"]);
+  await played(page, zawadi, ["more-shapes-1", "more-shapes-2", "more-shapes-3", "more-shapes-4"]);
+  await page.reload();
+  await openCorner(page);
+  await page.locator("[data-subject-games]").scrollIntoViewIfNeeded();
+  await shot(page, testInfo, "gam08-corner-all");
+
+  // What to wear: something that doesn't suit the day is refused; the ones that do go on.
+  await page.locator('[data-subject-game="wear"]').click();
+  const wear = page.locator("[data-wear]");
+  await expect(wear).toBeVisible();
+  const wstatus = page.getByRole("status").filter({ hasText: /^Question/ });
+  const wtotal = Number((await wstatus.innerText()).match(/of (\d+)/)[1]);
+  for (let k = 1; k <= wtotal; k++) {
+    await expect(wstatus).toHaveText(`Question ${k} of ${wtotal}`, { timeout: 8000 });
+    await expect(page.locator("[data-cloth]").first()).toBeEnabled({ timeout: 6000 });
+    const fits = JSON.parse(await wear.getAttribute("data-fits"));
+    if (k === 1) {
+      const all = await page.locator("[data-cloth]").evaluateAll((els) => els.map((e) => e.getAttribute("data-cloth")));
+      await page.locator(`[data-cloth="${all.find((c) => !fits.includes(c))}"]`).click();
+      await expect(page.locator("[data-wear-note]")).toHaveText(/isn't right for/);
+      await shot(page, testInfo, "gam08-wear");
+    }
+    const need = Number((await page.locator("[data-wear-ask]").innerText()).match(/Put on (\d+)/)[1]);
+    for (const c of fits.slice(0, need)) await page.locator(`[data-cloth="${c}"]`).click();
+    await expect(page.locator("[data-wear-note]")).toHaveText(/^All ready for/);
+  }
+  await expect(page.getByRole("heading", { name: "Well played!" })).toBeVisible({ timeout: 10_000 });
+
+  // Tangram: a shape the picture doesn't need gets "look again"; the right ones build it.
+  await openCorner(page);
+  await page.locator('[data-subject-game="tangram"]').click();
+  const tg = page.locator("[data-tangram]");
+  await expect(tg).toBeVisible();
+  const tstatus = page.getByRole("status").filter({ hasText: /^Question/ });
+  const ttotal = Number((await tstatus.innerText()).match(/of (\d+)/)[1]);
+  for (let k = 1; k <= ttotal; k++) {
+    await expect(tstatus).toHaveText(`Question ${k} of ${ttotal}`, { timeout: 8000 });
+    await expect(page.locator("[data-shape]").first()).toBeEnabled({ timeout: 6000 });
+    const needs = JSON.parse(await tg.getAttribute("data-needs"));
+    if (k === 1) {
+      const tray = await page.locator("[data-shape]").evaluateAll((els) => els.map((e) => e.getAttribute("data-shape")));
+      await page.locator(`[data-shape="${tray.find((s) => !needs.includes(s))}"]`).click();
+      await expect(page.locator("[data-tangram-note]")).toHaveText(/^There's no .+ Look again!$/);
+    }
+    for (const [i, shape] of needs.entries()) {
+      await page.locator(`[data-shape="${shape}"]`).click();
+      if (i === 0 && k === 1) await shot(page, testInfo, "gam08-tangram");
+    }
+    await expect(page.locator("[data-tangram-note]")).toHaveText(/^You made /);
+  }
+  await expect(page.getByRole("heading", { name: "Well played!" })).toBeVisible({ timeout: 10_000 });
+});

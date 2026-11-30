@@ -13,6 +13,8 @@ export const SIGNATURE_GAMES = [
   { id: "feed", subject: "animals", unit: "where-animals-live", emoji: "🥕" },
   { id: "planets", subject: "space", unit: "my-first-space-mission", emoji: "🪐" },
   { id: "ladder", subject: "time", unit: "clocks-and-my-day", emoji: "🪜" },
+  { id: "wear", subject: "weather", unit: "watch-the-weather", emoji: "👕" },
+  { id: "tangram", subject: "shapes", unit: "more-shapes", emoji: "🔷" },
 ];
 
 export const SIGNATURE_IDS = SIGNATURE_GAMES.map((g) => g.id);
@@ -179,4 +181,129 @@ export function ladderGame(band, r) {
     .sort((a, b) => DAY.indexOf(a) - DAY.indexOf(b));
   const order = [DAY[0], ...middle, DAY[DAY.length - 1]];
   return { order, tray: shuffle(order, r), times: band !== "seedling" && band !== "sprout" };
+}
+
+/* ---------- What to wear ---------- */
+
+export const WEATHERS = {
+  sunny: { label: "a sunny day", emoji: "☀️" },
+  rainy: { label: "a rainy day", emoji: "🌧️" },
+  cold: { label: "a cold day", emoji: "❄️" },
+};
+
+/**
+ * Clothes and the weather each suits. Something that suits more than one (a coat for rain and
+ * cold) is right for all of them, so a sensible choice is never marked wrong.
+ */
+export const CLOTHES = [
+  { id: "sunhat", label: "sun hat", emoji: "👒", weathers: ["sunny"] },
+  { id: "sunglasses", label: "sunglasses", emoji: "🕶️", weathers: ["sunny"] },
+  { id: "shorts", label: "shorts", emoji: "🩳", weathers: ["sunny"] },
+  { id: "sandals", label: "sandals", emoji: "🩴", weathers: ["sunny"] },
+  { id: "umbrella", label: "umbrella", emoji: "☂️", weathers: ["rainy"] },
+  { id: "boots", label: "rain boots", emoji: "👢", weathers: ["rainy"] },
+  { id: "coat", label: "coat", emoji: "🧥", weathers: ["rainy", "cold"] },
+  { id: "scarf", label: "scarf", emoji: "🧣", weathers: ["cold"] },
+  { id: "gloves", label: "gloves", emoji: "🧤", weathers: ["cold"] },
+];
+
+/** Things to put on per round: 2 for Seedlings, 3 for everyone else. */
+export const wearNeeds = (band) => (band === "seedling" ? 2 : 3);
+
+/**
+ * One game: a sunny, a rainy and a cold day (Explorers and up get one more), each with clothes
+ * that suit it and some that don't. Enough suit it to dress for it.
+ */
+export function wearGame(band, r) {
+  const days = shuffle(["sunny", "rainy", "cold"], r);
+  if (band !== "seedling" && band !== "sprout") days.push(shuffle(["sunny", "rainy", "cold"], r)[0]);
+  const need = wearNeeds(band);
+  return days.map((weather) => {
+    const fits = shuffle(CLOTHES.filter((c) => c.weathers.includes(weather)), r).slice(0, need + 1);
+    const not = shuffle(CLOTHES.filter((c) => !c.weathers.includes(weather)), r).slice(0, 6 - fits.length);
+    return { weather, need: Math.min(need, fits.length), tray: shuffle([...fits, ...not], r) };
+  });
+}
+
+/* ---------- Tangram ---------- */
+
+/**
+ * Pictures made of shapes, in a 100 × 100 box. Each piece: its shape, where it goes, its colour
+ * and what it is ("the roof"). Triangles point up unless `dir` says otherwise.
+ */
+export const TANGRAMS = [
+  {
+    id: "house",
+    label: "a house",
+    pieces: [
+      { shape: "square", x: 25, y: 45, w: 50, h: 45, colour: "#f4a261", part: "the wall" },
+      { shape: "triangle", x: 18, y: 10, w: 64, h: 36, colour: "#e63946", part: "the roof" },
+      { shape: "rectangle", x: 43, y: 65, w: 14, h: 25, colour: "#8d5524", part: "the door" },
+    ],
+  },
+  {
+    id: "tree",
+    label: "a tree",
+    pieces: [
+      { shape: "triangle", x: 22, y: 8, w: 56, h: 56, colour: "#43aa3b", part: "the leaves" },
+      { shape: "rectangle", x: 42, y: 64, w: 16, h: 28, colour: "#8d5524", part: "the trunk" },
+    ],
+  },
+  {
+    id: "snowman",
+    label: "a snowman",
+    pieces: [
+      { shape: "circle", x: 30, y: 52, w: 40, h: 40, colour: "#ffffff", part: "the body" },
+      { shape: "circle", x: 36, y: 26, w: 28, h: 28, colour: "#ffffff", part: "the head" },
+      { shape: "rectangle", x: 38, y: 10, w: 24, h: 16, colour: "#264653", part: "the hat" },
+    ],
+  },
+  {
+    id: "rocket",
+    label: "a rocket",
+    pieces: [
+      { shape: "rectangle", x: 38, y: 28, w: 24, h: 50, colour: "#e9ecef", part: "the body" },
+      { shape: "triangle", x: 38, y: 6, w: 24, h: 22, colour: "#e63946", part: "the nose" },
+      { shape: "circle", x: 44, y: 38, w: 12, h: 12, colour: "#8ecae6", part: "the window" },
+      { shape: "triangle", x: 24, y: 62, w: 14, h: 22, colour: "#f8961e", part: "a fin" },
+      { shape: "triangle", x: 62, y: 62, w: 14, h: 22, colour: "#f8961e", part: "a fin" },
+    ],
+  },
+  {
+    id: "fish",
+    label: "a fish",
+    pieces: [
+      { shape: "oval", x: 14, y: 30, w: 56, h: 40, colour: "#ffb703", part: "the body" },
+      { shape: "triangle", x: 66, y: 32, w: 24, h: 36, colour: "#fb8500", part: "the tail", dir: "left" },
+      { shape: "circle", x: 24, y: 42, w: 8, h: 8, colour: "#264653", part: "the eye" },
+    ],
+  },
+];
+
+/** Shapes the tray can offer. */
+export const TANGRAM_SHAPES = ["circle", "square", "triangle", "rectangle", "oval", "star", "heart"];
+
+/**
+ * One game: 3 pictures (4 for Explorers and up); Seedlings get the ones with fewest pieces.
+ * The tray has every shape a picture needs and one or two it doesn't.
+ */
+export function tangramGame(band, r) {
+  const pool = band === "seedling" ? TANGRAMS.filter((p) => p.pieces.length <= 3) : TANGRAMS;
+  const pics = shuffle(pool, r).slice(0, band === "seedling" || band === "sprout" ? 3 : 4);
+  return pics.map((pic) => {
+    const needed = [...new Set(pic.pieces.map((p) => p.shape))];
+    const extra = shuffle(
+      TANGRAM_SHAPES.filter((s) => !needed.includes(s)),
+      r,
+    ).slice(0, band === "seedling" ? 1 : 2);
+    return { ...pic, tray: shuffle([...needed, ...extra], r) };
+  });
+}
+
+/**
+ * Put a shape in: it fills the first empty piece of that shape. Returns the piece's index,
+ * or -1 if the picture has no empty piece of that shape.
+ */
+export function fitShape(pic, filled, shape) {
+  return pic.pieces.findIndex((p, i) => p.shape === shape && !filled.includes(i));
 }
