@@ -85,7 +85,7 @@ export default function LessonComplete({ lesson, outcome, learner, goal, back, p
   // From the script table, in this learner's buddy's words (BUD-08).
   const b = learner.buddy;
   const message = legendary
-    ? t("legendary.done", { name: learner.name })
+    ? t("legendary.done")
     : trophy
     ? buddyLine("lesson.trophy", { name: learner.name }, 0, b)
     : outcome.perfect && lesson.kind === "lesson"

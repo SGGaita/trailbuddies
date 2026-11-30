@@ -378,7 +378,7 @@ export default {
   "legendary.play": "Play {title} Legendary: harder questions, bonus treasures",
   "legendary.best": "Your best: {stars} stars",
   "legendary.title": "Legendary!",
-  "legendary.done": "Legendary, {name}! That was the hard version, and you did it.",
+  "legendary.done": "Legendary! That was the hard version, and you did it.",
   "trail.signpost": "Visit {place} first!",
   "family.hello": "Hello, {name}",
   "family.waiting": "Waiting for you",

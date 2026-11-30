@@ -152,7 +152,7 @@ test("a new learner meets the buddies, then starts at Numbers", async ({ page },
   await expect(page).toHaveURL(/\/play\/map$/);
   await expect(
     page
-      .getByText(/Hi Amani! Let's start our trail together!/)
+      .getByText(/Hi there! Let's start our trail together!/)
       .filter({ visible: true })
       .first(),
   ).toBeVisible();

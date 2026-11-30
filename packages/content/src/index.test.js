@@ -1,4 +1,5 @@
 import { jest } from "@jest/globals";
+import { readdirSync, readFileSync } from "node:fs";
 import {
   playableUnits,
   SHOW_DRAFTS,
@@ -60,7 +61,7 @@ test("lesson ids come from content or the catalogue count", () => {
 });
 
 test("buddy lines fill placeholders", () => {
-  expect(buddyLine("greet.back", { name: "Zawadi" })).toBe("Hi Zawadi! Welcome back!");
+  expect(buddyLine("badge.earned", { badge: "Counter" }, 0)).toBe("Hooray! You earned the Counter badge!");
   expect(buddyLine("nope")).toBe("Well done!"); // unknown events use the fallback
 });
 
@@ -83,10 +84,14 @@ describe("buddy script table", () => {
       last = line;
     }
   });
-  test("placeholders are filled", () => {
-    expect(buddyLine("greet.again", { name: "Amani" }, 0, "kiki")).toBe(
-      "Hello, Amani! Ready for a calm adventure?",
-    );
+  test("a buddy's own greeting", () => {
+    expect(buddyLine("greet.again", { name: "Amani" }, 0, "kiki")).toBe("Hello! Ready for a calm adventure?");
+  });
+  test("no buddy line says the child's name (recorded voices can't know it)", () => {
+    const dir = new URL("./buddy/", import.meta.url);
+    for (const f of readdirSync(dir).filter((n) => n.endsWith(".json"))) {
+      expect([f, readFileSync(new URL(f, dir), "utf8").includes("{name}")]).toEqual([f, false]);
+    }
   });
 });
 

@@ -240,10 +240,10 @@ test("compare explains by counting, and grown-up learners get quick praise", asy
   await expect(page.getByRole("status")).toHaveText("✓ Right!");
 });
 
-test("the map greets by name with last time and what's next, once a day", async ({ page }, testInfo) => {
+test("the map greets with last time and what's next, once a day (no names: recorded voices)", async ({ page }, testInfo) => {
   await as(page, "Zawadi");
   const bubble = page.getByText(
-    /^Hi Zawadi! Last time we did .+\. Shall we try .+ today\?$|^Hello Zawadi! Remember .+\? Next up: .+!$|Beep! Welcome back, Zawadi!/,
+    /^Hi! Last time we did .+\. Shall we try .+ today\?$|^Hello! Remember .+\? Next up: .+!$|Beep! Welcome back!/,
   );
   await expect(bubble.filter({ visible: true }).first()).toBeVisible();
   await expect(
@@ -256,7 +256,7 @@ test("the map greets by name with last time and what's next, once a day", async 
   await page.reload();
   await expect(
     page
-      .getByText(/Welcome back, Zawadi/)
+      .getByText(/Welcome back|Hi again|Hello again/)
       .filter({ visible: true })
       .first(),
   ).toBeVisible();
