@@ -12,7 +12,7 @@ import Snackbar from "@mui/material/Snackbar";
 import { colors, subjectFills } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import { getSubject, getUnit, getReadyUnits, buddyLine, buddySays } from "@trailbuddies/content";
-import { layoutTrail, smoothPathData, subjectProgress, currentUnit, newlyOpened, nodesNear } from "@trailbuddies/domain";
+import { layoutTrail, smoothPathData, subjectProgress, currentUnit, newlyOpened, nodesNear, legendaryOpen, legendaryId } from "@trailbuddies/domain";
 import { useFamily, useHydrated, useLearner } from "@/lib/store";
 import { childSubjects, childTrail, lessonHref } from "@/lib/trail";
 import { speak } from "@/lib/speech";
@@ -364,6 +364,11 @@ export default function Trail({ subjectId }) {
             </svg>
             {shown.map((node) => {
               const pos = { left: `${(node.x / W) * 100}%`, top: `${(node.y / trail.height) * 100}%` };
+              // ADP-07: a finished unit's banner offers a Legendary replay.
+              const unitHere = node.kind === "banner" ? units.find((u) => u.id === node.unitId) : null;
+              const legend = !!unitHere && node.state === "open" && legendaryOpen(unitHere, progress);
+              const legendStars = legend ? progress[legendaryId(node.unitId)] || 0 : 0;
+              const tall = (node.needs && node.state === "locked") || legend;
               if (node.kind === "banner")
                 return (
                   <Box
@@ -374,7 +379,7 @@ export default function Trail({ subjectId }) {
                       position: "absolute",
                       ...pos,
                       // With a signpost the banner is taller: it grows upwards, clear of the first stone.
-                      transform: node.needs && node.state === "locked" ? "translate(-50%, -78%)" : "translate(-50%, -50%)",
+                      transform: tall ? "translate(-50%, -78%)" : "translate(-50%, -50%)",
                       bgcolor: "background.paper",
                       border: `3px solid ${colors.line}`,
                       borderRadius: 4,
@@ -406,6 +411,31 @@ export default function Trail({ subjectId }) {
                           🪧 {t("trail.signpost", { place: getSubject(need.subjectId)?.place || need.title })}
                         </Button>
                       ))}
+                    {legend && (
+                      <Button
+                        component={Link}
+                        href={lessonHref(node.unitId, "legendary")}
+                        data-legendary={node.unitId}
+                        size="small"
+                        variant="contained"
+                        aria-label={`${t("legendary.play", { title: node.title })}${legendStars ? `. ${t("legendary.best", { stars: legendStars })}` : ""}`}
+                        sx={{
+                          display: "flex",
+                          mt: 0.5,
+                          mx: "auto",
+                          borderRadius: 3,
+                          fontWeight: 800,
+                          fontSize: { xs: 13, sm: 15 },
+                          whiteSpace: "nowrap",
+                          pointerEvents: "auto",
+                          bgcolor: colors.berry.main,
+                          "&:hover": { bgcolor: colors.berry.deep },
+                        }}
+                      >
+                        👑 {t("legendary.button")}
+                        {legendStars ? ` ${"★".repeat(legendStars)}` : ""}
+                      </Button>
+                    )}
                   </Box>
                 );
               const label =

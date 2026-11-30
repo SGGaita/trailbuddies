@@ -22,7 +22,7 @@ function Go() {
     <LessonPlayer
       key={`${unit}/${step}/${preview}/${q.get("admin")}`}
       where={{
-        kind: step === "trophy" ? "trophy" : "lesson",
+        kind: step === "trophy" ? "trophy" : step === "legendary" ? "legendary" : "lesson",
         unitId: unit,
         step,
         ...(preview ? { preview: true, learnerId: q.get("learner") || undefined } : {}),

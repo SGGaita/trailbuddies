@@ -74,6 +74,7 @@ export default function LessonComplete({ lesson, outcome, learner, goal, back, p
     setStretch(false);
   };
   const trophy = lesson.kind === "trophy";
+  const legendary = lesson.kind === "legendary";
   const review = lesson.kind === "review";
   const custom = lesson.kind === "custom";
   const next = useMemo(
@@ -83,7 +84,9 @@ export default function LessonComplete({ lesson, outcome, learner, goal, back, p
   const today = learner.today;
   // From the script table, in this learner's buddy's words (BUD-08).
   const b = learner.buddy;
-  const message = trophy
+  const message = legendary
+    ? t("legendary.done", { name: learner.name })
+    : trophy
     ? buddyLine("lesson.trophy", { name: learner.name }, 0, b)
     : outcome.perfect && lesson.kind === "lesson"
       ? buddyLine("lesson.perfect", { name: learner.name }, outcome.firstTry, b)
@@ -118,11 +121,11 @@ export default function LessonComplete({ lesson, outcome, learner, goal, back, p
     >
       <Buddy id={learner.buddy} outfit={learner.outfit} mood="cheer" size={140} />
       <Typography variant="h3" component="h1" sx={{ fontSize: { xs: 34, sm: 44 } }}>
-        {trophy ? t("done.trophy") : review ? t("done.review") : t("done.title")}
+        {legendary ? t("legendary.title") : trophy ? t("done.trophy") : review ? t("done.review") : t("done.title")}
       </Typography>
-      {trophy && (
+      {(trophy || legendary) && (
         <Box aria-hidden="true" className="starpop" sx={{ fontSize: 72, lineHeight: 1 }}>
-          🏆
+          {legendary ? "👑" : "🏆"}
         </Box>
       )}
       <Box

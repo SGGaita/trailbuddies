@@ -6,7 +6,8 @@
     "dailyGoal": 10,
     "trophy": 15,
     "game": 5,
-    "gameNewTopic": 5
+    "gameNewTopic": 5,
+    "legendary": 25
   },
   "badge": {
     "bronze": 10,

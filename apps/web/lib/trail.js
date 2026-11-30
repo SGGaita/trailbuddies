@@ -69,7 +69,7 @@ export const childSubjects = (learner) => planSubjects(getSubjects(), learner?.l
 /**
  * Where a lesson plays. Built-in units have their own pages; units that arrived in a content
  * pack after this build play on the generic page (CNT-02).
- * @param {string} unitId @param {number | "trophy"} step
+ * @param {string} unitId @param {number | "trophy" | "legendary"} step
  */
 export const lessonHref = (unitId, step) =>
   BUILT_IN_UNIT_IDS.has(unitId)
