@@ -1,0 +1,173 @@
+{
+  "schema": "unit/1",
+  "id": "trace-my-numbers",
+  "subject": "numbers",
+  "title": "Trace my numbers",
+  "band": "sprout",
+  "summary": "Trace the numbers 0 to 10, from the green dot. Ten is a 1 then a 0.",
+  "status": "draft",
+  "items": [
+    {
+      "id": "tn-zero",
+      "label": "0",
+      "emoji": "🥚",
+      "fact": "Zero means none at all.",
+      "say": "zero",
+      "number": 0
+    },
+    {
+      "id": "tn-one",
+      "label": "1",
+      "emoji": "🌞",
+      "fact": "One sun in the sky.",
+      "say": "one",
+      "number": 1
+    },
+    {
+      "id": "tn-two",
+      "label": "2",
+      "emoji": "👀",
+      "fact": "Two eyes to see with.",
+      "say": "two",
+      "number": 2
+    },
+    {
+      "id": "tn-three",
+      "label": "3",
+      "emoji": "🚦",
+      "fact": "Three lights on a traffic light.",
+      "say": "three",
+      "number": 3
+    },
+    {
+      "id": "tn-four",
+      "label": "4",
+      "emoji": "🐾",
+      "fact": "Four paws on a dog.",
+      "say": "four",
+      "number": 4
+    },
+    {
+      "id": "tn-five",
+      "label": "5",
+      "emoji": "🖐️",
+      "fact": "Five fingers on one hand.",
+      "say": "five",
+      "number": 5
+    },
+    {
+      "id": "tn-six",
+      "label": "6",
+      "emoji": "🐞",
+      "fact": "Six legs on a ladybird.",
+      "say": "six",
+      "number": 6
+    },
+    {
+      "id": "tn-seven",
+      "label": "7",
+      "emoji": "🌈",
+      "fact": "Seven colours in a rainbow.",
+      "say": "seven",
+      "number": 7
+    },
+    {
+      "id": "tn-eight",
+      "label": "8",
+      "emoji": "🐙",
+      "fact": "Eight arms on an octopus.",
+      "say": "eight",
+      "number": 8
+    },
+    {
+      "id": "tn-nine",
+      "label": "9",
+      "emoji": "🎳",
+      "fact": "Nine pins in a bowling game.",
+      "say": "nine",
+      "number": 9
+    },
+    {
+      "id": "tn-ten",
+      "label": "10",
+      "emoji": "🙌",
+      "fact": "Ten fingers on two hands. Ten is a 1 then a 0.",
+      "say": "ten",
+      "number": 10
+    }
+  ],
+  "lessons": [
+    {
+      "id": "trace-my-numbers-1",
+      "title": "Trace 0 to 3",
+      "focus": [
+        "tn-zero",
+        "tn-one",
+        "tn-two",
+        "tn-three"
+      ],
+      "exercises": [
+        {
+          "type": "trace"
+        },
+        {
+          "type": "trace"
+        },
+        {
+          "type": "trace"
+        },
+        {
+          "type": "trace"
+        }
+      ]
+    },
+    {
+      "id": "trace-my-numbers-2",
+      "title": "Trace 4 to 7",
+      "focus": [
+        "tn-four",
+        "tn-five",
+        "tn-six",
+        "tn-seven"
+      ],
+      "exercises": [
+        {
+          "type": "trace"
+        },
+        {
+          "type": "trace"
+        },
+        {
+          "type": "trace"
+        },
+        {
+          "type": "trace"
+        }
+      ]
+    },
+    {
+      "id": "trace-my-numbers-3",
+      "title": "Trace 8, 9 and 10",
+      "focus": [
+        "tn-eight",
+        "tn-nine",
+        "tn-ten"
+      ],
+      "exercises": [
+        {
+          "type": "trace"
+        },
+        {
+          "type": "trace"
+        },
+        {
+          "type": "trace"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}

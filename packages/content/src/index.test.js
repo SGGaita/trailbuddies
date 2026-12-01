@@ -53,6 +53,7 @@ test("ready units always play; drafts only outside production", () => {
     "counting-6-10",
     "number-shapes-0-10",
     "more-less-same",
+    "trace-my-numbers", // LES-20, a draft
     "numbers-11-20",
     "number-bonds-10", // CNT-05 Explorer, a draft
   ]);

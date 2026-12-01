@@ -1,0 +1,181 @@
+{
+  "schema": "unit/1",
+  "id": "trace-shapes",
+  "subject": "shapes",
+  "title": "Trace shapes",
+  "band": "sprout",
+  "summary": "Trace circle, square, triangle and rectangle, then oval, star, heart, diamond, pentagon and hexagon.",
+  "status": "draft",
+  "items": [
+    {
+      "id": "tsh-circle",
+      "label": "circle",
+      "fact": "A circle is round, with no corners.",
+      "tags": [
+        "shape"
+      ],
+      "shape": "circle",
+      "colour": "#E53935"
+    },
+    {
+      "id": "tsh-square",
+      "label": "square",
+      "fact": "A square has four sides, all the same.",
+      "tags": [
+        "shape"
+      ],
+      "shape": "square",
+      "colour": "#1E88E5"
+    },
+    {
+      "id": "tsh-triangle",
+      "label": "triangle",
+      "fact": "A triangle has three sides and three corners.",
+      "tags": [
+        "shape"
+      ],
+      "shape": "triangle",
+      "colour": "#43A047"
+    },
+    {
+      "id": "tsh-rectangle",
+      "label": "rectangle",
+      "fact": "A rectangle has two long sides and two short sides.",
+      "tags": [
+        "shape"
+      ],
+      "shape": "rectangle",
+      "colour": "#FB8C00"
+    },
+    {
+      "id": "tsh-oval",
+      "label": "oval",
+      "fact": "An oval is like a stretched circle, like an egg.",
+      "tags": [
+        "shape"
+      ],
+      "shape": "oval",
+      "colour": "#8E24AA"
+    },
+    {
+      "id": "tsh-star",
+      "label": "star",
+      "fact": "This star has five points.",
+      "tags": [
+        "shape"
+      ],
+      "shape": "star",
+      "colour": "#FDD835"
+    },
+    {
+      "id": "tsh-heart",
+      "label": "heart",
+      "fact": "A heart has two round bumps and a point.",
+      "tags": [
+        "shape"
+      ],
+      "shape": "heart",
+      "colour": "#D81B60"
+    },
+    {
+      "id": "tsh-diamond",
+      "label": "diamond",
+      "fact": "A diamond is a square standing on its corner.",
+      "tags": [
+        "shape"
+      ],
+      "shape": "diamond",
+      "colour": "#00ACC1"
+    },
+    {
+      "id": "tsh-pentagon",
+      "label": "pentagon",
+      "fact": "A pentagon has five sides.",
+      "tags": [
+        "shape"
+      ],
+      "shape": "pentagon",
+      "colour": "#6D4C41"
+    },
+    {
+      "id": "tsh-hexagon",
+      "label": "hexagon",
+      "fact": "A hexagon has six sides, like a honeycomb cell.",
+      "tags": [
+        "shape"
+      ],
+      "shape": "hexagon",
+      "colour": "#F4511E"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "trace-shapes-1",
+      "title": "Trace the first shapes",
+      "focus": [
+        "tsh-circle",
+        "tsh-square",
+        "tsh-triangle",
+        "tsh-rectangle"
+      ],
+      "exercises": [
+        {
+          "type": "trace"
+        },
+        {
+          "type": "trace"
+        },
+        {
+          "type": "trace"
+        },
+        {
+          "type": "trace"
+        }
+      ]
+    },
+    {
+      "id": "trace-shapes-2",
+      "title": "Trace oval, star and heart",
+      "focus": [
+        "tsh-oval",
+        "tsh-star",
+        "tsh-heart"
+      ],
+      "exercises": [
+        {
+          "type": "trace"
+        },
+        {
+          "type": "trace"
+        },
+        {
+          "type": "trace"
+        }
+      ]
+    },
+    {
+      "id": "trace-shapes-3",
+      "title": "Trace diamond, pentagon and hexagon",
+      "focus": [
+        "tsh-diamond",
+        "tsh-pentagon",
+        "tsh-hexagon"
+      ],
+      "exercises": [
+        {
+          "type": "trace"
+        },
+        {
+          "type": "trace"
+        },
+        {
+          "type": "trace"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}
