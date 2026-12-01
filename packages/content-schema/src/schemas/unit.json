@@ -252,6 +252,27 @@
                       "maximum": 100
                     }
                   }
+                },
+                "position": {
+                  "type": "object",
+                  "required": [
+                    "thing",
+                    "word",
+                    "of"
+                  ],
+                  "additionalProperties": false,
+                  "description": "CNT-11: where this thing is, for asks like \"Tap the cat under the table!\"",
+                  "properties": {
+                    "thing": {
+                      "$ref": "common.json#/$defs/text"
+                    },
+                    "word": {
+                      "$ref": "common.json#/$defs/text"
+                    },
+                    "of": {
+                      "$ref": "common.json#/$defs/text"
+                    }
+                  }
                 }
               }
             }

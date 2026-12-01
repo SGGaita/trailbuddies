@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <rect width="1600" height="1000" fill="#fdf1d8"/>
+  <rect y="720" width="1600" height="280" fill="#d7b98a"/>
+  <path d="M0 720 H1600" stroke="#b8925e" stroke-width="8"/>
+  <g stroke="#c9a676" stroke-width="4"><path d="M0 800 H1600"/><path d="M0 890 H1600"/></g>
+  <!-- window -->
+  <rect x="360" y="110" width="280" height="200" rx="10" fill="#bfe6ff" stroke="#8d6e63" stroke-width="12"/>
+  <path d="M500 110 V310 M360 210 H640" stroke="#8d6e63" stroke-width="8"/>
+  <!-- door, with shoes in front of it -->
+  <rect x="40" y="300" width="180" height="420" rx="6" fill="#8d6e63" stroke="#5d4037" stroke-width="8"/>
+  <circle cx="190" cy="520" r="10" fill="#ffd54f"/>
+  <g fill="#1565c0" stroke="#0d47a1" stroke-width="5">
+    <path d="M70 752 q0 -40 36 -40 h14 v40 z"/><path d="M134 756 q0 -40 36 -40 h14 v40 z"/>
+  </g>
+  <!-- table with a box (ball in it) on top and a cat under it -->
+  <rect x="280" y="520" width="320" height="26" rx="8" fill="#a1887f" stroke="#6d4c41" stroke-width="8"/>
+  <rect x="300" y="546" width="20" height="174" fill="#6d4c41"/><rect x="560" y="546" width="20" height="174" fill="#6d4c41"/>
+  <circle cx="390" cy="450" r="34" fill="#e53935" stroke="#b71c1c" stroke-width="6"/>
+  <path d="M330 450 H450 L442 520 H338 Z" fill="#c68b4e" stroke="#8d5a2b" stroke-width="8" stroke-linejoin="round"/>
+  <g fill="#ff9800">
+    <ellipse cx="450" cy="690" rx="70" ry="30"/><circle cx="510" cy="664" r="28"/>
+    <path d="M492 642 l8 -24 l12 20z"/><path d="M516 640 l12 -22 l6 24z"/>
+    <path d="M384 686 q -34 -14 -26 -50" fill="none" stroke="#ff9800" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <circle cx="518" cy="660" r="4" fill="#212121"/>
+  <!-- chair with a cat on it -->
+  <rect x="660" y="380" width="22" height="340" fill="#795548"/><rect x="760" y="560" width="20" height="160" fill="#795548"/>
+  <rect x="650" y="550" width="140" height="24" rx="6" fill="#a1887f" stroke="#6d4c41" stroke-width="6"/>
+  <g fill="#9e9e9e">
+    <ellipse cx="720" cy="530" rx="56" ry="26"/><circle cx="770" cy="500" r="24"/>
+    <path d="M756 482 l6 -20 l10 16z"/><path d="M776 480 l8 -18 l6 18z"/>
+  </g>
+  <circle cx="778" cy="498" r="4" fill="#212121"/>
+  <!-- dog behind the sofa (head peeking over) -->
+  <g>
+    <ellipse cx="1036" cy="480" rx="44" ry="38" fill="#a1887f"/>
+    <ellipse cx="1000" cy="472" rx="14" ry="28" fill="#6d4c41"/><ellipse cx="1072" cy="472" rx="14" ry="28" fill="#6d4c41"/>
+    <circle cx="1024" cy="472" r="5" fill="#212121"/><circle cx="1050" cy="472" r="5" fill="#212121"/>
+    <ellipse cx="1037" cy="490" rx="9" ry="6" fill="#212121"/>
+  </g>
+  <rect x="830" y="500" width="290" height="120" rx="30" fill="#5c6bc0"/>
+  <rect x="820" y="580" width="310" height="110" rx="24" fill="#3f51b5"/>
+  <rect x="840" y="690" width="20" height="30" fill="#283593"/><rect x="1090" y="690" width="20" height="30" fill="#283593"/>
+  <!-- lamp next to the bed -->
+  <rect x="1166" y="520" width="10" height="200" fill="#546e7a"/><rect x="1140" y="710" width="60" height="12" rx="4" fill="#546e7a"/>
+  <path d="M1140 520 H1202 L1186 456 H1156 Z" fill="#ffd54f" stroke="#f9a825" stroke-width="5"/>
+  <!-- bed with a teddy between two pillows, and a ball under it -->
+  <rect x="1230" y="460" width="24" height="260" fill="#8d6e63"/><rect x="1556" y="520" width="24" height="200" fill="#8d6e63"/>
+  <rect x="1240" y="580" width="330" height="90" rx="10" fill="#ffffff" stroke="#bdbdbd" stroke-width="5"/>
+  <rect x="1240" y="610" width="330" height="60" rx="10" fill="#ef9a9a"/>
+  <rect x="1270" y="534" width="80" height="50" rx="20" fill="#fff" stroke="#bdbdbd" stroke-width="5"/>
+  <rect x="1440" y="534" width="80" height="50" rx="20" fill="#fff" stroke="#bdbdbd" stroke-width="5"/>
+  <g fill="#a1887f"><circle cx="1395" cy="546" r="26"/><circle cx="1395" cy="510" r="20"/><circle cx="1380" cy="494" r="9"/><circle cx="1410" cy="494" r="9"/></g>
+  <circle cx="1388" cy="508" r="3" fill="#212121"/><circle cx="1402" cy="508" r="3" fill="#212121"/>
+  <circle cx="1340" cy="698" r="20" fill="#e53935" stroke="#b71c1c" stroke-width="4"/>
+  <!-- plant -->
+  <path d="M1460 300 q-40 -60 0 -120 q40 60 0 120z M1460 300 q-70 -30 -80 -90 q60 10 80 90z M1460 300 q70 -30 80 -90 q-60 10 -80 90z" fill="#66bb6a"/>
+  <path d="M1430 300 H1490 L1482 360 H1438 Z" fill="#8d6e63"/>
+  <rect x="1380" y="360" width="160" height="14" fill="#a1887f"/>
+</svg>

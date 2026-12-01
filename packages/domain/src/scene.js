@@ -14,6 +14,7 @@
  * @property {string} label what it is ("red roof", "bench")
  * @property {"rect" | "circle" | "polygon"} shape
  * @property {number[][]} points rect: [[left, top], [right, bottom]]; circle: [[cx, cy], [edgeX, edgeY]]; polygon: corners
+ * @property {{ thing: string, word: string, of: string }} [position] CNT-11: "the cat under the table"
  */
 /** @typedef {{ id: string, image: string, alt: string, imageSrc?: string, hidden?: boolean, hotspots: Hotspot[] }} Scene */
 
@@ -62,14 +63,49 @@ export function planHunt(scenes, pool, { level, prefer = [], r }) {
   // Shuffle each part so repeat plays ask in a different order.
   const mix = (list) => list.map((id) => [r(), id]).sort((a, b) => a[0] - b[0]).map(([, id]) => id);
   const targets = [...mix(first), ...mix(rest)].slice(0, Math.max(2, huntSize(level)));
-  return { scene: best.scene, targets };
+  // CNT-11: a position word is found at one place ("the cat under the table"), so its ask
+  // names that spot; other targets count wherever they are.
+  const spots = targets.map((id) => {
+    const placed = best.scene.hotspots.filter((h) => h.item === id && h.position);
+    return placed.length ? placed[Math.floor(r() * placed.length)].id : null;
+  });
+  return { scene: best.scene, targets, spots };
+}
+
+/** "the cat under the table". @param {Hotspot} h */
+export const placeWords = (h) => `the ${h.position.thing} ${h.position.word} the ${h.position.of}`;
+
+/**
+ * What the buddy asks for a target: "Tap the cat under the table!" at a placed spot,
+ * otherwise "Find a triangle!".
+ * @param {Scene} scene @param {string | null} spot @param {string} name the item's word
+ */
+export const askFor = (scene, spot, name) => {
+  const h = spot && scene.hotspots.find((x) => x.id === spot);
+  return h?.position ? `Tap ${placeWords(h)}!` : `Find ${withArticle(name)}!`;
+};
+
+/**
+ * What the buddy says after a miss: "That cat is on the chair. Find the one under the table."
+ * for the same kind of thing somewhere else, otherwise "That's a bench. Can you find a circle?".
+ * @param {{ scene: Scene, spots?: (string | null)[] }} hunt @param {number} index which target
+ * @param {string} hotspotId what was tapped @param {string} name the wanted item's word
+ */
+export function missLine(hunt, index, hotspotId, name) {
+  const h = hunt.scene.hotspots.find((x) => x.id === hotspotId);
+  const spot = hunt.spots?.[index];
+  const want = spot && hunt.scene.hotspots.find((x) => x.id === spot);
+  if (want?.position && h?.position && h.position.thing === want.position.thing)
+    return `That ${h.position.thing} is ${h.position.word} the ${h.position.of}. Find the one ${want.position.word} the ${want.position.of}.`;
+  const tapped = h?.position ? placeWords(h) : withArticle(h?.label || "");
+  return `That's ${tapped}. Can you find ${want?.position ? placeWords(want) : withArticle(name)}?`;
 }
 
 /**
  * Judge a tap on a hotspot. The buddy asks for one target at a time; tapping any region that
  * shows that item counts (a scene can have two circles). Anything else is a gentle miss that
  * says what was tapped.
- * @param {{ scene: Scene, targets: string[] }} hunt
+ * @param {{ scene: Scene, targets: string[], spots?: (string | null)[] }} hunt
  * @param {string[]} found item ids found so far, in order
  * @param {string} hotspotId
  * @returns {{ correct: boolean, finished: boolean, item?: string, tapped: string }}
@@ -78,7 +114,9 @@ export function tapHotspot(hunt, found, hotspotId) {
   const h = hunt.scene.hotspots.find((x) => x.id === hotspotId);
   const want = hunt.targets[found.length];
   if (!h || !want) return { correct: false, finished: !want, tapped: h?.label || "" };
-  if (h.item === want) return { correct: true, finished: found.length + 1 === hunt.targets.length, item: want, tapped: h.label };
+  const spot = hunt.spots?.[found.length];
+  if (h.item === want && (!spot || h.id === spot))
+    return { correct: true, finished: found.length + 1 === hunt.targets.length, item: want, tapped: h.label };
   return { correct: false, finished: false, tapped: h.label };
 }
 

@@ -1,0 +1,448 @@
+{
+  "schema": "unit/1",
+  "id": "where-is-it",
+  "subject": "positions",
+  "title": "Where is it?",
+  "band": "sprout",
+  "summary": "In, on, under, behind, in front of, next to and between: the words for where things are.",
+  "status": "draft",
+  "scenes": [
+    {
+      "id": "room",
+      "image": "img-room",
+      "alt": "A room: a cat under the table, a cat on a chair, a ball in a box, a dog behind the sofa, shoes in front of the door, a lamp next to the bed, a teddy between two pillows and a ball under the bed.",
+      "hotspots": [
+        {
+          "id": "cat-under-table",
+          "item": "wi-under",
+          "label": "cat under the table",
+          "shape": "rect",
+          "points": [
+            [
+              23.75,
+              62
+            ],
+            [
+              33,
+              71.5
+            ]
+          ],
+          "position": {
+            "thing": "cat",
+            "word": "under",
+            "of": "table"
+          }
+        },
+        {
+          "id": "ball-under-bed",
+          "item": "wi-under",
+          "label": "ball under the bed",
+          "shape": "rect",
+          "points": [
+            [
+              82,
+              68
+            ],
+            [
+              85.6,
+              71.8
+            ]
+          ],
+          "position": {
+            "thing": "ball",
+            "word": "under",
+            "of": "bed"
+          }
+        },
+        {
+          "id": "cat-on-chair",
+          "item": "wi-on",
+          "label": "cat on the chair",
+          "shape": "rect",
+          "points": [
+            [
+              40.6,
+              47
+            ],
+            [
+              49.5,
+              56
+            ]
+          ],
+          "position": {
+            "thing": "cat",
+            "word": "on",
+            "of": "chair"
+          }
+        },
+        {
+          "id": "ball-in-box",
+          "item": "wi-in",
+          "label": "ball in the box",
+          "shape": "rect",
+          "points": [
+            [
+              20.6,
+              41.5
+            ],
+            [
+              28.1,
+              52
+            ]
+          ],
+          "position": {
+            "thing": "ball",
+            "word": "in",
+            "of": "box"
+          }
+        },
+        {
+          "id": "dog-behind-sofa",
+          "item": "wi-behind",
+          "label": "dog behind the sofa",
+          "shape": "rect",
+          "points": [
+            [
+              61.9,
+              43
+            ],
+            [
+              67.5,
+              51
+            ]
+          ],
+          "position": {
+            "thing": "dog",
+            "word": "behind",
+            "of": "sofa"
+          }
+        },
+        {
+          "id": "shoes-in-front",
+          "item": "wi-in-front",
+          "label": "shoes in front of the door",
+          "shape": "rect",
+          "points": [
+            [
+              4.4,
+              70.5
+            ],
+            [
+              11.9,
+              76
+            ]
+          ],
+          "position": {
+            "thing": "shoes",
+            "word": "in front of",
+            "of": "door"
+          }
+        },
+        {
+          "id": "lamp-next-to-bed",
+          "item": "wi-next-to",
+          "label": "lamp next to the bed",
+          "shape": "rect",
+          "points": [
+            [
+              71.25,
+              45.5
+            ],
+            [
+              75.6,
+              72
+            ]
+          ],
+          "position": {
+            "thing": "lamp",
+            "word": "next to",
+            "of": "bed"
+          }
+        },
+        {
+          "id": "teddy-between",
+          "item": "wi-between",
+          "label": "teddy between the pillows",
+          "shape": "rect",
+          "points": [
+            [
+              85.2,
+              48.5
+            ],
+            [
+              89.2,
+              57
+            ]
+          ],
+          "position": {
+            "thing": "teddy",
+            "word": "between",
+            "of": "pillows"
+          }
+        },
+        {
+          "id": "door",
+          "label": "door",
+          "shape": "rect",
+          "points": [
+            [
+              2.5,
+              30
+            ],
+            [
+              13.75,
+              69
+            ]
+          ]
+        },
+        {
+          "id": "window",
+          "label": "window",
+          "shape": "rect",
+          "points": [
+            [
+              22.5,
+              11
+            ],
+            [
+              40,
+              31
+            ]
+          ]
+        },
+        {
+          "id": "sofa",
+          "label": "sofa",
+          "shape": "rect",
+          "points": [
+            [
+              51.25,
+              51.5
+            ],
+            [
+              70.6,
+              69
+            ]
+          ]
+        },
+        {
+          "id": "plant",
+          "label": "plant",
+          "shape": "rect",
+          "points": [
+            [
+              86,
+              17
+            ],
+            [
+              96,
+              37
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "wi-in",
+      "label": "in",
+      "emoji": "🫙",
+      "fact": "The ball is in the box.",
+      "clue": "Where is the ball?",
+      "tags": [
+        "position"
+      ],
+      "image": "img-wi-in"
+    },
+    {
+      "id": "wi-on",
+      "label": "on",
+      "emoji": "📦",
+      "fact": "The ball is on the box.",
+      "clue": "Where is the ball?",
+      "tags": [
+        "position"
+      ],
+      "image": "img-wi-on"
+    },
+    {
+      "id": "wi-under",
+      "label": "under",
+      "emoji": "🪑",
+      "fact": "The ball is under the table.",
+      "clue": "Where is the ball?",
+      "tags": [
+        "position"
+      ],
+      "image": "img-wi-under"
+    },
+    {
+      "id": "wi-behind",
+      "label": "behind",
+      "emoji": "🙈",
+      "fact": "The ball is behind the box.",
+      "clue": "Where is the ball?",
+      "tags": [
+        "position"
+      ],
+      "image": "img-wi-behind"
+    },
+    {
+      "id": "wi-in-front",
+      "label": "in front of",
+      "emoji": "👀",
+      "fact": "The ball is in front of the box.",
+      "clue": "Where is the ball?",
+      "tags": [
+        "position"
+      ],
+      "image": "img-wi-in-front"
+    },
+    {
+      "id": "wi-next-to",
+      "label": "next to",
+      "emoji": "↔️",
+      "fact": "The ball is next to the box.",
+      "clue": "Where is the ball?",
+      "tags": [
+        "position"
+      ],
+      "image": "img-wi-next-to"
+    },
+    {
+      "id": "wi-between",
+      "label": "between",
+      "emoji": "🎯",
+      "fact": "The ball is between the boxes.",
+      "clue": "Where is the ball?",
+      "tags": [
+        "position"
+      ],
+      "image": "img-wi-between"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "where-is-it-1",
+      "title": "In, on, under",
+      "focus": [
+        "wi-in",
+        "wi-on",
+        "wi-under"
+      ],
+      "exercises": [
+        {
+          "type": "where-is-it",
+          "choices": 3
+        },
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "scene-hunt"
+        },
+        {
+          "type": "where-is-it",
+          "choices": 3
+        }
+      ]
+    },
+    {
+      "id": "where-is-it-2",
+      "title": "Behind and in front of",
+      "focus": [
+        "wi-behind",
+        "wi-in-front"
+      ],
+      "review": [
+        "wi-in",
+        "wi-on"
+      ],
+      "exercises": [
+        {
+          "type": "where-is-it",
+          "choices": 3
+        },
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "scene-hunt"
+        },
+        {
+          "type": "where-is-it",
+          "choices": 3
+        }
+      ]
+    },
+    {
+      "id": "where-is-it-3",
+      "title": "Next to and between",
+      "focus": [
+        "wi-next-to",
+        "wi-between"
+      ],
+      "review": [
+        "wi-under",
+        "wi-behind"
+      ],
+      "exercises": [
+        {
+          "type": "where-is-it",
+          "choices": 3
+        },
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "scene-hunt"
+        },
+        {
+          "type": "where-is-it",
+          "choices": 3
+        }
+      ]
+    },
+    {
+      "id": "where-is-it-4",
+      "title": "Where is everything?",
+      "focus": [],
+      "review": [
+        "wi-in",
+        "wi-on",
+        "wi-under",
+        "wi-behind",
+        "wi-in-front",
+        "wi-next-to",
+        "wi-between"
+      ],
+      "exercises": [
+        {
+          "type": "scene-hunt"
+        },
+        {
+          "type": "where-is-it",
+          "choices": 3
+        },
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "scene-hunt"
+        },
+        {
+          "type": "match"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}
