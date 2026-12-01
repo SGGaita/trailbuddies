@@ -1,0 +1,391 @@
+{
+  "schema": "unit/1",
+  "id": "animal-groups",
+  "subject": "animals",
+  "title": "Animal groups",
+  "band": "explorer",
+  "summary": "Mammals, birds, reptiles, fish and insects: what makes each group different.",
+  "status": "draft",
+  "groups": [
+    {
+      "id": "mammal",
+      "label": "Mammals",
+      "emoji": "🐾",
+      "say": "a mammal"
+    },
+    {
+      "id": "bird",
+      "label": "Birds",
+      "emoji": "🪶",
+      "say": "a bird"
+    },
+    {
+      "id": "reptile",
+      "label": "Reptiles",
+      "emoji": "🦎",
+      "say": "a reptile"
+    },
+    {
+      "id": "fish",
+      "label": "Fish",
+      "emoji": "🐟",
+      "say": "a fish"
+    },
+    {
+      "id": "insect",
+      "label": "Insects",
+      "emoji": "🐞",
+      "say": "an insect"
+    }
+  ],
+  "items": [
+    {
+      "id": "ag-lion",
+      "label": "lion",
+      "emoji": "🦁",
+      "fact": "Lions are mammals. Mammal mothers feed their babies milk.",
+      "clue": "I am a mammal with a big mane, and my babies drink milk. What am I?",
+      "tags": [
+        "mammal"
+      ]
+    },
+    {
+      "id": "ag-elephant",
+      "label": "elephant",
+      "emoji": "🐘",
+      "fact": "Elephants are mammals. A baby elephant drinks its mother's milk.",
+      "clue": "I am the biggest mammal on land. What am I?",
+      "tags": [
+        "mammal"
+      ]
+    },
+    {
+      "id": "ag-bat",
+      "label": "bat",
+      "emoji": "🦇",
+      "fact": "A bat is a mammal that can fly.",
+      "clue": "I am a mammal, but I can fly at night. What am I?",
+      "tags": [
+        "mammal"
+      ],
+      "claims": [
+        {
+          "text": "A bat is a bird!",
+          "truth": false,
+          "why": "A bat is a mammal. It has fur and feeds its babies milk."
+        }
+      ]
+    },
+    {
+      "id": "ag-whale",
+      "label": "whale",
+      "emoji": "🐋",
+      "fact": "A whale is a mammal. It breathes air through a blowhole.",
+      "clue": "I live in the sea, but I'm a mammal and breathe air. What am I?",
+      "tags": [
+        "mammal"
+      ],
+      "claims": [
+        {
+          "text": "A whale is a fish!",
+          "truth": false,
+          "why": "A whale is a mammal. It breathes air and feeds its babies milk."
+        }
+      ]
+    },
+    {
+      "id": "ag-eagle",
+      "label": "eagle",
+      "emoji": "🦅",
+      "fact": "Birds have feathers and lay eggs.",
+      "clue": "I have feathers and sharp eyes, and I fly high. What am I?",
+      "tags": [
+        "bird"
+      ]
+    },
+    {
+      "id": "ag-ostrich",
+      "label": "ostrich",
+      "emoji": "🪿",
+      "fact": "The ostrich is the biggest bird. It can't fly, but it runs very fast.",
+      "clue": "I am the biggest bird. I can't fly, but I run fast. What am I?",
+      "tags": [
+        "bird"
+      ],
+      "claims": [
+        {
+          "text": "Every bird can fly!",
+          "truth": false,
+          "why": "Ostriches and penguins are birds that can't fly."
+        }
+      ]
+    },
+    {
+      "id": "ag-penguin",
+      "label": "penguin",
+      "emoji": "🐧",
+      "fact": "Penguins are birds that swim instead of flying.",
+      "clue": "I am a bird that swims instead of flying. What am I?",
+      "tags": [
+        "bird"
+      ],
+      "claims": [
+        {
+          "text": "A penguin is a bird!",
+          "truth": true,
+          "why": "Yes! It has feathers and lays eggs."
+        }
+      ]
+    },
+    {
+      "id": "ag-crocodile",
+      "label": "crocodile",
+      "emoji": "🐊",
+      "fact": "Reptiles have scaly skin. Crocodiles live in rivers like the Tana.",
+      "clue": "I am a reptile with scaly skin and a long snout. What am I?",
+      "tags": [
+        "reptile"
+      ]
+    },
+    {
+      "id": "ag-snake",
+      "label": "snake",
+      "emoji": "🐍",
+      "fact": "Snakes are reptiles. They have no legs.",
+      "clue": "I am a reptile with no legs. What am I?",
+      "tags": [
+        "reptile"
+      ]
+    },
+    {
+      "id": "ag-tortoise",
+      "label": "tortoise",
+      "emoji": "🐢",
+      "fact": "Tortoises are reptiles that carry their shell.",
+      "clue": "I am a reptile that carries my home on my back. What am I?",
+      "tags": [
+        "reptile"
+      ]
+    },
+    {
+      "id": "ag-shark",
+      "label": "shark",
+      "emoji": "🦈",
+      "fact": "Sharks are fish. Fish breathe underwater with gills.",
+      "clue": "I am a fish with sharp teeth and gills. What am I?",
+      "tags": [
+        "fish"
+      ],
+      "claims": [
+        {
+          "text": "Fish breathe with gills!",
+          "truth": true,
+          "why": "Yes! Gills take air out of the water."
+        }
+      ]
+    },
+    {
+      "id": "ag-tilapia",
+      "label": "tilapia",
+      "emoji": "🐟",
+      "fact": "Tilapia is a fish from Lake Victoria.",
+      "clue": "I am a fish that lives in Lake Victoria. What am I?",
+      "tags": [
+        "fish"
+      ]
+    },
+    {
+      "id": "ag-bee",
+      "label": "bee",
+      "emoji": "🐝",
+      "fact": "Insects have six legs. Bees make honey.",
+      "clue": "I am an insect with six legs, and I make honey. What am I?",
+      "tags": [
+        "insect"
+      ],
+      "claims": [
+        {
+          "text": "An insect has six legs!",
+          "truth": true,
+          "why": "Yes! Every insect has six legs."
+        }
+      ]
+    },
+    {
+      "id": "ag-butterfly",
+      "label": "butterfly",
+      "emoji": "🦋",
+      "fact": "A butterfly starts life as a caterpillar.",
+      "clue": "I am an insect that used to be a caterpillar. What am I?",
+      "tags": [
+        "insect"
+      ]
+    },
+    {
+      "id": "ag-ant",
+      "label": "ant",
+      "emoji": "🐜",
+      "fact": "Ants are insects that live in big groups.",
+      "clue": "I am a tiny insect that lives in a big group. What am I?",
+      "tags": [
+        "insect"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "animal-groups-1",
+      "title": "Mammals",
+      "focus": [
+        "ag-lion",
+        "ag-elephant",
+        "ag-bat",
+        "ag-whale"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "animal-groups-2",
+      "title": "Birds and reptiles",
+      "focus": [
+        "ag-eagle",
+        "ag-ostrich",
+        "ag-penguin",
+        "ag-crocodile",
+        "ag-snake",
+        "ag-tortoise"
+      ],
+      "review": [
+        "ag-lion"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "sort",
+          "bins": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "odd-one-out"
+        }
+      ]
+    },
+    {
+      "id": "animal-groups-3",
+      "title": "Fish and insects",
+      "focus": [
+        "ag-shark",
+        "ag-tilapia",
+        "ag-bee",
+        "ag-butterfly",
+        "ag-ant"
+      ],
+      "review": [
+        "ag-whale",
+        "ag-eagle"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "sort",
+          "bins": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "odd-one-out"
+        }
+      ]
+    },
+    {
+      "id": "animal-groups-4",
+      "title": "Animal scientist",
+      "focus": [],
+      "review": [
+        "ag-lion",
+        "ag-bat",
+        "ag-whale",
+        "ag-eagle",
+        "ag-penguin",
+        "ag-crocodile",
+        "ag-snake",
+        "ag-shark",
+        "ag-tilapia",
+        "ag-bee",
+        "ag-butterfly",
+        "ag-ant"
+      ],
+      "exercises": [
+        {
+          "type": "sort",
+          "bins": 3
+        },
+        {
+          "type": "odd-one-out"
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "sort",
+          "bins": 3
+        },
+        {
+          "type": "true-false"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}

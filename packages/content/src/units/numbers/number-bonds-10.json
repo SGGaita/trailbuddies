@@ -1,0 +1,331 @@
+{
+  "schema": "unit/1",
+  "id": "number-bonds-10",
+  "subject": "numbers",
+  "title": "Add and take away to 10",
+  "band": "explorer",
+  "summary": "Add two numbers, take one away and find the pairs that make ten.",
+  "status": "draft",
+  "items": [
+    {
+      "id": "nb-two",
+      "label": "2",
+      "emoji": "2️⃣",
+      "fact": "1 + 1 = 2. Two is double one.",
+      "clue": "What is 1 + 1?",
+      "claims": [
+        {
+          "text": "1 + 1 = 2!",
+          "truth": true,
+          "why": "Yes! One and one more makes two."
+        },
+        {
+          "text": "5 − 3 = 2!",
+          "truth": true,
+          "why": "Yes! Five take away three leaves two."
+        }
+      ],
+      "say": "two"
+    },
+    {
+      "id": "nb-three",
+      "label": "3",
+      "emoji": "3️⃣",
+      "fact": "2 + 1 = 3, and 3 − 1 = 2.",
+      "clue": "What is 2 + 1?",
+      "claims": [
+        {
+          "text": "2 + 1 = 4!",
+          "truth": false,
+          "why": "2 + 1 = 3."
+        },
+        {
+          "text": "4 − 1 = 3!",
+          "truth": true,
+          "why": "Yes! Four take away one leaves three."
+        }
+      ],
+      "say": "three"
+    },
+    {
+      "id": "nb-four",
+      "label": "4",
+      "emoji": "4️⃣",
+      "fact": "Double two is four.",
+      "clue": "What is 2 + 2?",
+      "claims": [
+        {
+          "text": "2 + 2 = 4!",
+          "truth": true,
+          "why": "Yes! Double two is four."
+        },
+        {
+          "text": "6 − 2 = 5!",
+          "truth": false,
+          "why": "6 − 2 = 4."
+        }
+      ],
+      "say": "four"
+    },
+    {
+      "id": "nb-five",
+      "label": "5",
+      "emoji": "5️⃣",
+      "fact": "3 + 2 = 5. A hand has five fingers.",
+      "clue": "What is 3 + 2?",
+      "claims": [
+        {
+          "text": "3 + 2 = 5!",
+          "truth": true,
+          "why": "Yes! Three and two more makes five."
+        },
+        {
+          "text": "10 − 5 = 6!",
+          "truth": false,
+          "why": "10 − 5 = 5. Five and five make ten."
+        }
+      ],
+      "say": "five"
+    },
+    {
+      "id": "nb-six",
+      "label": "6",
+      "emoji": "6️⃣",
+      "fact": "4 + 2 = 6, and 3 + 3 = 6 too.",
+      "clue": "What is 4 + 2?",
+      "claims": [
+        {
+          "text": "3 + 3 = 6!",
+          "truth": true,
+          "why": "Yes! Double three is six."
+        },
+        {
+          "text": "8 − 2 = 7!",
+          "truth": false,
+          "why": "8 − 2 = 6."
+        }
+      ],
+      "say": "six"
+    },
+    {
+      "id": "nb-seven",
+      "label": "7",
+      "emoji": "7️⃣",
+      "fact": "5 + 2 = 7. There are seven days in a week.",
+      "clue": "What is 5 + 2?",
+      "claims": [
+        {
+          "text": "5 + 2 = 7!",
+          "truth": true,
+          "why": "Yes! Five and two more makes seven."
+        },
+        {
+          "text": "4 + 4 = 7!",
+          "truth": false,
+          "why": "4 + 4 = 8. 4 + 3 = 7."
+        }
+      ],
+      "say": "seven"
+    },
+    {
+      "id": "nb-eight",
+      "label": "8",
+      "emoji": "8️⃣",
+      "fact": "Double four is eight.",
+      "clue": "What is 4 + 4?",
+      "claims": [
+        {
+          "text": "4 + 4 = 8!",
+          "truth": true,
+          "why": "Yes! Double four is eight."
+        },
+        {
+          "text": "10 − 2 = 9!",
+          "truth": false,
+          "why": "10 − 2 = 8."
+        }
+      ],
+      "say": "eight"
+    },
+    {
+      "id": "nb-nine",
+      "label": "9",
+      "emoji": "9️⃣",
+      "fact": "10 − 1 = 9. Nine is one less than ten.",
+      "clue": "What is 10 − 1?",
+      "claims": [
+        {
+          "text": "10 − 1 = 9!",
+          "truth": true,
+          "why": "Yes! Nine is one less than ten."
+        },
+        {
+          "text": "5 + 5 = 9!",
+          "truth": false,
+          "why": "5 + 5 = 10."
+        }
+      ],
+      "say": "nine"
+    },
+    {
+      "id": "nb-ten",
+      "label": "10",
+      "emoji": "🔟",
+      "fact": "7 + 3 = 10. Pairs that make ten: 1 and 9, 2 and 8, 3 and 7, 4 and 6, 5 and 5.",
+      "clue": "What is 7 + 3?",
+      "claims": [
+        {
+          "text": "7 + 3 = 10!",
+          "truth": true,
+          "why": "Yes! Seven and three make ten."
+        },
+        {
+          "text": "6 + 4 = 11!",
+          "truth": false,
+          "why": "6 + 4 = 10. They're a pair that makes ten."
+        }
+      ],
+      "say": "ten"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "number-bonds-10-1",
+      "title": "Adding small numbers",
+      "focus": [
+        "nb-two",
+        "nb-three",
+        "nb-four",
+        "nb-five"
+      ],
+      "exercises": [
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        }
+      ]
+    },
+    {
+      "id": "number-bonds-10-2",
+      "title": "Doubles",
+      "focus": [
+        "nb-six",
+        "nb-eight"
+      ],
+      "review": [
+        "nb-two",
+        "nb-four"
+      ],
+      "exercises": [
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "listen-tap",
+          "choices": 4
+        }
+      ]
+    },
+    {
+      "id": "number-bonds-10-3",
+      "title": "Make ten",
+      "focus": [
+        "nb-seven",
+        "nb-nine",
+        "nb-ten"
+      ],
+      "review": [
+        "nb-five",
+        "nb-six"
+      ],
+      "exercises": [
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        }
+      ]
+    },
+    {
+      "id": "number-bonds-10-4",
+      "title": "Maths champion",
+      "focus": [],
+      "review": [
+        "nb-two",
+        "nb-three",
+        "nb-four",
+        "nb-five",
+        "nb-six",
+        "nb-seven",
+        "nb-eight",
+        "nb-nine",
+        "nb-ten"
+      ],
+      "exercises": [
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}
