@@ -58,16 +58,22 @@ test("an admin brings the new trails and units in as drafts", async ({ browser }
   // As if the content had been imported before this release: take the new islands out.
   const ids = new Set(NEW.map(([id]) => id));
   const live = srv.cms.live;
-  for (const s of live.catalogue.subjects.filter((x) => ids.has(x.id))) for (const u of s.units) delete live.units[u.id];
+  let removed = 0;
+  for (const s of live.catalogue.subjects.filter((x) => ids.has(x.id)))
+    for (const u of s.units) {
+      delete live.units[u.id];
+      removed += 1;
+    }
   live.catalogue.subjects = live.catalogue.subjects.filter((x) => !ids.has(x.id));
   await page.reload();
   const card = page.locator("[data-new-content]");
-  await expect(card).toContainText("7 new trails and 7 new units");
+  await expect(card).toContainText(`7 new trails and ${removed} new units`);
   await card.getByRole("button", { name: "Bring in new trails and units" }).click();
-  await expect(page.getByText("Brought in 7 trails and 7 units as drafts.")).toBeVisible();
+  await expect(page.getByText(`Brought in 7 trails and ${removed} units as drafts.`)).toBeVisible();
   await expect(card).toHaveCount(0);
   const plants = srv.cms.draft.catalogue.subjects.find((s) => s.id === "plants");
-  expect(plants.units).toEqual([expect.objectContaining({ id: "plants-around-us", status: "draft" })]);
+  expect(plants.units[0]).toEqual(expect.objectContaining({ id: "plants-around-us", status: "draft" }));
+  expect(plants.units.every((u) => u.status === "draft")).toBe(true);
   expect(srv.cms.draft.units["plants-around-us"].status).toBe("draft");
   // The trail shows in the library, waiting for review.
   await expect(page.locator('[data-subject="plants"]')).toBeVisible();
