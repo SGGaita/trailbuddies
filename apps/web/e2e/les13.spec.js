@@ -22,9 +22,8 @@ async function playOn(page) {
 test("set the clock: dragging snaps the long hand, a wrong time says which hand, the right one finishes", async ({ page }, testInfo) => {
   await demo(page);
   await page.evaluate(() => localStorage.setItem("tb_e2e", "1")); // exercises mark their answers
-  await page.goto("/play");
-  await page.getByRole("button", { name: /Zawadi/ }).click();
-  await page.goto("/play/lesson/clocks-and-my-day/4"); // "Set the clock"
+  // "Set the clock". Since CNT-05, Time starts with a Seedling unit, so open it as a preview.
+  await page.goto("/play/go?unit=clocks-and-my-day&step=4&preview=1&learner=zawadi");
   const face = page.locator("[data-clock]");
   for (let i = 0; i < 12 && !(await face.isVisible()); i++) await playOn(page);
   await expect(face).toBeVisible();
@@ -55,8 +54,9 @@ test("set the clock: dragging snaps the long hand, a wrong time says which hand,
 
   // Setting the asked time finishes the step; play on to the end.
   await clockStep(page);
-  for (let i = 0; i < 16 && !(await page.getByRole("heading", { level: 1, name: /Lesson done!/ }).isVisible()); i++) await playOn(page);
-  await expect(page.getByRole("heading", { level: 1, name: /Lesson done!/ })).toBeVisible();
+  const done = page.getByRole("heading", { level: 1, name: /Lesson done!|Well done/ });
+  for (let i = 0; i < 16 && !(await done.isVisible()); i++) await playOn(page);
+  await expect(done).toBeVisible();
 });
 
 test("Tell the time (from kids-clock): clock pictures for o'clock times, and set the clock", async ({ page }, testInfo) => {

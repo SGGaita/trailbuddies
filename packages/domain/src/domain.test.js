@@ -113,3 +113,19 @@ describe("trail layout", () => {
     expect(narrow.height).toBeGreaterThan(1000);
   });
 });
+
+describe("CNT-05: a new unit added earlier in a trail", () => {
+  const units = [
+    { id: "new", lessonIds: ["new-1", "new-2"] },
+    { id: "old", lessonIds: ["old-1", "old-2"] },
+    { id: "later", lessonIds: ["later-1"] },
+  ];
+  test("doesn't lock a unit the child has already played", () => {
+    expect(unitOpen(units, 1, { "old-1": 2 })).toBe(true);
+    expect(unitOpen(units, 1, { "old-trophy": 1 })).toBe(true);
+  });
+  test("still locks units nobody has started until the one before is complete", () => {
+    expect(unitOpen(units, 1, {})).toBe(false);
+    expect(unitOpen(units, 2, { "old-1": 2 })).toBe(false);
+  });
+});

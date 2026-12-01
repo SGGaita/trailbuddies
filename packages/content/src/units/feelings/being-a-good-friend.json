@@ -1,0 +1,230 @@
+{
+  "schema": "unit/1",
+  "id": "being-a-good-friend",
+  "subject": "feelings",
+  "title": "Being a good friend",
+  "band": "sprout",
+  "summary": "Sharing, helping, saying sorry and saying thank you: kind things good friends do.",
+  "status": "draft",
+  "items": [
+    {
+      "id": "gf-share",
+      "label": "sharing",
+      "emoji": "🤝",
+      "fact": "Sharing means letting others have a turn too.",
+      "clue": "Amani has two crayons and gives one to Zuri. What is Amani doing?",
+      "claims": [
+        {
+          "text": "Sharing is kind!",
+          "truth": true,
+          "why": "Yes! Sharing lets everyone have a turn."
+        }
+      ]
+    },
+    {
+      "id": "gf-help",
+      "label": "helping",
+      "emoji": "🙋",
+      "fact": "Helping means doing something to make things easier for someone.",
+      "clue": "Juma's books fall on the floor, and Neema picks them up for him. What is Neema doing?"
+    },
+    {
+      "id": "gf-sorry",
+      "label": "saying sorry",
+      "emoji": "🙏",
+      "fact": "Saying sorry helps put things right after a mistake.",
+      "clue": "Tom bumps into Lulu by mistake and says, 'I'm sorry.' What is Tom doing?",
+      "claims": [
+        {
+          "text": "Saying sorry can help put things right!",
+          "truth": true,
+          "why": "Yes! It shows you care."
+        }
+      ]
+    },
+    {
+      "id": "gf-thanks",
+      "label": "saying thank you",
+      "emoji": "💐",
+      "fact": "Saying thank you shows someone you're grateful.",
+      "clue": "Grandma gives Kito a mango, and he says, 'Thank you!' What is Kito doing?"
+    },
+    {
+      "id": "gf-include",
+      "label": "including",
+      "emoji": "🫂",
+      "fact": "Including means asking someone to join in.",
+      "clue": "A new girl is standing alone, and Eli asks, 'Do you want to play?' What is Eli doing?",
+      "claims": [
+        {
+          "text": "Leaving someone out is kind!",
+          "truth": false,
+          "why": "Asking them to join in is kind."
+        }
+      ]
+    },
+    {
+      "id": "gf-listen",
+      "label": "listening",
+      "emoji": "👂",
+      "fact": "Good friends listen when someone is talking.",
+      "clue": "Sana looks at her friend and hears every word of her story. What is Sana doing?"
+    },
+    {
+      "id": "gf-taketurns",
+      "label": "taking turns",
+      "emoji": "🔁",
+      "fact": "Taking turns means waiting while someone else has a go.",
+      "clue": "Leo waits while his sister has a go on the swing, then it's his turn. What is Leo doing?"
+    },
+    {
+      "id": "gf-hug",
+      "label": "comforting",
+      "emoji": "🤗",
+      "fact": "Comforting means helping someone who feels sad.",
+      "clue": "Pendo is crying, and her friend sits with her and gives her a hug. What is her friend doing?",
+      "claims": [
+        {
+          "text": "When a friend is sad, we can comfort them!",
+          "truth": true,
+          "why": "Yes! A hug or kind words can help."
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "being-a-good-friend-1",
+      "title": "Sharing and helping",
+      "focus": [
+        "gf-share",
+        "gf-help",
+        "gf-taketurns"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "being-a-good-friend-2",
+      "title": "Kind words",
+      "focus": [
+        "gf-sorry",
+        "gf-thanks",
+        "gf-listen"
+      ],
+      "review": [
+        "gf-share"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "being-a-good-friend-3",
+      "title": "Everyone joins in",
+      "focus": [
+        "gf-include",
+        "gf-hug"
+      ],
+      "review": [
+        "gf-help",
+        "gf-thanks",
+        "gf-sorry"
+      ],
+      "exercises": [
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        }
+      ]
+    },
+    {
+      "id": "being-a-good-friend-4",
+      "title": "Friendship stars",
+      "focus": [],
+      "review": [
+        "gf-share",
+        "gf-help",
+        "gf-sorry",
+        "gf-thanks",
+        "gf-include",
+        "gf-listen",
+        "gf-taketurns",
+        "gf-hug"
+      ],
+      "exercises": [
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}

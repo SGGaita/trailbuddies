@@ -1,0 +1,295 @@
+{
+  "schema": "unit/1",
+  "id": "fruit-and-vegetables",
+  "subject": "plants",
+  "title": "Fruit and vegetables",
+  "band": "sprout",
+  "summary": "Mangoes, cabbages and sweet potatoes: name them and sort fruit from vegetables.",
+  "status": "draft",
+  "groups": [
+    {
+      "id": "fruit",
+      "label": "Fruit",
+      "emoji": "🍎",
+      "say": "a fruit"
+    },
+    {
+      "id": "veg",
+      "label": "Vegetable",
+      "emoji": "🥬",
+      "say": "a vegetable"
+    }
+  ],
+  "items": [
+    {
+      "id": "fv-mango",
+      "label": "mango",
+      "emoji": "🥭",
+      "fact": "A mango has one big seed in the middle.",
+      "clue": "I am sweet and orange inside, with one big seed. What am I?",
+      "tags": [
+        "fruit"
+      ],
+      "claims": [
+        {
+          "text": "A mango has one big seed!",
+          "truth": true,
+          "why": "Yes! One big flat seed in the middle."
+        }
+      ]
+    },
+    {
+      "id": "fv-banana",
+      "label": "banana",
+      "emoji": "🍌",
+      "fact": "You peel a banana before you eat it.",
+      "clue": "You peel my yellow skin before you eat me. What am I?",
+      "tags": [
+        "fruit"
+      ]
+    },
+    {
+      "id": "fv-orange",
+      "label": "orange",
+      "emoji": "🍊",
+      "fact": "An orange is full of juice.",
+      "clue": "I am round and full of juice, and my name is my colour. What am I?",
+      "tags": [
+        "fruit"
+      ]
+    },
+    {
+      "id": "fv-pineapple",
+      "label": "pineapple",
+      "emoji": "🍍",
+      "fact": "A pineapple has spiky leaves on top.",
+      "clue": "I have spiky leaves on top and sweet yellow fruit inside. What am I?",
+      "tags": [
+        "fruit"
+      ]
+    },
+    {
+      "id": "fv-watermelon",
+      "label": "watermelon",
+      "emoji": "🍉",
+      "fact": "A watermelon is green outside and red inside.",
+      "clue": "I am green outside, red and juicy inside. What am I?",
+      "tags": [
+        "fruit"
+      ],
+      "claims": [
+        {
+          "text": "A watermelon is red inside!",
+          "truth": true,
+          "why": "Yes! Green outside, red inside."
+        }
+      ]
+    },
+    {
+      "id": "fv-cabbage",
+      "label": "cabbage",
+      "emoji": "🥬",
+      "fact": "A cabbage is a vegetable made of tight leaves.",
+      "clue": "I am a ball of green leaves. What am I?",
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "fv-carrot",
+      "label": "carrot",
+      "emoji": "🥕",
+      "fact": "A carrot is a root vegetable.",
+      "clue": "I am an orange root that grows under the ground. What am I?",
+      "tags": [
+        "veg"
+      ],
+      "claims": [
+        {
+          "text": "A carrot is a fruit!",
+          "truth": false,
+          "why": "A carrot is a vegetable. It's a root."
+        }
+      ]
+    },
+    {
+      "id": "fv-potato",
+      "label": "potato",
+      "emoji": "🥔",
+      "fact": "Potatoes grow under the ground.",
+      "clue": "I grow under the ground, and you can make chips from me. What am I?",
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "fv-sweetpotato",
+      "label": "sweet potato",
+      "emoji": "🍠",
+      "fact": "Sweet potatoes are orange inside and taste sweet.",
+      "clue": "I am orange inside and taste sweet when cooked. What am I?",
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "fv-onion",
+      "label": "onion",
+      "emoji": "🧅",
+      "fact": "Cutting an onion can make your eyes water.",
+      "clue": "Cutting me can make your eyes water. What am I?",
+      "tags": [
+        "veg"
+      ],
+      "claims": [
+        {
+          "text": "Cutting an onion can make you cry!",
+          "truth": true,
+          "why": "Yes! Onions can make your eyes water."
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "fruit-and-vegetables-1",
+      "title": "Juicy fruit",
+      "focus": [
+        "fv-mango",
+        "fv-banana",
+        "fv-orange",
+        "fv-pineapple",
+        "fv-watermelon"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "fruit-and-vegetables-2",
+      "title": "Good vegetables",
+      "focus": [
+        "fv-cabbage",
+        "fv-carrot",
+        "fv-potato",
+        "fv-sweetpotato",
+        "fv-onion"
+      ],
+      "review": [
+        "fv-mango"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "fruit-and-vegetables-3",
+      "title": "Fruit or vegetable?",
+      "focus": [],
+      "review": [
+        "fv-mango",
+        "fv-banana",
+        "fv-pineapple",
+        "fv-watermelon",
+        "fv-cabbage",
+        "fv-carrot",
+        "fv-potato",
+        "fv-onion"
+      ],
+      "exercises": [
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "odd-one-out"
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        }
+      ]
+    },
+    {
+      "id": "fruit-and-vegetables-4",
+      "title": "Market day",
+      "focus": [],
+      "review": [
+        "fv-mango",
+        "fv-banana",
+        "fv-orange",
+        "fv-pineapple",
+        "fv-watermelon",
+        "fv-cabbage",
+        "fv-carrot",
+        "fv-potato",
+        "fv-sweetpotato",
+        "fv-onion"
+      ],
+      "exercises": [
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "odd-one-out"
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}

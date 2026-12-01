@@ -1,0 +1,295 @@
+{
+  "schema": "unit/1",
+  "id": "sports-kit",
+  "subject": "sports",
+  "title": "Sports kit",
+  "band": "sprout",
+  "summary": "Helmets, goggles, rackets and balls: what you wear and what you play with.",
+  "status": "draft",
+  "groups": [
+    {
+      "id": "wear",
+      "label": "You wear it",
+      "emoji": "👕",
+      "say": "you wear it"
+    },
+    {
+      "id": "use",
+      "label": "You play with it",
+      "emoji": "⚽",
+      "say": "you play with it"
+    }
+  ],
+  "items": [
+    {
+      "id": "sk-helmet",
+      "label": "helmet",
+      "emoji": "⛑️",
+      "fact": "A helmet keeps your head safe when you ride a bike.",
+      "clue": "You wear me on your head when you ride a bike. What am I?",
+      "tags": [
+        "wear"
+      ],
+      "claims": [
+        {
+          "text": "A helmet keeps your head safe!",
+          "truth": true,
+          "why": "Yes! Always wear one on a bike."
+        }
+      ]
+    },
+    {
+      "id": "sk-goggles",
+      "label": "goggles",
+      "emoji": "🥽",
+      "fact": "Goggles keep water out of your eyes.",
+      "clue": "You wear us in the pool to see underwater. What are we?",
+      "tags": [
+        "wear"
+      ]
+    },
+    {
+      "id": "sk-shoes",
+      "label": "running shoes",
+      "emoji": "👟",
+      "fact": "Good shoes help you run.",
+      "clue": "You wear us on your feet to run fast. What are we?",
+      "tags": [
+        "wear"
+      ]
+    },
+    {
+      "id": "sk-swimsuit",
+      "label": "swimsuit",
+      "emoji": "🩱",
+      "fact": "You wear a swimsuit in the pool.",
+      "clue": "You wear me to go swimming. What am I?",
+      "tags": [
+        "wear"
+      ]
+    },
+    {
+      "id": "sk-gloves",
+      "label": "boxing gloves",
+      "emoji": "🥊",
+      "fact": "Boxing gloves are big and padded.",
+      "clue": "You wear us on your hands to box. What are we?",
+      "tags": [
+        "wear"
+      ]
+    },
+    {
+      "id": "sk-ball",
+      "label": "football",
+      "emoji": "⚽",
+      "fact": "You kick a football.",
+      "clue": "You kick me into the goal. What am I?",
+      "tags": [
+        "use"
+      ]
+    },
+    {
+      "id": "sk-racket",
+      "label": "racket",
+      "emoji": "🏸",
+      "fact": "You hit a shuttlecock with a racket in badminton.",
+      "clue": "You hold me to hit the shuttlecock. What am I?",
+      "tags": [
+        "use"
+      ]
+    },
+    {
+      "id": "sk-bat",
+      "label": "cricket bat",
+      "emoji": "🏏",
+      "fact": "You hit a cricket ball with a flat bat.",
+      "clue": "I am flat and made of wood, for hitting a cricket ball. What am I?",
+      "tags": [
+        "use"
+      ],
+      "claims": [
+        {
+          "text": "You kick a cricket bat!",
+          "truth": false,
+          "why": "You hold a cricket bat and hit the ball with it."
+        }
+      ]
+    },
+    {
+      "id": "sk-rope",
+      "label": "skipping rope",
+      "emoji": "🪢",
+      "fact": "You jump over a skipping rope.",
+      "clue": "You turn me and jump over me. What am I?",
+      "tags": [
+        "use"
+      ]
+    },
+    {
+      "id": "sk-goal",
+      "label": "goal",
+      "emoji": "🥅",
+      "fact": "You score in a goal.",
+      "clue": "You score by getting the ball into me. What am I?",
+      "tags": [
+        "use"
+      ]
+    },
+    {
+      "id": "sk-trophy",
+      "label": "trophy",
+      "emoji": "🏆",
+      "fact": "The winning team lifts the trophy.",
+      "clue": "The winning team lifts me up high. What am I?",
+      "claims": [
+        {
+          "text": "The winners get the trophy!",
+          "truth": true,
+          "why": "Yes! Hooray for the winners!"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "sports-kit-1",
+      "title": "What we wear",
+      "focus": [
+        "sk-helmet",
+        "sk-goggles",
+        "sk-shoes",
+        "sk-swimsuit",
+        "sk-gloves"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "sports-kit-2",
+      "title": "What we play with",
+      "focus": [
+        "sk-ball",
+        "sk-racket",
+        "sk-bat",
+        "sk-rope",
+        "sk-goal"
+      ],
+      "review": [
+        "sk-helmet"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "sports-kit-3",
+      "title": "Wear it or play with it?",
+      "focus": [
+        "sk-trophy"
+      ],
+      "review": [
+        "sk-helmet",
+        "sk-goggles",
+        "sk-ball",
+        "sk-bat",
+        "sk-shoes",
+        "sk-rope"
+      ],
+      "exercises": [
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "odd-one-out"
+        }
+      ]
+    },
+    {
+      "id": "sports-kit-4",
+      "title": "Kit check",
+      "focus": [],
+      "review": [
+        "sk-helmet",
+        "sk-goggles",
+        "sk-shoes",
+        "sk-swimsuit",
+        "sk-gloves",
+        "sk-ball",
+        "sk-racket",
+        "sk-bat",
+        "sk-rope",
+        "sk-goal"
+      ],
+      "exercises": [
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "odd-one-out"
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}

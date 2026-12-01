@@ -265,6 +265,13 @@
       "island": "time",
       "units": [
         {
+          "id": "day-and-night",
+          "title": "Day and night",
+          "band": "seedling",
+          "status": "draft",
+          "lessons": 4
+        },
+        {
           "id": "clocks-and-my-day",
           "title": "Clocks and my day",
           "band": "sprout",
@@ -294,6 +301,13 @@
       "island": "space",
       "units": [
         {
+          "id": "look-at-the-sky",
+          "title": "Look at the sky",
+          "band": "seedling",
+          "status": "draft",
+          "lessons": 4
+        },
+        {
           "id": "my-first-space-mission",
           "title": "My first space mission",
           "band": "sprout",
@@ -320,6 +334,13 @@
           "title": "Meet the feelings",
           "band": "seedling",
           "status": "ready",
+          "lessons": 4
+        },
+        {
+          "id": "being-a-good-friend",
+          "title": "Being a good friend",
+          "band": "sprout",
+          "status": "draft",
           "lessons": 4
         },
         {
@@ -363,6 +384,13 @@
           "id": "plants-around-us",
           "title": "Plants around us",
           "band": "seedling",
+          "status": "draft",
+          "lessons": 4
+        },
+        {
+          "id": "fruit-and-vegetables",
+          "title": "Fruit and vegetables",
+          "band": "sprout",
           "status": "draft",
           "lessons": 4
         },
@@ -411,6 +439,13 @@
           "lessons": 4
         },
         {
+          "id": "wheels-wings-sails",
+          "title": "Wheels, wings and sails",
+          "band": "sprout",
+          "status": "draft",
+          "lessons": 4
+        },
+        {
           "id": "vehicles-at-work",
           "title": "Vehicles at work",
           "band": "explorer",
@@ -433,6 +468,13 @@
           "lessons": 4
         },
         {
+          "id": "sports-kit",
+          "title": "Sports kit",
+          "band": "sprout",
+          "status": "draft",
+          "lessons": 4
+        },
+        {
           "id": "team-or-solo",
           "title": "Team or solo",
           "band": "explorer",
@@ -451,6 +493,13 @@
           "id": "my-body",
           "title": "My body",
           "band": "seedling",
+          "status": "draft",
+          "lessons": 4
+        },
+        {
+          "id": "five-senses",
+          "title": "My five senses",
+          "band": "sprout",
           "status": "draft",
           "lessons": 4
         },
@@ -495,6 +544,13 @@
           "id": "which-way",
           "title": "Which way?",
           "band": "seedling",
+          "status": "draft",
+          "lessons": 4
+        },
+        {
+          "id": "signs-that-help",
+          "title": "Signs that help us",
+          "band": "sprout",
           "status": "draft",
           "lessons": 4
         },
