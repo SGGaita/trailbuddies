@@ -1,0 +1,304 @@
+{
+  "schema": "unit/1",
+  "id": "team-or-solo",
+  "subject": "sports",
+  "title": "Team or solo",
+  "band": "explorer",
+  "summary": "Team games and sports you do on your own, the kit you need and how you win.",
+  "status": "draft",
+  "groups": [
+    {
+      "id": "team",
+      "label": "Team sport",
+      "emoji": "👥"
+    },
+    {
+      "id": "solo",
+      "label": "On your own",
+      "emoji": "🧍"
+    }
+  ],
+  "items": [
+    {
+      "id": "ts-football",
+      "label": "football",
+      "emoji": "⚽",
+      "fact": "A football team has eleven players on the pitch.",
+      "clue": "Eleven players a side try to kick the ball into the goal. What sport am I?",
+      "tags": [
+        "team"
+      ],
+      "claims": [
+        {
+          "text": "In football, the goalkeeper may hold the ball!",
+          "truth": true,
+          "why": "Yes! Only the goalkeeper may use their hands, in their own box."
+        }
+      ]
+    },
+    {
+      "id": "ts-rugby",
+      "label": "rugby",
+      "emoji": "🏉",
+      "fact": "In rugby you may carry the ball and run with it. Kenya's sevens team is famous.",
+      "clue": "You carry an oval ball and pass it backwards. What sport am I?",
+      "tags": [
+        "team"
+      ]
+    },
+    {
+      "id": "ts-hockey",
+      "label": "hockey",
+      "emoji": "🏑",
+      "fact": "In hockey you hit a small ball with a curved stick.",
+      "clue": "Teams hit a small ball with curved sticks. What sport am I?",
+      "tags": [
+        "team"
+      ]
+    },
+    {
+      "id": "ts-volleyball",
+      "label": "volleyball",
+      "emoji": "🏐",
+      "fact": "In volleyball each team has three touches to get the ball over the net.",
+      "clue": "Each team gets three touches to send the ball over a high net. What sport am I?",
+      "tags": [
+        "team"
+      ]
+    },
+    {
+      "id": "ts-running",
+      "label": "running",
+      "emoji": "🏃",
+      "fact": "Kenyan runners have won many long-distance races.",
+      "clue": "On your own, you race round the track as fast as you can. What am I?",
+      "tags": [
+        "solo"
+      ],
+      "claims": [
+        {
+          "text": "Running is a team sport!",
+          "truth": false,
+          "why": "In a running race, you run on your own. A relay is the team version."
+        }
+      ]
+    },
+    {
+      "id": "ts-swimming",
+      "label": "swimming",
+      "emoji": "🏊",
+      "fact": "Swimmers race up and down the pool in lanes.",
+      "clue": "You race up and down a pool in your own lane. What sport am I?",
+      "tags": [
+        "solo"
+      ]
+    },
+    {
+      "id": "ts-skating",
+      "label": "skating",
+      "emoji": "⛸️",
+      "fact": "Skaters glide on ice with blades on their boots.",
+      "clue": "You glide on ice with blades on your boots. What sport am I?",
+      "tags": [
+        "solo"
+      ]
+    },
+    {
+      "id": "ts-tabletennis",
+      "label": "table tennis",
+      "emoji": "🏓",
+      "fact": "Table tennis is played with small bats and a light ball on a table.",
+      "clue": "You hit a light ball across a small table with a bat. What sport am I?",
+      "tags": [
+        "solo"
+      ]
+    },
+    {
+      "id": "ts-goggles",
+      "label": "goggles",
+      "emoji": "🥽",
+      "fact": "Goggles keep water out of a swimmer's eyes.",
+      "clue": "Swimmers wear us to keep water out of their eyes. What are we?",
+      "claims": [
+        {
+          "text": "Goggles are for swimming!",
+          "truth": true,
+          "why": "Yes! They keep water out of your eyes."
+        }
+      ]
+    },
+    {
+      "id": "ts-stopwatch",
+      "label": "stopwatch",
+      "emoji": "⏱️",
+      "fact": "A stopwatch measures how long a race takes.",
+      "clue": "I measure exactly how long a race takes. What am I?"
+    },
+    {
+      "id": "ts-medal",
+      "label": "gold medal",
+      "emoji": "🥇",
+      "fact": "The winner of a race gets a gold medal.",
+      "clue": "The winner wears me round their neck. What am I?",
+      "claims": [
+        {
+          "text": "Second place wins the gold medal!",
+          "truth": false,
+          "why": "First place wins gold. Second place wins silver."
+        }
+      ]
+    },
+    {
+      "id": "ts-goal",
+      "label": "goal",
+      "emoji": "🥅",
+      "fact": "In football and hockey you score by getting the ball in the goal.",
+      "clue": "You score by getting the ball into me. What am I?"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "team-or-solo-1",
+      "title": "Team games",
+      "focus": [
+        "ts-football",
+        "ts-rugby",
+        "ts-hockey",
+        "ts-volleyball"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "team-or-solo-2",
+      "title": "On your own",
+      "focus": [
+        "ts-running",
+        "ts-swimming",
+        "ts-skating",
+        "ts-tabletennis"
+      ],
+      "review": [
+        "ts-football",
+        "ts-rugby"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        }
+      ]
+    },
+    {
+      "id": "team-or-solo-3",
+      "title": "Kit and prizes",
+      "focus": [
+        "ts-goggles",
+        "ts-stopwatch",
+        "ts-medal",
+        "ts-goal"
+      ],
+      "review": [
+        "ts-swimming",
+        "ts-hockey"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "team-or-solo-4",
+      "title": "Sports star",
+      "focus": [],
+      "review": [
+        "ts-football",
+        "ts-rugby",
+        "ts-hockey",
+        "ts-volleyball",
+        "ts-running",
+        "ts-swimming",
+        "ts-skating",
+        "ts-tabletennis",
+        "ts-goggles",
+        "ts-medal"
+      ],
+      "exercises": [
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "odd-one-out"
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "sort",
+          "bins": 2
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}

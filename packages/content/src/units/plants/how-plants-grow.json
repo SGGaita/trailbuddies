@@ -1,0 +1,316 @@
+{
+  "schema": "unit/1",
+  "id": "how-plants-grow",
+  "subject": "plants",
+  "title": "How plants grow",
+  "band": "explorer",
+  "summary": "The parts of a plant, what a plant needs, and how a seed becomes a fruit.",
+  "status": "draft",
+  "groups": [
+    {
+      "id": "parts",
+      "label": "Parts of a plant",
+      "emoji": "🌿"
+    },
+    {
+      "id": "needs",
+      "label": "What a plant needs",
+      "emoji": "☀️"
+    }
+  ],
+  "items": [
+    {
+      "id": "pg-roots",
+      "label": "roots",
+      "emoji": "🫚",
+      "fact": "Roots hold the plant in the soil and drink water from it.",
+      "clue": "We grow under the soil, hold the plant still and drink water. What are we?",
+      "tags": [
+        "parts"
+      ],
+      "claims": [
+        {
+          "text": "Roots grow up into the sky!",
+          "truth": false,
+          "why": "Roots grow down into the soil."
+        }
+      ]
+    },
+    {
+      "id": "pg-stem",
+      "label": "stem",
+      "emoji": "🎋",
+      "fact": "The stem holds the plant up and carries water to the leaves.",
+      "clue": "I hold the plant up and carry water from the roots to the leaves. What am I?",
+      "tags": [
+        "parts"
+      ]
+    },
+    {
+      "id": "pg-leaves",
+      "label": "leaves",
+      "emoji": "🍃",
+      "fact": "Leaves use sunlight to make food for the plant.",
+      "clue": "We use sunlight to make food for the plant. What are we?",
+      "tags": [
+        "parts"
+      ],
+      "claims": [
+        {
+          "text": "Leaves make food from sunlight!",
+          "truth": true,
+          "why": "Yes! Leaves turn sunlight, air and water into food."
+        }
+      ]
+    },
+    {
+      "id": "pg-flower",
+      "label": "flower",
+      "emoji": "🌺",
+      "fact": "Flowers make seeds. Bees carry pollen from flower to flower.",
+      "clue": "Bees visit me, and I make the seeds. What am I?",
+      "tags": [
+        "parts"
+      ]
+    },
+    {
+      "id": "pg-seed",
+      "label": "seed",
+      "emoji": "🌰",
+      "fact": "A new plant grows from a seed.",
+      "clue": "A whole new plant can grow from me. What am I?",
+      "tags": [
+        "parts"
+      ],
+      "claims": [
+        {
+          "text": "A new plant can grow from a seed!",
+          "truth": true,
+          "why": "Yes! Plant it, water it, and a seedling comes up."
+        }
+      ]
+    },
+    {
+      "id": "pg-fruit",
+      "label": "fruit",
+      "emoji": "🥭",
+      "fact": "A fruit holds the seeds. A mango has one big seed inside.",
+      "clue": "I hold the seeds inside me, like a mango. What am I?",
+      "tags": [
+        "parts"
+      ]
+    },
+    {
+      "id": "pg-sunlight",
+      "label": "sunlight",
+      "emoji": "☀️",
+      "fact": "Plants need sunlight to make their food.",
+      "clue": "Plants need me to make their food in the leaves. What am I?",
+      "tags": [
+        "needs"
+      ],
+      "claims": [
+        {
+          "text": "Plants grow well in a dark cupboard!",
+          "truth": false,
+          "why": "Plants need sunlight. In the dark they grow weak and pale."
+        }
+      ]
+    },
+    {
+      "id": "pg-water",
+      "label": "water",
+      "emoji": "💧",
+      "fact": "Plants need water. Too little and they wilt.",
+      "clue": "Without me, a plant droops and wilts. What am I?",
+      "tags": [
+        "needs"
+      ]
+    },
+    {
+      "id": "pg-soil",
+      "label": "soil",
+      "emoji": "🟫",
+      "fact": "Soil holds the roots and gives the plant goodness to grow.",
+      "clue": "Roots grow into me, and I give the plant goodness. What am I?",
+      "tags": [
+        "needs"
+      ]
+    },
+    {
+      "id": "pg-air",
+      "label": "air",
+      "emoji": "💨",
+      "fact": "Plants take in air through their leaves.",
+      "clue": "Plants take me in through tiny holes in their leaves. What am I?",
+      "tags": [
+        "needs"
+      ]
+    },
+    {
+      "id": "pg-bee",
+      "label": "bee",
+      "emoji": "🐝",
+      "fact": "Bees carry pollen between flowers, which helps the flowers make seeds.",
+      "clue": "I carry pollen from flower to flower. What am I?",
+      "claims": [
+        {
+          "text": "Bees help flowers make seeds!",
+          "truth": true,
+          "why": "Yes! Bees carry pollen from flower to flower."
+        }
+      ]
+    },
+    {
+      "id": "pg-seedling",
+      "label": "seedling",
+      "emoji": "🌱",
+      "fact": "A seedling is a young plant that has just come up from its seed.",
+      "clue": "I am a young plant, just up from my seed. What am I?"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "how-plants-grow-1",
+      "title": "Parts of a plant",
+      "focus": [
+        "pg-roots",
+        "pg-stem",
+        "pg-leaves",
+        "pg-flower"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "true-false"
+        }
+      ]
+    },
+    {
+      "id": "how-plants-grow-2",
+      "title": "What a plant needs",
+      "focus": [
+        "pg-sunlight",
+        "pg-water",
+        "pg-soil",
+        "pg-air"
+      ],
+      "review": [
+        "pg-leaves",
+        "pg-roots"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        }
+      ]
+    },
+    {
+      "id": "how-plants-grow-3",
+      "title": "Seed to fruit",
+      "focus": [
+        "pg-seed",
+        "pg-seedling",
+        "pg-fruit",
+        "pg-bee"
+      ],
+      "review": [
+        "pg-flower",
+        "pg-water"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "how-plants-grow-4",
+      "title": "Plant scientist",
+      "focus": [],
+      "review": [
+        "pg-roots",
+        "pg-stem",
+        "pg-leaves",
+        "pg-flower",
+        "pg-seed",
+        "pg-fruit",
+        "pg-sunlight",
+        "pg-water",
+        "pg-soil",
+        "pg-air"
+      ],
+      "exercises": [
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "odd-one-out"
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "true-false"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}

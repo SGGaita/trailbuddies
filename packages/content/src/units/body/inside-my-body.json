@@ -1,0 +1,329 @@
+{
+  "schema": "unit/1",
+  "id": "inside-my-body",
+  "subject": "body",
+  "title": "Inside my body",
+  "band": "explorer",
+  "summary": "Heart, lungs, brain and bones: what they do, and the habits that keep them healthy.",
+  "status": "draft",
+  "groups": [
+    {
+      "id": "inside",
+      "label": "Inside my body",
+      "emoji": "🫀"
+    },
+    {
+      "id": "healthy",
+      "label": "Keeps me healthy",
+      "emoji": "💪"
+    }
+  ],
+  "items": [
+    {
+      "id": "ib-heart",
+      "label": "heart",
+      "emoji": "🫀",
+      "fact": "Your heart pumps blood all around your body. It beats all day and night.",
+      "clue": "I pump blood all around your body, beat, beat, beat. What am I?",
+      "tags": [
+        "inside"
+      ],
+      "claims": [
+        {
+          "text": "Your heart pumps blood!",
+          "truth": true,
+          "why": "Yes! It pumps blood all around your body."
+        }
+      ]
+    },
+    {
+      "id": "ib-lungs",
+      "label": "lungs",
+      "emoji": "🫁",
+      "fact": "Your lungs fill with air when you breathe in.",
+      "clue": "We fill with air every time you breathe in. What are we?",
+      "tags": [
+        "inside"
+      ],
+      "claims": [
+        {
+          "text": "You breathe with your stomach!",
+          "truth": false,
+          "why": "You breathe with your lungs."
+        }
+      ]
+    },
+    {
+      "id": "ib-brain",
+      "label": "brain",
+      "emoji": "🧠",
+      "fact": "Your brain controls your body and stores what you learn.",
+      "clue": "I am in your head, and I control everything you do. What am I?",
+      "tags": [
+        "inside"
+      ]
+    },
+    {
+      "id": "ib-bones",
+      "label": "bones",
+      "emoji": "🦴",
+      "fact": "Bones hold you up. A grown-up has 206 bones.",
+      "clue": "We are hard and strong, and we hold your body up. What are we?",
+      "tags": [
+        "inside"
+      ],
+      "claims": [
+        {
+          "text": "A grown-up has 206 bones!",
+          "truth": true,
+          "why": "Yes! And a baby has even more, which join as they grow."
+        }
+      ]
+    },
+    {
+      "id": "ib-muscles",
+      "label": "muscles",
+      "emoji": "💪",
+      "fact": "Muscles pull on your bones to make you move.",
+      "clue": "We pull on your bones so you can move. What are we?",
+      "tags": [
+        "inside"
+      ]
+    },
+    {
+      "id": "ib-blood",
+      "label": "blood",
+      "emoji": "🩸",
+      "fact": "Blood carries air and food to every part of you.",
+      "clue": "I carry air and food to every part of your body. What am I?",
+      "tags": [
+        "inside"
+      ]
+    },
+    {
+      "id": "ib-water",
+      "label": "drinking water",
+      "emoji": "🚰",
+      "fact": "Drinking water helps your body work well, especially on hot days.",
+      "clue": "Drink me to help your body work well on a hot day. What am I?",
+      "tags": [
+        "healthy"
+      ]
+    },
+    {
+      "id": "ib-sleep",
+      "label": "sleep",
+      "emoji": "😴",
+      "fact": "Children need about ten hours of sleep each night to grow and learn.",
+      "clue": "Your body grows and rests while you do me at night. What am I?",
+      "tags": [
+        "healthy"
+      ],
+      "claims": [
+        {
+          "text": "Sleep helps you grow!",
+          "truth": true,
+          "why": "Yes! Your body grows and repairs while you sleep."
+        }
+      ]
+    },
+    {
+      "id": "ib-veg",
+      "label": "vegetables",
+      "emoji": "🥦",
+      "fact": "Vegetables like sukuma wiki help keep you strong.",
+      "clue": "Sukuma wiki and broccoli are some of us. What are we?",
+      "tags": [
+        "healthy"
+      ]
+    },
+    {
+      "id": "ib-soap",
+      "label": "handwashing",
+      "emoji": "🧼",
+      "fact": "Washing hands with soap washes germs away.",
+      "clue": "Do me with soap and water to wash germs away. What am I?",
+      "tags": [
+        "healthy"
+      ],
+      "claims": [
+        {
+          "text": "Washing with water alone gets rid of all germs!",
+          "truth": false,
+          "why": "Soap helps wash germs away. Use soap and water."
+        }
+      ]
+    },
+    {
+      "id": "ib-exercise",
+      "label": "exercise",
+      "emoji": "🤸",
+      "fact": "Exercise makes your heart and muscles stronger.",
+      "clue": "Running, jumping and dancing are all me. What am I?",
+      "tags": [
+        "healthy"
+      ]
+    },
+    {
+      "id": "ib-toothbrush",
+      "label": "toothbrush",
+      "emoji": "🪥",
+      "fact": "Brush your teeth for two minutes, morning and night.",
+      "clue": "Use me for two minutes, morning and night. What am I?",
+      "tags": [
+        "healthy"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "inside-my-body-1",
+      "title": "Heart, lungs and brain",
+      "focus": [
+        "ib-heart",
+        "ib-lungs",
+        "ib-brain",
+        "ib-blood"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "inside-my-body-2",
+      "title": "Bones and muscles",
+      "focus": [
+        "ib-bones",
+        "ib-muscles"
+      ],
+      "review": [
+        "ib-heart",
+        "ib-lungs",
+        "ib-brain"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "inside-my-body-3",
+      "title": "Healthy habits",
+      "focus": [
+        "ib-water",
+        "ib-sleep",
+        "ib-veg",
+        "ib-soap",
+        "ib-exercise",
+        "ib-toothbrush"
+      ],
+      "review": [
+        "ib-heart",
+        "ib-bones"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        }
+      ]
+    },
+    {
+      "id": "inside-my-body-4",
+      "title": "Body expert",
+      "focus": [],
+      "review": [
+        "ib-heart",
+        "ib-lungs",
+        "ib-brain",
+        "ib-bones",
+        "ib-muscles",
+        "ib-blood",
+        "ib-water",
+        "ib-sleep",
+        "ib-veg",
+        "ib-soap",
+        "ib-exercise",
+        "ib-toothbrush"
+      ],
+      "exercises": [
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "odd-one-out"
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "sort",
+          "bins": 2
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}

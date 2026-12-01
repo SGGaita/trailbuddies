@@ -1,0 +1,324 @@
+{
+  "schema": "unit/1",
+  "id": "vehicles-at-work",
+  "subject": "transport",
+  "title": "Vehicles at work",
+  "band": "explorer",
+  "summary": "Vehicles that help in an emergency, carry goods or carry people, and how they work.",
+  "status": "draft",
+  "groups": [
+    {
+      "id": "helpers",
+      "label": "Emergency helpers",
+      "emoji": "🚨"
+    },
+    {
+      "id": "goods",
+      "label": "Carry goods",
+      "emoji": "📦"
+    },
+    {
+      "id": "people",
+      "label": "Carry people",
+      "emoji": "🧑‍🤝‍🧑"
+    }
+  ],
+  "items": [
+    {
+      "id": "vw-fire",
+      "label": "fire engine",
+      "emoji": "🚒",
+      "fact": "A fire engine carries firefighters, ladders and water hoses.",
+      "clue": "I rush to put out fires, with a long ladder and hoses. What am I?",
+      "tags": [
+        "helpers"
+      ],
+      "claims": [
+        {
+          "text": "A fire engine carries water hoses!",
+          "truth": true,
+          "why": "Yes! Firefighters spray water from its hoses."
+        }
+      ]
+    },
+    {
+      "id": "vw-ambulance",
+      "label": "ambulance",
+      "emoji": "🚑",
+      "fact": "An ambulance takes people who are hurt or ill to hospital.",
+      "clue": "I take people who are hurt to the hospital, quickly. What am I?",
+      "tags": [
+        "helpers"
+      ]
+    },
+    {
+      "id": "vw-police",
+      "label": "police car",
+      "emoji": "🚓",
+      "fact": "Police cars help keep people safe.",
+      "clue": "My blue light flashes, and I help keep people safe. What am I?",
+      "tags": [
+        "helpers"
+      ]
+    },
+    {
+      "id": "vw-lorry",
+      "label": "lorry",
+      "emoji": "🚚",
+      "fact": "A lorry carries heavy goods from town to town.",
+      "clue": "I carry heavy boxes of goods from town to town. What am I?",
+      "tags": [
+        "goods"
+      ],
+      "claims": [
+        {
+          "text": "A lorry carries lots of passengers!",
+          "truth": false,
+          "why": "A lorry carries goods. A bus carries lots of passengers."
+        }
+      ]
+    },
+    {
+      "id": "vw-tractor",
+      "label": "tractor",
+      "emoji": "🚜",
+      "fact": "A tractor pulls ploughs and trailers on a farm.",
+      "clue": "I work on the farm and pull the plough. What am I?",
+      "tags": [
+        "goods"
+      ]
+    },
+    {
+      "id": "vw-cargo",
+      "label": "cargo ship",
+      "emoji": "🚢",
+      "fact": "Cargo ships carry containers across the ocean.",
+      "clue": "I carry big metal containers across the ocean. What am I?",
+      "tags": [
+        "goods"
+      ]
+    },
+    {
+      "id": "vw-matatu",
+      "label": "matatu",
+      "emoji": "🚐",
+      "fact": "A matatu is a minibus that carries people around Kenyan towns.",
+      "clue": "I am a minibus that carries people around Kenyan towns. What am I?",
+      "tags": [
+        "people"
+      ]
+    },
+    {
+      "id": "vw-ferry",
+      "label": "ferry",
+      "emoji": "⛴️",
+      "fact": "A ferry carries people and cars across water.",
+      "clue": "I carry people and cars across the water. What am I?",
+      "tags": [
+        "people"
+      ],
+      "claims": [
+        {
+          "text": "A ferry travels on water!",
+          "truth": true,
+          "why": "Yes! The Likoni ferry crosses the water in Mombasa."
+        }
+      ]
+    },
+    {
+      "id": "vw-cablecar",
+      "label": "cable car",
+      "emoji": "🚡",
+      "fact": "A cable car hangs from a strong wire and climbs up mountains.",
+      "clue": "I hang from a strong wire and carry people up a mountain. What am I?",
+      "tags": [
+        "people"
+      ]
+    },
+    {
+      "id": "vw-rocket",
+      "label": "rocket",
+      "emoji": "🚀",
+      "fact": "A rocket is so powerful it can fly into space.",
+      "clue": "I am so powerful that I can fly into space. What am I?",
+      "tags": [
+        "people"
+      ],
+      "claims": [
+        {
+          "text": "A rocket can fly into space!",
+          "truth": true,
+          "why": "Yes! Rockets carry astronauts and satellites into space."
+        }
+      ]
+    },
+    {
+      "id": "vw-train",
+      "label": "goods train",
+      "emoji": "🚂",
+      "fact": "A goods train pulls many wagons along the railway.",
+      "clue": "I pull many wagons full of goods along the railway. What am I?",
+      "tags": [
+        "goods"
+      ]
+    },
+    {
+      "id": "vw-helicopter",
+      "label": "rescue helicopter",
+      "emoji": "🚁",
+      "fact": "A rescue helicopter can land where roads can't reach.",
+      "clue": "I fly to rescue people where roads can't reach. What am I?",
+      "tags": [
+        "helpers"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "vehicles-at-work-1",
+      "title": "Emergency helpers",
+      "focus": [
+        "vw-fire",
+        "vw-ambulance",
+        "vw-police",
+        "vw-helicopter"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "vehicles-at-work-2",
+      "title": "Moving goods",
+      "focus": [
+        "vw-lorry",
+        "vw-tractor",
+        "vw-cargo",
+        "vw-train"
+      ],
+      "review": [
+        "vw-fire",
+        "vw-ambulance"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        }
+      ]
+    },
+    {
+      "id": "vehicles-at-work-3",
+      "title": "Moving people",
+      "focus": [
+        "vw-matatu",
+        "vw-ferry",
+        "vw-cablecar",
+        "vw-rocket"
+      ],
+      "review": [
+        "vw-lorry",
+        "vw-police"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "sort",
+          "bins": 3
+        }
+      ]
+    },
+    {
+      "id": "vehicles-at-work-4",
+      "title": "Transport boss",
+      "focus": [],
+      "review": [
+        "vw-fire",
+        "vw-ambulance",
+        "vw-police",
+        "vw-helicopter",
+        "vw-lorry",
+        "vw-tractor",
+        "vw-cargo",
+        "vw-train",
+        "vw-matatu",
+        "vw-ferry",
+        "vw-cablecar",
+        "vw-rocket"
+      ],
+      "exercises": [
+        {
+          "type": "sort",
+          "bins": 3
+        },
+        {
+          "type": "odd-one-out"
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "sort",
+          "bins": 3
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}

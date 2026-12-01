@@ -302,6 +302,13 @@
           "band": "seedling",
           "status": "draft",
           "lessons": 4
+        },
+        {
+          "id": "how-plants-grow",
+          "title": "How plants grow",
+          "band": "explorer",
+          "status": "draft",
+          "lessons": 4
         }
       ]
     },
@@ -315,6 +322,13 @@
           "id": "big-and-small",
           "title": "Big and small",
           "band": "seedling",
+          "status": "draft",
+          "lessons": 4
+        },
+        {
+          "id": "opposite-pairs",
+          "title": "Opposite pairs",
+          "band": "explorer",
           "status": "draft",
           "lessons": 4
         }
@@ -332,6 +346,13 @@
           "band": "seedling",
           "status": "draft",
           "lessons": 4
+        },
+        {
+          "id": "vehicles-at-work",
+          "title": "Vehicles at work",
+          "band": "explorer",
+          "status": "draft",
+          "lessons": 4
         }
       ]
     },
@@ -345,6 +366,13 @@
           "id": "lets-play",
           "title": "Let's play!",
           "band": "seedling",
+          "status": "draft",
+          "lessons": 4
+        },
+        {
+          "id": "team-or-solo",
+          "title": "Team or solo",
+          "band": "explorer",
           "status": "draft",
           "lessons": 4
         }
@@ -362,6 +390,13 @@
           "band": "seedling",
           "status": "draft",
           "lessons": 4
+        },
+        {
+          "id": "inside-my-body",
+          "title": "Inside my body",
+          "band": "explorer",
+          "status": "draft",
+          "lessons": 4
         }
       ]
     },
@@ -377,6 +412,13 @@
           "band": "seedling",
           "status": "draft",
           "lessons": 4
+        },
+        {
+          "id": "inside-or-outside",
+          "title": "Inside or outside?",
+          "band": "explorer",
+          "status": "draft",
+          "lessons": 4
         }
       ]
     },
@@ -390,6 +432,13 @@
           "id": "which-way",
           "title": "Which way?",
           "band": "seedling",
+          "status": "draft",
+          "lessons": 4
+        },
+        {
+          "id": "compass-and-maps",
+          "title": "Compass and maps",
+          "band": "explorer",
           "status": "draft",
           "lessons": 4
         }

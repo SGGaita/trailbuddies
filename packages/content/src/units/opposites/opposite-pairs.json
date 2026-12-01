@@ -1,0 +1,276 @@
+{
+  "schema": "unit/1",
+  "id": "opposite-pairs",
+  "subject": "opposites",
+  "title": "Opposite pairs",
+  "band": "explorer",
+  "summary": "Hot and cold, fast and slow, full and empty: name each word and find its opposite.",
+  "status": "draft",
+  "items": [
+    {
+      "id": "op-hot",
+      "label": "hot",
+      "emoji": "🔥",
+      "fact": "Hot and cold are opposites.",
+      "clue": "I am the opposite of cold. What word am I?",
+      "claims": [
+        {
+          "text": "The opposite of hot is cold!",
+          "truth": true,
+          "why": "Yes! Hot and cold are opposites."
+        }
+      ]
+    },
+    {
+      "id": "op-cold",
+      "label": "cold",
+      "emoji": "🧊",
+      "fact": "Ice is cold. Cold is the opposite of hot.",
+      "clue": "I am the opposite of hot, like ice. What word am I?"
+    },
+    {
+      "id": "op-fast",
+      "label": "fast",
+      "emoji": "🐆",
+      "fact": "A cheetah is the fastest runner on land.",
+      "clue": "I am the opposite of slow, like a cheetah. What word am I?",
+      "claims": [
+        {
+          "text": "The opposite of fast is quick!",
+          "truth": false,
+          "why": "Quick means the same as fast. The opposite of fast is slow."
+        }
+      ]
+    },
+    {
+      "id": "op-slow",
+      "label": "slow",
+      "emoji": "🐢",
+      "fact": "A tortoise is slow. Slow is the opposite of fast.",
+      "clue": "I am the opposite of fast, like a tortoise. What word am I?"
+    },
+    {
+      "id": "op-full",
+      "label": "full",
+      "emoji": "🍯",
+      "fact": "A full jar has no room left.",
+      "clue": "I am the opposite of empty. What word am I?"
+    },
+    {
+      "id": "op-empty",
+      "label": "empty",
+      "emoji": "🫙",
+      "fact": "An empty jar has nothing inside.",
+      "clue": "I am the opposite of full: nothing inside. What word am I?",
+      "claims": [
+        {
+          "text": "The opposite of empty is full!",
+          "truth": true,
+          "why": "Yes! Empty and full are opposites."
+        }
+      ]
+    },
+    {
+      "id": "op-day",
+      "label": "day",
+      "emoji": "🌞",
+      "fact": "In the day the sun is up.",
+      "clue": "I am the opposite of night, when the sun is up. What word am I?"
+    },
+    {
+      "id": "op-night",
+      "label": "night",
+      "emoji": "🌙",
+      "fact": "At night it is dark, and we see the moon and stars.",
+      "clue": "I am the opposite of day, when the moon shines. What word am I?",
+      "claims": [
+        {
+          "text": "The opposite of night is morning!",
+          "truth": false,
+          "why": "Morning is part of the day. The opposite of night is day."
+        }
+      ]
+    },
+    {
+      "id": "op-loud",
+      "label": "loud",
+      "emoji": "📢",
+      "fact": "A loud sound is easy to hear.",
+      "clue": "I am the opposite of quiet. What word am I?"
+    },
+    {
+      "id": "op-quiet",
+      "label": "quiet",
+      "emoji": "🤫",
+      "fact": "In a quiet room you can hear a pin drop.",
+      "clue": "I am the opposite of loud. Shh! What word am I?",
+      "claims": [
+        {
+          "text": "The opposite of loud is quiet!",
+          "truth": true,
+          "why": "Yes! Loud and quiet are opposites."
+        }
+      ]
+    },
+    {
+      "id": "op-wet",
+      "label": "wet",
+      "emoji": "💦",
+      "fact": "Rain makes things wet.",
+      "clue": "I am the opposite of dry. What word am I?"
+    },
+    {
+      "id": "op-dry",
+      "label": "dry",
+      "emoji": "🏜️",
+      "fact": "A desert is very dry.",
+      "clue": "I am the opposite of wet, like a desert. What word am I?"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "opposite-pairs-1",
+      "title": "Hot and cold, fast and slow",
+      "focus": [
+        "op-hot",
+        "op-cold",
+        "op-fast",
+        "op-slow"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "opposite-pairs-2",
+      "title": "Full and empty, day and night",
+      "focus": [
+        "op-full",
+        "op-empty",
+        "op-day",
+        "op-night"
+      ],
+      "review": [
+        "op-hot",
+        "op-slow"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "opposite-pairs-3",
+      "title": "Loud and quiet, wet and dry",
+      "focus": [
+        "op-loud",
+        "op-quiet",
+        "op-wet",
+        "op-dry"
+      ],
+      "review": [
+        "op-full",
+        "op-day"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "opposite-pairs-4",
+      "title": "Opposite champion",
+      "focus": [],
+      "review": [
+        "op-hot",
+        "op-cold",
+        "op-fast",
+        "op-slow",
+        "op-full",
+        "op-empty",
+        "op-day",
+        "op-night",
+        "op-loud",
+        "op-quiet",
+        "op-wet",
+        "op-dry"
+      ],
+      "exercises": [
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "listen-tap",
+          "choices": 4
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}

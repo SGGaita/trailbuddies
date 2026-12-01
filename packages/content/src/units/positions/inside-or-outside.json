@@ -1,0 +1,318 @@
+{
+  "schema": "unit/1",
+  "id": "inside-or-outside",
+  "subject": "positions",
+  "title": "Inside or outside?",
+  "band": "explorer",
+  "summary": "What belongs inside a home and what belongs outside, and the words for where things are.",
+  "status": "draft",
+  "groups": [
+    {
+      "id": "inside",
+      "label": "Inside the house",
+      "emoji": "🏠"
+    },
+    {
+      "id": "outside",
+      "label": "Outside",
+      "emoji": "🌳"
+    }
+  ],
+  "items": [
+    {
+      "id": "io-bed",
+      "label": "bed",
+      "emoji": "🛏️",
+      "fact": "A bed is inside, in the bedroom.",
+      "clue": "You sleep in me, inside the bedroom. What am I?",
+      "tags": [
+        "inside"
+      ]
+    },
+    {
+      "id": "io-sofa",
+      "label": "sofa",
+      "emoji": "🛋️",
+      "fact": "A sofa is inside, in the sitting room.",
+      "clue": "You sit on me inside, in the sitting room. What am I?",
+      "tags": [
+        "inside"
+      ]
+    },
+    {
+      "id": "io-bath",
+      "label": "bath",
+      "emoji": "🛁",
+      "fact": "A bath is inside, in the bathroom.",
+      "clue": "You wash in me, inside the bathroom. What am I?",
+      "tags": [
+        "inside"
+      ]
+    },
+    {
+      "id": "io-lamp",
+      "label": "lamp",
+      "emoji": "💡",
+      "fact": "A lamp gives light inside at night.",
+      "clue": "I light up the room inside at night. What am I?",
+      "tags": [
+        "inside"
+      ]
+    },
+    {
+      "id": "io-fridge",
+      "label": "fridge",
+      "emoji": "🧊",
+      "fact": "A fridge keeps food cold inside the kitchen.",
+      "clue": "I keep food cold inside the kitchen. What am I?",
+      "tags": [
+        "inside"
+      ],
+      "claims": [
+        {
+          "text": "A fridge belongs outside in the garden!",
+          "truth": false,
+          "why": "A fridge belongs inside, in the kitchen."
+        }
+      ]
+    },
+    {
+      "id": "io-tree",
+      "label": "tree",
+      "emoji": "🌳",
+      "fact": "Trees grow outside.",
+      "clue": "I grow tall outside and give shade. What am I?",
+      "tags": [
+        "outside"
+      ]
+    },
+    {
+      "id": "io-slide",
+      "label": "slide",
+      "emoji": "🛝",
+      "fact": "A slide is outside in the playground.",
+      "clue": "You whizz down me outside in the playground. What am I?",
+      "tags": [
+        "outside"
+      ],
+      "claims": [
+        {
+          "text": "A slide is outside in the playground!",
+          "truth": true,
+          "why": "Yes! You find a slide outside."
+        }
+      ]
+    },
+    {
+      "id": "io-car",
+      "label": "car",
+      "emoji": "🚗",
+      "fact": "A car is parked outside.",
+      "clue": "I am parked outside, ready for a drive. What am I?",
+      "tags": [
+        "outside"
+      ]
+    },
+    {
+      "id": "io-washing",
+      "label": "washing line",
+      "emoji": "👕",
+      "fact": "Clothes dry outside on a washing line in the sun.",
+      "clue": "Clothes hang on me outside to dry in the sun. What am I?",
+      "tags": [
+        "outside"
+      ]
+    },
+    {
+      "id": "io-garden",
+      "label": "vegetable garden",
+      "emoji": "🥬",
+      "fact": "A vegetable garden grows outside, where it gets sun and rain.",
+      "clue": "Sukuma wiki and tomatoes grow in me, outside. What am I?",
+      "tags": [
+        "outside"
+      ],
+      "claims": [
+        {
+          "text": "A vegetable garden grows inside, under the bed!",
+          "truth": false,
+          "why": "Vegetables grow outside, in the sun and rain."
+        }
+      ]
+    },
+    {
+      "id": "io-cat-under",
+      "label": "under",
+      "emoji": "🐈",
+      "fact": "Under means below something. The cat is under the table.",
+      "clue": "The cat hides below the table. Where is it? It's ... the table.",
+      "claims": [
+        {
+          "text": "Under means on top!",
+          "truth": false,
+          "why": "Under means below. On top is the opposite."
+        }
+      ]
+    },
+    {
+      "id": "io-bird-above",
+      "label": "above",
+      "emoji": "🐦",
+      "fact": "Above means higher than something. The bird flies above the house.",
+      "clue": "The bird flies higher than the house. Where is it? It's ... the house.",
+      "claims": [
+        {
+          "text": "Above means higher than!",
+          "truth": true,
+          "why": "Yes! The bird is above the house."
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "inside-or-outside-1",
+      "title": "Inside my home",
+      "focus": [
+        "io-bed",
+        "io-sofa",
+        "io-bath",
+        "io-lamp",
+        "io-fridge"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "inside-or-outside-2",
+      "title": "Outside",
+      "focus": [
+        "io-tree",
+        "io-slide",
+        "io-car",
+        "io-washing",
+        "io-garden"
+      ],
+      "review": [
+        "io-bed",
+        "io-fridge"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        }
+      ]
+    },
+    {
+      "id": "inside-or-outside-3",
+      "title": "Above and under",
+      "focus": [
+        "io-cat-under",
+        "io-bird-above"
+      ],
+      "review": [
+        "io-tree",
+        "io-sofa",
+        "io-slide"
+      ],
+      "exercises": [
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        }
+      ]
+    },
+    {
+      "id": "inside-or-outside-4",
+      "title": "Where does it go?",
+      "focus": [],
+      "review": [
+        "io-bed",
+        "io-sofa",
+        "io-bath",
+        "io-lamp",
+        "io-fridge",
+        "io-tree",
+        "io-slide",
+        "io-car",
+        "io-washing",
+        "io-garden"
+      ],
+      "exercises": [
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "odd-one-out"
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "sort",
+          "bins": 2
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}
