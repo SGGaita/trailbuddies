@@ -1,0 +1,14 @@
+{
+  "schema": "assets/1",
+  "assets": [
+    {
+      "id": "img-town",
+      "kind": "image",
+      "path": "shapes/shape-hunt-in-town/town.svg",
+      "source": "ai-assisted",
+      "license": "Trailbuddies original, drawn in code",
+      "review_status": "reviewed",
+      "notes": "LES-21 scene: hotspots in shape-hunt-in-town.json match this drawing (1600 x 1000)."
+    }
+  ]
+}

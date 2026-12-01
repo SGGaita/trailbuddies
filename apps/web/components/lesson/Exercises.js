@@ -11,6 +11,7 @@ import { ItemFace } from "@/components/MediaImage";
 import JigsawStep from "./JigsawStep";
 import Clock from "./Clock";
 import Trace from "./Trace";
+import SceneHunt from "./SceneHunt";
 
 /**
  * Lesson exercises. Each one is told the hint-ladder state (`hint`) and reports every tap
@@ -1031,5 +1032,6 @@ export const EXERCISES = {
   trace: Trace,
   clock: Clock,
   "true-false": TrueFalse,
+  "scene-hunt": SceneHunt,
   jigsaw: JigsawStep,
 };

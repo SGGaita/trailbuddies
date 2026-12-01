@@ -181,6 +181,84 @@
         }
       }
     },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "description": "LES-21: busy pictures for scene-hunt steps, with a region (hotspot) over each thing to find",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "image",
+          "alt",
+          "hotspots"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.json#/$defs/id"
+          },
+          "image": {
+            "$ref": "common.json#/$defs/id",
+            "description": "Asset id of the picture (in the unit's asset manifest)"
+          },
+          "alt": {
+            "$ref": "common.json#/$defs/text"
+          },
+          "hotspots": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 24,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "label",
+                "shape",
+                "points"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "$ref": "common.json#/$defs/id"
+                },
+                "item": {
+                  "$ref": "common.json#/$defs/id",
+                  "description": "The item this region shows; leave out for a region that is only named (the buddy says what was tapped)"
+                },
+                "label": {
+                  "$ref": "common.json#/$defs/text"
+                },
+                "shape": {
+                  "enum": [
+                    "rect",
+                    "circle",
+                    "polygon"
+                  ]
+                },
+                "points": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 12,
+                  "description": "In % of the picture. rect: [[left, top], [right, bottom]]; circle: [[cx, cy], [edgeX, edgeY]]; polygon: its corners",
+                  "items": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "variants": {
       "type": "object",
       "description": "CNT-06: other versions of this unit picked by the family's country. Keyed by a set name (for 'My seasons', the country's seasons set); the base unit is the default. A variant swaps the items, groups and lessons; lesson ids stay the same so progress carries over.",

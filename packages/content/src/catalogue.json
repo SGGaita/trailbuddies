@@ -278,6 +278,13 @@
           "lessons": 3
         },
         {
+          "id": "shape-hunt-in-town",
+          "title": "Shape hunt in town",
+          "band": "sprout",
+          "status": "draft",
+          "lessons": 3
+        },
+        {
           "id": "solid-shapes",
           "title": "Solid shapes",
           "band": "explorer",

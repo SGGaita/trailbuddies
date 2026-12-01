@@ -34,6 +34,7 @@ import bigSmallShapes from "./shapes/big-small-shapes.json" with { type: "json" 
 import shapesAroundUs from "./shapes/shapes-around-us.json" with { type: "json" };
 import sidesAndCorners from "./shapes/sides-and-corners.json" with { type: "json" };
 import traceShapes from "./shapes/trace-shapes.json" with { type: "json" };
+import shapeHuntInTown from "./shapes/shape-hunt-in-town.json" with { type: "json" };
 import solidShapes from "./shapes/solid-shapes.json" with { type: "json" };
 import dayAndNight from "./time/day-and-night.json" with { type: "json" };
 import clocksAndMyDay from "./time/clocks-and-my-day.json" with { type: "json" };
@@ -101,6 +102,7 @@ import bigSmallShapesAssets from "./shapes/big-small-shapes.assets.json" with { 
 import shapesAroundUsAssets from "./shapes/shapes-around-us.assets.json" with { type: "json" };
 import sidesAndCornersAssets from "./shapes/sides-and-corners.assets.json" with { type: "json" };
 import traceShapesAssets from "./shapes/trace-shapes.assets.json" with { type: "json" };
+import shapeHuntInTownAssets from "./shapes/shape-hunt-in-town.assets.json" with { type: "json" };
 import solidShapesAssets from "./shapes/solid-shapes.assets.json" with { type: "json" };
 import dayAndNightAssets from "./time/day-and-night.assets.json" with { type: "json" };
 import clocksAndMyDayAssets from "./time/clocks-and-my-day.assets.json" with { type: "json" };
@@ -136,7 +138,7 @@ import signsThatHelpAssets from "./directions/signs-that-help.assets.json" with 
 import compassAndMapsAssets from "./directions/compass-and-maps.assets.json" with { type: "json" };
 
 /** @type {any[]} */
-export const ALL_UNITS = [counting15, counting610, numberShapes010, moreLessSame, traceMyNumbers, numbers1120, numberBonds10, lettersAE, letterSounds1, letterSounds2, upperLower, blendingCvc, traceCapitalLetters, traceSmallLetters, blendsAndDigraphs, whereAnimalsLive, animalSounds, domesticAnimals, farmAnimals, animalPatterns, wildAnimals, animalGroups, redYellowBlue, moreColours, coloursOfThings, sameDifferentColour, mixingColours, warmAndCool, circleSquareTriangle, moreShapes, bigSmallShapes, shapesAroundUs, sidesAndCorners, traceShapes, solidShapes, dayAndNight, clocksAndMyDay, tellTheTime, quarterPastAndTo, lookAtTheSky, myFirstSpaceMission, planetsInOrder, meetTheFeelings, beingAGoodFriend, bigFeelings, watchTheWeather, mySeasons, wildWeather, plantsAroundUs, fruitAndVegetables, howPlantsGrow, bigAndSmall, oppositePairs, thingsThatGo, wheelsWingsSails, vehiclesAtWork, letsPlay, sportsKit, teamOrSolo, myBody, fiveSenses, insideMyBody, upHighDownLow, insideOrOutside, whichWay, signsThatHelp, compassAndMaps];
+export const ALL_UNITS = [counting15, counting610, numberShapes010, moreLessSame, traceMyNumbers, numbers1120, numberBonds10, lettersAE, letterSounds1, letterSounds2, upperLower, blendingCvc, traceCapitalLetters, traceSmallLetters, blendsAndDigraphs, whereAnimalsLive, animalSounds, domesticAnimals, farmAnimals, animalPatterns, wildAnimals, animalGroups, redYellowBlue, moreColours, coloursOfThings, sameDifferentColour, mixingColours, warmAndCool, circleSquareTriangle, moreShapes, bigSmallShapes, shapesAroundUs, sidesAndCorners, traceShapes, shapeHuntInTown, solidShapes, dayAndNight, clocksAndMyDay, tellTheTime, quarterPastAndTo, lookAtTheSky, myFirstSpaceMission, planetsInOrder, meetTheFeelings, beingAGoodFriend, bigFeelings, watchTheWeather, mySeasons, wildWeather, plantsAroundUs, fruitAndVegetables, howPlantsGrow, bigAndSmall, oppositePairs, thingsThatGo, wheelsWingsSails, vehiclesAtWork, letsPlay, sportsKit, teamOrSolo, myBody, fiveSenses, insideMyBody, upHighDownLow, insideOrOutside, whichWay, signsThatHelp, compassAndMaps];
 
 /** Each unit's asset manifest (images and recordings with their review status), by unit id. */
 /** @type {Record<string, any>} */
@@ -175,6 +177,7 @@ export const ALL_ASSETS = {
   "shapes-around-us": shapesAroundUsAssets,
   "sides-and-corners": sidesAndCornersAssets,
   "trace-shapes": traceShapesAssets,
+  "shape-hunt-in-town": shapeHuntInTownAssets,
   "solid-shapes": solidShapesAssets,
   "day-and-night": dayAndNightAssets,
   "clocks-and-my-day": clocksAndMyDayAssets,
