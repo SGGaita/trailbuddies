@@ -101,6 +101,9 @@ export function CountrySection() {
           rules: t(`region.${rules.region}`),
         })}
       </Typography>
+      <Typography sx={{ mt: 0.5, fontSize: 14, color: "text.secondary" }} data-testid="country-seasons">
+        {t("settings.countrySeasons", { seasons: t(`seasons.${rules.seasons}`) })}
+      </Typography>
       {value !== current && consentChanges(current, value) && (
         <Alert severity="info" sx={{ mt: 1.5 }}>
           {t("settings.countryConsent")}

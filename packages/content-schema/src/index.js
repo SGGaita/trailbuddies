@@ -113,6 +113,14 @@ export function unitChecks(unit) {
   });
   const unused = ids.filter((id) => !introduced.has(id));
   if (unused.length) errors.push(`items never introduced in a lesson: ${unused.join(", ")}`);
+  // CNT-06: each variant is checked like a unit, and keeps the base lesson ids so progress carries over.
+  const lessonIds = unit.lessons.map((l) => l.id).join(",");
+  for (const [name, v] of Object.entries(unit.variants || {})) {
+    const errs = unitChecks({ ...unit, groups: v.groups, items: v.items, lessons: v.lessons, variants: undefined });
+    if (v.lessons.map((l) => l.id).join(",") !== lessonIds)
+      errs.push(`lesson ids must match the base unit (${lessonIds})`);
+    errors.push(...errs.map((e) => `variant "${name}": ${e}`));
+  }
   return errors;
 }
 

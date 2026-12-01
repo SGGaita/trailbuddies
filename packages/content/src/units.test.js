@@ -1,10 +1,17 @@
 import { buildLesson, buildTrophy, rng } from "@trailbuddies/domain";
 import { ALL_UNITS } from "./units/all.js";
+import { withVariant } from "./index.js";
+
+// CNT-06: a unit with variants (My seasons) plays as each of them too.
+const PLAYABLE = ALL_UNITS.flatMap((u) => [
+  u,
+  ...Object.keys(u.variants || {}).map((seasons) => ({ ...withVariant(u, { seasons }), id: `${u.id}@${seasons}` })),
+]);
 
 // Every lesson of every unit can be generated at every level, and no exercise quietly turns
 // into a different type because the unit lacks what it needs (numbers, letters, words, groups).
 describe("every unit plays", () => {
-  for (const unit of ALL_UNITS) {
+  for (const unit of PLAYABLE) {
     test(unit.id, () => {
       for (let li = 0; li < unit.lessons.length; li++) {
         const wanted = unit.lessons[li].exercises.map((e) => e.type);
@@ -25,7 +32,7 @@ describe("every unit plays", () => {
   test("item ids are unique across units (mastery is kept per item)", () => {
     const seen = new Map();
     for (const u of ALL_UNITS)
-      for (const it of u.items) {
+      for (const it of [u.items, ...Object.values(u.variants || {}).map((v) => v.items)].flat()) {
         expect(seen.get(it.id) ?? u.id).toBe(u.id);
         seen.set(it.id, u.id);
       }

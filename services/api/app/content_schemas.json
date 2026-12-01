@@ -331,6 +331,40 @@
       }
      }
     }
+   },
+   "variants": {
+    "type": "object",
+    "description": "CNT-06: other versions of this unit picked by the family's country. Keyed by a set name (for 'My seasons', the country's seasons set); the base unit is the default. A variant swaps the items, groups and lessons; lesson ids stay the same so progress carries over.",
+    "propertyNames": {
+     "enum": [
+      "east-africa",
+      "west-africa",
+      "southern-africa",
+      "four-seasons"
+     ]
+    },
+    "additionalProperties": {
+     "type": "object",
+     "required": [
+      "items",
+      "lessons"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "summary": {
+       "$ref": "common.json#/$defs/text"
+      },
+      "groups": {
+       "$ref": "#/properties/groups"
+      },
+      "items": {
+       "$ref": "#/properties/items"
+      },
+      "lessons": {
+       "$ref": "#/properties/lessons"
+      }
+     }
+    }
    }
   }
  },

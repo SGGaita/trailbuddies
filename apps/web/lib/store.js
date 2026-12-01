@@ -3,7 +3,8 @@ import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import { useEffect, useMemo, useState } from "react";
 import { ulid } from "@trailbuddies/sync";
-import { normaliseLesson, nextVersion, overdueRemovals, flagOn, DEMO_FLAGS } from "@trailbuddies/domain";
+import { normaliseLesson, nextVersion, overdueRemovals, flagOn, DEMO_FLAGS, countryRules } from "@trailbuddies/domain";
+import { setVariant, currentVariant } from "@trailbuddies/content";
 import { seedFamily } from "./seed";
 import { learnerView } from "./learner";
 import { familyDb, loadEvents, saveEvents } from "./db";
@@ -475,6 +476,13 @@ export const useFamily = create(
     },
   ),
 );
+
+// CNT-06: 'My seasons' teaches the seasons of the family's country (Kenya until one is set).
+const seasonsFor = (s) => countryRules(s.family?.country || "KE").seasons;
+setVariant({ seasons: seasonsFor(useFamily.getState()) });
+useFamily.subscribe((s) => {
+  if (seasonsFor(s) !== currentVariant().seasons) setVariant({ seasons: seasonsFor(s) });
+});
 
 useFamily.subscribe((state, previous) => {
   if (gateOwner(previous) && gateOwner(state) !== gateOwner(previous)) state.lockGate();

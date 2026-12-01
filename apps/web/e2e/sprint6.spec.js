@@ -269,9 +269,11 @@ test("country rules, devices and Google (ONB-05, FAM-08, ONB-03)", async ({ brow
   const country = page.getByRole("region", { name: "Country" });
   await expect(country.getByTestId("country-rules")).toContainText("24/10/2026");
   await expect(country.getByTestId("country-rules")).toContainText("KES");
+  await expect(country.getByTestId("country-seasons")).toContainText("long rains"); // CNT-06
   await country.getByLabel("Country").click();
   await page.getByRole("option", { name: "United States" }).click();
   await expect(country.getByTestId("country-rules")).toContainText("10/24/2026");
+  await expect(country.getByTestId("country-seasons")).toContainText("spring, summer, autumn and winter");
   await expect(country.getByText(/asked to agree again/)).toBeVisible();
   await shot(page, testInfo, "s6-country");
   await country.getByRole("button", { name: "Save country" }).click();

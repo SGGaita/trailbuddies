@@ -50,7 +50,8 @@ export const SHOW_DRAFTS =
 export const playableUnits = (subjectId, { drafts = SHOW_DRAFTS } = {}) =>
   (getSubject(subjectId)?.units || [])
     .map((u) => UNITS[u.id])
-    .filter((u) => u && (u.status === "ready" || (drafts && u.status === "draft")));
+    .filter((u) => u && (u.status === "ready" || (drafts && u.status === "draft")))
+    .map((u) => withVariant(u));
 
 /** Where the web app serves unit illustrations (apps/web/public/art/units/<asset path>). */
 export const ART_BASE = "/art/units/";
@@ -70,7 +71,8 @@ export const assetShows = (asset, { drafts = SHOW_DRAFTS } = {}) =>
  */
 export function attachImages(unit, manifest, opts) {
   const byId = new Map((manifest?.assets || []).map((a) => [a.id, a]));
-  for (const it of unit.items) {
+  const lists = [unit.items, ...Object.values(unit.variants || {}).map((v) => v.items)];
+  for (const it of lists.flat()) {
     const asset = it.image && byId.get(it.image);
     if (assetShows(asset, opts)) it.imageSrc = assetSrc(asset);
     else delete it.imageSrc;
@@ -107,10 +109,36 @@ export const getReadyUnits = (subjectId) => playableUnits(subjectId);
  * @param {string} id
  */
 export const getUnit = (id) => {
-  if (PREVIEW[id]) return PREVIEW[id];
+  if (PREVIEW[id]) return withVariant(PREVIEW[id]);
   const u = UNITS[id];
-  return u && (u.status === "ready" || (SHOW_DRAFTS && u.status === "draft")) ? u : null;
+  return u && (u.status === "ready" || (SHOW_DRAFTS && u.status === "draft")) ? withVariant(u) : null;
 };
+
+/**
+ * CNT-06: which version of a unit with variants this family sees. For 'My seasons' this is
+ * the country's seasons set (`countryRules(country).seasons`); the app sets it when the
+ * family loads or changes country. The base unit is used when no variant matches.
+ */
+let VARIANT = { seasons: "four-seasons" };
+/** @param {{ seasons?: string }} v */
+export const setVariant = (v) => {
+  VARIANT = { ...VARIANT, ...v };
+};
+export const currentVariant = () => VARIANT;
+
+const RESOLVED = new WeakMap();
+/** The unit with its items, groups and lessons swapped for the family's variant (same object while it doesn't change). */
+export function withVariant(u, variant = VARIANT) {
+  const key = variant.seasons;
+  const v = u.variants?.[key];
+  if (!v) return u;
+  const cache = RESOLVED.get(u) || {};
+  if (!cache[key]) {
+    cache[key] = { ...u, summary: v.summary || u.summary, groups: v.groups || u.groups, items: v.items, lessons: v.lessons, variant: key };
+    RESOLVED.set(u, cache);
+  }
+  return cache[key];
+}
 
 /**
  * Install a downloaded content pack (CNT-02, OFF-02): its units replace the built-in copies
