@@ -26,8 +26,9 @@ const PLACES = [
 // Family & Class Island has art on the map only (it has no trail).
 const MAP_ONLY = ["family-island"];
 const NEW_TRAILS = [
-  { id: "time", file: "time-tower", unit: "clocks-and-my-day" },
-  { id: "space", file: "space-station", unit: "my-first-space-mission" },
+  // CNT-05: Time and Space now start with a Seedling unit.
+  { id: "time", file: "time-tower", unit: "day-and-night" },
+  { id: "space", file: "space-station", unit: "look-at-the-sky" },
   { id: "feelings", file: "feelings-trail", unit: "meet-the-feelings" },
   { id: "weather", file: "weather-valley", unit: "watch-the-weather" },
 ];
