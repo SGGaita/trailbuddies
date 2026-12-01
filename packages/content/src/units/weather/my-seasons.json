@@ -1,0 +1,1198 @@
+{
+  "schema": "unit/1",
+  "id": "my-seasons",
+  "subject": "weather",
+  "title": "My seasons",
+  "band": "sprout",
+  "summary": "Spring, summer, autumn and winter, and the signs that tell you which season it is.",
+  "status": "draft",
+  "groups": [
+    {
+      "id": "in-spring",
+      "label": "Spring",
+      "emoji": "🌷",
+      "say": "spring"
+    },
+    {
+      "id": "in-summer",
+      "label": "Summer",
+      "emoji": "☀️",
+      "say": "summer"
+    },
+    {
+      "id": "in-autumn",
+      "label": "Autumn",
+      "emoji": "🍂",
+      "say": "autumn"
+    },
+    {
+      "id": "in-winter",
+      "label": "Winter",
+      "emoji": "⛄",
+      "say": "winter"
+    }
+  ],
+  "items": [
+    {
+      "id": "fs-spring",
+      "label": "spring",
+      "emoji": "🌷",
+      "fact": "In spring, flowers open and the days get longer.",
+      "clue": "Flowers open and baby animals are born. Which season am I?",
+      "tags": [
+        "season",
+        "in-spring"
+      ],
+      "claims": [
+        {
+          "text": "Spring comes after winter.",
+          "truth": true,
+          "why": "Yes! After the cold winter, spring warms things up."
+        }
+      ]
+    },
+    {
+      "id": "fs-summer",
+      "label": "summer",
+      "emoji": "☀️",
+      "fact": "Summer is the warmest season, with long sunny days.",
+      "clue": "I am the warmest season, with long sunny days. Which season am I?",
+      "tags": [
+        "season",
+        "in-summer"
+      ],
+      "claims": [
+        {
+          "text": "Summer is the coldest season.",
+          "truth": false,
+          "why": "Summer is the warmest season. Winter is the coldest."
+        }
+      ]
+    },
+    {
+      "id": "fs-autumn",
+      "label": "autumn",
+      "emoji": "🍂",
+      "fact": "In autumn, leaves turn brown and fall from the trees.",
+      "clue": "Leaves turn orange and fall from the trees. Which season am I?",
+      "tags": [
+        "season",
+        "in-autumn"
+      ],
+      "claims": [
+        {
+          "text": "In autumn, leaves fall from the trees.",
+          "truth": true,
+          "why": "Yes! Crunchy leaves everywhere."
+        }
+      ]
+    },
+    {
+      "id": "fs-winter",
+      "label": "winter",
+      "emoji": "⛄",
+      "fact": "Winter is the coldest season. In some places it snows.",
+      "clue": "I am the coldest season, and sometimes it snows. Which season am I?",
+      "tags": [
+        "season",
+        "in-winter"
+      ],
+      "claims": [
+        {
+          "text": "You might build a snowman in winter.",
+          "truth": true,
+          "why": "Yes! When it snows, you can build one."
+        }
+      ]
+    },
+    {
+      "id": "fs-blossom",
+      "label": "blossom",
+      "emoji": "🌸",
+      "fact": "Trees grow pink and white blossom in spring.",
+      "clue": "Pink and white flowers cover the trees. Which season do you see me?",
+      "tags": [
+        "sign",
+        "in-spring"
+      ]
+    },
+    {
+      "id": "fs-ice-lolly",
+      "label": "ice lolly",
+      "emoji": "🍦",
+      "fact": "A cold ice lolly is a treat on a hot summer day.",
+      "clue": "I am a cold treat for a hot day. Which season do you want me?",
+      "tags": [
+        "sign",
+        "in-summer"
+      ],
+      "claims": [
+        {
+          "text": "An ice lolly is nice on a hot summer day.",
+          "truth": true,
+          "why": "Yes! It cools you down."
+        }
+      ]
+    },
+    {
+      "id": "fs-conker",
+      "label": "conker",
+      "emoji": "🌰",
+      "fact": "Conkers fall from horse chestnut trees in autumn.",
+      "clue": "I am a shiny brown nut that falls in autumn. What am I?",
+      "tags": [
+        "sign",
+        "in-autumn"
+      ]
+    },
+    {
+      "id": "fs-scarf",
+      "label": "scarf",
+      "emoji": "🧣",
+      "fact": "A warm scarf keeps your neck cosy in winter.",
+      "clue": "Wrap me round your neck when it's cold. When do you need me?",
+      "tags": [
+        "sign",
+        "in-winter"
+      ],
+      "claims": [
+        {
+          "text": "You wear a scarf to keep cool in summer.",
+          "truth": false,
+          "why": "A scarf keeps you warm in winter."
+        }
+      ]
+    },
+    {
+      "id": "fs-lamb",
+      "label": "lamb",
+      "emoji": "🐑",
+      "fact": "Lots of lambs are born on farms in spring.",
+      "clue": "I am a baby sheep, born when it gets warmer. What am I?",
+      "tags": [
+        "sign",
+        "in-spring"
+      ]
+    },
+    {
+      "id": "fs-beach",
+      "label": "beach day",
+      "emoji": "🏖️",
+      "fact": "Summer holidays are a time for the beach.",
+      "clue": "Sand, sea and sun on the holidays. Which season is it?",
+      "tags": [
+        "sign",
+        "in-summer"
+      ]
+    },
+    {
+      "id": "fs-pumpkin",
+      "label": "pumpkin",
+      "emoji": "🎃",
+      "fact": "Pumpkins are picked at harvest time in autumn.",
+      "clue": "I am big and orange and picked at harvest time. What am I?",
+      "tags": [
+        "sign",
+        "in-autumn"
+      ]
+    },
+    {
+      "id": "fs-snowflake",
+      "label": "snowflake",
+      "emoji": "❄️",
+      "fact": "Snowflakes fall when it is very cold.",
+      "clue": "I fall from the sky when it's freezing. What am I?",
+      "tags": [
+        "sign",
+        "in-winter"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "my-seasons-1",
+      "title": "The seasons",
+      "focus": [
+        "fs-spring",
+        "fs-summer",
+        "fs-autumn",
+        "fs-winter"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "my-seasons-2",
+      "title": "Signs of the season",
+      "focus": [
+        "fs-blossom",
+        "fs-ice-lolly",
+        "fs-conker",
+        "fs-scarf"
+      ],
+      "review": [
+        "fs-spring",
+        "fs-summer",
+        "fs-autumn",
+        "fs-winter"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "sort",
+          "bins": 4
+        }
+      ]
+    },
+    {
+      "id": "my-seasons-3",
+      "title": "Through the year",
+      "focus": [
+        "fs-lamb",
+        "fs-beach",
+        "fs-pumpkin",
+        "fs-snowflake"
+      ],
+      "review": [
+        "fs-spring",
+        "fs-summer",
+        "fs-autumn",
+        "fs-winter",
+        "fs-blossom",
+        "fs-ice-lolly",
+        "fs-conker",
+        "fs-scarf"
+      ],
+      "exercises": [
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "sort",
+          "bins": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "odd-one-out"
+        },
+        {
+          "type": "match"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  },
+  "variants": {
+    "east-africa": {
+      "summary": "The long rains, the short rains and the dry seasons, and the signs that tell you which one it is.",
+      "groups": [
+        {
+          "id": "in-long-rains",
+          "label": "Long rains",
+          "emoji": "🌧️",
+          "say": "the long rains"
+        },
+        {
+          "id": "in-cool-dry",
+          "label": "Cool and dry",
+          "emoji": "🧥",
+          "say": "the cool dry season"
+        },
+        {
+          "id": "in-short-rains",
+          "label": "Short rains",
+          "emoji": "🌦️",
+          "say": "the short rains"
+        },
+        {
+          "id": "in-hot-dry",
+          "label": "Hot and dry",
+          "emoji": "☀️",
+          "say": "the hot dry season"
+        }
+      ],
+      "items": [
+        {
+          "id": "ea-long-rains",
+          "label": "long rains",
+          "emoji": "🌧️",
+          "fact": "The long rains come from March to May. It rains a lot!",
+          "clue": "From March to May it rains and rains. Which season am I?",
+          "tags": [
+            "season",
+            "in-long-rains"
+          ],
+          "claims": [
+            {
+              "text": "The long rains come in March, April and May.",
+              "truth": true,
+              "why": "Yes! That's when it rains the most."
+            }
+          ]
+        },
+        {
+          "id": "ea-cool-dry",
+          "label": "cool dry season",
+          "emoji": "🧥",
+          "fact": "From June to September it is dry, and mornings are cold.",
+          "clue": "Dry days and chilly mornings from June to September. Which season am I?",
+          "tags": [
+            "season",
+            "in-cool-dry"
+          ],
+          "claims": [
+            {
+              "text": "The cool dry season is the rainiest time of year.",
+              "truth": false,
+              "why": "It's dry! The rains come before and after it."
+            }
+          ]
+        },
+        {
+          "id": "ea-short-rains",
+          "label": "short rains",
+          "emoji": "🌦️",
+          "fact": "The short rains come from October to December.",
+          "clue": "Showers come back from October to December. Which season am I?",
+          "tags": [
+            "season",
+            "in-short-rains"
+          ],
+          "claims": [
+            {
+              "text": "The short rains come at the end of the year.",
+              "truth": true,
+              "why": "Yes! October, November and December."
+            }
+          ]
+        },
+        {
+          "id": "ea-hot-dry",
+          "label": "hot dry season",
+          "emoji": "☀️",
+          "fact": "January and February are hot and dry.",
+          "clue": "Sunny, hot and dry in January and February. Which season am I?",
+          "tags": [
+            "season",
+            "in-hot-dry"
+          ],
+          "claims": [
+            {
+              "text": "January and February are hot and dry.",
+              "truth": true,
+              "why": "Yes! Drink lots of water."
+            }
+          ]
+        },
+        {
+          "id": "ea-planting",
+          "label": "planting maize",
+          "emoji": "🌱",
+          "fact": "Farmers plant maize and beans when the long rains start.",
+          "clue": "Farmers put seeds in the wet ground. When do they plant?",
+          "tags": [
+            "sign",
+            "in-long-rains"
+          ],
+          "claims": [
+            {
+              "text": "Farmers plant when the rains come.",
+              "truth": true,
+              "why": "Yes! Seeds need water to grow."
+            }
+          ]
+        },
+        {
+          "id": "ea-sweater",
+          "label": "sweater",
+          "emoji": "🧥",
+          "fact": "In July, mornings in the highlands are cold, so we wear a sweater to school.",
+          "clue": "Wear me on chilly July mornings. When do you need me?",
+          "tags": [
+            "sign",
+            "in-cool-dry"
+          ]
+        },
+        {
+          "id": "ea-umbrella",
+          "label": "umbrella",
+          "emoji": "☂️",
+          "fact": "Afternoon showers come in November, so take an umbrella.",
+          "clue": "Open me when November showers come. What am I?",
+          "tags": [
+            "sign",
+            "in-short-rains"
+          ]
+        },
+        {
+          "id": "ea-mango",
+          "label": "ripe mangoes",
+          "emoji": "🥭",
+          "fact": "Mangoes are sweet and ripe in the hot months.",
+          "clue": "I am sweet and juicy in the hot months. What am I?",
+          "tags": [
+            "sign",
+            "in-hot-dry"
+          ]
+        },
+        {
+          "id": "ea-flying-ants",
+          "label": "flying ants",
+          "emoji": "🐜",
+          "fact": "After the first big rains, flying ants come out of the ground.",
+          "clue": "We fly out of the ground after heavy rain. What are we?",
+          "tags": [
+            "sign",
+            "in-long-rains"
+          ]
+        },
+        {
+          "id": "ea-wildebeest",
+          "label": "wildebeest crossing",
+          "emoji": "🐃",
+          "fact": "From July, wildebeest cross into the Maasai Mara looking for grass.",
+          "clue": "Thousands of us cross the river into the Maasai Mara from July. Who are we?",
+          "tags": [
+            "sign",
+            "in-cool-dry"
+          ],
+          "claims": [
+            {
+              "text": "Wildebeest cross into the Maasai Mara in the long rains.",
+              "truth": false,
+              "why": "They come from July, in the dry season."
+            }
+          ]
+        },
+        {
+          "id": "ea-green-grass",
+          "label": "green grass",
+          "emoji": "🌿",
+          "fact": "The short rains turn dry grass green again.",
+          "clue": "Dry brown grass turns me green at the end of the year. What am I?",
+          "tags": [
+            "sign",
+            "in-short-rains"
+          ]
+        },
+        {
+          "id": "ea-dusty-road",
+          "label": "dusty road",
+          "emoji": "💨",
+          "fact": "In the hot dry months, roads get dusty.",
+          "clue": "Cars and boda bodas blow me up on dry roads. What am I?",
+          "tags": [
+            "sign",
+            "in-hot-dry"
+          ]
+        }
+      ],
+      "lessons": [
+        {
+          "id": "my-seasons-1",
+          "title": "The seasons",
+          "focus": [
+            "ea-long-rains",
+            "ea-cool-dry",
+            "ea-short-rains",
+            "ea-hot-dry"
+          ],
+          "exercises": [
+            {
+              "type": "listen-tap",
+              "choices": 3
+            },
+            {
+              "type": "name-it",
+              "choices": 3
+            },
+            {
+              "type": "clue-tap",
+              "choices": 3
+            },
+            {
+              "type": "true-false"
+            },
+            {
+              "type": "match"
+            }
+          ]
+        },
+        {
+          "id": "my-seasons-2",
+          "title": "Signs of the season",
+          "focus": [
+            "ea-planting",
+            "ea-sweater",
+            "ea-umbrella",
+            "ea-mango"
+          ],
+          "review": [
+            "ea-long-rains",
+            "ea-cool-dry",
+            "ea-short-rains",
+            "ea-hot-dry"
+          ],
+          "exercises": [
+            {
+              "type": "listen-tap",
+              "choices": 3
+            },
+            {
+              "type": "name-it",
+              "choices": 3
+            },
+            {
+              "type": "clue-tap",
+              "choices": 3
+            },
+            {
+              "type": "true-false"
+            },
+            {
+              "type": "sort",
+              "bins": 4
+            }
+          ]
+        },
+        {
+          "id": "my-seasons-3",
+          "title": "Through the year",
+          "focus": [
+            "ea-flying-ants",
+            "ea-wildebeest",
+            "ea-green-grass",
+            "ea-dusty-road"
+          ],
+          "review": [
+            "ea-long-rains",
+            "ea-cool-dry",
+            "ea-short-rains",
+            "ea-hot-dry",
+            "ea-planting",
+            "ea-sweater",
+            "ea-umbrella",
+            "ea-mango"
+          ],
+          "exercises": [
+            {
+              "type": "clue-tap",
+              "choices": 3
+            },
+            {
+              "type": "sort",
+              "bins": 4
+            },
+            {
+              "type": "true-false"
+            },
+            {
+              "type": "odd-one-out"
+            },
+            {
+              "type": "match"
+            }
+          ]
+        }
+      ]
+    },
+    "west-africa": {
+      "summary": "The rainy season, the dry season and the harmattan wind, and the signs that tell you which one it is.",
+      "groups": [
+        {
+          "id": "in-rainy",
+          "label": "Rainy season",
+          "emoji": "🌧️",
+          "say": "the rainy season"
+        },
+        {
+          "id": "in-dry",
+          "label": "Dry season",
+          "emoji": "☀️",
+          "say": "the dry season"
+        },
+        {
+          "id": "in-harmattan",
+          "label": "Harmattan",
+          "emoji": "🌫️",
+          "say": "the harmattan"
+        }
+      ],
+      "items": [
+        {
+          "id": "wa-rainy",
+          "label": "rainy season",
+          "emoji": "🌧️",
+          "fact": "The rainy season lasts from about April to October.",
+          "clue": "From April to October the rain comes. Which season am I?",
+          "tags": [
+            "season",
+            "in-rainy"
+          ],
+          "claims": [
+            {
+              "text": "The rainy season is the longest season.",
+              "truth": true,
+              "why": "Yes! It lasts for many months."
+            }
+          ]
+        },
+        {
+          "id": "wa-dry",
+          "label": "dry season",
+          "emoji": "☀️",
+          "fact": "From November to March there is little rain and the sun is hot.",
+          "clue": "Little rain and lots of hot sun from November to March. Which season am I?",
+          "tags": [
+            "season",
+            "in-dry"
+          ],
+          "claims": [
+            {
+              "text": "In the dry season it rains every day.",
+              "truth": false,
+              "why": "Hardly any rain falls in the dry season."
+            }
+          ]
+        },
+        {
+          "id": "wa-harmattan",
+          "label": "harmattan",
+          "emoji": "🌫️",
+          "fact": "The harmattan is a dry, dusty wind from the Sahara, from December to February.",
+          "clue": "I am a dusty wind from the desert from December to February. What am I?",
+          "tags": [
+            "season",
+            "in-harmattan"
+          ],
+          "claims": [
+            {
+              "text": "The harmattan wind comes from the Sahara desert.",
+              "truth": true,
+              "why": "Yes! It blows dust all the way from the desert."
+            }
+          ]
+        },
+        {
+          "id": "wa-yam",
+          "label": "planting yams",
+          "emoji": "🍠",
+          "fact": "Farmers plant yams and maize when the rains begin.",
+          "clue": "Farmers plant me when the rain softens the ground. What am I?",
+          "tags": [
+            "sign",
+            "in-rainy"
+          ]
+        },
+        {
+          "id": "wa-sunglasses",
+          "label": "sunglasses",
+          "emoji": "😎",
+          "fact": "In the dry season the sky is clear and the sun is strong.",
+          "clue": "Wear me when the sun is strong and the sky is clear. What am I?",
+          "tags": [
+            "sign",
+            "in-dry"
+          ]
+        },
+        {
+          "id": "wa-lotion",
+          "label": "skin cream",
+          "emoji": "🧴",
+          "fact": "The harmattan dries your skin and lips, so we rub on cream.",
+          "clue": "Rub me on when the dusty wind dries your skin. What am I?",
+          "tags": [
+            "sign",
+            "in-harmattan"
+          ],
+          "claims": [
+            {
+              "text": "The harmattan makes your skin dry.",
+              "truth": true,
+              "why": "Yes! The wind is very dry."
+            }
+          ]
+        },
+        {
+          "id": "wa-frog",
+          "label": "croaking frogs",
+          "emoji": "🐸",
+          "fact": "Frogs croak in the puddles after rain.",
+          "clue": "We croak in the puddles at night after rain. What are we?",
+          "tags": [
+            "sign",
+            "in-rainy"
+          ],
+          "claims": [
+            {
+              "text": "Frogs croak in the puddles after the harmattan.",
+              "truth": false,
+              "why": "They croak after rain, in the rainy season."
+            }
+          ]
+        },
+        {
+          "id": "wa-fan",
+          "label": "fan",
+          "emoji": "🪭",
+          "fact": "Hot afternoons in the dry season call for a fan.",
+          "clue": "Wave me to cool down on hot afternoons. What am I?",
+          "tags": [
+            "sign",
+            "in-dry"
+          ]
+        },
+        {
+          "id": "wa-hazy-sky",
+          "label": "hazy sky",
+          "emoji": "🌁",
+          "fact": "In the harmattan the sky is hazy and you can't see far.",
+          "clue": "Dust makes me grey and hazy so you can't see far. What am I?",
+          "tags": [
+            "sign",
+            "in-harmattan"
+          ]
+        }
+      ],
+      "lessons": [
+        {
+          "id": "my-seasons-1",
+          "title": "The seasons",
+          "focus": [
+            "wa-rainy",
+            "wa-dry",
+            "wa-harmattan"
+          ],
+          "exercises": [
+            {
+              "type": "listen-tap",
+              "choices": 3
+            },
+            {
+              "type": "name-it",
+              "choices": 3
+            },
+            {
+              "type": "clue-tap",
+              "choices": 3
+            },
+            {
+              "type": "true-false"
+            },
+            {
+              "type": "match"
+            }
+          ]
+        },
+        {
+          "id": "my-seasons-2",
+          "title": "Signs of the season",
+          "focus": [
+            "wa-yam",
+            "wa-sunglasses",
+            "wa-lotion"
+          ],
+          "review": [
+            "wa-rainy",
+            "wa-dry",
+            "wa-harmattan"
+          ],
+          "exercises": [
+            {
+              "type": "listen-tap",
+              "choices": 3
+            },
+            {
+              "type": "name-it",
+              "choices": 3
+            },
+            {
+              "type": "clue-tap",
+              "choices": 3
+            },
+            {
+              "type": "true-false"
+            },
+            {
+              "type": "sort",
+              "bins": 3
+            }
+          ]
+        },
+        {
+          "id": "my-seasons-3",
+          "title": "Through the year",
+          "focus": [
+            "wa-frog",
+            "wa-fan",
+            "wa-hazy-sky"
+          ],
+          "review": [
+            "wa-rainy",
+            "wa-dry",
+            "wa-harmattan",
+            "wa-yam",
+            "wa-sunglasses",
+            "wa-lotion"
+          ],
+          "exercises": [
+            {
+              "type": "clue-tap",
+              "choices": 3
+            },
+            {
+              "type": "sort",
+              "bins": 3
+            },
+            {
+              "type": "true-false"
+            },
+            {
+              "type": "odd-one-out"
+            },
+            {
+              "type": "match"
+            }
+          ]
+        }
+      ]
+    },
+    "southern-africa": {
+      "summary": "Summer, autumn, winter and spring in the southern half of the world, where Christmas comes in summer.",
+      "groups": [
+        {
+          "id": "in-summer",
+          "label": "Summer",
+          "emoji": "☀️",
+          "say": "summer"
+        },
+        {
+          "id": "in-autumn",
+          "label": "Autumn",
+          "emoji": "🍂",
+          "say": "autumn"
+        },
+        {
+          "id": "in-winter",
+          "label": "Winter",
+          "emoji": "🧣",
+          "say": "winter"
+        },
+        {
+          "id": "in-spring",
+          "label": "Spring",
+          "emoji": "🌼",
+          "say": "spring"
+        }
+      ],
+      "items": [
+        {
+          "id": "sa-summer",
+          "label": "summer",
+          "emoji": "☀️",
+          "fact": "Summer is from December to February. Christmas comes in summer!",
+          "clue": "I am hot, and Christmas comes during me. Which season am I?",
+          "tags": [
+            "season",
+            "in-summer"
+          ],
+          "claims": [
+            {
+              "text": "In South Africa, Christmas comes in summer.",
+              "truth": true,
+              "why": "Yes! A sunny Christmas."
+            }
+          ]
+        },
+        {
+          "id": "sa-autumn",
+          "label": "autumn",
+          "emoji": "🍂",
+          "fact": "Autumn is from March to May. The days get cooler.",
+          "clue": "From March to May the days get cooler. Which season am I?",
+          "tags": [
+            "season",
+            "in-autumn"
+          ]
+        },
+        {
+          "id": "sa-winter",
+          "label": "winter",
+          "emoji": "🧣",
+          "fact": "Winter is from June to August. Mornings can be frosty.",
+          "clue": "From June to August mornings are cold and frosty. Which season am I?",
+          "tags": [
+            "season",
+            "in-winter"
+          ],
+          "claims": [
+            {
+              "text": "Winter in South Africa is in December.",
+              "truth": false,
+              "why": "Winter is June, July and August."
+            }
+          ]
+        },
+        {
+          "id": "sa-spring",
+          "label": "spring",
+          "emoji": "🌼",
+          "fact": "Spring is from September to November. Flowers bloom.",
+          "clue": "From September to November flowers bloom. Which season am I?",
+          "tags": [
+            "season",
+            "in-spring"
+          ],
+          "claims": [
+            {
+              "text": "Spring comes after winter.",
+              "truth": true,
+              "why": "Yes! September brings spring."
+            }
+          ]
+        },
+        {
+          "id": "sa-thunderstorm",
+          "label": "thunderstorm",
+          "emoji": "⛈️",
+          "fact": "On the Highveld, summer afternoons bring big thunderstorms.",
+          "clue": "I boom and flash on hot summer afternoons. What am I?",
+          "tags": [
+            "sign",
+            "in-summer"
+          ]
+        },
+        {
+          "id": "sa-falling-leaves",
+          "label": "falling leaves",
+          "emoji": "🍁",
+          "fact": "Leaves turn red and gold and fall in autumn.",
+          "clue": "We turn red and gold and fall from the trees. What are we?",
+          "tags": [
+            "sign",
+            "in-autumn"
+          ]
+        },
+        {
+          "id": "sa-frost",
+          "label": "frost",
+          "emoji": "❄️",
+          "fact": "On winter mornings, frost can cover the grass.",
+          "clue": "I make the grass white and crunchy on cold mornings. What am I?",
+          "tags": [
+            "sign",
+            "in-winter"
+          ]
+        },
+        {
+          "id": "sa-wild-flowers",
+          "label": "wild flowers",
+          "emoji": "🌸",
+          "fact": "In spring, Namaqualand is covered in wild flowers.",
+          "clue": "We cover Namaqualand in colour in spring. What are we?",
+          "tags": [
+            "sign",
+            "in-spring"
+          ],
+          "claims": [
+            {
+              "text": "Namaqualand's flowers bloom in spring.",
+              "truth": true,
+              "why": "Yes! Orange, yellow and purple everywhere."
+            }
+          ]
+        },
+        {
+          "id": "sa-beach",
+          "label": "beach holiday",
+          "emoji": "🏖️",
+          "fact": "Summer holidays at the beach come in December.",
+          "clue": "Sand and sea on the December holidays. Which season is it?",
+          "tags": [
+            "sign",
+            "in-summer"
+          ]
+        },
+        {
+          "id": "sa-harvest",
+          "label": "grape harvest",
+          "emoji": "🍇",
+          "fact": "Grapes are picked in the Western Cape from February to April.",
+          "clue": "We are picked in bunches as summer ends. What are we?",
+          "tags": [
+            "sign",
+            "in-autumn"
+          ]
+        },
+        {
+          "id": "sa-heater",
+          "label": "heater",
+          "emoji": "🔥",
+          "fact": "On cold winter nights, a heater keeps the house warm.",
+          "clue": "I keep the house warm on cold nights. What am I?",
+          "tags": [
+            "sign",
+            "in-winter"
+          ]
+        },
+        {
+          "id": "sa-jacaranda",
+          "label": "purple jacarandas",
+          "emoji": "💜",
+          "fact": "In October, jacaranda trees turn Pretoria purple.",
+          "clue": "My purple flowers cover Pretoria in October. What am I?",
+          "tags": [
+            "sign",
+            "in-spring"
+          ]
+        }
+      ],
+      "lessons": [
+        {
+          "id": "my-seasons-1",
+          "title": "The seasons",
+          "focus": [
+            "sa-summer",
+            "sa-autumn",
+            "sa-winter",
+            "sa-spring"
+          ],
+          "exercises": [
+            {
+              "type": "listen-tap",
+              "choices": 3
+            },
+            {
+              "type": "name-it",
+              "choices": 3
+            },
+            {
+              "type": "clue-tap",
+              "choices": 3
+            },
+            {
+              "type": "true-false"
+            },
+            {
+              "type": "match"
+            }
+          ]
+        },
+        {
+          "id": "my-seasons-2",
+          "title": "Signs of the season",
+          "focus": [
+            "sa-thunderstorm",
+            "sa-falling-leaves",
+            "sa-frost",
+            "sa-wild-flowers"
+          ],
+          "review": [
+            "sa-summer",
+            "sa-autumn",
+            "sa-winter",
+            "sa-spring"
+          ],
+          "exercises": [
+            {
+              "type": "listen-tap",
+              "choices": 3
+            },
+            {
+              "type": "name-it",
+              "choices": 3
+            },
+            {
+              "type": "clue-tap",
+              "choices": 3
+            },
+            {
+              "type": "true-false"
+            },
+            {
+              "type": "sort",
+              "bins": 4
+            }
+          ]
+        },
+        {
+          "id": "my-seasons-3",
+          "title": "Through the year",
+          "focus": [
+            "sa-beach",
+            "sa-harvest",
+            "sa-heater",
+            "sa-jacaranda"
+          ],
+          "review": [
+            "sa-summer",
+            "sa-autumn",
+            "sa-winter",
+            "sa-spring",
+            "sa-thunderstorm",
+            "sa-falling-leaves",
+            "sa-frost",
+            "sa-wild-flowers"
+          ],
+          "exercises": [
+            {
+              "type": "clue-tap",
+              "choices": 3
+            },
+            {
+              "type": "sort",
+              "bins": 4
+            },
+            {
+              "type": "true-false"
+            },
+            {
+              "type": "odd-one-out"
+            },
+            {
+              "type": "match"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

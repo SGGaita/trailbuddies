@@ -8,6 +8,7 @@ import {
   getSubject,
   getUnit,
   getReadyUnits,
+  setVariant,
   lessonIds,
   buddyLine,
   buddySays,
@@ -108,4 +109,43 @@ test("the picture library is searchable by name and tag (BLD-02)", () => {
   expect(farm.map((p) => p.name)).toEqual(expect.arrayContaining(["cow", "goat", "tractor"]));
   expect(searchLibrary("")).toHaveLength(all.length);
   expect(searchLibrary("zzzz")).toEqual([]);
+});
+
+describe("My seasons follows the family's country (CNT-06)", () => {
+  const names = (u) => u.items.filter((i) => i.tags?.includes("season")).map((i) => i.label);
+  afterEach(() => setVariant({ seasons: "four-seasons" }));
+
+  test("Kenya: long rains, short rains and the dry seasons", () => {
+    setVariant({ seasons: "east-africa" });
+    const u = getUnit("my-seasons");
+    expect(names(u)).toEqual(["long rains", "cool dry season", "short rains", "hot dry season"]);
+    expect(u.variant).toBe("east-africa");
+    expect(getUnit("my-seasons")).toBe(u);
+  });
+
+  test("the UK and anywhere else: spring, summer, autumn and winter", () => {
+    setVariant({ seasons: "four-seasons" });
+    expect(names(getUnit("my-seasons"))).toEqual(["spring", "summer", "autumn", "winter"]);
+  });
+
+  test("Nigeria has the harmattan; South Africa has Christmas in summer", () => {
+    setVariant({ seasons: "west-africa" });
+    expect(names(getUnit("my-seasons"))).toEqual(["rainy season", "dry season", "harmattan"]);
+    setVariant({ seasons: "southern-africa" });
+    expect(getUnit("my-seasons").items[0].fact).toMatch(/Christmas/);
+  });
+
+  test("every version keeps the same lesson ids, so progress carries over", () => {
+    const base = getUnit("my-seasons").lessons.map((l) => l.id);
+    for (const seasons of ["east-africa", "west-africa", "southern-africa"]) {
+      setVariant({ seasons });
+      expect(getUnit("my-seasons").lessons.map((l) => l.id)).toEqual(base);
+      expect(getReadyUnits("weather").find((u) => u.id === "my-seasons").variant).toBe(seasons);
+    }
+  });
+
+  test("units without variants are unchanged", () => {
+    setVariant({ seasons: "east-africa" });
+    expect(getUnit("watch-the-weather").variant).toBeUndefined();
+  });
 });

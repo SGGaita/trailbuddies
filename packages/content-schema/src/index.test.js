@@ -128,3 +128,23 @@ test("buddy script event names and asset review gate", () => {
   expect(validate("assets", m).valid).toBe(true);
   expect(unapprovedAssets(m)).toEqual(['asset "cow" is draft']);
 });
+
+describe("unit variants (CNT-06)", () => {
+  const variant = (lessonId = "test-unit-1") => ({
+    items: [item("a"), item("b"), item("c")],
+    lessons: [{ id: lessonId, title: "V", focus: ["a", "b", "c"], exercises: [{ type: "listen-tap" }, { type: "name-it" }, { type: "listen-tap" }] }],
+  });
+
+  test("a variant keyed by a seasons set is valid", () => {
+    const u = unit();
+    // Same lesson ids as the base, items its own.
+    const r = validate("unit", { ...u, variants: { "east-africa": { items: variant().items, lessons: u.lessons.map((l, i) => ({ ...l, focus: i === 0 ? ["a", "b", "c"] : [], review: i === 0 ? undefined : ["a"] })) } } });
+    expect(r.errors.filter((e) => e.startsWith("variant"))).toEqual([]);
+  });
+
+  test("an unknown set or changed lesson ids are refused", () => {
+    expect(validate("unit", { ...unit(), variants: { mars: variant() } }).valid).toBe(false);
+    const errs = unitChecks({ ...unit(), variants: { "west-africa": variant("test-unit-9") } });
+    expect(errs.join(" ")).toMatch(/variant "west-africa": .*lesson ids must match/);
+  });
+});

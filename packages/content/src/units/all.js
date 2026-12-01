@@ -42,6 +42,7 @@ import meetTheFeelings from "./feelings/meet-the-feelings.json" with { type: "js
 import beingAGoodFriend from "./feelings/being-a-good-friend.json" with { type: "json" };
 import bigFeelings from "./feelings/big-feelings.json" with { type: "json" };
 import watchTheWeather from "./weather/watch-the-weather.json" with { type: "json" };
+import mySeasons from "./weather/my-seasons.json" with { type: "json" };
 import wildWeather from "./weather/wild-weather.json" with { type: "json" };
 import plantsAroundUs from "./plants/plants-around-us.json" with { type: "json" };
 import fruitAndVegetables from "./plants/fruit-and-vegetables.json" with { type: "json" };
@@ -104,6 +105,7 @@ import meetTheFeelingsAssets from "./feelings/meet-the-feelings.assets.json" wit
 import beingAGoodFriendAssets from "./feelings/being-a-good-friend.assets.json" with { type: "json" };
 import bigFeelingsAssets from "./feelings/big-feelings.assets.json" with { type: "json" };
 import watchTheWeatherAssets from "./weather/watch-the-weather.assets.json" with { type: "json" };
+import mySeasonsAssets from "./weather/my-seasons.assets.json" with { type: "json" };
 import wildWeatherAssets from "./weather/wild-weather.assets.json" with { type: "json" };
 import plantsAroundUsAssets from "./plants/plants-around-us.assets.json" with { type: "json" };
 import fruitAndVegetablesAssets from "./plants/fruit-and-vegetables.assets.json" with { type: "json" };
@@ -126,7 +128,7 @@ import signsThatHelpAssets from "./directions/signs-that-help.assets.json" with 
 import compassAndMapsAssets from "./directions/compass-and-maps.assets.json" with { type: "json" };
 
 /** @type {any[]} */
-export const ALL_UNITS = [counting15, counting610, numberShapes010, moreLessSame, numbers1120, numberBonds10, lettersAE, letterSounds1, letterSounds2, upperLower, blendingCvc, blendsAndDigraphs, whereAnimalsLive, animalSounds, domesticAnimals, farmAnimals, animalPatterns, wildAnimals, animalGroups, redYellowBlue, moreColours, coloursOfThings, sameDifferentColour, mixingColours, warmAndCool, circleSquareTriangle, moreShapes, bigSmallShapes, shapesAroundUs, sidesAndCorners, solidShapes, dayAndNight, clocksAndMyDay, tellTheTime, quarterPastAndTo, lookAtTheSky, myFirstSpaceMission, planetsInOrder, meetTheFeelings, beingAGoodFriend, bigFeelings, watchTheWeather, wildWeather, plantsAroundUs, fruitAndVegetables, howPlantsGrow, bigAndSmall, oppositePairs, thingsThatGo, wheelsWingsSails, vehiclesAtWork, letsPlay, sportsKit, teamOrSolo, myBody, fiveSenses, insideMyBody, upHighDownLow, insideOrOutside, whichWay, signsThatHelp, compassAndMaps];
+export const ALL_UNITS = [counting15, counting610, numberShapes010, moreLessSame, numbers1120, numberBonds10, lettersAE, letterSounds1, letterSounds2, upperLower, blendingCvc, blendsAndDigraphs, whereAnimalsLive, animalSounds, domesticAnimals, farmAnimals, animalPatterns, wildAnimals, animalGroups, redYellowBlue, moreColours, coloursOfThings, sameDifferentColour, mixingColours, warmAndCool, circleSquareTriangle, moreShapes, bigSmallShapes, shapesAroundUs, sidesAndCorners, solidShapes, dayAndNight, clocksAndMyDay, tellTheTime, quarterPastAndTo, lookAtTheSky, myFirstSpaceMission, planetsInOrder, meetTheFeelings, beingAGoodFriend, bigFeelings, watchTheWeather, mySeasons, wildWeather, plantsAroundUs, fruitAndVegetables, howPlantsGrow, bigAndSmall, oppositePairs, thingsThatGo, wheelsWingsSails, vehiclesAtWork, letsPlay, sportsKit, teamOrSolo, myBody, fiveSenses, insideMyBody, upHighDownLow, insideOrOutside, whichWay, signsThatHelp, compassAndMaps];
 
 /** Each unit's asset manifest (images and recordings with their review status), by unit id. */
 /** @type {Record<string, any>} */
@@ -173,6 +175,7 @@ export const ALL_ASSETS = {
   "being-a-good-friend": beingAGoodFriendAssets,
   "big-feelings": bigFeelingsAssets,
   "watch-the-weather": watchTheWeatherAssets,
+  "my-seasons": mySeasonsAssets,
   "wild-weather": wildWeatherAssets,
   "plants-around-us": plantsAroundUsAssets,
   "fruit-and-vegetables": fruitAndVegetablesAssets,

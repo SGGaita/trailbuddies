@@ -366,6 +366,13 @@
           "lessons": 3
         },
         {
+          "id": "my-seasons",
+          "title": "My seasons",
+          "band": "sprout",
+          "status": "draft",
+          "lessons": 3
+        },
+        {
           "id": "wild-weather",
           "title": "Wild weather and the water cycle",
           "band": "explorer",
