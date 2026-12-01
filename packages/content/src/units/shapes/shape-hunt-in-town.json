@@ -1,0 +1,365 @@
+{
+  "schema": "unit/1",
+  "id": "shape-hunt-in-town",
+  "subject": "shapes",
+  "title": "Shape hunt in town",
+  "band": "sprout",
+  "summary": "Find triangles, circles, squares, rectangles and stars in a busy town square.",
+  "status": "draft",
+  "scenes": [
+    {
+      "id": "town-square",
+      "image": "img-town",
+      "alt": "A cheerful town square: a house with a red roof, a clock tower, a bakery, a flag with a star, a flower bed and a bench.",
+      "hotspots": [
+        {
+          "id": "roof",
+          "item": "hunt-triangle",
+          "label": "red roof",
+          "shape": "polygon",
+          "points": [
+            [
+              4,
+              45
+            ],
+            [
+              17,
+              22
+            ],
+            [
+              30,
+              45
+            ]
+          ]
+        },
+        {
+          "id": "clock",
+          "item": "hunt-circle",
+          "label": "clock",
+          "shape": "circle",
+          "points": [
+            [
+              47,
+              32
+            ],
+            [
+              52,
+              40
+            ]
+          ]
+        },
+        {
+          "id": "flower-bed",
+          "item": "hunt-circle",
+          "label": "flower bed",
+          "shape": "circle",
+          "points": [
+            [
+              33,
+              91
+            ],
+            [
+              38.3,
+              96.6
+            ]
+          ]
+        },
+        {
+          "id": "bakery-window",
+          "item": "hunt-square",
+          "label": "bakery window",
+          "shape": "rect",
+          "points": [
+            [
+              64,
+              50
+            ],
+            [
+              71.5,
+              62
+            ]
+          ]
+        },
+        {
+          "id": "house-window",
+          "item": "hunt-square",
+          "label": "house window",
+          "shape": "rect",
+          "points": [
+            [
+              9.4,
+              51
+            ],
+            [
+              15,
+              60
+            ]
+          ]
+        },
+        {
+          "id": "orange-door",
+          "item": "hunt-rectangle",
+          "label": "orange door",
+          "shape": "rect",
+          "points": [
+            [
+              14,
+              64
+            ],
+            [
+              20,
+              82.2
+            ]
+          ]
+        },
+        {
+          "id": "bakery-door",
+          "item": "hunt-rectangle",
+          "label": "bakery door",
+          "shape": "rect",
+          "points": [
+            [
+              74.4,
+              66
+            ],
+            [
+              79.4,
+              82.2
+            ]
+          ]
+        },
+        {
+          "id": "bakery-sign",
+          "item": "hunt-rectangle",
+          "label": "bakery sign",
+          "shape": "rect",
+          "points": [
+            [
+              58.75,
+              37
+            ],
+            [
+              83.25,
+              41.4
+            ]
+          ]
+        },
+        {
+          "id": "flag",
+          "item": "hunt-rectangle",
+          "label": "flag",
+          "shape": "rect",
+          "points": [
+            [
+              90.25,
+              15
+            ],
+            [
+              99.25,
+              25
+            ]
+          ]
+        },
+        {
+          "id": "star",
+          "item": "hunt-star",
+          "label": "star on the flag",
+          "shape": "rect",
+          "points": [
+            [
+              92.5,
+              16.6
+            ],
+            [
+              97,
+              23.4
+            ]
+          ]
+        },
+        {
+          "id": "bench",
+          "label": "bench",
+          "shape": "rect",
+          "points": [
+            [
+              66.3,
+              84
+            ],
+            [
+              80,
+              94
+            ]
+          ]
+        },
+        {
+          "id": "lamp",
+          "label": "street lamp",
+          "shape": "rect",
+          "points": [
+            [
+              55.1,
+              52
+            ],
+            [
+              58.5,
+              82.2
+            ]
+          ]
+        },
+        {
+          "id": "tower-door",
+          "label": "arched door",
+          "shape": "rect",
+          "points": [
+            [
+              44.5,
+              66
+            ],
+            [
+              49.5,
+              82.2
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "hunt-triangle",
+      "label": "triangle",
+      "fact": "A triangle has three sides and three corners.",
+      "tags": [
+        "shape"
+      ],
+      "shape": "triangle",
+      "colour": "#E53935"
+    },
+    {
+      "id": "hunt-circle",
+      "label": "circle",
+      "fact": "A circle is round, with no corners.",
+      "tags": [
+        "shape"
+      ],
+      "shape": "circle",
+      "colour": "#1E88E5"
+    },
+    {
+      "id": "hunt-square",
+      "label": "square",
+      "fact": "A square has four sides, all the same.",
+      "tags": [
+        "shape"
+      ],
+      "shape": "square",
+      "colour": "#43A047"
+    },
+    {
+      "id": "hunt-rectangle",
+      "label": "rectangle",
+      "fact": "A rectangle has two long sides and two short sides.",
+      "tags": [
+        "shape"
+      ],
+      "shape": "rectangle",
+      "colour": "#FB8C00"
+    },
+    {
+      "id": "hunt-star",
+      "label": "star",
+      "fact": "This star has five points.",
+      "tags": [
+        "shape"
+      ],
+      "shape": "star",
+      "colour": "#FDD835"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "shape-hunt-in-town-1",
+      "title": "Find the shapes",
+      "focus": [
+        "hunt-triangle",
+        "hunt-circle",
+        "hunt-square"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "scene-hunt"
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "shape-hunt-in-town-2",
+      "title": "Doors, flags and stars",
+      "focus": [
+        "hunt-rectangle",
+        "hunt-star"
+      ],
+      "review": [
+        "hunt-triangle",
+        "hunt-circle"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "scene-hunt"
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "scene-hunt"
+        }
+      ]
+    },
+    {
+      "id": "shape-hunt-in-town-3",
+      "title": "Shape hunt",
+      "focus": [],
+      "review": [
+        "hunt-triangle",
+        "hunt-circle",
+        "hunt-square",
+        "hunt-rectangle",
+        "hunt-star"
+      ],
+      "exercises": [
+        {
+          "type": "scene-hunt"
+        },
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "scene-hunt"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}

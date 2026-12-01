@@ -77,6 +77,17 @@ export function attachImages(unit, manifest, opts) {
     if (assetShows(asset, opts)) it.imageSrc = assetSrc(asset);
     else delete it.imageSrc;
   }
+  // LES-21: scene pictures go through the same review as item pictures.
+  for (const scene of unit.scenes || []) {
+    const asset = byId.get(scene.image);
+    if (assetShows(asset, opts)) {
+      scene.imageSrc = assetSrc(asset);
+      delete scene.hidden;
+    } else {
+      delete scene.imageSrc;
+      scene.hidden = true; // no approved picture here yet: its steps fall back to listen-tap
+    }
+  }
   return unit;
 }
 

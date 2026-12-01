@@ -113,6 +113,15 @@ export function unitChecks(unit) {
   });
   const unused = ids.filter((id) => !introduced.has(id));
   if (unused.length) errors.push(`items never introduced in a lesson: ${unused.join(", ")}`);
+  // LES-21: scene hunts point at items that exist; a scene-hunt step needs a scene.
+  for (const d of dupes((unit.scenes || []).map((s) => s.id))) errors.push(`scene id "${d}" is used twice`);
+  for (const s of unit.scenes || []) {
+    for (const d of dupes(s.hotspots.map((h) => h.id))) errors.push(`scene "${s.id}": hotspot id "${d}" is used twice`);
+    for (const h of s.hotspots)
+      if (h.item && !known.has(h.item)) errors.push(`scene "${s.id}": hotspot "${h.id}" points at "${h.item}", which is not in items`);
+  }
+  if (!unit.scenes?.length && unit.lessons.some((l) => l.exercises.some((e) => e.type === "scene-hunt")))
+    errors.push(`scene-hunt steps need a scene (add "scenes")`);
   // CNT-06: each variant is checked like a unit, and keeps the base lesson ids so progress carries over.
   const lessonIds = unit.lessons.map((l) => l.id).join(",");
   for (const [name, v] of Object.entries(unit.variants || {})) {

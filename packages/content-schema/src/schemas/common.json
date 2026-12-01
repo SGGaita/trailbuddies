@@ -21,7 +21,8 @@
         "build-word",
         "trace",
         "clock",
-        "true-false"
+        "true-false",
+        "scene-hunt"
       ]
     }
   }

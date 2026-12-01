@@ -242,7 +242,7 @@ function Player({ where, learner }) {
     return () => clearTimeout(id);
   }, [stepDone, outcome, index, fb?.ms]);
 
-  const onTry = ({ correct, finished, chosenId, wrongIds }) => {
+  const onTry = ({ correct, finished, chosenId, wrongIds, message }) => {
     if (stepDone) return;
     if (correct && !finished) return; // a correct part of a match or sequence
     const cur = ladders[step.id] || startLadder();
@@ -264,13 +264,18 @@ function Player({ where, learner }) {
         ms: explain ? EXPLAIN_MS : cel.ms,
       });
       if (explain || cel.speak) say(praise);
+    } else if (res.effect === "repeat" && message) {
+      // LES-21: the step says what went wrong itself ("That's a bench. Can you find a circle?").
+      playSound("miss");
+      setFeedback({ stepId: step.id, bubble: message, mood: "think", done: false });
+      say(message);
     } else if (res.effect === "repeat") {
       playSound("miss");
       setFeedback({ stepId: step.id, bubble: step.prompt, mood: "think", done: false });
       say(`${line("lesson.repeat")} ${step.say}`);
     } else if (res.effect === "eliminate" || res.effect === "reveal") {
       playSound("miss");
-      const msg = line(`lesson.${res.effect}`);
+      const msg = [message, line(`lesson.${res.effect}`)].filter(Boolean).join(" ");
       setFeedback({ stepId: step.id, bubble: msg, mood: "think", done: false });
       say(msg);
     }

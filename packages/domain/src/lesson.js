@@ -8,6 +8,7 @@
  */
 import { GLYPHS, glyphFor, traceTolerance } from "./trace.js";
 import { clockHint, clockStart, timeFor, timeWords } from "./clock.js";
+import { planHunt, withArticle } from "./scene.js";
 import { shuffle, pick } from "./random.js";
 import { choicesFor } from "./difficulty.js";
 
@@ -39,7 +40,7 @@ import { choicesFor } from "./difficulty.js";
  * @property {Step[]} steps
  */
 
-export const EXERCISE_TYPES = ["listen-tap", "clue-tap", "name-it", "count", "match", "compare", "sequence", "odd-one-out", "sort", "case-match", "build-word", "trace", "clock", "true-false"];
+export const EXERCISE_TYPES = ["listen-tap", "clue-tap", "name-it", "count", "match", "compare", "sequence", "odd-one-out", "sort", "case-match", "build-word", "trace", "clock", "true-false", "scene-hunt"];
 const NUMBER_ONLY = new Set(["count", "compare", "sequence"]);
 const isNumber = (/** @type {Item} */ it) => typeof it.number === "number";
 const isLetter = (/** @type {Item} */ it) => typeof it.letter === "string" && !(it.tags || []).includes("word");
@@ -107,7 +108,7 @@ function distractors(target, pool, all, n, r, same = (a, b) => a.id === b.id) {
  * @returns {Step}
  */
 export function buildExercise(cfg, ctx) {
-  const { id, next, pool, all, level, band, r, groups = [], nextTrace } = ctx;
+  const { id, next, pool, all, level, band, r, groups = [], nextTrace, scenes = [], focusIds = [] } = ctx;
   const numbers = pool.filter(isNumber);
   const letters = pool.filter(isLetter);
   const wordItems = pool.filter(isWord);
@@ -146,6 +147,9 @@ export function buildExercise(cfg, ctx) {
   if (type === "true-false" && !claimable.length) type = "listen-tap";
   if (type === "sort" && groupIds.length < 2) type = "listen-tap";
   if (type === "match" && pool.length < 2) type = "listen-tap";
+  // LES-21: a scene hunt needs a scene with at least two things from this pool to find.
+  const hunt = type === "scene-hunt" ? planHunt(scenes, pool, { level, prefer: focusIds, r }) : null;
+  if (type === "scene-hunt" && !hunt) type = "listen-tap";
 
   if (type === "listen-tap" || type === "name-it" || type === "clue-tap") {
     const target = type === "clue-tap" ? nextOf((item) => item.clue, withClues) : next();
@@ -293,6 +297,21 @@ export function buildExercise(cfg, ctx) {
     };
   }
 
+  if (type === "scene-hunt" && hunt) {
+    // LES-21: the buddy asks for each target in turn; the child finds it in the picture.
+    const items = hunt.targets.map((tid) => pool.find((i) => i.id === tid));
+    const ask = (it) => `Find ${withArticle(words(it))}!`;
+    return {
+      id,
+      type,
+      prompt: cfg.prompt || "Find them in the picture!",
+      say: ask(items[0]),
+      items,
+      itemIds: hunt.targets,
+      extra: { scene: hunt.scene, targets: hunt.targets, asks: items.map(ask) },
+    };
+  }
+
   if (type === "true-false") {
     // LES-14: the buddy makes a claim about an item; the child says if it's true, then hears why.
     const target = nextOf((i) => !!i.claims?.length, claimable);
@@ -398,7 +417,9 @@ export function buildLesson(unit, index, { level, band, r }) {
   const steps = [];
   if (focus.length) steps.push(introStep(cfg.id, focus));
   cfg.exercises.forEach((ex, i) =>
-    steps.push(buildExercise(ex, { id: `${cfg.id}-ex${i + 1}`, next, nextTrace, pool, all: unit.items, level, band, r, groups: unit.groups })),
+    steps.push(
+      buildExercise(ex, { id: `${cfg.id}-ex${i + 1}`, next, nextTrace, pool, all: unit.items, level, band, r, groups: unit.groups, scenes: unit.scenes, focusIds: cfg.focus }),
+    ),
   );
   return { id: cfg.id, unitId: unit.id, subjectId: unit.subject, kind: "lesson", title: cfg.title, level, steps };
 }
@@ -415,7 +436,7 @@ export function buildTrophy(unit, { level, band, r, length = 6 }) {
   const pool = unit.items;
   const next = targetQueue([], [], pool, r);
   const id = `${unit.id}-trophy`;
-  const steps = Array.from({ length }, (_, i) => buildExercise({ type: order[i % order.length] }, { id: `${id}-ex${i + 1}`, next, pool, all: pool, level, band, r, groups: unit.groups }));
+  const steps = Array.from({ length }, (_, i) => buildExercise({ type: order[i % order.length] }, { id: `${id}-ex${i + 1}`, next, pool, all: pool, level, band, r, groups: unit.groups, scenes: unit.scenes }));
   return { id, unitId: unit.id, subjectId: unit.subject, kind: "trophy", title: `${unit.title} trophy`, level, steps };
 }
 
