@@ -103,6 +103,8 @@ New units start as draft; an admin marks them ready in the unit editor. The map 
 
 Badges ship as their own file in the packs (`manifest.badges`), so children earn new badges on their device, offline too. If the content was imported before Sprint 13, an admin presses **Bring in the badges** once on `/admin/content`.
 
+**New trails and units from an app release** (CNT-05). The import runs once, so trails and units added to the content files later don't reach the database by themselves. When this app ships some the content admin doesn't have, `/admin/content` shows "This app has N new trails and N new units…". An editor presses **Bring in new trails and units**: only what's missing is added, into the draft, always as draft units. Anything staff already edited stays as it is. Review them, mark them ready, then publish.
+
 **Refreshing the bundled copy**. Now and then, press **Export** on `/admin/content` and commit the result so new installs start from the latest content:
 ```
 pnpm content export:apply trailbuddies-content-v3.json

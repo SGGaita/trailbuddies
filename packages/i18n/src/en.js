@@ -1605,6 +1605,10 @@ export default {
   "cms.importFirst": "Import the content first, in the",
   "cms.badgesImport": "The built-in badges aren't in the admin yet. Bring them in, exactly as they are in the app, to manage them.",
   "cms.badgesImportGo": "Bring in the badges",
+  "cms.newContent":
+    "This app has {trails} new trails and {units} new units that aren't in the content admin yet. Bring them in as drafts to review and publish.",
+  "cms.newContentGo": "Bring in new trails and units",
+  "cms.newImported": "Brought in {trails} trails and {units} units as drafts. Review them, then publish.",
   "cms.badgesImported": "The badges are in. Manage them under Badges.",
   "cms.reviewLink": "Review & publish",
   "cms.reviewerSaid": "The reviewer said: “{comment}”",

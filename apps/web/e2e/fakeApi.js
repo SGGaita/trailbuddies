@@ -207,6 +207,44 @@ function staffRoutes(srv, route, { path, method, body, user }) {
     cmsLog(srv, email, "content_import", "v1", { units: body.units.length });
     return json(route, 201, cmsSummary(srv));
   }
+  if (path === "/admin/content/import-new" && method === "POST") {
+    // CNT-05: what the bundle ships and the database lacks, into the draft, as drafts.
+    const no = need("edit");
+    if (no) return no;
+    if (!srv.cms.live) return json(route, 409, { detail: { code: "not_imported", message: "Import the content first." } });
+    const cur = cmsCurrent(srv);
+    const cat = clone(cur.catalogue);
+    const have = new Set([...Object.keys(cur.units), ...cat.subjects.flatMap((x) => x.units.map((e) => e.id))]);
+    const bundled = Object.fromEntries(body.units.map((u) => [u.id, u]));
+    const added = { trails: [], units: [] };
+    const units = {};
+    for (const sub of body.catalogue.subjects) {
+      const entries = sub.units.filter((e) => !have.has(e.id) && bundled[e.id]);
+      if (!entries.length) continue;
+      let target = cat.subjects.find((x) => x.id === sub.id);
+      if (!target) {
+        target = { id: sub.id, name: sub.name, place: sub.place, island: sub.island, units: [] };
+        cat.subjects.push(target);
+        added.trails.push(sub.id);
+      }
+      for (const e of entries) {
+        units[e.id] = { ...bundled[e.id], status: "draft" };
+        target.units.push({ ...e, status: "draft" });
+        added.units.push(e.id);
+      }
+    }
+    if (added.units.length) {
+      const d = draftFor(srv, email);
+      Object.assign(d.units, units);
+      for (const id of added.units) {
+        d.by[id] = email;
+        if (body.assets[id]) d.assets[id] = body.assets[id];
+      }
+      d.catalogue = cat;
+      cmsLog(srv, email, "content_import_new", "draft", added);
+    }
+    return json(route, 200, { ...cmsSummary(srv), added });
+  }
   if (path === "/admin/content/export") {
     const no = need("publish");
     if (no) return no;

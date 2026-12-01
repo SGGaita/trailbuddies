@@ -1,0 +1,305 @@
+{
+  "schema": "unit/1",
+  "id": "which-way",
+  "subject": "directions",
+  "title": "Which way?",
+  "band": "seedling",
+  "summary": "Follow arrows, find helpers for finding the way, and cross the road safely.",
+  "status": "draft",
+  "groups": [
+    {
+      "id": "arrows",
+      "label": "Arrows",
+      "emoji": "➡️",
+      "say": "arrows"
+    },
+    {
+      "id": "finders",
+      "label": "Find the way",
+      "emoji": "🗺️",
+      "say": "help us find the way"
+    },
+    {
+      "id": "road",
+      "label": "Road safety",
+      "emoji": "🚦",
+      "say": "keep us safe on the road"
+    }
+  ],
+  "items": [
+    {
+      "id": "dir-up",
+      "label": "up arrow",
+      "emoji": "⬆️",
+      "fact": "An up arrow points to the sky.",
+      "clue": "I point up, to the sky. Which arrow am I?",
+      "tags": [
+        "arrows"
+      ]
+    },
+    {
+      "id": "dir-down",
+      "label": "down arrow",
+      "emoji": "⬇️",
+      "fact": "A down arrow points to the ground.",
+      "clue": "I point down, to the ground. Which arrow am I?",
+      "tags": [
+        "arrows"
+      ],
+      "claims": [
+        {
+          "text": "This arrow points up!",
+          "truth": false,
+          "why": "It points down, to the ground."
+        }
+      ]
+    },
+    {
+      "id": "dir-left",
+      "label": "left arrow",
+      "emoji": "⬅️",
+      "fact": "A left arrow points to the left.",
+      "clue": "I point to the left. Which arrow am I?",
+      "tags": [
+        "arrows"
+      ]
+    },
+    {
+      "id": "dir-right",
+      "label": "right arrow",
+      "emoji": "➡️",
+      "fact": "A right arrow points to the right.",
+      "clue": "I point to the right. Which arrow am I?",
+      "tags": [
+        "arrows"
+      ]
+    },
+    {
+      "id": "dir-map",
+      "label": "map",
+      "emoji": "🗺️",
+      "fact": "A map is a picture of a place from above.",
+      "clue": "I am a picture of a place that shows the way. What am I?",
+      "tags": [
+        "finders"
+      ],
+      "claims": [
+        {
+          "text": "A map helps you find the way!",
+          "truth": true,
+          "why": "Yes! A map shows where places are."
+        }
+      ]
+    },
+    {
+      "id": "dir-compass",
+      "label": "compass",
+      "emoji": "🧭",
+      "fact": "A compass needle always points north.",
+      "clue": "My needle always points north. What am I?",
+      "tags": [
+        "finders"
+      ],
+      "claims": [
+        {
+          "text": "A compass helps you find the way!",
+          "truth": true,
+          "why": "Yes! Its needle points north."
+        }
+      ]
+    },
+    {
+      "id": "dir-signpost",
+      "label": "signpost",
+      "emoji": "🪧",
+      "fact": "A signpost tells you which way to go.",
+      "clue": "I stand by the path and tell you which way to go. What am I?",
+      "tags": [
+        "finders"
+      ]
+    },
+    {
+      "id": "dir-lights",
+      "label": "traffic lights",
+      "emoji": "🚦",
+      "fact": "Red means stop. Green means go.",
+      "clue": "My red light means stop, and my green light means go. What am I?",
+      "tags": [
+        "road"
+      ],
+      "claims": [
+        {
+          "text": "A red light means go!",
+          "truth": false,
+          "why": "A red light means stop. Green means go."
+        }
+      ]
+    },
+    {
+      "id": "dir-stop",
+      "label": "stop sign",
+      "emoji": "🛑",
+      "fact": "A stop sign tells cars to stop.",
+      "clue": "I am red, and I tell cars to stop. What am I?",
+      "tags": [
+        "road"
+      ]
+    },
+    {
+      "id": "dir-crossing",
+      "label": "crossing",
+      "emoji": "🚸",
+      "fact": "Cross the road at a crossing, holding a grown-up's hand.",
+      "clue": "This is the safe place to cross the road with a grown-up. What is it?",
+      "tags": [
+        "road"
+      ],
+      "claims": [
+        {
+          "text": "Hold a grown-up's hand to cross the road!",
+          "truth": true,
+          "why": "Yes! Always cross with a grown-up."
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "which-way-1",
+      "title": "Follow the arrow",
+      "focus": [
+        "dir-up",
+        "dir-down",
+        "dir-left",
+        "dir-right"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        }
+      ]
+    },
+    {
+      "id": "which-way-2",
+      "title": "Find the way",
+      "focus": [
+        "dir-map",
+        "dir-compass",
+        "dir-signpost"
+      ],
+      "review": [
+        "dir-up",
+        "dir-right"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "which-way-3",
+      "title": "Safe on the road",
+      "focus": [
+        "dir-lights",
+        "dir-stop",
+        "dir-crossing"
+      ],
+      "review": [
+        "dir-map",
+        "dir-left"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "sort",
+          "bins": 2
+        }
+      ]
+    },
+    {
+      "id": "which-way-4",
+      "title": "Which way check",
+      "focus": [],
+      "review": [
+        "dir-up",
+        "dir-down",
+        "dir-left",
+        "dir-right",
+        "dir-map",
+        "dir-compass",
+        "dir-signpost",
+        "dir-lights",
+        "dir-stop",
+        "dir-crossing"
+      ],
+      "exercises": [
+        {
+          "type": "sort",
+          "bins": 3
+        },
+        {
+          "type": "odd-one-out"
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}

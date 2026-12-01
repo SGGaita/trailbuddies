@@ -1,0 +1,285 @@
+{
+  "schema": "unit/1",
+  "id": "lets-play",
+  "subject": "sports",
+  "title": "Let's play!",
+  "band": "seedling",
+  "summary": "Football, running, swimming and more: name the sport and what you need for it.",
+  "status": "draft",
+  "groups": [
+    {
+      "id": "ball",
+      "label": "With a ball",
+      "emoji": "⚽",
+      "say": "with a ball"
+    },
+    {
+      "id": "noball",
+      "label": "No ball",
+      "emoji": "👟",
+      "say": "without a ball"
+    }
+  ],
+  "items": [
+    {
+      "id": "sp-football",
+      "label": "football",
+      "emoji": "⚽",
+      "fact": "In football you kick the ball into the goal.",
+      "clue": "You kick me into the goal. What game am I?",
+      "tags": [
+        "ball"
+      ],
+      "claims": [
+        {
+          "text": "In football you kick the ball!",
+          "truth": true,
+          "why": "Yes! You kick the ball with your feet."
+        }
+      ]
+    },
+    {
+      "id": "sp-basketball",
+      "label": "basketball",
+      "emoji": "🏀",
+      "fact": "In basketball you throw the ball through a high hoop.",
+      "clue": "You bounce me and throw me through a high hoop. What game am I?",
+      "tags": [
+        "ball"
+      ]
+    },
+    {
+      "id": "sp-running",
+      "label": "running",
+      "emoji": "🏃",
+      "fact": "Running is fast moving on your feet. Kenya has many great runners.",
+      "clue": "You move your legs very fast to win the race. What am I?",
+      "tags": [
+        "noball"
+      ],
+      "claims": [
+        {
+          "text": "You need a ball for running!",
+          "truth": false,
+          "why": "Running needs only your feet."
+        }
+      ]
+    },
+    {
+      "id": "sp-swimming",
+      "label": "swimming",
+      "emoji": "🏊",
+      "fact": "Swimming is moving through water. Always swim with a grown-up.",
+      "clue": "You kick and splash through the water. What am I?",
+      "tags": [
+        "noball"
+      ],
+      "claims": [
+        {
+          "text": "You swim in the water!",
+          "truth": true,
+          "why": "Yes! And always with a grown-up near."
+        }
+      ]
+    },
+    {
+      "id": "sp-cycling",
+      "label": "cycling",
+      "emoji": "🚴",
+      "fact": "Cycling is riding a bicycle. Wear a helmet!",
+      "clue": "You pedal a bicycle and wear a helmet. What am I?",
+      "tags": [
+        "noball"
+      ]
+    },
+    {
+      "id": "sp-tennis",
+      "label": "tennis",
+      "emoji": "🎾",
+      "fact": "In tennis you hit a small ball over a net with a racket.",
+      "clue": "You hit a small ball over a net with a racket. What game am I?",
+      "tags": [
+        "ball"
+      ]
+    },
+    {
+      "id": "sp-skipping",
+      "label": "skipping",
+      "emoji": "🪢",
+      "fact": "Skipping is jumping over a turning rope.",
+      "clue": "You jump over a rope as it turns. What am I?",
+      "tags": [
+        "noball"
+      ]
+    },
+    {
+      "id": "sp-volleyball",
+      "label": "volleyball",
+      "emoji": "🏐",
+      "fact": "In volleyball you hit the ball over a high net with your hands.",
+      "clue": "You hit me over a high net with your hands. What game am I?",
+      "tags": [
+        "ball"
+      ]
+    },
+    {
+      "id": "sp-cricket",
+      "label": "cricket",
+      "emoji": "🏏",
+      "fact": "In cricket you hit the ball with a bat.",
+      "clue": "You hit a ball with a flat bat and run. What game am I?",
+      "tags": [
+        "ball"
+      ]
+    },
+    {
+      "id": "sp-dancing",
+      "label": "dancing",
+      "emoji": "💃",
+      "fact": "Dancing is moving to music.",
+      "clue": "You move your body to the music. What am I?",
+      "tags": [
+        "noball"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "lets-play-1",
+      "title": "Ball games",
+      "focus": [
+        "sp-football",
+        "sp-basketball",
+        "sp-tennis",
+        "sp-volleyball"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "true-false"
+        }
+      ]
+    },
+    {
+      "id": "lets-play-2",
+      "title": "Move your body",
+      "focus": [
+        "sp-running",
+        "sp-swimming",
+        "sp-cycling",
+        "sp-skipping"
+      ],
+      "review": [
+        "sp-football"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "lets-play-3",
+      "title": "With or without a ball?",
+      "focus": [
+        "sp-cricket",
+        "sp-dancing"
+      ],
+      "review": [
+        "sp-football",
+        "sp-running",
+        "sp-swimming",
+        "sp-tennis"
+      ],
+      "exercises": [
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "odd-one-out"
+        }
+      ]
+    },
+    {
+      "id": "lets-play-4",
+      "title": "Sports day",
+      "focus": [],
+      "review": [
+        "sp-football",
+        "sp-basketball",
+        "sp-tennis",
+        "sp-cricket",
+        "sp-volleyball",
+        "sp-running",
+        "sp-swimming",
+        "sp-cycling",
+        "sp-skipping",
+        "sp-dancing"
+      ],
+      "exercises": [
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "odd-one-out"
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}

@@ -77,5 +77,12 @@ export const subjectFills = {
   space: "#e9e5fb",
   feelings: "#f8e4ef",
   weather: "#ddf4ed",
+  plants: "#e4f4d8",
+  opposites: "#fdeccf",
+  transport: "#e3ecf9",
+  sports: "#e2f3e8",
+  body: "#fbe5d8",
+  positions: "#f3e8d6",
+  directions: "#e6f0f2",
   family: "#fde6df",
 };

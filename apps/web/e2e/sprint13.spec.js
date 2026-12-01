@@ -56,7 +56,8 @@ test("a new trail and badge go through review, reach children's maps, and can be
   await add.getByRole("button", { name: "Add the trail" }).click();
   await expect(w.getByText("“Rain” added to the draft.")).toBeVisible();
   const rain = w.locator('[data-trail="rain-hill"]');
-  for (let i = 0; i < 9; i++) {
+  // Up past every built-in trail (16 since CNT-05) until it leads the map.
+  for (let i = 0; i < 24 && (await w.locator("[data-trail]").first().getAttribute("data-trail")) !== "rain-hill"; i++) {
     await rain.getByRole("button", { name: "Move Rain up" }).click();
     await expect(w.getByText("Moved in the draft.")).toBeVisible();
     await w.getByRole("status").getByRole("button", { name: "Close" }).click();

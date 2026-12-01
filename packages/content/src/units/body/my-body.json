@@ -1,0 +1,296 @@
+{
+  "schema": "unit/1",
+  "id": "my-body",
+  "subject": "body",
+  "title": "My body",
+  "band": "seedling",
+  "summary": "Name the parts of your face and body, and what each one helps you do.",
+  "status": "draft",
+  "groups": [
+    {
+      "id": "face",
+      "label": "On my face",
+      "emoji": "🙂",
+      "say": "on my face"
+    },
+    {
+      "id": "limbs",
+      "label": "Arms and legs",
+      "emoji": "🤸",
+      "say": "on my arms and legs"
+    }
+  ],
+  "items": [
+    {
+      "id": "body-eyes",
+      "label": "eyes",
+      "emoji": "👀",
+      "fact": "You see with your eyes.",
+      "clue": "You use us to see. What are we?",
+      "tags": [
+        "face"
+      ],
+      "claims": [
+        {
+          "text": "You hear with your eyes!",
+          "truth": false,
+          "why": "You see with your eyes. You hear with your ears."
+        }
+      ]
+    },
+    {
+      "id": "body-ears",
+      "label": "ears",
+      "emoji": "👂",
+      "fact": "You hear with your ears.",
+      "clue": "You use us to hear music. What are we?",
+      "tags": [
+        "face"
+      ],
+      "claims": [
+        {
+          "text": "You hear with your ears!",
+          "truth": true,
+          "why": "Yes! Your ears hear sounds."
+        }
+      ]
+    },
+    {
+      "id": "body-nose",
+      "label": "nose",
+      "emoji": "👃",
+      "fact": "You smell with your nose.",
+      "clue": "You use me to smell flowers. What am I?",
+      "tags": [
+        "face"
+      ]
+    },
+    {
+      "id": "body-mouth",
+      "label": "mouth",
+      "emoji": "👄",
+      "fact": "You eat and talk with your mouth.",
+      "clue": "You use me to eat and to talk. What am I?",
+      "tags": [
+        "face"
+      ]
+    },
+    {
+      "id": "body-tooth",
+      "label": "tooth",
+      "emoji": "🦷",
+      "fact": "Brush your teeth two times a day to keep them strong.",
+      "clue": "I am white and hard, and you brush me every day. What am I?",
+      "tags": [
+        "face"
+      ],
+      "claims": [
+        {
+          "text": "You should brush your teeth!",
+          "truth": true,
+          "why": "Yes! Brushing keeps your teeth strong."
+        }
+      ]
+    },
+    {
+      "id": "body-hand",
+      "label": "hand",
+      "emoji": "✋",
+      "fact": "Your hand has five fingers.",
+      "clue": "I have five fingers, and you wave me hello. What am I?",
+      "tags": [
+        "limbs"
+      ],
+      "claims": [
+        {
+          "text": "A hand has five fingers!",
+          "truth": true,
+          "why": "Yes! Count them: one, two, three, four, five."
+        }
+      ]
+    },
+    {
+      "id": "body-foot",
+      "label": "foot",
+      "emoji": "🦶",
+      "fact": "You stand and walk on your feet.",
+      "clue": "You stand on me, and I wear a shoe. What am I?",
+      "tags": [
+        "limbs"
+      ]
+    },
+    {
+      "id": "body-leg",
+      "label": "leg",
+      "emoji": "🦵",
+      "fact": "Your legs help you walk, run and jump.",
+      "clue": "I help you run and jump. What am I?",
+      "tags": [
+        "limbs"
+      ]
+    },
+    {
+      "id": "body-arm",
+      "label": "arm",
+      "emoji": "💪",
+      "fact": "Your arms help you lift, hug and throw.",
+      "clue": "I help you lift things and give hugs. What am I?",
+      "tags": [
+        "limbs"
+      ],
+      "claims": [
+        {
+          "text": "You walk on your arms!",
+          "truth": false,
+          "why": "You walk on your legs. Your arms lift and hug."
+        }
+      ]
+    },
+    {
+      "id": "body-brain",
+      "label": "brain",
+      "emoji": "🧠",
+      "fact": "Your brain is inside your head. It helps you think and learn.",
+      "clue": "I am inside your head, and I help you think. What am I?"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "my-body-1",
+      "title": "My face",
+      "focus": [
+        "body-eyes",
+        "body-ears",
+        "body-nose",
+        "body-mouth"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        }
+      ]
+    },
+    {
+      "id": "my-body-2",
+      "title": "Arms and legs",
+      "focus": [
+        "body-hand",
+        "body-foot",
+        "body-leg",
+        "body-arm"
+      ],
+      "review": [
+        "body-eyes"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "my-body-3",
+      "title": "Look after me",
+      "focus": [
+        "body-tooth",
+        "body-brain"
+      ],
+      "review": [
+        "body-mouth",
+        "body-hand",
+        "body-ears",
+        "body-leg"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        }
+      ]
+    },
+    {
+      "id": "my-body-4",
+      "title": "All of me",
+      "focus": [],
+      "review": [
+        "body-eyes",
+        "body-ears",
+        "body-nose",
+        "body-mouth",
+        "body-tooth",
+        "body-hand",
+        "body-foot",
+        "body-leg",
+        "body-arm"
+      ],
+      "exercises": [
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "odd-one-out"
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}

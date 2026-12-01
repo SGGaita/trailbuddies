@@ -1,4 +1,5 @@
 import { installPack, installMap, installBadges, getUnit, getSubject, getSubjects, getAllSubjects, uploadSrc, builtInBadges } from "./index.js";
+import { ALL_UNITS } from "./units/all.js";
 import { loadContent, buildPacks, productionProblems, shipsOn, promptSheet } from "../scripts/packs.js";
 
 const content = loadContent();
@@ -36,7 +37,7 @@ describe("CNT-02 content packs", () => {
       "meet-the-feelings",
       "watch-the-weather",
     ]);
-    expect(units(prev)).toHaveLength(31);
+    expect(units(prev)).toHaveLength(ALL_UNITS.length);
     expect(prev.manifest).toMatchObject({ schema: "packs/1", release: "2027.03.1", channel: "preview" });
   });
   test("a pack's name carries its content hash, so unchanged content keeps its name", () => {

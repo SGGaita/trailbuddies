@@ -1,4 +1,5 @@
 import { jest } from "@jest/globals";
+import { ALL_UNITS } from "./units/all.js";
 import { readdirSync, readFileSync } from "node:fs";
 import {
   playableUnits,
@@ -16,11 +17,13 @@ import {
   libraryPictures,
 } from "./index.js";
 
-test("catalogue lists the nine learning destinations", () => {
+test("catalogue lists the sixteen learning destinations (CNT-05)", () => {
   expect(getSubjects().map((s) => s.id)).toEqual([
     "numbers", "language", "animals", "colours", "shapes", "time", "space", "feelings", "weather",
+    "plants", "opposites", "transport", "sports", "body", "positions", "directions",
   ]);
-  expect(catalogue.subjects.flatMap((s) => s.units)).toHaveLength(31);
+  // Every unit in the catalogue has its content file.
+  expect(catalogue.subjects.flatMap((s) => s.units)).toHaveLength(ALL_UNITS.length);
 });
 
 test("ready units always play; drafts only outside production", () => {
@@ -51,7 +54,7 @@ test("ready units always play; drafts only outside production", () => {
     "more-less-same",
     "numbers-11-20",
   ]);
-  expect(getSubjects().flatMap((s) => getReadyUnits(s.id))).toHaveLength(31);
+  expect(getSubjects().flatMap((s) => getReadyUnits(s.id))).toHaveLength(ALL_UNITS.length);
 });
 
 test("lesson ids come from content or the catalogue count", () => {
