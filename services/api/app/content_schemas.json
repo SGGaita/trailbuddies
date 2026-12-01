@@ -49,7 +49,9 @@
      "trace",
      "clock",
      "true-false",
-     "scene-hunt"
+     "scene-hunt",
+     "opposite-tap",
+     "opposite-match"
     ]
    }
   }
@@ -147,6 +149,10 @@
    },
    "clue": {
     "$ref": "common.json#/$defs/text"
+   },
+   "opposite": {
+    "$ref": "common.json#/$defs/id",
+    "description": "CNT-10: the id of this item's opposite in the same unit (hot → cold)"
    }
   }
  },

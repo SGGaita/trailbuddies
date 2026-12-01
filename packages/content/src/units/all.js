@@ -54,6 +54,7 @@ import plantsAroundUs from "./plants/plants-around-us.json" with { type: "json" 
 import fruitAndVegetables from "./plants/fruit-and-vegetables.json" with { type: "json" };
 import howPlantsGrow from "./plants/how-plants-grow.json" with { type: "json" };
 import bigAndSmall from "./opposites/big-and-small.json" with { type: "json" };
+import opposites from "./opposites/opposites.json" with { type: "json" };
 import oppositePairs from "./opposites/opposite-pairs.json" with { type: "json" };
 import thingsThatGo from "./transport/things-that-go.json" with { type: "json" };
 import wheelsWingsSails from "./transport/wheels-wings-sails.json" with { type: "json" };
@@ -123,6 +124,7 @@ import plantsAroundUsAssets from "./plants/plants-around-us.assets.json" with { 
 import fruitAndVegetablesAssets from "./plants/fruit-and-vegetables.assets.json" with { type: "json" };
 import howPlantsGrowAssets from "./plants/how-plants-grow.assets.json" with { type: "json" };
 import bigAndSmallAssets from "./opposites/big-and-small.assets.json" with { type: "json" };
+import oppositesAssets from "./opposites/opposites.assets.json" with { type: "json" };
 import oppositePairsAssets from "./opposites/opposite-pairs.assets.json" with { type: "json" };
 import thingsThatGoAssets from "./transport/things-that-go.assets.json" with { type: "json" };
 import wheelsWingsSailsAssets from "./transport/wheels-wings-sails.assets.json" with { type: "json" };
@@ -140,7 +142,7 @@ import signsThatHelpAssets from "./directions/signs-that-help.assets.json" with 
 import compassAndMapsAssets from "./directions/compass-and-maps.assets.json" with { type: "json" };
 
 /** @type {any[]} */
-export const ALL_UNITS = [counting15, counting610, numberShapes010, moreLessSame, traceMyNumbers, numbers1120, numberBonds10, lettersAE, letterSounds1, letterSounds2, upperLower, blendingCvc, traceCapitalLetters, traceSmallLetters, blendsAndDigraphs, whereAnimalsLive, animalSounds, domesticAnimals, farmAnimals, animalPatterns, wildAnimals, animalGroups, redYellowBlue, moreColours, coloursOfThings, sameDifferentColour, mixingColours, colourHuntAtTheMarket, warmAndCool, circleSquareTriangle, moreShapes, bigSmallShapes, shapesAroundUs, sidesAndCorners, traceShapes, shapeHuntInTown, solidShapes, dayAndNight, clocksAndMyDay, tellTheTime, quarterPastAndTo, lookAtTheSky, myFirstSpaceMission, planetsInOrder, meetTheFeelings, beingAGoodFriend, bigFeelings, watchTheWeather, mySeasons, wildWeather, plantsAroundUs, fruitAndVegetables, howPlantsGrow, bigAndSmall, oppositePairs, thingsThatGo, wheelsWingsSails, vehiclesAtWork, letsPlay, sportsKit, teamOrSolo, myBody, fiveSenses, insideMyBody, upHighDownLow, insideOrOutside, whichWay, signsThatHelp, compassAndMaps];
+export const ALL_UNITS = [counting15, counting610, numberShapes010, moreLessSame, traceMyNumbers, numbers1120, numberBonds10, lettersAE, letterSounds1, letterSounds2, upperLower, blendingCvc, traceCapitalLetters, traceSmallLetters, blendsAndDigraphs, whereAnimalsLive, animalSounds, domesticAnimals, farmAnimals, animalPatterns, wildAnimals, animalGroups, redYellowBlue, moreColours, coloursOfThings, sameDifferentColour, mixingColours, colourHuntAtTheMarket, warmAndCool, circleSquareTriangle, moreShapes, bigSmallShapes, shapesAroundUs, sidesAndCorners, traceShapes, shapeHuntInTown, solidShapes, dayAndNight, clocksAndMyDay, tellTheTime, quarterPastAndTo, lookAtTheSky, myFirstSpaceMission, planetsInOrder, meetTheFeelings, beingAGoodFriend, bigFeelings, watchTheWeather, mySeasons, wildWeather, plantsAroundUs, fruitAndVegetables, howPlantsGrow, bigAndSmall, opposites, oppositePairs, thingsThatGo, wheelsWingsSails, vehiclesAtWork, letsPlay, sportsKit, teamOrSolo, myBody, fiveSenses, insideMyBody, upHighDownLow, insideOrOutside, whichWay, signsThatHelp, compassAndMaps];
 
 /** Each unit's asset manifest (images and recordings with their review status), by unit id. */
 /** @type {Record<string, any>} */
@@ -199,6 +201,7 @@ export const ALL_ASSETS = {
   "fruit-and-vegetables": fruitAndVegetablesAssets,
   "how-plants-grow": howPlantsGrowAssets,
   "big-and-small": bigAndSmallAssets,
+  "opposites": oppositesAssets,
   "opposite-pairs": oppositePairsAssets,
   "things-that-go": thingsThatGoAssets,
   "wheels-wings-sails": wheelsWingsSailsAssets,

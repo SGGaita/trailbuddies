@@ -1622,6 +1622,8 @@ export default {
   "cms.scene.upload": "Upload a scene picture",
   "cms.scene.usePicture": "Or use a picture in this unit",
   "cms.ex.scene-hunt": "Scene hunt (find it in a picture)",
+  "cms.ex.opposite-tap": "Tap the opposite",
+  "cms.ex.opposite-match": "Match the opposites",
   "cms.err.empty": "can't be empty",
   "cms.err.long": "is too long (at most {n} characters)",
   "cms.err.few": "needs at least {n}",

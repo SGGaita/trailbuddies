@@ -113,6 +113,13 @@ export function unitChecks(unit) {
   });
   const unused = ids.filter((id) => !introduced.has(id));
   if (unused.length) errors.push(`items never introduced in a lesson: ${unused.join(", ")}`);
+  // CNT-10: an opposite points at another item in the unit, and back.
+  for (const it of unit.items)
+    if (it.opposite) {
+      const o = unit.items.find((x) => x.id === it.opposite);
+      if (!o || o.id === it.id) errors.push(`item "${it.id}": its opposite "${it.opposite}" is not another item in this unit`);
+      else if (o.opposite && o.opposite !== it.id) errors.push(`item "${it.id}": its opposite "${o.id}" points at "${o.opposite}" instead`);
+    }
   // LES-21: scene hunts point at items that exist; a scene-hunt step needs a scene.
   for (const d of dupes((unit.scenes || []).map((s) => s.id))) errors.push(`scene id "${d}" is used twice`);
   for (const s of unit.scenes || []) {

@@ -22,7 +22,9 @@
         "trace",
         "clock",
         "true-false",
-        "scene-hunt"
+        "scene-hunt",
+        "opposite-tap",
+        "opposite-match"
       ]
     }
   }

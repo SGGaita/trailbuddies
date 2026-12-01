@@ -113,6 +113,16 @@ def unit_checks(unit: dict) -> list[str]:
     unused = [i for i in ids if i not in introduced]
     if unused:
         errors.append(f"items never introduced in a lesson: {', '.join(unused)}")
+    # CNT-10: an opposite points at another item in the unit, and back.
+    by_id = {i["id"]: i for i in unit["items"]}
+    for it in unit["items"]:
+        o = by_id.get(it.get("opposite")) if it.get("opposite") else None
+        if it.get("opposite") and (not o or o["id"] == it["id"]):
+            errors.append(
+                f'item "{it["id"]}": its opposite "{it["opposite"]}" is not another item in this unit'
+            )
+        elif o and o.get("opposite") and o["opposite"] != it["id"]:
+            errors.append(f'item "{it["id"]}": its opposite "{o["id"]}" points at "{o["opposite"]}" instead')
     # LES-21: scene hunts point at items that exist; a scene-hunt step needs a scene.
     scenes = unit.get("scenes") or []
     errors += [f'scene id "{d}" is used twice' for d in _dupes([s["id"] for s in scenes])]
