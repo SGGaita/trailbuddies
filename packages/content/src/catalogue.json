@@ -582,6 +582,13 @@
           "lessons": 4
         },
         {
+          "id": "where-is-it",
+          "title": "Where is it?",
+          "band": "sprout",
+          "status": "draft",
+          "lessons": 4
+        },
+        {
           "id": "inside-or-outside",
           "title": "Inside or outside?",
           "band": "explorer",

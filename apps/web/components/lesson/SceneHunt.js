@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Box from "@mui/material/Box";
-import { hotspotBox, tapHotspot, withArticle } from "@trailbuddies/domain";
+import { hotspotBox, missLine, tapHotspot } from "@trailbuddies/domain";
 import { colors } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import { speak } from "@/lib/speech";
@@ -18,16 +18,19 @@ const MIN_TAP = 44;
  * @param {{ step: any, hint: any, done: boolean, onTry: Function, e2e: boolean, band: string, voice: boolean, buddy: string }} props
  */
 export default function SceneHunt({ step, hint, done, onTry, e2e, band, voice, buddy }) {
-  const { scene, targets, asks } = step.extra;
+  const { scene, targets, asks, spots: places = [] } = step.extra;
   const [found, setFound] = useState(/** @type {string[]} */ ([]));
   const [spots, setSpots] = useState(/** @type {string[]} */ ([])); // hotspots found, for their ring
   const want = targets[found.length];
+  // CNT-11: a position word is found at one spot ("the cat under the table").
+  const wantSpot = places[found.length] || null;
+  const isAnswer = (h) => h.item === want && (!wantSpot || h.id === wantSpot);
   const glow = !done && want && (hint.misses >= 2 || hint.revealed);
   const say = (text) => speak(text, { band, buddy, enabled: voice });
 
   const tap = (h) => {
     if (done || !want) return;
-    const res = tapHotspot({ scene, targets }, found, h.id);
+    const res = tapHotspot({ scene, targets, spots: places }, found, h.id);
     if (res.correct) {
       const next = [...found, res.item];
       setFound(next);
@@ -36,7 +39,7 @@ export default function SceneHunt({ step, hint, done, onTry, e2e, band, voice, b
       onTry({ correct: true, finished: res.finished, chosenId: res.item });
     } else {
       const item = step.items.find((i) => i.id === want);
-      const message = t("hunt.miss", { tapped: withArticle(res.tapped), want: withArticle(item.say || item.label) });
+      const message = missLine({ scene, spots: places }, found.length, h.id, item.say || item.label);
       onTry({ correct: false, finished: false, wrongIds: [], message });
     }
   };
@@ -79,7 +82,7 @@ export default function SceneHunt({ step, hint, done, onTry, e2e, band, voice, b
         {scene.hotspots.map((h) => {
           const b = hotspotBox(h);
           const isFound = spots.includes(h.id);
-          const lit = glow && h.item === want;
+          const lit = glow && isAnswer(h);
           return (
             <Box
               key={h.id}
@@ -87,7 +90,7 @@ export default function SceneHunt({ step, hint, done, onTry, e2e, band, voice, b
               type="button"
               aria-label={h.label}
               onClick={() => tap(h)}
-              {...(e2e ? { "data-hotspot": h.id, "data-item": h.item || "", "data-answer": h.item === want ? "yes" : "no", "data-glow": lit ? "yes" : "no" } : {})}
+              {...(e2e ? { "data-hotspot": h.id, "data-item": h.item || "", "data-answer": isAnswer(h) ? "yes" : "no", "data-glow": lit ? "yes" : "no" } : {})}
               sx={{
                 position: "absolute",
                 left: `${b.left + b.width / 2}%`,

@@ -1,0 +1,70 @@
+{
+  "schema": "assets/1",
+  "assets": [
+    {
+      "id": "img-room",
+      "kind": "image",
+      "path": "positions/where-is-it/room.svg",
+      "source": "ai-assisted",
+      "license": "Trailbuddies original, drawn in code",
+      "review_status": "reviewed",
+      "notes": "CNT-11 scene: hotspots in where-is-it.json match this drawing (1600 x 1000)."
+    },
+    {
+      "id": "img-wi-in",
+      "kind": "image",
+      "path": "positions/where-is-it/in.svg",
+      "source": "ai-assisted",
+      "license": "Trailbuddies original, drawn in code",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "img-wi-on",
+      "kind": "image",
+      "path": "positions/where-is-it/on.svg",
+      "source": "ai-assisted",
+      "license": "Trailbuddies original, drawn in code",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "img-wi-under",
+      "kind": "image",
+      "path": "positions/where-is-it/under.svg",
+      "source": "ai-assisted",
+      "license": "Trailbuddies original, drawn in code",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "img-wi-behind",
+      "kind": "image",
+      "path": "positions/where-is-it/behind.svg",
+      "source": "ai-assisted",
+      "license": "Trailbuddies original, drawn in code",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "img-wi-in-front",
+      "kind": "image",
+      "path": "positions/where-is-it/in-front.svg",
+      "source": "ai-assisted",
+      "license": "Trailbuddies original, drawn in code",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "img-wi-next-to",
+      "kind": "image",
+      "path": "positions/where-is-it/next-to.svg",
+      "source": "ai-assisted",
+      "license": "Trailbuddies original, drawn in code",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "img-wi-between",
+      "kind": "image",
+      "path": "positions/where-is-it/between.svg",
+      "source": "ai-assisted",
+      "license": "Trailbuddies original, drawn in code",
+      "review_status": "reviewed"
+    }
+  ]
+}

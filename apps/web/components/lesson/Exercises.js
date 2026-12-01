@@ -1047,5 +1047,6 @@ export const EXERCISES = {
   "scene-hunt": SceneHunt,
   "opposite-tap": ListenTap,
   "opposite-match": Match,
+  "where-is-it": NameIt,
   jigsaw: JigsawStep,
 };

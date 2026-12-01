@@ -8,7 +8,7 @@
  */
 import { GLYPHS, glyphFor, traceTolerance } from "./trace.js";
 import { clockHint, clockStart, timeFor, timeWords } from "./clock.js";
-import { planHunt, withArticle } from "./scene.js";
+import { askFor, planHunt } from "./scene.js";
 import { shuffle, pick } from "./random.js";
 import { choicesFor } from "./difficulty.js";
 
@@ -40,7 +40,7 @@ import { choicesFor } from "./difficulty.js";
  * @property {Step[]} steps
  */
 
-export const EXERCISE_TYPES = ["listen-tap", "clue-tap", "name-it", "count", "match", "compare", "sequence", "odd-one-out", "sort", "case-match", "build-word", "trace", "clock", "true-false", "scene-hunt", "opposite-tap", "opposite-match"];
+export const EXERCISE_TYPES = ["listen-tap", "clue-tap", "name-it", "count", "match", "compare", "sequence", "odd-one-out", "sort", "case-match", "build-word", "trace", "clock", "true-false", "scene-hunt", "opposite-tap", "opposite-match", "where-is-it"];
 const NUMBER_ONLY = new Set(["count", "compare", "sequence"]);
 const isNumber = (/** @type {Item} */ it) => typeof it.number === "number";
 const isLetter = (/** @type {Item} */ it) => typeof it.letter === "string" && !(it.tags || []).includes("word");
@@ -151,6 +151,9 @@ export function buildExercise(cfg, ctx) {
   const oppositeOf = (i) => (i?.opposite ? all.find((x) => x.id === i.opposite) || null : null);
   const withOpposite = pool.filter((i) => oppositeOf(i));
   if (type === "opposite-tap" && !withOpposite.length) type = "listen-tap";
+  // CNT-11: "Where is the ball?" needs position pictures (items tagged "position") to choose from.
+  const placed = pool.filter((i) => i.tags?.includes("position"));
+  if (type === "where-is-it" && (placed.length < 1 || all.filter((i) => i.tags?.includes("position")).length < 2)) type = "listen-tap";
   if (type === "opposite-match" && withOpposite.length < 2) type = "match";
   // LES-21: a scene hunt needs a scene with at least two things from this pool to find.
   const hunt = type === "scene-hunt" ? planHunt(scenes, pool, { level, prefer: focusIds, r }) : null;
@@ -213,6 +216,25 @@ export function buildExercise(cfg, ctx) {
       itemIds: [asked.id, answer.id],
       extra: { asked },
       explain: { event: "lesson.explain-opposites", vars: { a: words(asked), b: words(answer) } },
+    };
+  }
+
+  if (type === "where-is-it") {
+    // CNT-11: a picture of a thing somewhere (the ball in the box) and the position words.
+    const target = nextOf((i) => placed.includes(i), placed);
+    const words3 = all.filter((i) => i.tags?.includes("position") && i.label !== target.label);
+    const n = clamp(optionCount(cfg, level, placed.length), 2, 4);
+    const options = shuffle([target, ...distractors(target, placed.filter((i) => i.id !== target.id), words3, n - 1, r)], r);
+    const prompt = target.clue || "Where is it?";
+    return {
+      id,
+      type,
+      prompt: cfg.prompt || prompt,
+      say: prompt,
+      target,
+      options,
+      itemIds: [target.id],
+      ...(target.fact ? { explain: { event: "lesson.explain-where", vars: { fact: target.fact } } } : {}),
     };
   }
 
@@ -355,15 +377,15 @@ export function buildExercise(cfg, ctx) {
   if (type === "scene-hunt" && hunt) {
     // LES-21: the buddy asks for each target in turn; the child finds it in the picture.
     const items = hunt.targets.map((tid) => pool.find((i) => i.id === tid));
-    const ask = (it) => `Find ${withArticle(words(it))}!`;
+    const ask = (it, k) => askFor(hunt.scene, hunt.spots[k], words(it));
     return {
       id,
       type,
       prompt: cfg.prompt || "Find them in the picture!",
-      say: ask(items[0]),
+      say: ask(items[0], 0),
       items,
       itemIds: hunt.targets,
-      extra: { scene: hunt.scene, targets: hunt.targets, asks: items.map(ask) },
+      extra: { scene: hunt.scene, targets: hunt.targets, spots: hunt.spots, asks: items.map(ask) },
     };
   }
 

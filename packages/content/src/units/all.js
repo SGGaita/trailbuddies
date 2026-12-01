@@ -66,6 +66,7 @@ import myBody from "./body/my-body.json" with { type: "json" };
 import fiveSenses from "./body/five-senses.json" with { type: "json" };
 import insideMyBody from "./body/inside-my-body.json" with { type: "json" };
 import upHighDownLow from "./positions/up-high-down-low.json" with { type: "json" };
+import whereIsIt from "./positions/where-is-it.json" with { type: "json" };
 import insideOrOutside from "./positions/inside-or-outside.json" with { type: "json" };
 import whichWay from "./directions/which-way.json" with { type: "json" };
 import signsThatHelp from "./directions/signs-that-help.json" with { type: "json" };
@@ -136,13 +137,14 @@ import myBodyAssets from "./body/my-body.assets.json" with { type: "json" };
 import fiveSensesAssets from "./body/five-senses.assets.json" with { type: "json" };
 import insideMyBodyAssets from "./body/inside-my-body.assets.json" with { type: "json" };
 import upHighDownLowAssets from "./positions/up-high-down-low.assets.json" with { type: "json" };
+import whereIsItAssets from "./positions/where-is-it.assets.json" with { type: "json" };
 import insideOrOutsideAssets from "./positions/inside-or-outside.assets.json" with { type: "json" };
 import whichWayAssets from "./directions/which-way.assets.json" with { type: "json" };
 import signsThatHelpAssets from "./directions/signs-that-help.assets.json" with { type: "json" };
 import compassAndMapsAssets from "./directions/compass-and-maps.assets.json" with { type: "json" };
 
 /** @type {any[]} */
-export const ALL_UNITS = [counting15, counting610, numberShapes010, moreLessSame, traceMyNumbers, numbers1120, numberBonds10, lettersAE, letterSounds1, letterSounds2, upperLower, blendingCvc, traceCapitalLetters, traceSmallLetters, blendsAndDigraphs, whereAnimalsLive, animalSounds, domesticAnimals, farmAnimals, animalPatterns, wildAnimals, animalGroups, redYellowBlue, moreColours, coloursOfThings, sameDifferentColour, mixingColours, colourHuntAtTheMarket, warmAndCool, circleSquareTriangle, moreShapes, bigSmallShapes, shapesAroundUs, sidesAndCorners, traceShapes, shapeHuntInTown, solidShapes, dayAndNight, clocksAndMyDay, tellTheTime, quarterPastAndTo, lookAtTheSky, myFirstSpaceMission, planetsInOrder, meetTheFeelings, beingAGoodFriend, bigFeelings, watchTheWeather, mySeasons, wildWeather, plantsAroundUs, fruitAndVegetables, howPlantsGrow, bigAndSmall, opposites, oppositePairs, thingsThatGo, wheelsWingsSails, vehiclesAtWork, letsPlay, sportsKit, teamOrSolo, myBody, fiveSenses, insideMyBody, upHighDownLow, insideOrOutside, whichWay, signsThatHelp, compassAndMaps];
+export const ALL_UNITS = [counting15, counting610, numberShapes010, moreLessSame, traceMyNumbers, numbers1120, numberBonds10, lettersAE, letterSounds1, letterSounds2, upperLower, blendingCvc, traceCapitalLetters, traceSmallLetters, blendsAndDigraphs, whereAnimalsLive, animalSounds, domesticAnimals, farmAnimals, animalPatterns, wildAnimals, animalGroups, redYellowBlue, moreColours, coloursOfThings, sameDifferentColour, mixingColours, colourHuntAtTheMarket, warmAndCool, circleSquareTriangle, moreShapes, bigSmallShapes, shapesAroundUs, sidesAndCorners, traceShapes, shapeHuntInTown, solidShapes, dayAndNight, clocksAndMyDay, tellTheTime, quarterPastAndTo, lookAtTheSky, myFirstSpaceMission, planetsInOrder, meetTheFeelings, beingAGoodFriend, bigFeelings, watchTheWeather, mySeasons, wildWeather, plantsAroundUs, fruitAndVegetables, howPlantsGrow, bigAndSmall, opposites, oppositePairs, thingsThatGo, wheelsWingsSails, vehiclesAtWork, letsPlay, sportsKit, teamOrSolo, myBody, fiveSenses, insideMyBody, upHighDownLow, whereIsIt, insideOrOutside, whichWay, signsThatHelp, compassAndMaps];
 
 /** Each unit's asset manifest (images and recordings with their review status), by unit id. */
 /** @type {Record<string, any>} */
@@ -213,6 +215,7 @@ export const ALL_ASSETS = {
   "five-senses": fiveSensesAssets,
   "inside-my-body": insideMyBodyAssets,
   "up-high-down-low": upHighDownLowAssets,
+  "where-is-it": whereIsItAssets,
   "inside-or-outside": insideOrOutsideAssets,
   "which-way": whichWayAssets,
   "signs-that-help": signsThatHelpAssets,
