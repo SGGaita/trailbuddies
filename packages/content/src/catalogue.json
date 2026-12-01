@@ -41,6 +41,13 @@
           "band": "sprout",
           "status": "ready",
           "lessons": 6
+        },
+        {
+          "id": "number-bonds-10",
+          "title": "Add and take away to 10",
+          "band": "explorer",
+          "status": "draft",
+          "lessons": 4
         }
       ]
     },
@@ -84,6 +91,13 @@
           "band": "sprout",
           "status": "ready",
           "lessons": 5
+        },
+        {
+          "id": "blends-and-digraphs",
+          "title": "Blends: fr, st, sh, ch",
+          "band": "explorer",
+          "status": "draft",
+          "lessons": 4
         }
       ]
     },
@@ -134,6 +148,13 @@
           "band": "sprout",
           "status": "draft",
           "lessons": 4
+        },
+        {
+          "id": "animal-groups",
+          "title": "Animal groups",
+          "band": "explorer",
+          "status": "draft",
+          "lessons": 4
         }
       ]
     },
@@ -176,6 +197,13 @@
           "title": "Mixing colours",
           "band": "sprout",
           "status": "ready",
+          "lessons": 4
+        },
+        {
+          "id": "warm-and-cool",
+          "title": "Warm and cool colours",
+          "band": "explorer",
+          "status": "draft",
           "lessons": 4
         }
       ]
@@ -220,6 +248,13 @@
           "band": "sprout",
           "status": "ready",
           "lessons": 4
+        },
+        {
+          "id": "solid-shapes",
+          "title": "Solid shapes",
+          "band": "explorer",
+          "status": "draft",
+          "lessons": 4
         }
       ]
     },
@@ -242,6 +277,13 @@
           "band": "sprout",
           "status": "draft",
           "lessons": 3
+        },
+        {
+          "id": "quarter-past-and-to",
+          "title": "Quarter past and quarter to",
+          "band": "explorer",
+          "status": "draft",
+          "lessons": 4
         }
       ]
     },
@@ -257,6 +299,13 @@
           "band": "sprout",
           "status": "ready",
           "lessons": 3
+        },
+        {
+          "id": "planets-in-order",
+          "title": "The eight planets",
+          "band": "explorer",
+          "status": "draft",
+          "lessons": 4
         }
       ]
     },
@@ -271,6 +320,13 @@
           "title": "Meet the feelings",
           "band": "seedling",
           "status": "ready",
+          "lessons": 4
+        },
+        {
+          "id": "big-feelings",
+          "title": "Big feelings, helpful tools",
+          "band": "explorer",
+          "status": "draft",
           "lessons": 4
         }
       ]
@@ -287,6 +343,13 @@
           "band": "seedling",
           "status": "ready",
           "lessons": 3
+        },
+        {
+          "id": "wild-weather",
+          "title": "Wild weather and the water cycle",
+          "band": "explorer",
+          "status": "draft",
+          "lessons": 4
         }
       ]
     },

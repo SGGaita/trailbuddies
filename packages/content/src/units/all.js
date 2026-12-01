@@ -5,32 +5,41 @@ import counting610 from "./numbers/counting-6-10.json" with { type: "json" };
 import numberShapes010 from "./numbers/number-shapes-0-10.json" with { type: "json" };
 import moreLessSame from "./numbers/more-less-same.json" with { type: "json" };
 import numbers1120 from "./numbers/numbers-11-20.json" with { type: "json" };
+import numberBonds10 from "./numbers/number-bonds-10.json" with { type: "json" };
 import lettersAE from "./language/letters-a-e.json" with { type: "json" };
 import letterSounds1 from "./language/letter-sounds-1.json" with { type: "json" };
 import letterSounds2 from "./language/letter-sounds-2.json" with { type: "json" };
 import upperLower from "./language/upper-lower.json" with { type: "json" };
 import blendingCvc from "./language/blending-cvc.json" with { type: "json" };
+import blendsAndDigraphs from "./language/blends-and-digraphs.json" with { type: "json" };
 import whereAnimalsLive from "./animals/where-animals-live.json" with { type: "json" };
 import animalSounds from "./animals/animal-sounds.json" with { type: "json" };
 import domesticAnimals from "./animals/domestic-animals.json" with { type: "json" };
 import farmAnimals from "./animals/farm-animals.json" with { type: "json" };
 import animalPatterns from "./animals/animal-patterns.json" with { type: "json" };
 import wildAnimals from "./animals/wild-animals.json" with { type: "json" };
+import animalGroups from "./animals/animal-groups.json" with { type: "json" };
 import redYellowBlue from "./colours/red-yellow-blue.json" with { type: "json" };
 import moreColours from "./colours/more-colours.json" with { type: "json" };
 import coloursOfThings from "./colours/colours-of-things.json" with { type: "json" };
 import sameDifferentColour from "./colours/same-different-colour.json" with { type: "json" };
 import mixingColours from "./colours/mixing-colours.json" with { type: "json" };
+import warmAndCool from "./colours/warm-and-cool.json" with { type: "json" };
 import circleSquareTriangle from "./shapes/circle-square-triangle.json" with { type: "json" };
 import moreShapes from "./shapes/more-shapes.json" with { type: "json" };
 import bigSmallShapes from "./shapes/big-small-shapes.json" with { type: "json" };
 import shapesAroundUs from "./shapes/shapes-around-us.json" with { type: "json" };
 import sidesAndCorners from "./shapes/sides-and-corners.json" with { type: "json" };
+import solidShapes from "./shapes/solid-shapes.json" with { type: "json" };
 import clocksAndMyDay from "./time/clocks-and-my-day.json" with { type: "json" };
 import tellTheTime from "./time/tell-the-time.json" with { type: "json" };
+import quarterPastAndTo from "./time/quarter-past-and-to.json" with { type: "json" };
 import myFirstSpaceMission from "./space/my-first-space-mission.json" with { type: "json" };
+import planetsInOrder from "./space/planets-in-order.json" with { type: "json" };
 import meetTheFeelings from "./feelings/meet-the-feelings.json" with { type: "json" };
+import bigFeelings from "./feelings/big-feelings.json" with { type: "json" };
 import watchTheWeather from "./weather/watch-the-weather.json" with { type: "json" };
+import wildWeather from "./weather/wild-weather.json" with { type: "json" };
 import plantsAroundUs from "./plants/plants-around-us.json" with { type: "json" };
 import howPlantsGrow from "./plants/how-plants-grow.json" with { type: "json" };
 import bigAndSmall from "./opposites/big-and-small.json" with { type: "json" };
@@ -50,32 +59,41 @@ import counting610Assets from "./numbers/counting-6-10.assets.json" with { type:
 import numberShapes010Assets from "./numbers/number-shapes-0-10.assets.json" with { type: "json" };
 import moreLessSameAssets from "./numbers/more-less-same.assets.json" with { type: "json" };
 import numbers1120Assets from "./numbers/numbers-11-20.assets.json" with { type: "json" };
+import numberBonds10Assets from "./numbers/number-bonds-10.assets.json" with { type: "json" };
 import lettersAEAssets from "./language/letters-a-e.assets.json" with { type: "json" };
 import letterSounds1Assets from "./language/letter-sounds-1.assets.json" with { type: "json" };
 import letterSounds2Assets from "./language/letter-sounds-2.assets.json" with { type: "json" };
 import upperLowerAssets from "./language/upper-lower.assets.json" with { type: "json" };
 import blendingCvcAssets from "./language/blending-cvc.assets.json" with { type: "json" };
+import blendsAndDigraphsAssets from "./language/blends-and-digraphs.assets.json" with { type: "json" };
 import whereAnimalsLiveAssets from "./animals/where-animals-live.assets.json" with { type: "json" };
 import animalSoundsAssets from "./animals/animal-sounds.assets.json" with { type: "json" };
 import domesticAnimalsAssets from "./animals/domestic-animals.assets.json" with { type: "json" };
 import farmAnimalsAssets from "./animals/farm-animals.assets.json" with { type: "json" };
 import animalPatternsAssets from "./animals/animal-patterns.assets.json" with { type: "json" };
 import wildAnimalsAssets from "./animals/wild-animals.assets.json" with { type: "json" };
+import animalGroupsAssets from "./animals/animal-groups.assets.json" with { type: "json" };
 import redYellowBlueAssets from "./colours/red-yellow-blue.assets.json" with { type: "json" };
 import moreColoursAssets from "./colours/more-colours.assets.json" with { type: "json" };
 import coloursOfThingsAssets from "./colours/colours-of-things.assets.json" with { type: "json" };
 import sameDifferentColourAssets from "./colours/same-different-colour.assets.json" with { type: "json" };
 import mixingColoursAssets from "./colours/mixing-colours.assets.json" with { type: "json" };
+import warmAndCoolAssets from "./colours/warm-and-cool.assets.json" with { type: "json" };
 import circleSquareTriangleAssets from "./shapes/circle-square-triangle.assets.json" with { type: "json" };
 import moreShapesAssets from "./shapes/more-shapes.assets.json" with { type: "json" };
 import bigSmallShapesAssets from "./shapes/big-small-shapes.assets.json" with { type: "json" };
 import shapesAroundUsAssets from "./shapes/shapes-around-us.assets.json" with { type: "json" };
 import sidesAndCornersAssets from "./shapes/sides-and-corners.assets.json" with { type: "json" };
+import solidShapesAssets from "./shapes/solid-shapes.assets.json" with { type: "json" };
 import clocksAndMyDayAssets from "./time/clocks-and-my-day.assets.json" with { type: "json" };
 import tellTheTimeAssets from "./time/tell-the-time.assets.json" with { type: "json" };
+import quarterPastAndToAssets from "./time/quarter-past-and-to.assets.json" with { type: "json" };
 import myFirstSpaceMissionAssets from "./space/my-first-space-mission.assets.json" with { type: "json" };
+import planetsInOrderAssets from "./space/planets-in-order.assets.json" with { type: "json" };
 import meetTheFeelingsAssets from "./feelings/meet-the-feelings.assets.json" with { type: "json" };
+import bigFeelingsAssets from "./feelings/big-feelings.assets.json" with { type: "json" };
 import watchTheWeatherAssets from "./weather/watch-the-weather.assets.json" with { type: "json" };
+import wildWeatherAssets from "./weather/wild-weather.assets.json" with { type: "json" };
 import plantsAroundUsAssets from "./plants/plants-around-us.assets.json" with { type: "json" };
 import howPlantsGrowAssets from "./plants/how-plants-grow.assets.json" with { type: "json" };
 import bigAndSmallAssets from "./opposites/big-and-small.assets.json" with { type: "json" };
@@ -92,7 +110,7 @@ import whichWayAssets from "./directions/which-way.assets.json" with { type: "js
 import compassAndMapsAssets from "./directions/compass-and-maps.assets.json" with { type: "json" };
 
 /** @type {any[]} */
-export const ALL_UNITS = [counting15, counting610, numberShapes010, moreLessSame, numbers1120, lettersAE, letterSounds1, letterSounds2, upperLower, blendingCvc, whereAnimalsLive, animalSounds, domesticAnimals, farmAnimals, animalPatterns, wildAnimals, redYellowBlue, moreColours, coloursOfThings, sameDifferentColour, mixingColours, circleSquareTriangle, moreShapes, bigSmallShapes, shapesAroundUs, sidesAndCorners, clocksAndMyDay, tellTheTime, myFirstSpaceMission, meetTheFeelings, watchTheWeather, plantsAroundUs, howPlantsGrow, bigAndSmall, oppositePairs, thingsThatGo, vehiclesAtWork, letsPlay, teamOrSolo, myBody, insideMyBody, upHighDownLow, insideOrOutside, whichWay, compassAndMaps];
+export const ALL_UNITS = [counting15, counting610, numberShapes010, moreLessSame, numbers1120, numberBonds10, lettersAE, letterSounds1, letterSounds2, upperLower, blendingCvc, blendsAndDigraphs, whereAnimalsLive, animalSounds, domesticAnimals, farmAnimals, animalPatterns, wildAnimals, animalGroups, redYellowBlue, moreColours, coloursOfThings, sameDifferentColour, mixingColours, warmAndCool, circleSquareTriangle, moreShapes, bigSmallShapes, shapesAroundUs, sidesAndCorners, solidShapes, clocksAndMyDay, tellTheTime, quarterPastAndTo, myFirstSpaceMission, planetsInOrder, meetTheFeelings, bigFeelings, watchTheWeather, wildWeather, plantsAroundUs, howPlantsGrow, bigAndSmall, oppositePairs, thingsThatGo, vehiclesAtWork, letsPlay, teamOrSolo, myBody, insideMyBody, upHighDownLow, insideOrOutside, whichWay, compassAndMaps];
 
 /** Each unit's asset manifest (images and recordings with their review status), by unit id. */
 /** @type {Record<string, any>} */
@@ -102,32 +120,41 @@ export const ALL_ASSETS = {
   "number-shapes-0-10": numberShapes010Assets,
   "more-less-same": moreLessSameAssets,
   "numbers-11-20": numbers1120Assets,
+  "number-bonds-10": numberBonds10Assets,
   "letters-a-e": lettersAEAssets,
   "letter-sounds-1": letterSounds1Assets,
   "letter-sounds-2": letterSounds2Assets,
   "upper-lower": upperLowerAssets,
   "blending-cvc": blendingCvcAssets,
+  "blends-and-digraphs": blendsAndDigraphsAssets,
   "where-animals-live": whereAnimalsLiveAssets,
   "animal-sounds": animalSoundsAssets,
   "domestic-animals": domesticAnimalsAssets,
   "farm-animals": farmAnimalsAssets,
   "animal-patterns": animalPatternsAssets,
   "wild-animals": wildAnimalsAssets,
+  "animal-groups": animalGroupsAssets,
   "red-yellow-blue": redYellowBlueAssets,
   "more-colours": moreColoursAssets,
   "colours-of-things": coloursOfThingsAssets,
   "same-different-colour": sameDifferentColourAssets,
   "mixing-colours": mixingColoursAssets,
+  "warm-and-cool": warmAndCoolAssets,
   "circle-square-triangle": circleSquareTriangleAssets,
   "more-shapes": moreShapesAssets,
   "big-small-shapes": bigSmallShapesAssets,
   "shapes-around-us": shapesAroundUsAssets,
   "sides-and-corners": sidesAndCornersAssets,
+  "solid-shapes": solidShapesAssets,
   "clocks-and-my-day": clocksAndMyDayAssets,
   "tell-the-time": tellTheTimeAssets,
+  "quarter-past-and-to": quarterPastAndToAssets,
   "my-first-space-mission": myFirstSpaceMissionAssets,
+  "planets-in-order": planetsInOrderAssets,
   "meet-the-feelings": meetTheFeelingsAssets,
+  "big-feelings": bigFeelingsAssets,
   "watch-the-weather": watchTheWeatherAssets,
+  "wild-weather": wildWeatherAssets,
   "plants-around-us": plantsAroundUsAssets,
   "how-plants-grow": howPlantsGrowAssets,
   "big-and-small": bigAndSmallAssets,

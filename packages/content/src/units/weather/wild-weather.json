@@ -1,0 +1,315 @@
+{
+  "schema": "unit/1",
+  "id": "wild-weather",
+  "subject": "weather",
+  "title": "Wild weather and the water cycle",
+  "band": "explorer",
+  "summary": "Storms, floods and droughts, and how water travels from the sea to the clouds and back.",
+  "status": "draft",
+  "groups": [
+    {
+      "id": "wild",
+      "label": "Wild weather",
+      "emoji": "⛈️"
+    },
+    {
+      "id": "cycle",
+      "label": "Water cycle",
+      "emoji": "🔄"
+    }
+  ],
+  "items": [
+    {
+      "id": "ww-thunderstorm",
+      "label": "thunderstorm",
+      "emoji": "⛈️",
+      "fact": "A thunderstorm brings heavy rain, thunder and lightning.",
+      "clue": "Heavy rain, loud rumbles and flashes in the sky. What weather is it?",
+      "tags": [
+        "wild"
+      ]
+    },
+    {
+      "id": "ww-lightning",
+      "label": "lightning",
+      "emoji": "⚡",
+      "fact": "You see lightning before you hear thunder, because light travels faster than sound.",
+      "clue": "I flash bright across a stormy sky. What am I?",
+      "tags": [
+        "wild"
+      ],
+      "claims": [
+        {
+          "text": "You see lightning before you hear thunder!",
+          "truth": true,
+          "why": "Yes! Light travels faster than sound."
+        }
+      ]
+    },
+    {
+      "id": "ww-flood",
+      "label": "flood",
+      "emoji": "🌊",
+      "fact": "A flood is when water covers land that is usually dry.",
+      "clue": "So much rain falls that rivers spill over the land. What is it?",
+      "tags": [
+        "wild"
+      ]
+    },
+    {
+      "id": "ww-drought",
+      "label": "drought",
+      "emoji": "🏜️",
+      "fact": "A drought is a long time with too little rain.",
+      "clue": "No rain falls for months, and the land dries and cracks. What is it?",
+      "tags": [
+        "wild"
+      ],
+      "claims": [
+        {
+          "text": "In a drought there is too much rain!",
+          "truth": false,
+          "why": "A drought is a long time with too little rain."
+        }
+      ]
+    },
+    {
+      "id": "ww-fog",
+      "label": "fog",
+      "emoji": "🌫️",
+      "fact": "Fog is a cloud down near the ground.",
+      "clue": "A cloud comes down to the ground, and it's hard to see far. What is it?",
+      "tags": [
+        "wild"
+      ]
+    },
+    {
+      "id": "ww-tornado",
+      "label": "tornado",
+      "emoji": "🌪️",
+      "fact": "A tornado is a spinning column of wind.",
+      "clue": "I am a spinning column of very strong wind. What am I?",
+      "tags": [
+        "wild"
+      ]
+    },
+    {
+      "id": "ww-evaporation",
+      "label": "evaporation",
+      "emoji": "♨️",
+      "fact": "The sun warms water, and it rises into the air as vapour. That's evaporation.",
+      "clue": "The sun warms the sea, and water rises into the air. What is this step called?",
+      "tags": [
+        "cycle"
+      ],
+      "claims": [
+        {
+          "text": "The sun helps water rise into the air!",
+          "truth": true,
+          "why": "Yes! Warm water evaporates into the air."
+        }
+      ]
+    },
+    {
+      "id": "ww-condensation",
+      "label": "condensation",
+      "emoji": "☁️",
+      "fact": "High up, water vapour cools and makes clouds. That's condensation.",
+      "clue": "High up, water vapour cools and makes clouds. What is this step called?",
+      "tags": [
+        "cycle"
+      ]
+    },
+    {
+      "id": "ww-precipitation",
+      "label": "precipitation",
+      "emoji": "🌧️",
+      "fact": "When clouds get heavy, water falls as rain, hail or snow. That's precipitation.",
+      "clue": "The clouds get heavy and water falls as rain. What is this step called?",
+      "tags": [
+        "cycle"
+      ],
+      "claims": [
+        {
+          "text": "Rain falls from clouds!",
+          "truth": true,
+          "why": "Yes! That's precipitation."
+        }
+      ]
+    },
+    {
+      "id": "ww-collection",
+      "label": "collection",
+      "emoji": "🏞️",
+      "fact": "Rain collects in rivers, lakes and the sea, and the cycle starts again.",
+      "clue": "Rain runs into rivers, lakes and the sea. What is this step called?",
+      "tags": [
+        "cycle"
+      ]
+    },
+    {
+      "id": "ww-snow",
+      "label": "snow",
+      "emoji": "❄️",
+      "fact": "Snow falls on the top of Mount Kenya, even near the equator.",
+      "clue": "Frozen flakes fall on the top of Mount Kenya. What are they?",
+      "claims": [
+        {
+          "text": "It never snows in Kenya!",
+          "truth": false,
+          "why": "Snow falls on the top of Mount Kenya."
+        }
+      ]
+    },
+    {
+      "id": "ww-thermometer",
+      "label": "thermometer",
+      "emoji": "🌡️",
+      "fact": "A thermometer measures how hot or cold it is.",
+      "clue": "I measure how hot or cold it is. What am I?"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "wild-weather-1",
+      "title": "Stormy skies",
+      "focus": [
+        "ww-thunderstorm",
+        "ww-lightning",
+        "ww-tornado",
+        "ww-fog"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "wild-weather-2",
+      "title": "Too wet, too dry",
+      "focus": [
+        "ww-flood",
+        "ww-drought",
+        "ww-snow",
+        "ww-thermometer"
+      ],
+      "review": [
+        "ww-thunderstorm",
+        "ww-lightning"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "wild-weather-3",
+      "title": "The water cycle",
+      "focus": [
+        "ww-evaporation",
+        "ww-condensation",
+        "ww-precipitation",
+        "ww-collection"
+      ],
+      "review": [
+        "ww-flood"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        }
+      ]
+    },
+    {
+      "id": "wild-weather-4",
+      "title": "Weather scientist",
+      "focus": [],
+      "review": [
+        "ww-thunderstorm",
+        "ww-lightning",
+        "ww-flood",
+        "ww-drought",
+        "ww-fog",
+        "ww-tornado",
+        "ww-evaporation",
+        "ww-condensation",
+        "ww-precipitation",
+        "ww-collection"
+      ],
+      "exercises": [
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "odd-one-out"
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "true-false"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}

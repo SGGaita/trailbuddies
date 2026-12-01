@@ -1,0 +1,252 @@
+{
+  "schema": "unit/1",
+  "id": "blends-and-digraphs",
+  "subject": "language",
+  "title": "Blends: fr, st, sh, ch",
+  "band": "explorer",
+  "summary": "Read and spell words that start with two letters together: frog, star, ship, chick.",
+  "status": "draft",
+  "items": [
+    {
+      "id": "bd-frog",
+      "label": "frog",
+      "emoji": "🐸",
+      "fact": "f and r together say fr, as in frog.",
+      "tags": [
+        "word"
+      ]
+    },
+    {
+      "id": "bd-crab",
+      "label": "crab",
+      "emoji": "🦀",
+      "fact": "c and r together say cr, as in crab.",
+      "tags": [
+        "word"
+      ]
+    },
+    {
+      "id": "bd-drum",
+      "label": "drum",
+      "emoji": "🥁",
+      "fact": "d and r together say dr, as in drum.",
+      "tags": [
+        "word"
+      ]
+    },
+    {
+      "id": "bd-flag",
+      "label": "flag",
+      "emoji": "🚩",
+      "fact": "f and l together say fl, as in flag.",
+      "tags": [
+        "word"
+      ]
+    },
+    {
+      "id": "bd-star",
+      "label": "star",
+      "emoji": "⭐",
+      "fact": "s and t together say st, as in star.",
+      "tags": [
+        "word"
+      ]
+    },
+    {
+      "id": "bd-swan",
+      "label": "swan",
+      "emoji": "🦢",
+      "fact": "s and w together say sw, as in swan.",
+      "tags": [
+        "word"
+      ]
+    },
+    {
+      "id": "bd-ship",
+      "label": "ship",
+      "emoji": "🚢",
+      "fact": "s and h together make one sound: sh, as in ship.",
+      "tags": [
+        "word"
+      ]
+    },
+    {
+      "id": "bd-fish",
+      "label": "fish",
+      "emoji": "🐟",
+      "fact": "Fish ends with sh.",
+      "tags": [
+        "word"
+      ]
+    },
+    {
+      "id": "bd-shell",
+      "label": "shell",
+      "emoji": "🐚",
+      "fact": "Shell starts with sh and ends with a double l.",
+      "tags": [
+        "word"
+      ]
+    },
+    {
+      "id": "bd-chick",
+      "label": "chick",
+      "emoji": "🐤",
+      "fact": "c and h together make one sound: ch, as in chick.",
+      "tags": [
+        "word"
+      ]
+    },
+    {
+      "id": "bd-chips",
+      "label": "chips",
+      "emoji": "🍟",
+      "fact": "Chips starts with ch.",
+      "tags": [
+        "word"
+      ]
+    },
+    {
+      "id": "bd-brush",
+      "label": "brush",
+      "emoji": "🪥",
+      "fact": "Brush starts with br and ends with sh.",
+      "tags": [
+        "word"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "blends-and-digraphs-1",
+      "title": "fr, cr, dr",
+      "focus": [
+        "bd-frog",
+        "bd-crab",
+        "bd-drum"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "build-word"
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "build-word"
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "blends-and-digraphs-2",
+      "title": "fl, st, sw",
+      "focus": [
+        "bd-flag",
+        "bd-star",
+        "bd-swan"
+      ],
+      "review": [
+        "bd-frog"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "build-word"
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "build-word"
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "blends-and-digraphs-3",
+      "title": "sh says shh",
+      "focus": [
+        "bd-ship",
+        "bd-fish",
+        "bd-shell",
+        "bd-brush"
+      ],
+      "review": [
+        "bd-star"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "build-word"
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "build-word"
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "blends-and-digraphs-4",
+      "title": "ch, ch, chick",
+      "focus": [
+        "bd-chick",
+        "bd-chips"
+      ],
+      "review": [
+        "bd-ship",
+        "bd-crab",
+        "bd-flag",
+        "bd-drum"
+      ],
+      "exercises": [
+        {
+          "type": "build-word"
+        },
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "build-word"
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "build-word"
+        },
+        {
+          "type": "match"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}

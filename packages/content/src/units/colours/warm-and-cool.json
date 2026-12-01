@@ -1,0 +1,298 @@
+{
+  "schema": "unit/1",
+  "id": "warm-and-cool",
+  "subject": "colours",
+  "title": "Warm and cool colours",
+  "band": "explorer",
+  "summary": "Warm colours like the sun and fire, cool colours like the sea and leaves, and the colours of Kenya's flag.",
+  "status": "draft",
+  "groups": [
+    {
+      "id": "warm",
+      "label": "Warm colours",
+      "emoji": "🔥"
+    },
+    {
+      "id": "cool",
+      "label": "Cool colours",
+      "emoji": "🌊"
+    }
+  ],
+  "items": [
+    {
+      "id": "wc-red",
+      "label": "red",
+      "fact": "Red is a warm colour, like fire. On Kenya's flag, red stands for the struggle for freedom.",
+      "tags": [
+        "warm"
+      ],
+      "claims": [
+        {
+          "text": "Red is a warm colour!",
+          "truth": true,
+          "why": "Yes! Red feels warm, like fire."
+        }
+      ],
+      "colour": "#E53935",
+      "shape": "splash"
+    },
+    {
+      "id": "wc-orange",
+      "label": "orange",
+      "fact": "Orange is a warm colour, like a sunset.",
+      "tags": [
+        "warm"
+      ],
+      "colour": "#FB8C00",
+      "shape": "splash"
+    },
+    {
+      "id": "wc-yellow",
+      "label": "yellow",
+      "fact": "Yellow is a warm colour, like the sun.",
+      "tags": [
+        "warm"
+      ],
+      "colour": "#FDD835",
+      "shape": "splash"
+    },
+    {
+      "id": "wc-pink",
+      "label": "pink",
+      "fact": "Pink is a warm colour, made from red and white.",
+      "tags": [
+        "warm"
+      ],
+      "claims": [
+        {
+          "text": "Pink is made from red and white!",
+          "truth": true,
+          "why": "Yes! Add white to red and you get pink."
+        }
+      ],
+      "colour": "#F06292",
+      "shape": "splash"
+    },
+    {
+      "id": "wc-blue",
+      "label": "blue",
+      "fact": "Blue is a cool colour, like the sea and the sky.",
+      "tags": [
+        "cool"
+      ],
+      "claims": [
+        {
+          "text": "Blue is a warm colour!",
+          "truth": false,
+          "why": "Blue is a cool colour, like the sea."
+        }
+      ],
+      "colour": "#1E88E5",
+      "shape": "splash"
+    },
+    {
+      "id": "wc-green",
+      "label": "green",
+      "fact": "Green is a cool colour. On Kenya's flag, green stands for the land.",
+      "tags": [
+        "cool"
+      ],
+      "claims": [
+        {
+          "text": "Green on Kenya's flag stands for the land!",
+          "truth": true,
+          "why": "Yes! Green stands for the land and its farms."
+        }
+      ],
+      "colour": "#43A047",
+      "shape": "splash"
+    },
+    {
+      "id": "wc-purple",
+      "label": "purple",
+      "fact": "Purple is a cool colour, made from red and blue.",
+      "tags": [
+        "cool"
+      ],
+      "colour": "#8E24AA",
+      "shape": "splash"
+    },
+    {
+      "id": "wc-turquoise",
+      "label": "turquoise",
+      "fact": "Turquoise is a cool colour between blue and green, like the Indian Ocean.",
+      "tags": [
+        "cool"
+      ],
+      "colour": "#26C6DA",
+      "shape": "splash"
+    },
+    {
+      "id": "wc-black",
+      "label": "black",
+      "fact": "Black is not warm or cool. On Kenya's flag, black stands for the people.",
+      "claims": [
+        {
+          "text": "Black on Kenya's flag stands for the people!",
+          "truth": true,
+          "why": "Yes! Black stands for the people of Kenya."
+        }
+      ],
+      "colour": "#212121",
+      "shape": "splash"
+    },
+    {
+      "id": "wc-white",
+      "label": "white",
+      "fact": "White is not warm or cool. On Kenya's flag, white stands for peace.",
+      "claims": [
+        {
+          "text": "White on Kenya's flag stands for war!",
+          "truth": false,
+          "why": "White stands for peace."
+        }
+      ],
+      "colour": "#FAFAFA",
+      "shape": "splash"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "warm-and-cool-1",
+      "title": "Warm colours",
+      "focus": [
+        "wc-red",
+        "wc-orange",
+        "wc-yellow",
+        "wc-pink"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "listen-tap",
+          "choices": 4
+        }
+      ]
+    },
+    {
+      "id": "warm-and-cool-2",
+      "title": "Cool colours",
+      "focus": [
+        "wc-blue",
+        "wc-green",
+        "wc-purple",
+        "wc-turquoise"
+      ],
+      "review": [
+        "wc-red",
+        "wc-yellow"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "warm-and-cool-3",
+      "title": "Kenya's flag",
+      "focus": [
+        "wc-black",
+        "wc-white"
+      ],
+      "review": [
+        "wc-red",
+        "wc-green"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "warm-and-cool-4",
+      "title": "Colour expert",
+      "focus": [],
+      "review": [
+        "wc-red",
+        "wc-orange",
+        "wc-yellow",
+        "wc-pink",
+        "wc-blue",
+        "wc-green",
+        "wc-purple",
+        "wc-turquoise"
+      ],
+      "exercises": [
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "odd-one-out"
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "odd-one-out"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}

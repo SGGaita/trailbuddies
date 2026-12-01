@@ -1,0 +1,213 @@
+{
+  "schema": "unit/1",
+  "id": "quarter-past-and-to",
+  "subject": "time",
+  "title": "Quarter past and quarter to",
+  "band": "explorer",
+  "summary": "Read and set clocks at quarter past and quarter to the hour.",
+  "status": "draft",
+  "items": [
+    {
+      "id": "qp-three",
+      "label": "quarter past three",
+      "emoji": "🕒",
+      "fact": "Quarter past three: the long hand points to 3, a quarter of the way round.",
+      "clue": "The long hand points to 3 and the short hand is just past 3. What time is it?",
+      "time": "3:15"
+    },
+    {
+      "id": "qp-six",
+      "label": "quarter past six",
+      "emoji": "🌇",
+      "fact": "Quarter past six: the long hand points to 3, the short hand just past 6.",
+      "clue": "The long hand points to 3 and the short hand is just past 6. What time is it?",
+      "time": "6:15"
+    },
+    {
+      "id": "qp-nine",
+      "label": "quarter past nine",
+      "emoji": "🎒",
+      "fact": "Quarter past nine: fifteen minutes after nine o'clock.",
+      "clue": "Fifteen minutes after nine o'clock. What time is it?",
+      "time": "9:15"
+    },
+    {
+      "id": "qp-one",
+      "label": "quarter past one",
+      "emoji": "🍽️",
+      "fact": "Quarter past one is fifteen minutes after one o'clock.",
+      "clue": "Fifteen minutes after one o'clock. What time is it?",
+      "time": "1:15"
+    },
+    {
+      "id": "qt-four",
+      "label": "quarter to four",
+      "emoji": "⚽",
+      "fact": "Quarter to four: the long hand points to 9, the short hand nearly at 4.",
+      "clue": "The long hand points to 9 and the short hand is nearly at 4. What time is it?",
+      "time": "3:45"
+    },
+    {
+      "id": "qt-eight",
+      "label": "quarter to eight",
+      "emoji": "🌅",
+      "fact": "Quarter to eight: fifteen minutes before eight o'clock.",
+      "clue": "Fifteen minutes before eight o'clock. What time is it?",
+      "time": "7:45"
+    },
+    {
+      "id": "qt-twelve",
+      "label": "quarter to twelve",
+      "emoji": "🍱",
+      "fact": "Quarter to twelve is fifteen minutes before midday.",
+      "clue": "Fifteen minutes before twelve o'clock. What time is it?",
+      "time": "11:45"
+    },
+    {
+      "id": "qt-five",
+      "label": "quarter to five",
+      "emoji": "🧃",
+      "fact": "Quarter to five is fifteen minutes before five o'clock.",
+      "clue": "The long hand points to 9 and the short hand is nearly at 5. What time is it?",
+      "time": "4:45"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "quarter-past-and-to-1",
+      "title": "Quarter past",
+      "focus": [
+        "qp-three",
+        "qp-six",
+        "qp-nine",
+        "qp-one"
+      ],
+      "exercises": [
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "clock"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "clock"
+        }
+      ]
+    },
+    {
+      "id": "quarter-past-and-to-2",
+      "title": "Quarter to",
+      "focus": [
+        "qt-four",
+        "qt-eight",
+        "qt-twelve",
+        "qt-five"
+      ],
+      "review": [
+        "qp-three"
+      ],
+      "exercises": [
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "clock"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "clock"
+        }
+      ]
+    },
+    {
+      "id": "quarter-past-and-to-3",
+      "title": "Past or to?",
+      "focus": [],
+      "review": [
+        "qp-three",
+        "qp-six",
+        "qp-nine",
+        "qt-four",
+        "qt-eight",
+        "qt-twelve"
+      ],
+      "exercises": [
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "clock"
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "clock"
+        }
+      ]
+    },
+    {
+      "id": "quarter-past-and-to-4",
+      "title": "Clock master",
+      "focus": [],
+      "review": [
+        "qp-three",
+        "qp-six",
+        "qp-nine",
+        "qp-one",
+        "qt-four",
+        "qt-eight",
+        "qt-twelve",
+        "qt-five"
+      ],
+      "exercises": [
+        {
+          "type": "clock"
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "clock"
+        },
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "clock"
+        },
+        {
+          "type": "match"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}

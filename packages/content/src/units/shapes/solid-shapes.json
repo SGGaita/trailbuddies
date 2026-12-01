@@ -1,0 +1,273 @@
+{
+  "schema": "unit/1",
+  "id": "solid-shapes",
+  "subject": "shapes",
+  "title": "Solid shapes",
+  "band": "explorer",
+  "summary": "Cubes, cuboids, spheres, cylinders and cones: find them around you and say which ones roll.",
+  "status": "draft",
+  "groups": [
+    {
+      "id": "rolls",
+      "label": "Can roll",
+      "emoji": "⚽",
+      "say": "can roll"
+    },
+    {
+      "id": "flat",
+      "label": "Only flat faces",
+      "emoji": "📦",
+      "say": "has only flat faces"
+    }
+  ],
+  "items": [
+    {
+      "id": "ss-cube",
+      "label": "cube",
+      "emoji": "🎲",
+      "fact": "A cube has 6 square faces, like a dice.",
+      "clue": "I have 6 square faces, like a dice. What shape am I?",
+      "tags": [
+        "flat"
+      ],
+      "claims": [
+        {
+          "text": "A cube has 6 faces!",
+          "truth": true,
+          "why": "Yes! Six square faces."
+        }
+      ]
+    },
+    {
+      "id": "ss-cuboid",
+      "label": "cuboid",
+      "emoji": "📦",
+      "fact": "A cuboid is like a box: 6 faces, some of them rectangles.",
+      "clue": "I am shaped like a box, with rectangle faces. What shape am I?",
+      "tags": [
+        "flat"
+      ]
+    },
+    {
+      "id": "ss-prism",
+      "label": "triangular prism",
+      "emoji": "⛺",
+      "fact": "A triangular prism has triangles at each end, like a tent.",
+      "clue": "I have a triangle at each end, like a tent. What shape am I?",
+      "tags": [
+        "flat"
+      ]
+    },
+    {
+      "id": "ss-sphere",
+      "label": "sphere",
+      "emoji": "⚽",
+      "fact": "A sphere is round all over, like a ball. It rolls every way.",
+      "clue": "I am round all over, like a ball. What shape am I?",
+      "tags": [
+        "rolls"
+      ],
+      "claims": [
+        {
+          "text": "A sphere has flat faces!",
+          "truth": false,
+          "why": "A sphere is curved all over. It has no flat faces."
+        }
+      ]
+    },
+    {
+      "id": "ss-cylinder",
+      "label": "cylinder",
+      "emoji": "🥫",
+      "fact": "A cylinder has two flat circles and a curved side, like a tin.",
+      "clue": "I have two flat circles and a curved side, like a tin. What shape am I?",
+      "tags": [
+        "rolls"
+      ],
+      "claims": [
+        {
+          "text": "A cylinder can roll!",
+          "truth": true,
+          "why": "Yes! It rolls on its curved side."
+        }
+      ]
+    },
+    {
+      "id": "ss-cone",
+      "label": "cone",
+      "emoji": "🍦",
+      "fact": "A cone has a circle at the bottom and a point at the top.",
+      "clue": "I have a circle at the bottom and a point at the top. What shape am I?",
+      "tags": [
+        "rolls"
+      ]
+    },
+    {
+      "id": "ss-orange",
+      "label": "orange",
+      "emoji": "🍊",
+      "fact": "An orange is nearly a sphere.",
+      "clue": "This fruit is round like a ball. Which shape is it nearly?",
+      "tags": [
+        "rolls"
+      ]
+    },
+    {
+      "id": "ss-brick",
+      "label": "brick",
+      "emoji": "🧱",
+      "fact": "A brick is a cuboid. Bricks stack well because their faces are flat.",
+      "clue": "Builders stack me because my faces are flat. What am I?",
+      "tags": [
+        "flat"
+      ],
+      "claims": [
+        {
+          "text": "Bricks stack because their faces are flat!",
+          "truth": true,
+          "why": "Yes! Flat faces sit neatly on top of each other."
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "solid-shapes-1",
+      "title": "Flat faces",
+      "focus": [
+        "ss-cube",
+        "ss-cuboid",
+        "ss-prism"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "solid-shapes-2",
+      "title": "Curved shapes",
+      "focus": [
+        "ss-sphere",
+        "ss-cylinder",
+        "ss-cone"
+      ],
+      "review": [
+        "ss-cube",
+        "ss-cuboid"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "sort",
+          "bins": 2
+        }
+      ]
+    },
+    {
+      "id": "solid-shapes-3",
+      "title": "Shapes around us",
+      "focus": [
+        "ss-orange",
+        "ss-brick"
+      ],
+      "review": [
+        "ss-sphere",
+        "ss-cuboid",
+        "ss-cylinder"
+      ],
+      "exercises": [
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "odd-one-out"
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        }
+      ]
+    },
+    {
+      "id": "solid-shapes-4",
+      "title": "Shape builder",
+      "focus": [],
+      "review": [
+        "ss-cube",
+        "ss-cuboid",
+        "ss-prism",
+        "ss-sphere",
+        "ss-cylinder",
+        "ss-cone",
+        "ss-orange",
+        "ss-brick"
+      ],
+      "exercises": [
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "odd-one-out"
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "sort",
+          "bins": 2
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}

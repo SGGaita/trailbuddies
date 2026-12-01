@@ -1,0 +1,245 @@
+{
+  "schema": "unit/1",
+  "id": "planets-in-order",
+  "subject": "space",
+  "title": "The eight planets",
+  "band": "explorer",
+  "summary": "All eight planets of our Solar System, in order from the Sun, and what makes each one special.",
+  "status": "draft",
+  "items": [
+    {
+      "id": "po-mercury",
+      "label": "Mercury",
+      "emoji": "⚪",
+      "fact": "Mercury is the planet closest to the Sun, and the smallest.",
+      "clue": "I am the closest planet to the Sun, and the smallest. Which planet am I?",
+      "claims": [
+        {
+          "text": "Mercury is the closest planet to the Sun!",
+          "truth": true,
+          "why": "Yes! Mercury is first from the Sun."
+        }
+      ]
+    },
+    {
+      "id": "po-venus",
+      "label": "Venus",
+      "emoji": "🟡",
+      "fact": "Venus is the hottest planet, covered in thick clouds.",
+      "clue": "I am the hottest planet, wrapped in thick clouds. Which planet am I?",
+      "claims": [
+        {
+          "text": "Mercury is the hottest planet!",
+          "truth": false,
+          "why": "Venus is the hottest. Its thick clouds trap the heat."
+        }
+      ]
+    },
+    {
+      "id": "po-earth",
+      "label": "Earth",
+      "emoji": "🌍",
+      "fact": "Earth is the third planet from the Sun, and the only one we know has life.",
+      "clue": "I am the third planet from the Sun, and full of life. Which planet am I?",
+      "claims": [
+        {
+          "text": "Earth is the third planet from the Sun!",
+          "truth": true,
+          "why": "Yes! Mercury, Venus, then Earth."
+        }
+      ]
+    },
+    {
+      "id": "po-mars",
+      "label": "Mars",
+      "emoji": "🔴",
+      "fact": "Mars is the red planet. Its dust is rusty red.",
+      "clue": "I am the red planet, fourth from the Sun. Which planet am I?"
+    },
+    {
+      "id": "po-jupiter",
+      "label": "Jupiter",
+      "emoji": "🟠",
+      "fact": "Jupiter is the biggest planet. It has a giant storm called the Great Red Spot.",
+      "clue": "I am the biggest planet, with a giant red storm. Which planet am I?",
+      "claims": [
+        {
+          "text": "Jupiter is the biggest planet!",
+          "truth": true,
+          "why": "Yes! More than a thousand Earths could fit inside it."
+        }
+      ]
+    },
+    {
+      "id": "po-saturn",
+      "label": "Saturn",
+      "emoji": "🪐",
+      "fact": "Saturn has beautiful rings made of ice and rock.",
+      "clue": "I have beautiful rings of ice and rock. Which planet am I?"
+    },
+    {
+      "id": "po-uranus",
+      "label": "Uranus",
+      "emoji": "🟢",
+      "fact": "Uranus is a blue-green ice giant that spins on its side.",
+      "clue": "I am a blue-green ice giant, and I spin on my side. Which planet am I?"
+    },
+    {
+      "id": "po-neptune",
+      "label": "Neptune",
+      "emoji": "🔵",
+      "fact": "Neptune is the planet furthest from the Sun, and very windy.",
+      "clue": "I am the furthest planet from the Sun, cold and windy. Which planet am I?",
+      "claims": [
+        {
+          "text": "Neptune is the closest planet to the Sun!",
+          "truth": false,
+          "why": "Neptune is the furthest. Mercury is the closest."
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "planets-in-order-1",
+      "title": "The rocky planets",
+      "focus": [
+        "po-mercury",
+        "po-venus",
+        "po-earth",
+        "po-mars"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "planets-in-order-2",
+      "title": "The giant planets",
+      "focus": [
+        "po-jupiter",
+        "po-saturn",
+        "po-uranus",
+        "po-neptune"
+      ],
+      "review": [
+        "po-earth",
+        "po-mars"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "planets-in-order-3",
+      "title": "From the Sun outwards",
+      "focus": [],
+      "review": [
+        "po-mercury",
+        "po-venus",
+        "po-earth",
+        "po-mars",
+        "po-jupiter",
+        "po-saturn",
+        "po-uranus",
+        "po-neptune"
+      ],
+      "exercises": [
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "listen-tap",
+          "choices": 4
+        }
+      ]
+    },
+    {
+      "id": "planets-in-order-4",
+      "title": "Space explorer",
+      "focus": [],
+      "review": [
+        "po-mercury",
+        "po-venus",
+        "po-earth",
+        "po-mars",
+        "po-jupiter",
+        "po-saturn",
+        "po-uranus",
+        "po-neptune"
+      ],
+      "exercises": [
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}

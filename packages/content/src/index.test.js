@@ -53,6 +53,7 @@ test("ready units always play; drafts only outside production", () => {
     "number-shapes-0-10",
     "more-less-same",
     "numbers-11-20",
+    "number-bonds-10", // CNT-05 Explorer, a draft
   ]);
   expect(getSubjects().flatMap((s) => getReadyUnits(s.id))).toHaveLength(ALL_UNITS.length);
 });

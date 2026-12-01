@@ -1,0 +1,307 @@
+{
+  "schema": "unit/1",
+  "id": "big-feelings",
+  "subject": "feelings",
+  "title": "Big feelings, helpful tools",
+  "band": "explorer",
+  "summary": "Name trickier feelings, and find tools that help when a feeling gets big.",
+  "status": "draft",
+  "groups": [
+    {
+      "id": "feeling",
+      "label": "A feeling",
+      "emoji": "💭",
+      "say": "a feeling"
+    },
+    {
+      "id": "tool",
+      "label": "Helps me feel better",
+      "emoji": "🧰",
+      "say": "something that helps"
+    }
+  ],
+  "items": [
+    {
+      "id": "bf-frustrated",
+      "label": "frustrated",
+      "emoji": "😣",
+      "fact": "Frustrated is how you feel when something keeps going wrong.",
+      "clue": "Kiprop's tower keeps falling down, again and again. How might he feel?",
+      "tags": [
+        "feeling"
+      ]
+    },
+    {
+      "id": "bf-nervous",
+      "label": "nervous",
+      "emoji": "😬",
+      "fact": "Nervous is a worried, wobbly feeling before something new.",
+      "clue": "It's Akinyi's first day at a new school, and her tummy feels wobbly. How might she feel?",
+      "tags": [
+        "feeling"
+      ],
+      "claims": [
+        {
+          "text": "Feeling nervous before something new is normal!",
+          "truth": true,
+          "why": "Yes! Lots of people feel nervous before something new."
+        }
+      ]
+    },
+    {
+      "id": "bf-proud",
+      "label": "proud",
+      "emoji": "🥇",
+      "fact": "Proud is the good feeling when you've worked hard at something.",
+      "clue": "Baraka practised every day and finally rode his bike alone. How might he feel?",
+      "tags": [
+        "feeling"
+      ]
+    },
+    {
+      "id": "bf-jealous",
+      "label": "jealous",
+      "emoji": "😒",
+      "fact": "Jealous is wanting something that someone else has.",
+      "clue": "Wanjiku's friend has a new ball, and Wanjiku wishes it were hers. How might she feel?",
+      "tags": [
+        "feeling"
+      ]
+    },
+    {
+      "id": "bf-embarrassed",
+      "label": "embarrassed",
+      "emoji": "😳",
+      "fact": "Embarrassed is the hot-cheeks feeling when something awkward happens.",
+      "clue": "Otieno trips in front of the class and his cheeks go hot. How might he feel?",
+      "tags": [
+        "feeling"
+      ]
+    },
+    {
+      "id": "bf-lonely",
+      "label": "lonely",
+      "emoji": "😔",
+      "fact": "Lonely is feeling sad because you want company.",
+      "clue": "Everyone is busy, and Nia has nobody to play with. How might she feel?",
+      "tags": [
+        "feeling"
+      ]
+    },
+    {
+      "id": "bf-breathe",
+      "label": "deep breaths",
+      "emoji": "🌬️",
+      "fact": "Slow deep breaths help your body calm down.",
+      "clue": "Breathe in slowly, then out slowly, like blowing out a candle. What tool is this?",
+      "tags": [
+        "tool"
+      ],
+      "claims": [
+        {
+          "text": "Slow deep breaths can help you calm down!",
+          "truth": true,
+          "why": "Yes! Slow breathing tells your body it's safe."
+        }
+      ]
+    },
+    {
+      "id": "bf-talk",
+      "label": "talk to a grown-up",
+      "emoji": "🗣️",
+      "fact": "Telling a grown-up you trust can make a big feeling smaller.",
+      "clue": "Tell someone you trust how you feel. What tool is this?",
+      "tags": [
+        "tool"
+      ],
+      "claims": [
+        {
+          "text": "Big feelings must be kept secret!",
+          "truth": false,
+          "why": "Talking to a grown-up you trust can really help."
+        }
+      ]
+    },
+    {
+      "id": "bf-count",
+      "label": "count to ten",
+      "emoji": "🔟",
+      "fact": "Counting slowly to ten gives you time to think.",
+      "clue": "Count slowly, one to ten, before you act. What tool is this?",
+      "tags": [
+        "tool"
+      ]
+    },
+    {
+      "id": "bf-hug",
+      "label": "a hug",
+      "emoji": "🤗",
+      "fact": "A hug from someone you love can help you feel safe.",
+      "clue": "Someone you love wraps their arms around you. What helps?",
+      "tags": [
+        "tool"
+      ]
+    },
+    {
+      "id": "bf-move",
+      "label": "move your body",
+      "emoji": "🤸",
+      "fact": "Running, dancing or stretching can help an angry or wobbly feeling pass.",
+      "clue": "Run, dance or stretch until the feeling passes. What tool is this?",
+      "tags": [
+        "tool"
+      ],
+      "claims": [
+        {
+          "text": "When you feel angry, it's OK to hurt someone!",
+          "truth": false,
+          "why": "All feelings are OK, but hurting people is not. Use a tool instead."
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "big-feelings-1",
+      "title": "Tricky feelings",
+      "focus": [
+        "bf-frustrated",
+        "bf-nervous",
+        "bf-proud"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "big-feelings-2",
+      "title": "More feelings",
+      "focus": [
+        "bf-jealous",
+        "bf-embarrassed",
+        "bf-lonely"
+      ],
+      "review": [
+        "bf-nervous",
+        "bf-proud"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        }
+      ]
+    },
+    {
+      "id": "big-feelings-3",
+      "title": "My toolbox",
+      "focus": [
+        "bf-breathe",
+        "bf-talk",
+        "bf-count",
+        "bf-hug",
+        "bf-move"
+      ],
+      "review": [
+        "bf-frustrated"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "true-false"
+        }
+      ]
+    },
+    {
+      "id": "big-feelings-4",
+      "title": "Feelings expert",
+      "focus": [],
+      "review": [
+        "bf-frustrated",
+        "bf-nervous",
+        "bf-proud",
+        "bf-jealous",
+        "bf-embarrassed",
+        "bf-lonely",
+        "bf-breathe",
+        "bf-talk",
+        "bf-count",
+        "bf-hug",
+        "bf-move"
+      ],
+      "exercises": [
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "odd-one-out"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}
