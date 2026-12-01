@@ -462,7 +462,8 @@ export function Match({ step, hint, done, onTry, e2e, faces, onPair, band, voice
     if (done || matched.includes(id)) return;
     // A name can be heard before it's matched: tapping it says it.
     if (side === "r") {
-      const it = step.items.find((x) => x.id === id);
+      // Opposites: the right column holds the opposite words, under their partner's id.
+      const it = (step.extra?.mode === "opposites" ? step.options : step.items).find((x) => x.id === id);
       // A letter is said on its own ("c", not "c, like in cat", which would give it away).
       if (it) speak(typeof it.letter === "string" ? words(it).split(",")[0] : words(it), { band, buddy, enabled: voice });
     }
@@ -510,15 +511,26 @@ export function Match({ step, hint, done, onTry, e2e, faces, onPair, band, voice
     if (hint.revealed && id !== glowId) return "dim";
     return "idle";
   };
+  // CNT-10: opposites show a picture and its word on both sides (big elephant, small mouse).
+  const opposites = step.extra?.mode === "opposites";
+  const both = (it) => (
+    <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+      <ItemFace it={it} />
+      <Box component="span" sx={{ fontSize: { xs: 18, sm: 22 } }}>
+        {it.label}
+      </Box>
+    </Box>
+  );
   const left =
     faces?.l ||
+    (opposites ? both : null) ||
     ((it) =>
       numbers ? (
         <Group count={it.number} emoji={it.emoji} size={{ xs: 18, sm: 24 }} />
       ) : (
         <ItemFace it={it} />
       ));
-  const right = faces?.r || ((it) => it.label);
+  const right = faces?.r || (opposites ? both : (it) => it.label);
   const col = (side, list, face) => (
     <Box sx={{ display: "flex", flexDirection: "column", gap: { xs: 1, sm: 1.5 } }}>
       {list.map((it) => {
@@ -1033,5 +1045,7 @@ export const EXERCISES = {
   clock: Clock,
   "true-false": TrueFalse,
   "scene-hunt": SceneHunt,
+  "opposite-tap": ListenTap,
+  "opposite-match": Match,
   jigsaw: JigsawStep,
 };

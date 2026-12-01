@@ -148,3 +148,14 @@ describe("unit variants (CNT-06)", () => {
     expect(errs.join(" ")).toMatch(/variant "west-africa": .*lesson ids must match/);
   });
 });
+
+test("an opposite points at another item, and back (CNT-10)", () => {
+  const u = unit();
+  u.items[0].opposite = "two";
+  u.items[1].opposite = "one";
+  expect(unitChecks(u)).toEqual([]);
+  u.items[1].opposite = "three";
+  expect(unitChecks(u).join(" ")).toMatch(/"one": its opposite "two" points at "three" instead/);
+  u.items[2].opposite = "nine";
+  expect(unitChecks(u).join(" ")).toMatch(/"three": its opposite "nine" is not another item/);
+});

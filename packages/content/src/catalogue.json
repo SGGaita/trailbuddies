@@ -466,6 +466,13 @@
           "lessons": 4
         },
         {
+          "id": "opposites",
+          "title": "Opposites",
+          "band": "sprout",
+          "status": "draft",
+          "lessons": 4
+        },
+        {
           "id": "opposite-pairs",
           "title": "Opposite pairs",
           "band": "explorer",

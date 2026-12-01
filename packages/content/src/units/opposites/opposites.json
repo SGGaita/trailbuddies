@@ -1,0 +1,420 @@
+{
+  "schema": "unit/1",
+  "id": "opposites",
+  "subject": "opposites",
+  "title": "Opposites",
+  "band": "sprout",
+  "summary": "Big and small, hot and cold, up and down: words for comparing things.",
+  "status": "draft",
+  "items": [
+    {
+      "id": "ops-big",
+      "label": "big",
+      "emoji": "🐘",
+      "fact": "An elephant is big.",
+      "tags": [
+        "opposite"
+      ],
+      "claims": [
+        {
+          "text": "An elephant is small!",
+          "truth": false,
+          "why": "An elephant is big. A mouse is small."
+        }
+      ],
+      "opposite": "ops-small"
+    },
+    {
+      "id": "ops-small",
+      "label": "small",
+      "emoji": "🐭",
+      "fact": "A mouse is small.",
+      "tags": [
+        "opposite"
+      ],
+      "claims": [
+        {
+          "text": "A mouse is small.",
+          "truth": true,
+          "why": "Yes! A mouse is small and an elephant is big."
+        }
+      ],
+      "opposite": "ops-big"
+    },
+    {
+      "id": "ops-long",
+      "label": "long",
+      "emoji": "🐍",
+      "fact": "A snake is long.",
+      "tags": [
+        "opposite"
+      ],
+      "claims": [
+        {
+          "text": "A snake is long.",
+          "truth": true,
+          "why": "Yes! A snake is long and a little worm is short."
+        }
+      ],
+      "opposite": "ops-short-worm"
+    },
+    {
+      "id": "ops-short-worm",
+      "label": "short",
+      "emoji": "🐛",
+      "fact": "A caterpillar is short.",
+      "tags": [
+        "opposite"
+      ],
+      "opposite": "ops-long"
+    },
+    {
+      "id": "ops-tall",
+      "label": "tall",
+      "emoji": "🦒",
+      "fact": "A giraffe is tall.",
+      "tags": [
+        "opposite"
+      ],
+      "claims": [
+        {
+          "text": "A giraffe is short!",
+          "truth": false,
+          "why": "A giraffe is tall. A tortoise is short."
+        }
+      ],
+      "opposite": "ops-short"
+    },
+    {
+      "id": "ops-short",
+      "label": "short",
+      "emoji": "🐢",
+      "fact": "A tortoise is short.",
+      "tags": [
+        "opposite"
+      ],
+      "opposite": "ops-tall"
+    },
+    {
+      "id": "ops-hot",
+      "label": "hot",
+      "emoji": "☕",
+      "fact": "Chai is hot. Blow on it first!",
+      "tags": [
+        "opposite"
+      ],
+      "claims": [
+        {
+          "text": "Chai is cold!",
+          "truth": false,
+          "why": "Chai is hot. Ice cream is cold."
+        }
+      ],
+      "opposite": "ops-cold"
+    },
+    {
+      "id": "ops-cold",
+      "label": "cold",
+      "emoji": "🍦",
+      "fact": "Ice cream is cold.",
+      "tags": [
+        "opposite"
+      ],
+      "claims": [
+        {
+          "text": "Ice cream is cold.",
+          "truth": true,
+          "why": "Yes! Hot and cold are opposites."
+        }
+      ],
+      "opposite": "ops-hot"
+    },
+    {
+      "id": "ops-fast",
+      "label": "fast",
+      "emoji": "🐆",
+      "fact": "A cheetah is fast.",
+      "tags": [
+        "opposite"
+      ],
+      "claims": [
+        {
+          "text": "A cheetah is slow!",
+          "truth": false,
+          "why": "A cheetah is the fastest runner. A snail is slow."
+        }
+      ],
+      "opposite": "ops-slow"
+    },
+    {
+      "id": "ops-slow",
+      "label": "slow",
+      "emoji": "🐌",
+      "fact": "A snail is slow.",
+      "tags": [
+        "opposite"
+      ],
+      "claims": [
+        {
+          "text": "A snail is slow.",
+          "truth": true,
+          "why": "Yes! A snail is slow and a cheetah is fast."
+        }
+      ],
+      "opposite": "ops-fast"
+    },
+    {
+      "id": "ops-up",
+      "label": "up",
+      "emoji": "🎈",
+      "fact": "A balloon floats up.",
+      "tags": [
+        "opposite"
+      ],
+      "claims": [
+        {
+          "text": "A balloon floats up.",
+          "truth": true,
+          "why": "Yes! Up into the sky."
+        }
+      ],
+      "opposite": "ops-down"
+    },
+    {
+      "id": "ops-down",
+      "label": "down",
+      "emoji": "🍂",
+      "fact": "A leaf falls down.",
+      "tags": [
+        "opposite"
+      ],
+      "claims": [
+        {
+          "text": "A leaf falls up!",
+          "truth": false,
+          "why": "A leaf falls down to the ground."
+        }
+      ],
+      "opposite": "ops-up"
+    },
+    {
+      "id": "ops-in",
+      "label": "in",
+      "emoji": "🥚",
+      "fact": "The chick is in the egg.",
+      "tags": [
+        "opposite"
+      ],
+      "opposite": "ops-out"
+    },
+    {
+      "id": "ops-out",
+      "label": "out",
+      "emoji": "🐥",
+      "fact": "Now the chick is out of the egg.",
+      "tags": [
+        "opposite"
+      ],
+      "claims": [
+        {
+          "text": "The chick is out of the egg.",
+          "truth": true,
+          "why": "Yes! In and out are opposites."
+        }
+      ],
+      "opposite": "ops-in"
+    },
+    {
+      "id": "ops-open",
+      "label": "open",
+      "emoji": "📖",
+      "fact": "The book is open.",
+      "tags": [
+        "opposite"
+      ],
+      "claims": [
+        {
+          "text": "You can read a book when it's open.",
+          "truth": true,
+          "why": "Yes! Open and closed are opposites."
+        }
+      ],
+      "opposite": "ops-closed"
+    },
+    {
+      "id": "ops-closed",
+      "label": "closed",
+      "emoji": "📕",
+      "fact": "The book is closed.",
+      "tags": [
+        "opposite"
+      ],
+      "opposite": "ops-open"
+    },
+    {
+      "id": "ops-happy",
+      "label": "happy",
+      "emoji": "😀",
+      "fact": "A smile shows you are happy.",
+      "tags": [
+        "opposite"
+      ],
+      "claims": [
+        {
+          "text": "A smile shows you are sad!",
+          "truth": false,
+          "why": "A smile shows you are happy. Tears can show you are sad."
+        }
+      ],
+      "opposite": "ops-sad"
+    },
+    {
+      "id": "ops-sad",
+      "label": "sad",
+      "emoji": "😢",
+      "fact": "Tears can show you are sad.",
+      "tags": [
+        "opposite"
+      ],
+      "claims": [
+        {
+          "text": "It's OK to feel sad sometimes.",
+          "truth": true,
+          "why": "Yes. Happy and sad are opposites, and both are OK."
+        }
+      ],
+      "opposite": "ops-happy"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "opposites-1",
+      "title": "Big, small, long, short",
+      "focus": [
+        "ops-big",
+        "ops-small",
+        "ops-long",
+        "ops-short-worm",
+        "ops-tall",
+        "ops-short"
+      ],
+      "exercises": [
+        {
+          "type": "opposite-tap",
+          "choices": 3
+        },
+        {
+          "type": "opposite-match"
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "opposite-tap",
+          "choices": 3
+        }
+      ]
+    },
+    {
+      "id": "opposites-2",
+      "title": "Hot, cold, fast, slow",
+      "focus": [
+        "ops-hot",
+        "ops-cold",
+        "ops-fast",
+        "ops-slow"
+      ],
+      "review": [
+        "ops-big",
+        "ops-small"
+      ],
+      "exercises": [
+        {
+          "type": "opposite-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "opposite-match"
+        },
+        {
+          "type": "opposite-tap",
+          "choices": 3
+        }
+      ]
+    },
+    {
+      "id": "opposites-3",
+      "title": "Up, down, in, out, open, closed",
+      "focus": [
+        "ops-up",
+        "ops-down",
+        "ops-in",
+        "ops-out",
+        "ops-open",
+        "ops-closed"
+      ],
+      "review": [
+        "ops-hot",
+        "ops-cold"
+      ],
+      "exercises": [
+        {
+          "type": "opposite-tap",
+          "choices": 3
+        },
+        {
+          "type": "opposite-match"
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "opposite-tap",
+          "choices": 4
+        }
+      ]
+    },
+    {
+      "id": "opposites-4",
+      "title": "Happy and sad",
+      "focus": [
+        "ops-happy",
+        "ops-sad"
+      ],
+      "review": [
+        "ops-tall",
+        "ops-short",
+        "ops-fast",
+        "ops-slow",
+        "ops-up",
+        "ops-down"
+      ],
+      "exercises": [
+        {
+          "type": "opposite-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "opposite-match"
+        },
+        {
+          "type": "opposite-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}

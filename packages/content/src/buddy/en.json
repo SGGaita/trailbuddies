@@ -171,6 +171,10 @@
     "calm.lost": [
       "Hmm, I can't find that page. Let's go back to the map!"
     ],
+    "lesson.explain-opposites": [
+      "{a} and {b} are opposites!",
+      "Yes! The opposite of {a} is {b}."
+    ],
     "lesson.explain-true": [
       "Yes, that's true! {why}",
       "That's right, it's true! {why}"

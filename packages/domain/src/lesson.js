@@ -40,7 +40,7 @@ import { choicesFor } from "./difficulty.js";
  * @property {Step[]} steps
  */
 
-export const EXERCISE_TYPES = ["listen-tap", "clue-tap", "name-it", "count", "match", "compare", "sequence", "odd-one-out", "sort", "case-match", "build-word", "trace", "clock", "true-false", "scene-hunt"];
+export const EXERCISE_TYPES = ["listen-tap", "clue-tap", "name-it", "count", "match", "compare", "sequence", "odd-one-out", "sort", "case-match", "build-word", "trace", "clock", "true-false", "scene-hunt", "opposite-tap", "opposite-match"];
 const NUMBER_ONLY = new Set(["count", "compare", "sequence"]);
 const isNumber = (/** @type {Item} */ it) => typeof it.number === "number";
 const isLetter = (/** @type {Item} */ it) => typeof it.letter === "string" && !(it.tags || []).includes("word");
@@ -147,6 +147,11 @@ export function buildExercise(cfg, ctx) {
   if (type === "true-false" && !claimable.length) type = "listen-tap";
   if (type === "sort" && groupIds.length < 2) type = "listen-tap";
   if (type === "match" && pool.length < 2) type = "listen-tap";
+  // CNT-10: opposites need items whose pair (`opposite`) is in the unit.
+  const oppositeOf = (i) => (i?.opposite ? all.find((x) => x.id === i.opposite) || null : null);
+  const withOpposite = pool.filter((i) => oppositeOf(i));
+  if (type === "opposite-tap" && !withOpposite.length) type = "listen-tap";
+  if (type === "opposite-match" && withOpposite.length < 2) type = "match";
   // LES-21: a scene hunt needs a scene with at least two things from this pool to find.
   const hunt = type === "scene-hunt" ? planHunt(scenes, pool, { level, prefer: focusIds, r }) : null;
   if (type === "scene-hunt" && !hunt) type = "listen-tap";
@@ -184,6 +189,56 @@ export function buildExercise(cfg, ctx) {
     const options = shuffle([target, ...distractors(target, numbers, all.filter(isNumber), n - 1, r)], r);
     const emoji = pick(all.filter((i) => i.emoji), r)?.emoji || "⭐";
     return { id, type, prompt: cfg.prompt || "How many? Tap each one to count.", say: "How many are there? Tap each one to count.", target, options, itemIds: [target.id], extra: { emoji } };
+  }
+
+  if (type === "opposite-tap") {
+    // CNT-10: "What is the opposite of hot?" Tap the cold one. Never a second item with the
+    // same word as the answer (long/short and tall/short).
+    const asked = nextOf((i) => !!oppositeOf(i), withOpposite);
+    const answer = oppositeOf(asked);
+    // Also never the opposite of another item with the asked word (short: tall or long?).
+    const alsoRight = new Set(all.filter((i) => i.label === asked.label).map((i) => oppositeOf(i)?.id));
+    const others = (list) =>
+      list.filter((i) => i.id !== asked.id && i.id !== answer.id && i.label !== answer.label && i.label !== asked.label && !alsoRight.has(i.id));
+    const n = optionCount(cfg, level, others(pool).length + 1);
+    const options = shuffle([answer, ...distractors(answer, others(pool), others(all), n - 1, r)], r);
+    const prompt = `What is the opposite of ${asked.label}?`;
+    return {
+      id,
+      type,
+      prompt: cfg.prompt || prompt,
+      say: `What is the opposite of ${words(asked)}?`,
+      target: answer,
+      options,
+      itemIds: [asked.id, answer.id],
+      extra: { asked },
+      explain: { event: "lesson.explain-opposites", vars: { a: words(asked), b: words(answer) } },
+    };
+  }
+
+  if (type === "opposite-match") {
+    // CNT-10: match each picture to its opposite. Pairs are picked so no word shows twice in a
+    // column, and a pair is never split across both columns.
+    const first = nextOf((i) => !!oppositeOf(i), withOpposite);
+    const want = matchPairs(level, Math.ceil(withOpposite.length / 2), Math.floor(all.filter((i) => oppositeOf(i)).length / 2));
+    const chosen = [first];
+    const used = new Set([first.id, first.opposite]);
+    const labels = new Set([first.label, oppositeOf(first).label]);
+    // Pairs from this lesson first; others only when it has fewer than two that fit.
+    const fromAll = shuffle(all.filter((i) => oppositeOf(i)), r);
+    for (const c of [...shuffle(withOpposite, r), ...fromAll]) {
+      if (chosen.length >= want || (chosen.length >= 2 && !withOpposite.includes(c))) break;
+      const o = oppositeOf(c);
+      if (used.has(c.id) || used.has(o.id) || labels.has(c.label) || labels.has(o.label)) continue;
+      chosen.push(c);
+      used.add(c.id).add(o.id);
+      labels.add(c.label).add(o.label);
+    }
+    const items = shuffle(chosen, r);
+    // The right column shows each opposite, carrying its partner's id so the pair matches.
+    const options = shuffle(items.map((i) => ({ ...oppositeOf(i), id: i.id, pairOf: i.opposite })), r);
+    const prompt = "Match each one to its opposite.";
+    return { id, type, prompt: cfg.prompt || prompt, say: prompt, items, options, itemIds: [...items.map((i) => i.id), ...items.map((i) => i.opposite)], extra: { mode: "opposites" } };
   }
 
   if (type === "match") {
