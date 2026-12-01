@@ -8,7 +8,8 @@ test("Tell the time needs Numbers 11 to 20: the signpost says where to go and op
   await demo(page);
   await page.goto("/play");
   await page.getByRole("button", { name: /Zawadi/ }).click();
-  await page.goto("/play/trail/time");
+  // CNT-05: Day and night now opens the Time trail, so jump down to Tell the time.
+  await page.goto("/play/trail/time?unit=tell-the-time");
 
   const banner = page.locator('[data-banner="tell-the-time"]');
   await expect(banner).toContainText("locked");
@@ -30,7 +31,7 @@ test("Tell the time needs Numbers 11 to 20: the signpost says where to go and op
   await expect(page.locator('[data-banner="numbers-11-20"]')).toHaveClass(/glow/);
   await shot(page, testInfo, "map04-numbers");
 
-  // Clocks and my day (no cross-trail need) stays open.
+  // Day and night (first on the trail, no cross-trail need) is open.
   await page.goto("/play/trail/time");
-  await expect(page.locator('[data-banner="clocks-and-my-day"]')).not.toContainText("locked");
+  await expect(page.locator('[data-banner="day-and-night"]')).not.toContainText("locked");
 });

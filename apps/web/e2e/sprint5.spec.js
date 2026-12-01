@@ -103,7 +103,8 @@ async function libraryCard(page, query, name, group) {
   await page.getByRole("button", { name: "Add a card" }).click();
   await page.getByRole("button", { name: "Picture" }).click();
   await page.getByLabel("Search pictures").fill(query);
-  await page.getByRole("button", { name: query, exact: true }).click();
+  // CNT-05: more than one picture can share a name (☀️ and 🌞 are both "sun").
+  await page.getByRole("button", { name: query, exact: true }).first().click();
   await page.getByLabel("Name on the card").fill(name);
   if (group) await page.getByLabel("Group, for sorting games (optional)").fill(group);
   await page.getByRole("button", { name: "Save card" }).click();
