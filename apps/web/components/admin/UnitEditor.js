@@ -28,6 +28,7 @@ import { ChoiceChip, Field, Pill, inputSx } from "@/components/builder/parts";
 import { api } from "@/lib/account";
 import { previewHref } from "@/lib/cmsPreview";
 import { uploadContentPicture } from "@/lib/contentUpload";
+import SceneEditor from "./SceneEditor";
 import StaffDialog from "./StaffDialog";
 import { StaffHead, useStaff } from "./StaffShell";
 
@@ -226,7 +227,7 @@ function Editor({ loaded, me, onSaved, flash }) {
   const setLesson = (li, patch) => change({ ...unit, lessons: unit.lessons.map((l, i) => (i === li ? { ...l, ...patch } : l)) });
 
   const { errors } = validate("unit", unit);
-  const usedAssets = new Set(unit.items.map((i) => i.image).filter(Boolean));
+  const usedAssets = new Set([...unit.items.map((i) => i.image), ...(unit.scenes || []).map((sc) => sc.image)].filter(Boolean));
   const missingArt = unit.items.filter((i) => i.image && !manifest.assets.some((a) => a.id === i.image)).map((i) => `/items item "${i.id}": its picture isn't in the unit`);
   const problems = fieldErrors([...errors, ...missingArt, ...serverProblems]).map((p) => ({ ...p, message: nice(p.message) }));
   const err = (field) => problems.filter((p) => p.field === field).map((p) => p.message);
@@ -292,6 +293,22 @@ function Editor({ loaded, me, onSaved, flash }) {
     const id = uploadedMediaId(a);
     return id && uploads[id] !== "approved";
   });
+  // LES-21: scene pictures uploaded here wait for approval too.
+  const scenesWaiting = (unit.scenes || []).filter((sc) => {
+    const id = uploadedMediaId(manifest.assets.find((x) => x.id === sc.image));
+    return id && uploads[id] !== "approved";
+  });
+  const setScenes = (scenes) => {
+    const next = { ...unit };
+    if (scenes) next.scenes = scenes;
+    else delete next.scenes;
+    change(next);
+  };
+  const addSceneAsset = (asset, uploadId) => {
+    setManifest((m) => ({ ...m, assets: [...m.assets, asset] }));
+    if (uploadId) setUploads((u) => ({ ...u, [uploadId]: "waiting" }));
+  };
+  const sceneErrors = problems.filter((p) => p.field === "scenes" || /^scene/.test(p.message)).map((p) => p.message);
 
   return (
     <>
@@ -480,7 +497,7 @@ function Editor({ loaded, me, onSaved, flash }) {
             {[
               ["schema", !blocked],
               ["ids", true],
-              ["pictures", waiting.length === 0],
+              ["pictures", waiting.length + scenesWaiting.length === 0],
             ].map(([k, ok]) => (
               <Box key={k} sx={{ display: "flex", gap: 1, alignItems: "center", fontSize: 14 }}>
                 <Pill tone={ok ? "ok" : k === "pictures" ? "sun" : "bad"}>{ok ? t("cms.ok") : k === "pictures" ? t("cms.wait") : t("cms.fix")}</Pill>
@@ -497,6 +514,9 @@ function Editor({ loaded, me, onSaved, flash }) {
           </Card>
         </Box>
       </Box>
+      {(edit || unit.scenes?.length > 0) && (
+        <SceneEditor unit={unit} manifest={manifest} edit={edit} errors={sceneErrors} onChange={setScenes} onAsset={addSceneAsset} />
+      )}
       {picking != null && <PicturePicker item={unit.items[picking]} manifest={manifest} onPick={(c) => pick(picking, c)} onClose={() => setPicking(null)} />}
     </>
   );

@@ -402,3 +402,17 @@ def test_the_imported_version_gives_exactly_todays_packs(client, outbox, engine)
             assert ours.keys() == theirs.keys()
             for name in theirs:
                 assert ours[name] == theirs[name], name
+
+
+def test_scene_hunts_point_at_real_items():
+    """LES-21: the server checks scenes like the content package does."""
+    unit = json.loads((ROOT / "packages/content/src/units/shapes/shape-hunt-in-town.json").read_text())
+    assert cms.problems("unit", unit) == []
+    bad = json.loads(json.dumps(unit))
+    bad["scenes"][0]["hotspots"][0]["item"] = "hunt-hexagon"
+    bad["scenes"][0]["hotspots"][1]["id"] = "roof"
+    errs = cms.problems("unit", bad)
+    assert 'scene "town-square": hotspot id "roof" is used twice' in errs
+    assert any('points at "hunt-hexagon"' in e for e in errs)
+    del bad["scenes"]
+    assert 'scene-hunt steps need a scene (add "scenes")' in cms.problems("unit", bad)

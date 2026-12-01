@@ -113,6 +113,22 @@ def unit_checks(unit: dict) -> list[str]:
     unused = [i for i in ids if i not in introduced]
     if unused:
         errors.append(f"items never introduced in a lesson: {', '.join(unused)}")
+    # LES-21: scene hunts point at items that exist; a scene-hunt step needs a scene.
+    scenes = unit.get("scenes") or []
+    errors += [f'scene id "{d}" is used twice' for d in _dupes([s["id"] for s in scenes])]
+    for scene in scenes:
+        hot = scene["hotspots"]
+        errors += [
+            f'scene "{scene["id"]}": hotspot id "{d}" is used twice' for d in _dupes([h["id"] for h in hot])
+        ]
+        for h in hot:
+            if h.get("item") and h["item"] not in known:
+                where = f'scene "{scene["id"]}": hotspot "{h["id"]}"'
+                errors.append(f'{where} points at "{h["item"]}", which is not in items')
+    if not scenes and any(
+        e["type"] == "scene-hunt" for lesson in unit["lessons"] for e in lesson["exercises"]
+    ):
+        errors.append('scene-hunt steps need a scene (add "scenes")')
     return errors
 
 

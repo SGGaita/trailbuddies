@@ -1,0 +1,325 @@
+{
+  "schema": "unit/1",
+  "id": "colour-hunt-at-the-market",
+  "subject": "colours",
+  "title": "Colour hunt at the market",
+  "band": "sprout",
+  "summary": "Find red, yellow, blue, green, orange and purple at a busy market.",
+  "status": "draft",
+  "scenes": [
+    {
+      "id": "market",
+      "image": "img-market",
+      "alt": "A busy market: stalls of tomatoes, bananas, watermelons, oranges and purple onions, a blue bucket, a basket, a cat and an acacia tree.",
+      "hotspots": [
+        {
+          "id": "tomatoes",
+          "item": "mk-red",
+          "label": "tomatoes",
+          "shape": "rect",
+          "points": [
+            [
+              9.4,
+              47.4
+            ],
+            [
+              20.1,
+              61
+            ]
+          ]
+        },
+        {
+          "id": "bananas",
+          "item": "mk-yellow",
+          "label": "bananas",
+          "shape": "rect",
+          "points": [
+            [
+              23.5,
+              49.4
+            ],
+            [
+              33.1,
+              60
+            ]
+          ]
+        },
+        {
+          "id": "watermelons",
+          "item": "mk-green",
+          "label": "watermelons",
+          "shape": "rect",
+          "points": [
+            [
+              41.6,
+              48
+            ],
+            [
+              55.9,
+              61.2
+            ]
+          ]
+        },
+        {
+          "id": "acacia",
+          "item": "mk-green",
+          "label": "acacia tree",
+          "shape": "rect",
+          "points": [
+            [
+              85.6,
+              26.6
+            ],
+            [
+              100,
+              33.4
+            ]
+          ]
+        },
+        {
+          "id": "oranges",
+          "item": "mk-orange",
+          "label": "oranges",
+          "shape": "rect",
+          "points": [
+            [
+              57,
+              46.8
+            ],
+            [
+              67.3,
+              60.8
+            ]
+          ]
+        },
+        {
+          "id": "onions",
+          "item": "mk-purple",
+          "label": "purple onions",
+          "shape": "rect",
+          "points": [
+            [
+              74.1,
+              47.6
+            ],
+            [
+              80.5,
+              59.4
+            ]
+          ]
+        },
+        {
+          "id": "bucket",
+          "item": "mk-blue",
+          "label": "blue bucket",
+          "shape": "rect",
+          "points": [
+            [
+              34.8,
+              70
+            ],
+            [
+              42.8,
+              90.4
+            ]
+          ]
+        },
+        {
+          "id": "scales",
+          "label": "scales",
+          "shape": "rect",
+          "points": [
+            [
+              83,
+              50
+            ],
+            [
+              89.5,
+              60.2
+            ]
+          ]
+        },
+        {
+          "id": "basket",
+          "label": "kiondo basket",
+          "shape": "rect",
+          "points": [
+            [
+              77.9,
+              72
+            ],
+            [
+              87.8,
+              90.4
+            ]
+          ]
+        },
+        {
+          "id": "cat",
+          "label": "cat",
+          "shape": "rect",
+          "points": [
+            [
+              52.3,
+              81
+            ],
+            [
+              61,
+              91.2
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "mk-red",
+      "label": "red",
+      "fact": "Tomatoes are red when they are ripe.",
+      "tags": [
+        "colour"
+      ],
+      "colour": "#E53935",
+      "shape": "splash"
+    },
+    {
+      "id": "mk-yellow",
+      "label": "yellow",
+      "fact": "Ripe bananas are yellow.",
+      "tags": [
+        "colour"
+      ],
+      "colour": "#FDD835",
+      "shape": "splash"
+    },
+    {
+      "id": "mk-blue",
+      "label": "blue",
+      "fact": "The sky and the sea look blue.",
+      "tags": [
+        "colour"
+      ],
+      "colour": "#1E88E5",
+      "shape": "splash"
+    },
+    {
+      "id": "mk-green",
+      "label": "green",
+      "fact": "Leaves and watermelons are green.",
+      "tags": [
+        "colour"
+      ],
+      "colour": "#43A047",
+      "shape": "splash"
+    },
+    {
+      "id": "mk-orange",
+      "label": "orange",
+      "fact": "Oranges are orange, like their name!",
+      "tags": [
+        "colour"
+      ],
+      "colour": "#FB8C00",
+      "shape": "splash"
+    },
+    {
+      "id": "mk-purple",
+      "label": "purple",
+      "fact": "Red onions are really purple.",
+      "tags": [
+        "colour"
+      ],
+      "colour": "#8E24AA",
+      "shape": "splash"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "colour-hunt-at-the-market-1",
+      "title": "Red, yellow and blue",
+      "focus": [
+        "mk-red",
+        "mk-yellow",
+        "mk-blue"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "scene-hunt"
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "colour-hunt-at-the-market-2",
+      "title": "Green, orange and purple",
+      "focus": [
+        "mk-green",
+        "mk-orange",
+        "mk-purple"
+      ],
+      "review": [
+        "mk-red",
+        "mk-blue"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "scene-hunt"
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "scene-hunt"
+        }
+      ]
+    },
+    {
+      "id": "colour-hunt-at-the-market-3",
+      "title": "Market colour hunt",
+      "focus": [],
+      "review": [
+        "mk-red",
+        "mk-yellow",
+        "mk-blue",
+        "mk-green",
+        "mk-orange",
+        "mk-purple"
+      ],
+      "exercises": [
+        {
+          "type": "scene-hunt"
+        },
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "scene-hunt"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}

@@ -221,6 +221,13 @@
           "lessons": 4
         },
         {
+          "id": "colour-hunt-at-the-market",
+          "title": "Colour hunt at the market",
+          "band": "sprout",
+          "status": "draft",
+          "lessons": 3
+        },
+        {
           "id": "warm-and-cool",
           "title": "Warm and cool colours",
           "band": "explorer",
