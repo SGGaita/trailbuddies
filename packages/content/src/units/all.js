@@ -32,12 +32,19 @@ import myFirstSpaceMission from "./space/my-first-space-mission.json" with { typ
 import meetTheFeelings from "./feelings/meet-the-feelings.json" with { type: "json" };
 import watchTheWeather from "./weather/watch-the-weather.json" with { type: "json" };
 import plantsAroundUs from "./plants/plants-around-us.json" with { type: "json" };
+import howPlantsGrow from "./plants/how-plants-grow.json" with { type: "json" };
 import bigAndSmall from "./opposites/big-and-small.json" with { type: "json" };
+import oppositePairs from "./opposites/opposite-pairs.json" with { type: "json" };
 import thingsThatGo from "./transport/things-that-go.json" with { type: "json" };
+import vehiclesAtWork from "./transport/vehicles-at-work.json" with { type: "json" };
 import letsPlay from "./sports/lets-play.json" with { type: "json" };
+import teamOrSolo from "./sports/team-or-solo.json" with { type: "json" };
 import myBody from "./body/my-body.json" with { type: "json" };
+import insideMyBody from "./body/inside-my-body.json" with { type: "json" };
 import upHighDownLow from "./positions/up-high-down-low.json" with { type: "json" };
+import insideOrOutside from "./positions/inside-or-outside.json" with { type: "json" };
 import whichWay from "./directions/which-way.json" with { type: "json" };
+import compassAndMaps from "./directions/compass-and-maps.json" with { type: "json" };
 import counting15Assets from "./numbers/counting-1-5.assets.json" with { type: "json" };
 import counting610Assets from "./numbers/counting-6-10.assets.json" with { type: "json" };
 import numberShapes010Assets from "./numbers/number-shapes-0-10.assets.json" with { type: "json" };
@@ -70,15 +77,22 @@ import myFirstSpaceMissionAssets from "./space/my-first-space-mission.assets.jso
 import meetTheFeelingsAssets from "./feelings/meet-the-feelings.assets.json" with { type: "json" };
 import watchTheWeatherAssets from "./weather/watch-the-weather.assets.json" with { type: "json" };
 import plantsAroundUsAssets from "./plants/plants-around-us.assets.json" with { type: "json" };
+import howPlantsGrowAssets from "./plants/how-plants-grow.assets.json" with { type: "json" };
 import bigAndSmallAssets from "./opposites/big-and-small.assets.json" with { type: "json" };
+import oppositePairsAssets from "./opposites/opposite-pairs.assets.json" with { type: "json" };
 import thingsThatGoAssets from "./transport/things-that-go.assets.json" with { type: "json" };
+import vehiclesAtWorkAssets from "./transport/vehicles-at-work.assets.json" with { type: "json" };
 import letsPlayAssets from "./sports/lets-play.assets.json" with { type: "json" };
+import teamOrSoloAssets from "./sports/team-or-solo.assets.json" with { type: "json" };
 import myBodyAssets from "./body/my-body.assets.json" with { type: "json" };
+import insideMyBodyAssets from "./body/inside-my-body.assets.json" with { type: "json" };
 import upHighDownLowAssets from "./positions/up-high-down-low.assets.json" with { type: "json" };
+import insideOrOutsideAssets from "./positions/inside-or-outside.assets.json" with { type: "json" };
 import whichWayAssets from "./directions/which-way.assets.json" with { type: "json" };
+import compassAndMapsAssets from "./directions/compass-and-maps.assets.json" with { type: "json" };
 
 /** @type {any[]} */
-export const ALL_UNITS = [counting15, counting610, numberShapes010, moreLessSame, numbers1120, lettersAE, letterSounds1, letterSounds2, upperLower, blendingCvc, whereAnimalsLive, animalSounds, domesticAnimals, farmAnimals, animalPatterns, wildAnimals, redYellowBlue, moreColours, coloursOfThings, sameDifferentColour, mixingColours, circleSquareTriangle, moreShapes, bigSmallShapes, shapesAroundUs, sidesAndCorners, clocksAndMyDay, tellTheTime, myFirstSpaceMission, meetTheFeelings, watchTheWeather, plantsAroundUs, bigAndSmall, thingsThatGo, letsPlay, myBody, upHighDownLow, whichWay];
+export const ALL_UNITS = [counting15, counting610, numberShapes010, moreLessSame, numbers1120, lettersAE, letterSounds1, letterSounds2, upperLower, blendingCvc, whereAnimalsLive, animalSounds, domesticAnimals, farmAnimals, animalPatterns, wildAnimals, redYellowBlue, moreColours, coloursOfThings, sameDifferentColour, mixingColours, circleSquareTriangle, moreShapes, bigSmallShapes, shapesAroundUs, sidesAndCorners, clocksAndMyDay, tellTheTime, myFirstSpaceMission, meetTheFeelings, watchTheWeather, plantsAroundUs, howPlantsGrow, bigAndSmall, oppositePairs, thingsThatGo, vehiclesAtWork, letsPlay, teamOrSolo, myBody, insideMyBody, upHighDownLow, insideOrOutside, whichWay, compassAndMaps];
 
 /** Each unit's asset manifest (images and recordings with their review status), by unit id. */
 /** @type {Record<string, any>} */
@@ -115,10 +129,17 @@ export const ALL_ASSETS = {
   "meet-the-feelings": meetTheFeelingsAssets,
   "watch-the-weather": watchTheWeatherAssets,
   "plants-around-us": plantsAroundUsAssets,
+  "how-plants-grow": howPlantsGrowAssets,
   "big-and-small": bigAndSmallAssets,
+  "opposite-pairs": oppositePairsAssets,
   "things-that-go": thingsThatGoAssets,
+  "vehicles-at-work": vehiclesAtWorkAssets,
   "lets-play": letsPlayAssets,
+  "team-or-solo": teamOrSoloAssets,
   "my-body": myBodyAssets,
+  "inside-my-body": insideMyBodyAssets,
   "up-high-down-low": upHighDownLowAssets,
+  "inside-or-outside": insideOrOutsideAssets,
   "which-way": whichWayAssets,
+  "compass-and-maps": compassAndMapsAssets,
 };

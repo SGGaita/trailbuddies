@@ -1,0 +1,312 @@
+{
+  "schema": "unit/1",
+  "id": "compass-and-maps",
+  "subject": "directions",
+  "title": "Compass and maps",
+  "band": "explorer",
+  "summary": "North, east, south and west, where the sun rises and sets, and the symbols on a map.",
+  "status": "draft",
+  "groups": [
+    {
+      "id": "points",
+      "label": "Compass points",
+      "emoji": "🧭"
+    },
+    {
+      "id": "map",
+      "label": "On a map",
+      "emoji": "🗺️"
+    }
+  ],
+  "items": [
+    {
+      "id": "cm-north",
+      "label": "north",
+      "emoji": "⬆️",
+      "fact": "North is at the top of most maps. A compass needle points north.",
+      "clue": "A compass needle always points this way. Which direction am I?",
+      "tags": [
+        "points"
+      ],
+      "claims": [
+        {
+          "text": "A compass needle points north!",
+          "truth": true,
+          "why": "Yes! That's how a compass helps you find your way."
+        }
+      ]
+    },
+    {
+      "id": "cm-south",
+      "label": "south",
+      "emoji": "⬇️",
+      "fact": "South is the opposite of north.",
+      "clue": "I am the opposite of north. Which direction am I?",
+      "tags": [
+        "points"
+      ]
+    },
+    {
+      "id": "cm-east",
+      "label": "east",
+      "emoji": "➡️",
+      "fact": "The sun rises in the east every morning.",
+      "clue": "The sun comes up this way every morning. Which direction am I?",
+      "tags": [
+        "points"
+      ],
+      "claims": [
+        {
+          "text": "The sun rises in the west!",
+          "truth": false,
+          "why": "The sun rises in the east and sets in the west."
+        }
+      ]
+    },
+    {
+      "id": "cm-west",
+      "label": "west",
+      "emoji": "⬅️",
+      "fact": "The sun sets in the west every evening.",
+      "clue": "The sun goes down this way every evening. Which direction am I?",
+      "tags": [
+        "points"
+      ]
+    },
+    {
+      "id": "cm-sunrise",
+      "label": "sunrise",
+      "emoji": "🌅",
+      "fact": "Sunrise is when the sun comes up in the east.",
+      "clue": "I happen in the morning, when the sun comes up in the east. What am I?"
+    },
+    {
+      "id": "cm-sunset",
+      "label": "sunset",
+      "emoji": "🌇",
+      "fact": "Sunset is when the sun goes down in the west.",
+      "clue": "I happen in the evening, when the sun goes down in the west. What am I?",
+      "claims": [
+        {
+          "text": "The sun sets in the west!",
+          "truth": true,
+          "why": "Yes! It rises in the east and sets in the west."
+        }
+      ]
+    },
+    {
+      "id": "cm-mountain",
+      "label": "mountain",
+      "emoji": "⛰️",
+      "fact": "Maps often show mountains as small triangles.",
+      "clue": "On a map I look like a small pointed triangle. What am I?",
+      "tags": [
+        "map"
+      ]
+    },
+    {
+      "id": "cm-river",
+      "label": "river",
+      "emoji": "🏞️",
+      "fact": "Rivers are drawn as wiggly blue lines on a map.",
+      "clue": "On a map I am a wiggly blue line. What am I?",
+      "tags": [
+        "map"
+      ],
+      "claims": [
+        {
+          "text": "Rivers are drawn in blue on a map!",
+          "truth": true,
+          "why": "Yes! Blue shows water on a map."
+        }
+      ]
+    },
+    {
+      "id": "cm-school",
+      "label": "school",
+      "emoji": "🏫",
+      "fact": "A map key tells you what each symbol means, like a school.",
+      "clue": "Children go to me to learn. Find me on the map. What am I?",
+      "tags": [
+        "map"
+      ]
+    },
+    {
+      "id": "cm-hospital",
+      "label": "hospital",
+      "emoji": "🏥",
+      "fact": "A hospital is often shown with a red cross or an H on a map.",
+      "clue": "On a map I am shown with a red cross or an H. What am I?",
+      "tags": [
+        "map"
+      ]
+    },
+    {
+      "id": "cm-bridge",
+      "label": "bridge",
+      "emoji": "🌉",
+      "fact": "A bridge carries a road or a path over a river.",
+      "clue": "I carry the road over the river. What am I?",
+      "tags": [
+        "map"
+      ]
+    },
+    {
+      "id": "cm-road",
+      "label": "road",
+      "emoji": "🛣️",
+      "fact": "Roads join towns together.",
+      "clue": "I join towns together, and cars drive along me. What am I?",
+      "tags": [
+        "map"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "compass-and-maps-1",
+      "title": "The four compass points",
+      "focus": [
+        "cm-north",
+        "cm-south",
+        "cm-east",
+        "cm-west"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "compass-and-maps-2",
+      "title": "Follow the sun",
+      "focus": [
+        "cm-sunrise",
+        "cm-sunset"
+      ],
+      "review": [
+        "cm-east",
+        "cm-west",
+        "cm-north"
+      ],
+      "exercises": [
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        }
+      ]
+    },
+    {
+      "id": "compass-and-maps-3",
+      "title": "Reading a map",
+      "focus": [
+        "cm-mountain",
+        "cm-river",
+        "cm-school",
+        "cm-hospital",
+        "cm-bridge",
+        "cm-road"
+      ],
+      "review": [
+        "cm-north"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 4
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "name-it",
+          "choices": 4
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "sort",
+          "bins": 2
+        }
+      ]
+    },
+    {
+      "id": "compass-and-maps-4",
+      "title": "Navigator",
+      "focus": [],
+      "review": [
+        "cm-north",
+        "cm-south",
+        "cm-east",
+        "cm-west",
+        "cm-mountain",
+        "cm-river",
+        "cm-school",
+        "cm-hospital",
+        "cm-bridge",
+        "cm-road"
+      ],
+      "exercises": [
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "odd-one-out"
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "true-false"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}
