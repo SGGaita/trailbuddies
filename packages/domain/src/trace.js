@@ -32,6 +32,14 @@ function arc(cx, cy, rx, ry, a, b) {
 
 /** Join pieces into one stroke (the next piece starts where the last ended). */
 const join = (...parts) => parts.reduce((all, p) => (all.length ? [...all, ...p.slice(1)] : p), /** @type {Stroke} */ ([]));
+/** A closed outline through the corners, back to the first (drawn clockwise from the top). */
+const polygon = (pts) => join(...pts.map(([x, y], i) => line(x, y, ...pts[(i + 1) % pts.length])));
+/** Corners of a regular shape, the first at the top. */
+const regular = (n, cx, cy, rad) =>
+  Array.from({ length: n }, (_, i) => {
+    const t = ((-90 + (360 * i) / n) * Math.PI) / 180;
+    return [r1(cx + rad * Math.cos(t)), r1(cy + rad * Math.sin(t))];
+  });
 const dot = (x, y) => [/** @type {Pt} */ ([x, y]), /** @type {Pt} */ ([x, y + 2])];
 
 /** @type {Record<string, Stroke[]>} */
@@ -106,16 +114,24 @@ export const GLYPHS = {
   square: [join(line(20, 20, 80, 20), line(80, 20, 80, 80), line(80, 80, 20, 80), line(20, 80, 20, 20))],
   triangle: [join(line(50, 14, 84, 84), line(84, 84, 16, 84), line(16, 84, 50, 14))],
   rectangle: [join(line(12, 28, 88, 28), line(88, 28, 88, 72), line(88, 72, 12, 72), line(12, 72, 12, 28))],
+  // LES-20: ten, and more shapes
+  10: [join(line(18, 24, 32, 10), line(32, 10, 32, 90)), arc(66, 50, 20, 40, -90, -450)],
+  oval: [arc(50, 50, 40, 26, -90, -450)],
+  star: [polygon([[50, 10], [27, 84], [88, 37], [12, 37], [73, 84]])],
+  heart: [join(arc(32, 34, 18, 18, 0, -200), line(15.1, 40.2, 50, 88), line(50, 88, 84.9, 40.2), arc(68, 34, 18, 18, 20, -180))],
+  diamond: [polygon([[50, 10], [80, 50], [50, 90], [20, 50]])],
+  pentagon: [polygon(regular(5, 50, 54, 40))],
+  hexagon: [polygon(regular(6, 50, 50, 40))],
 };
 
 /**
- * What a child would trace for an item: its letter (in the case it's shown), its number (0-9),
+ * What a child would trace for an item: its letter (in the case it's shown), its number (0-10),
  * or its shape. Null when there's nothing to trace.
  * @param {{ label?: string, letter?: string, number?: number, tags?: string[] }} item
  */
 export function glyphFor(item) {
   if (!item) return null;
-  if (typeof item.number === "number") return item.number >= 0 && item.number <= 9 ? String(item.number) : null;
+  if (typeof item.number === "number") return item.number >= 0 && item.number <= 10 ? String(item.number) : null;
   if (typeof item.letter === "string" && !(item.tags || []).includes("word")) {
     const ch = item.label && item.label.length === 1 ? item.label : item.letter;
     return GLYPHS[ch] ? ch : null;

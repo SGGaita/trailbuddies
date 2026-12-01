@@ -36,6 +36,13 @@
           "lessons": 5
         },
         {
+          "id": "trace-my-numbers",
+          "title": "Trace my numbers",
+          "band": "sprout",
+          "status": "draft",
+          "lessons": 3
+        },
+        {
           "id": "numbers-11-20",
           "title": "Numbers 11 to 20",
           "band": "sprout",
@@ -91,6 +98,20 @@
           "band": "sprout",
           "status": "ready",
           "lessons": 5
+        },
+        {
+          "id": "trace-capital-letters",
+          "title": "Trace capital letters",
+          "band": "sprout",
+          "status": "draft",
+          "lessons": 6
+        },
+        {
+          "id": "trace-small-letters",
+          "title": "Trace small letters",
+          "band": "sprout",
+          "status": "draft",
+          "lessons": 6
         },
         {
           "id": "blends-and-digraphs",
@@ -248,6 +269,13 @@
           "band": "sprout",
           "status": "ready",
           "lessons": 4
+        },
+        {
+          "id": "trace-shapes",
+          "title": "Trace shapes",
+          "band": "sprout",
+          "status": "draft",
+          "lessons": 3
         },
         {
           "id": "solid-shapes",

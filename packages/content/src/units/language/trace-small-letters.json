@@ -1,0 +1,455 @@
+{
+  "schema": "unit/1",
+  "id": "trace-small-letters",
+  "subject": "language",
+  "title": "Trace small letters",
+  "band": "sprout",
+  "summary": "Trace every small letter from a to z, from the green dot.",
+  "status": "draft",
+  "items": [
+    {
+      "id": "ts-a",
+      "label": "a",
+      "emoji": "🍎",
+      "fact": "a is for apple.",
+      "tags": [
+        "letter"
+      ],
+      "say": "ay",
+      "letter": "a"
+    },
+    {
+      "id": "ts-b",
+      "label": "b",
+      "emoji": "⚽",
+      "fact": "b is for ball.",
+      "tags": [
+        "letter"
+      ],
+      "say": "bee",
+      "letter": "b"
+    },
+    {
+      "id": "ts-c",
+      "label": "c",
+      "emoji": "🐈",
+      "fact": "c is for cat.",
+      "tags": [
+        "letter"
+      ],
+      "say": "see",
+      "letter": "c"
+    },
+    {
+      "id": "ts-d",
+      "label": "d",
+      "emoji": "🐕",
+      "fact": "d is for dog.",
+      "tags": [
+        "letter"
+      ],
+      "say": "dee",
+      "letter": "d"
+    },
+    {
+      "id": "ts-e",
+      "label": "e",
+      "emoji": "🥚",
+      "fact": "e is for egg.",
+      "tags": [
+        "letter"
+      ],
+      "say": "ee",
+      "letter": "e"
+    },
+    {
+      "id": "ts-f",
+      "label": "f",
+      "emoji": "🐟",
+      "fact": "f is for fish.",
+      "tags": [
+        "letter"
+      ],
+      "say": "eff",
+      "letter": "f"
+    },
+    {
+      "id": "ts-g",
+      "label": "g",
+      "emoji": "🐐",
+      "fact": "g is for goat.",
+      "tags": [
+        "letter"
+      ],
+      "say": "jee",
+      "letter": "g"
+    },
+    {
+      "id": "ts-h",
+      "label": "h",
+      "emoji": "👒",
+      "fact": "h is for hat.",
+      "tags": [
+        "letter"
+      ],
+      "say": "aitch",
+      "letter": "h"
+    },
+    {
+      "id": "ts-i",
+      "label": "i",
+      "emoji": "🐞",
+      "fact": "i is for insect.",
+      "tags": [
+        "letter"
+      ],
+      "say": "eye",
+      "letter": "i"
+    },
+    {
+      "id": "ts-j",
+      "label": "j",
+      "emoji": "🍯",
+      "fact": "j is for jam.",
+      "tags": [
+        "letter"
+      ],
+      "say": "jay",
+      "letter": "j"
+    },
+    {
+      "id": "ts-k",
+      "label": "k",
+      "emoji": "🪁",
+      "fact": "k is for kite.",
+      "tags": [
+        "letter"
+      ],
+      "say": "kay",
+      "letter": "k"
+    },
+    {
+      "id": "ts-l",
+      "label": "l",
+      "emoji": "🦁",
+      "fact": "l is for lion.",
+      "tags": [
+        "letter"
+      ],
+      "say": "ell",
+      "letter": "l"
+    },
+    {
+      "id": "ts-m",
+      "label": "m",
+      "emoji": "🥭",
+      "fact": "m is for mango.",
+      "tags": [
+        "letter"
+      ],
+      "say": "em",
+      "letter": "m"
+    },
+    {
+      "id": "ts-n",
+      "label": "n",
+      "emoji": "👃",
+      "fact": "n is for nose.",
+      "tags": [
+        "letter"
+      ],
+      "say": "en",
+      "letter": "n"
+    },
+    {
+      "id": "ts-o",
+      "label": "o",
+      "emoji": "🍊",
+      "fact": "o is for orange.",
+      "tags": [
+        "letter"
+      ],
+      "say": "oh",
+      "letter": "o"
+    },
+    {
+      "id": "ts-p",
+      "label": "p",
+      "emoji": "🍍",
+      "fact": "p is for pineapple.",
+      "tags": [
+        "letter"
+      ],
+      "say": "pee",
+      "letter": "p"
+    },
+    {
+      "id": "ts-q",
+      "label": "q",
+      "emoji": "👸",
+      "fact": "q is for queen.",
+      "tags": [
+        "letter"
+      ],
+      "say": "cue",
+      "letter": "q"
+    },
+    {
+      "id": "ts-r",
+      "label": "r",
+      "emoji": "🐇",
+      "fact": "r is for rabbit.",
+      "tags": [
+        "letter"
+      ],
+      "say": "ar",
+      "letter": "r"
+    },
+    {
+      "id": "ts-s",
+      "label": "s",
+      "emoji": "☀️",
+      "fact": "s is for sun.",
+      "tags": [
+        "letter"
+      ],
+      "say": "ess",
+      "letter": "s"
+    },
+    {
+      "id": "ts-t",
+      "label": "t",
+      "emoji": "🌳",
+      "fact": "t is for tree.",
+      "tags": [
+        "letter"
+      ],
+      "say": "tee",
+      "letter": "t"
+    },
+    {
+      "id": "ts-u",
+      "label": "u",
+      "emoji": "☂️",
+      "fact": "u is for umbrella.",
+      "tags": [
+        "letter"
+      ],
+      "say": "you",
+      "letter": "u"
+    },
+    {
+      "id": "ts-v",
+      "label": "v",
+      "emoji": "🚐",
+      "fact": "v is for van.",
+      "tags": [
+        "letter"
+      ],
+      "say": "vee",
+      "letter": "v"
+    },
+    {
+      "id": "ts-w",
+      "label": "w",
+      "emoji": "🍉",
+      "fact": "w is for watermelon.",
+      "tags": [
+        "letter"
+      ],
+      "say": "double-you",
+      "letter": "w"
+    },
+    {
+      "id": "ts-x",
+      "label": "x",
+      "emoji": "🦊",
+      "fact": "x is at the end of fox.",
+      "tags": [
+        "letter"
+      ],
+      "say": "ex",
+      "letter": "x"
+    },
+    {
+      "id": "ts-y",
+      "label": "y",
+      "emoji": "🍠",
+      "fact": "y is for yam.",
+      "tags": [
+        "letter"
+      ],
+      "say": "why",
+      "letter": "y"
+    },
+    {
+      "id": "ts-z",
+      "label": "z",
+      "emoji": "🦓",
+      "fact": "z is for zebra.",
+      "tags": [
+        "letter"
+      ],
+      "say": "zed",
+      "letter": "z"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "trace-small-letters-1",
+      "title": "Trace a to e",
+      "focus": [
+        "ts-a",
+        "ts-b",
+        "ts-c",
+        "ts-d",
+        "ts-e"
+      ],
+      "exercises": [
+        {
+          "type": "trace"
+        },
+        {
+          "type": "trace"
+        },
+        {
+          "type": "trace"
+        },
+        {
+          "type": "trace"
+        },
+        {
+          "type": "trace"
+        }
+      ]
+    },
+    {
+      "id": "trace-small-letters-2",
+      "title": "Trace f to j",
+      "focus": [
+        "ts-f",
+        "ts-g",
+        "ts-h",
+        "ts-i",
+        "ts-j"
+      ],
+      "exercises": [
+        {
+          "type": "trace"
+        },
+        {
+          "type": "trace"
+        },
+        {
+          "type": "trace"
+        },
+        {
+          "type": "trace"
+        },
+        {
+          "type": "trace"
+        }
+      ]
+    },
+    {
+      "id": "trace-small-letters-3",
+      "title": "Trace k to o",
+      "focus": [
+        "ts-k",
+        "ts-l",
+        "ts-m",
+        "ts-n",
+        "ts-o"
+      ],
+      "exercises": [
+        {
+          "type": "trace"
+        },
+        {
+          "type": "trace"
+        },
+        {
+          "type": "trace"
+        },
+        {
+          "type": "trace"
+        },
+        {
+          "type": "trace"
+        }
+      ]
+    },
+    {
+      "id": "trace-small-letters-4",
+      "title": "Trace p to t",
+      "focus": [
+        "ts-p",
+        "ts-q",
+        "ts-r",
+        "ts-s",
+        "ts-t"
+      ],
+      "exercises": [
+        {
+          "type": "trace"
+        },
+        {
+          "type": "trace"
+        },
+        {
+          "type": "trace"
+        },
+        {
+          "type": "trace"
+        },
+        {
+          "type": "trace"
+        }
+      ]
+    },
+    {
+      "id": "trace-small-letters-5",
+      "title": "Trace u to w",
+      "focus": [
+        "ts-u",
+        "ts-v",
+        "ts-w"
+      ],
+      "exercises": [
+        {
+          "type": "trace"
+        },
+        {
+          "type": "trace"
+        },
+        {
+          "type": "trace"
+        }
+      ]
+    },
+    {
+      "id": "trace-small-letters-6",
+      "title": "Trace x to z",
+      "focus": [
+        "ts-x",
+        "ts-y",
+        "ts-z"
+      ],
+      "exercises": [
+        {
+          "type": "trace"
+        },
+        {
+          "type": "trace"
+        },
+        {
+          "type": "trace"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}

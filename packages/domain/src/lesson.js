@@ -107,7 +107,7 @@ function distractors(target, pool, all, n, r, same = (a, b) => a.id === b.id) {
  * @returns {Step}
  */
 export function buildExercise(cfg, ctx) {
-  const { id, next, pool, all, level, band, r, groups = [] } = ctx;
+  const { id, next, pool, all, level, band, r, groups = [], nextTrace } = ctx;
   const numbers = pool.filter(isNumber);
   const letters = pool.filter(isLetter);
   const wordItems = pool.filter(isWord);
@@ -278,7 +278,8 @@ export function buildExercise(cfg, ctx) {
 
   if (type === "trace") {
     // LES-12: trace a letter, number or shape, stroke by stroke from the start dot.
-    const target = nextOf((i) => !!glyphFor(i), traceable);
+    // LES-20: a lesson traces its new items in order, each once; after that (or in a trophy) any.
+    const target = nextTrace?.() || nextOf((i) => !!glyphFor(i), traceable);
     const glyph = glyphFor(target);
     const what = typeof target.number === "number" ? `the number ${words(target)}` : isLetter(target) ? `the letter ${words(target)}` : `a ${words(target)}`;
     return {
@@ -392,10 +393,12 @@ export function buildLesson(unit, index, { level, band, r }) {
   const review = (cfg.review || []).map(byId);
   const pool = introducedUpTo(unit, index);
   const next = targetQueue(focus, review, pool, r);
+  const toTrace = focus.filter((i) => glyphFor(i));
+  const nextTrace = () => toTrace.shift();
   const steps = [];
   if (focus.length) steps.push(introStep(cfg.id, focus));
   cfg.exercises.forEach((ex, i) =>
-    steps.push(buildExercise(ex, { id: `${cfg.id}-ex${i + 1}`, next, pool, all: unit.items, level, band, r, groups: unit.groups })),
+    steps.push(buildExercise(ex, { id: `${cfg.id}-ex${i + 1}`, next, nextTrace, pool, all: unit.items, level, band, r, groups: unit.groups })),
   );
   return { id: cfg.id, unitId: unit.id, subjectId: unit.subject, kind: "lesson", title: cfg.title, level, steps };
 }
