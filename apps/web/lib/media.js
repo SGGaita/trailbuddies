@@ -4,6 +4,7 @@ import { ulid } from "@trailbuddies/sync";
 import {
   MEDIA_RULES,
   squareCrop,
+  sceneCrop,
   trimSilence,
   uploadPlan,
   afterAttempt,
@@ -66,20 +67,23 @@ async function loadImage(file) {
 }
 
 /**
- * A photo ready to save: centre square, at most 720 px, fresh JPEG (no EXIF).
+ * A photo ready to save: centre square, at most 720 px, fresh JPEG (no EXIF). A scene picture
+ * (LES-21) is a 16:10 centre crop, at most 1600 px wide.
  * @param {Blob} file
  * @returns {Promise<Blob>}
  */
-export async function preparePhoto(file) {
+export async function preparePhoto(file, { scene = false } = {}) {
   const img = await loadImage(file);
   const w = img.width;
   const h = img.height;
-  const c = squareCrop(w, h);
+  // LES-21: a scene-hunt picture keeps its wide 16:10 shape; everything else is square.
+  const sq = squareCrop(w, h);
+  const c = scene ? sceneCrop(w, h) : { sx: sq.sx, sy: sq.sy, sw: sq.s, sh: sq.s, ow: sq.out, oh: sq.out };
   const canvas = document.createElement("canvas");
-  canvas.width = c.out;
-  canvas.height = c.out;
+  canvas.width = c.ow;
+  canvas.height = c.oh;
   const g = canvas.getContext("2d");
-  g.drawImage(img, c.sx, c.sy, c.s, c.s, 0, 0, c.out, c.out);
+  g.drawImage(img, c.sx, c.sy, c.sw, c.sh, 0, 0, c.ow, c.oh);
   img.close?.();
   const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.85));
   if (!blob) throw new Error("Couldn't read that photo");

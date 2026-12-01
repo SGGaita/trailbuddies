@@ -1,0 +1,14 @@
+{
+  "schema": "assets/1",
+  "assets": [
+    {
+      "id": "img-market",
+      "kind": "image",
+      "path": "colours/colour-hunt-at-the-market/market.svg",
+      "source": "ai-assisted",
+      "license": "Trailbuddies original, drawn in code",
+      "review_status": "reviewed",
+      "notes": "LES-21 scene: hotspots in colour-hunt-at-the-market.json match this drawing (1600 x 1000)."
+    }
+  ]
+}

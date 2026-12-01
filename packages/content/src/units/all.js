@@ -27,6 +27,7 @@ import moreColours from "./colours/more-colours.json" with { type: "json" };
 import coloursOfThings from "./colours/colours-of-things.json" with { type: "json" };
 import sameDifferentColour from "./colours/same-different-colour.json" with { type: "json" };
 import mixingColours from "./colours/mixing-colours.json" with { type: "json" };
+import colourHuntAtTheMarket from "./colours/colour-hunt-at-the-market.json" with { type: "json" };
 import warmAndCool from "./colours/warm-and-cool.json" with { type: "json" };
 import circleSquareTriangle from "./shapes/circle-square-triangle.json" with { type: "json" };
 import moreShapes from "./shapes/more-shapes.json" with { type: "json" };
@@ -95,6 +96,7 @@ import moreColoursAssets from "./colours/more-colours.assets.json" with { type: 
 import coloursOfThingsAssets from "./colours/colours-of-things.assets.json" with { type: "json" };
 import sameDifferentColourAssets from "./colours/same-different-colour.assets.json" with { type: "json" };
 import mixingColoursAssets from "./colours/mixing-colours.assets.json" with { type: "json" };
+import colourHuntAtTheMarketAssets from "./colours/colour-hunt-at-the-market.assets.json" with { type: "json" };
 import warmAndCoolAssets from "./colours/warm-and-cool.assets.json" with { type: "json" };
 import circleSquareTriangleAssets from "./shapes/circle-square-triangle.assets.json" with { type: "json" };
 import moreShapesAssets from "./shapes/more-shapes.assets.json" with { type: "json" };
@@ -138,7 +140,7 @@ import signsThatHelpAssets from "./directions/signs-that-help.assets.json" with 
 import compassAndMapsAssets from "./directions/compass-and-maps.assets.json" with { type: "json" };
 
 /** @type {any[]} */
-export const ALL_UNITS = [counting15, counting610, numberShapes010, moreLessSame, traceMyNumbers, numbers1120, numberBonds10, lettersAE, letterSounds1, letterSounds2, upperLower, blendingCvc, traceCapitalLetters, traceSmallLetters, blendsAndDigraphs, whereAnimalsLive, animalSounds, domesticAnimals, farmAnimals, animalPatterns, wildAnimals, animalGroups, redYellowBlue, moreColours, coloursOfThings, sameDifferentColour, mixingColours, warmAndCool, circleSquareTriangle, moreShapes, bigSmallShapes, shapesAroundUs, sidesAndCorners, traceShapes, shapeHuntInTown, solidShapes, dayAndNight, clocksAndMyDay, tellTheTime, quarterPastAndTo, lookAtTheSky, myFirstSpaceMission, planetsInOrder, meetTheFeelings, beingAGoodFriend, bigFeelings, watchTheWeather, mySeasons, wildWeather, plantsAroundUs, fruitAndVegetables, howPlantsGrow, bigAndSmall, oppositePairs, thingsThatGo, wheelsWingsSails, vehiclesAtWork, letsPlay, sportsKit, teamOrSolo, myBody, fiveSenses, insideMyBody, upHighDownLow, insideOrOutside, whichWay, signsThatHelp, compassAndMaps];
+export const ALL_UNITS = [counting15, counting610, numberShapes010, moreLessSame, traceMyNumbers, numbers1120, numberBonds10, lettersAE, letterSounds1, letterSounds2, upperLower, blendingCvc, traceCapitalLetters, traceSmallLetters, blendsAndDigraphs, whereAnimalsLive, animalSounds, domesticAnimals, farmAnimals, animalPatterns, wildAnimals, animalGroups, redYellowBlue, moreColours, coloursOfThings, sameDifferentColour, mixingColours, colourHuntAtTheMarket, warmAndCool, circleSquareTriangle, moreShapes, bigSmallShapes, shapesAroundUs, sidesAndCorners, traceShapes, shapeHuntInTown, solidShapes, dayAndNight, clocksAndMyDay, tellTheTime, quarterPastAndTo, lookAtTheSky, myFirstSpaceMission, planetsInOrder, meetTheFeelings, beingAGoodFriend, bigFeelings, watchTheWeather, mySeasons, wildWeather, plantsAroundUs, fruitAndVegetables, howPlantsGrow, bigAndSmall, oppositePairs, thingsThatGo, wheelsWingsSails, vehiclesAtWork, letsPlay, sportsKit, teamOrSolo, myBody, fiveSenses, insideMyBody, upHighDownLow, insideOrOutside, whichWay, signsThatHelp, compassAndMaps];
 
 /** Each unit's asset manifest (images and recordings with their review status), by unit id. */
 /** @type {Record<string, any>} */
@@ -170,6 +172,7 @@ export const ALL_ASSETS = {
   "colours-of-things": coloursOfThingsAssets,
   "same-different-colour": sameDifferentColourAssets,
   "mixing-colours": mixingColoursAssets,
+  "colour-hunt-at-the-market": colourHuntAtTheMarketAssets,
   "warm-and-cool": warmAndCoolAssets,
   "circle-square-triangle": circleSquareTriangleAssets,
   "more-shapes": moreShapesAssets,

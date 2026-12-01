@@ -1,4 +1,4 @@
-import { buildLesson, hotspotBox, hotspotsFor, planHunt, tapHotspot, withArticle } from "./index.js";
+import { buildLesson, hotspotBox, hotspotFromCorners, hotspotFromDrag, hotspotsFor, nameHotspot, newScene, planHunt, sceneCrop, tapHotspot, withArticle } from "./index.js";
 import { rng } from "./random.js";
 
 const item = (id) => ({ id, label: id, shape: id });
@@ -58,5 +58,29 @@ describe("LES-21 scene hunt", () => {
     expect(buildLesson(plain, 0, { level: 2, band: "sprout", r: rng(1) }).steps[2].type).toBe("listen-tap");
     expect(planHunt([scene], [item("dog"), item("cat")], { level: 2, r: rng(1) })).toBeNull();
     expect(withArticle("oval")).toBe("an oval");
+  });
+});
+
+describe("drawing scenes in /admin (LES-21)", () => {
+  test("pictures are cropped to 16:10 from the centre, at most 1600 wide", () => {
+    expect(sceneCrop(4000, 3000)).toEqual({ sx: 0, sy: 250, sw: 4000, sh: 2500, ow: 1600, oh: 1000 });
+    expect(sceneCrop(1000, 400)).toEqual({ sx: 180, sy: 0, sw: 640, sh: 400, ow: 640, oh: 400 });
+  });
+
+  test("a drag makes a box or a circle; a slip makes nothing; corners make a polygon", () => {
+    expect(hotspotFromDrag("rect", [30, 40], [10, 20], [])).toEqual({ id: "rect", label: "", shape: "rect", points: [[10, 20], [30, 40]] });
+    const c = hotspotFromDrag("circle", [40, 20], [60, 50], ["circle"]);
+    expect(c).toMatchObject({ id: "circle-2", shape: "circle", points: [[50, 35], [60, 50]] });
+    expect(hotspotBox(c)).toMatchObject({ left: 40, top: 20, width: 20, height: 30, round: true });
+    expect(hotspotFromDrag("rect", [10, 10], [10.5, 30], [])).toBeNull();
+    expect(hotspotFromCorners([[10, 10], [20, 5]], [])).toBeNull();
+    expect(hotspotFromCorners([[10, 10], [20, 5], [130, 30]], []).points).toEqual([[10, 10], [20, 5], [100, 30]]);
+  });
+
+  test("naming a drawn hotspot gives it a matching id once; a scene gets a free id", () => {
+    const h = nameHotspot({ id: "rect-2", label: "", shape: "rect", points: [] }, "Red roof", ["rect-2", "red-roof"]);
+    expect(h).toMatchObject({ id: "red-roof-2", label: "Red roof" });
+    expect(nameHotspot(h, "Big red roof", ["red-roof-2"]).id).toBe("red-roof-2");
+    expect(newScene("img-x", ["scene"])).toEqual({ id: "scene-2", image: "img-x", alt: "", hotspots: [] });
   });
 });
