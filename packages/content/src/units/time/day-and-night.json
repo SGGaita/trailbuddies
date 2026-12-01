@@ -1,0 +1,286 @@
+{
+  "schema": "unit/1",
+  "id": "day-and-night",
+  "subject": "time",
+  "title": "Day and night",
+  "band": "seedling",
+  "summary": "What we see and do in the day, and what happens at night.",
+  "status": "draft",
+  "groups": [
+    {
+      "id": "day",
+      "label": "Day",
+      "emoji": "🌞",
+      "say": "in the day"
+    },
+    {
+      "id": "night",
+      "label": "Night",
+      "emoji": "🌙",
+      "say": "at night"
+    }
+  ],
+  "items": [
+    {
+      "id": "dn-sun",
+      "label": "sun",
+      "emoji": "🌞",
+      "fact": "The sun shines in the day.",
+      "clue": "I shine bright in the day. What am I?",
+      "tags": [
+        "day"
+      ],
+      "claims": [
+        {
+          "text": "The sun shines at night!",
+          "truth": false,
+          "why": "The sun shines in the day. The moon shines at night."
+        }
+      ]
+    },
+    {
+      "id": "dn-rooster",
+      "label": "rooster",
+      "emoji": "🐓",
+      "fact": "A rooster crows in the early morning.",
+      "clue": "Cock-a-doodle-doo! I wake you up in the morning. What am I?",
+      "tags": [
+        "day"
+      ]
+    },
+    {
+      "id": "dn-breakfast",
+      "label": "breakfast",
+      "emoji": "🥣",
+      "fact": "We eat breakfast in the morning.",
+      "clue": "You eat me in the morning. What meal am I?",
+      "tags": [
+        "day"
+      ]
+    },
+    {
+      "id": "dn-school",
+      "label": "school",
+      "emoji": "🏫",
+      "fact": "We go to school in the day.",
+      "clue": "You go to me in the day to learn. What am I?",
+      "tags": [
+        "day"
+      ]
+    },
+    {
+      "id": "dn-moon",
+      "label": "moon",
+      "emoji": "🌙",
+      "fact": "The moon shines at night.",
+      "clue": "I shine in the sky at night. What am I?",
+      "tags": [
+        "night"
+      ],
+      "claims": [
+        {
+          "text": "We see the moon at night!",
+          "truth": true,
+          "why": "Yes! The moon shines at night."
+        }
+      ]
+    },
+    {
+      "id": "dn-stars",
+      "label": "stars",
+      "emoji": "⭐",
+      "fact": "Stars twinkle at night.",
+      "clue": "We twinkle in the dark night sky. What are we?",
+      "tags": [
+        "night"
+      ]
+    },
+    {
+      "id": "dn-owl",
+      "label": "owl",
+      "emoji": "🦉",
+      "fact": "Owls wake up at night.",
+      "clue": "Hoo hoo! I wake up at night. What am I?",
+      "tags": [
+        "night"
+      ],
+      "claims": [
+        {
+          "text": "An owl wakes up at night!",
+          "truth": true,
+          "why": "Yes! Owls hunt at night."
+        }
+      ]
+    },
+    {
+      "id": "dn-bed",
+      "label": "bed",
+      "emoji": "🛏️",
+      "fact": "We sleep in bed at night.",
+      "clue": "You sleep in me at night. What am I?",
+      "tags": [
+        "night"
+      ]
+    },
+    {
+      "id": "dn-pyjamas",
+      "label": "pyjamas",
+      "emoji": "🥱",
+      "fact": "We get ready for bed at night.",
+      "clue": "You yawn and get ready for bed. When is it?",
+      "tags": [
+        "night"
+      ]
+    },
+    {
+      "id": "dn-play",
+      "label": "playing outside",
+      "emoji": "⚽",
+      "fact": "We play outside in the day.",
+      "clue": "You run and play outside in the sunshine. When is it?",
+      "tags": [
+        "day"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "day-and-night-1",
+      "title": "In the day",
+      "focus": [
+        "dn-sun",
+        "dn-rooster",
+        "dn-breakfast",
+        "dn-school",
+        "dn-play"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "day-and-night-2",
+      "title": "At night",
+      "focus": [
+        "dn-moon",
+        "dn-stars",
+        "dn-owl",
+        "dn-bed",
+        "dn-pyjamas"
+      ],
+      "review": [
+        "dn-sun"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "day-and-night-3",
+      "title": "Day or night?",
+      "focus": [],
+      "review": [
+        "dn-sun",
+        "dn-rooster",
+        "dn-breakfast",
+        "dn-moon",
+        "dn-owl",
+        "dn-bed"
+      ],
+      "exercises": [
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "odd-one-out"
+        }
+      ]
+    },
+    {
+      "id": "day-and-night-4",
+      "title": "All day long",
+      "focus": [],
+      "review": [
+        "dn-sun",
+        "dn-rooster",
+        "dn-breakfast",
+        "dn-school",
+        "dn-play",
+        "dn-moon",
+        "dn-stars",
+        "dn-owl",
+        "dn-bed",
+        "dn-pyjamas"
+      ],
+      "exercises": [
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "odd-one-out"
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "sort",
+          "bins": 2
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}

@@ -33,6 +33,9 @@ export function unitOpen(units, index, progress, start) {
   // MAP-04: a unit that needs a unit from another trail waits for it (see crossNeeds).
   if (u.needs?.length) return false;
   if (index === 0) return true;
+  // CNT-05: a unit the child has already played stays open, even if a new unit is added before
+  // it in the trail (a younger unit, or a grown-up reordering the trail).
+  if (u.lessonIds.some((id) => progress[id] > 0) || progress[trophyId(u.id)] > 0) return true;
   // Placement (or a grown-up's shortcut) opens every unit up to the starting one.
   if (start && index <= units.findIndex((x) => x.id === start)) return true;
   return unitProgress(units[index - 1], progress).complete;

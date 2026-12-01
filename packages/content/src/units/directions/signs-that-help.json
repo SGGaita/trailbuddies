@@ -1,0 +1,286 @@
+{
+  "schema": "unit/1",
+  "id": "signs-that-help",
+  "subject": "directions",
+  "title": "Signs that help us",
+  "band": "sprout",
+  "summary": "Read the signs around town: where to go, and when to stop and be careful.",
+  "status": "draft",
+  "groups": [
+    {
+      "id": "go",
+      "label": "Shows the way",
+      "emoji": "🪧",
+      "say": "shows us where to go"
+    },
+    {
+      "id": "careful",
+      "label": "Stop or be careful",
+      "emoji": "⚠️",
+      "say": "tells us to stop or be careful"
+    }
+  ],
+  "items": [
+    {
+      "id": "sg-busstop",
+      "label": "bus stop",
+      "emoji": "🚏",
+      "fact": "A bus stop sign shows where to wait for the bus.",
+      "clue": "Wait here and the bus will come. Which sign am I?",
+      "tags": [
+        "go"
+      ]
+    },
+    {
+      "id": "sg-parking",
+      "label": "parking",
+      "emoji": "🅿️",
+      "fact": "A big P means cars can park here.",
+      "clue": "My big P means cars can park here. Which sign am I?",
+      "tags": [
+        "go"
+      ],
+      "claims": [
+        {
+          "text": "P means parking!",
+          "truth": true,
+          "why": "Yes! Cars can park here."
+        }
+      ]
+    },
+    {
+      "id": "sg-toilets",
+      "label": "toilets",
+      "emoji": "🚻",
+      "fact": "This sign shows where the toilets are.",
+      "clue": "Follow me to find the toilets. Which sign am I?",
+      "tags": [
+        "go"
+      ]
+    },
+    {
+      "id": "sg-hospital",
+      "label": "hospital",
+      "emoji": "🏥",
+      "fact": "This sign shows the way to the hospital.",
+      "clue": "Follow me to find a doctor. Which sign am I?",
+      "tags": [
+        "go"
+      ]
+    },
+    {
+      "id": "sg-wheelchair",
+      "label": "wheelchair access",
+      "emoji": "♿",
+      "fact": "This sign shows a way in for wheelchairs.",
+      "clue": "I show a way in for people who use a wheelchair. Which sign am I?",
+      "tags": [
+        "go"
+      ]
+    },
+    {
+      "id": "sg-stop",
+      "label": "stop sign",
+      "emoji": "🛑",
+      "fact": "A stop sign means stop and look.",
+      "clue": "I am red and I mean stop. Which sign am I?",
+      "tags": [
+        "careful"
+      ],
+      "claims": [
+        {
+          "text": "A stop sign means go fast!",
+          "truth": false,
+          "why": "A stop sign means stop."
+        }
+      ]
+    },
+    {
+      "id": "sg-noentry",
+      "label": "no entry",
+      "emoji": "⛔",
+      "fact": "No entry means you must not go in this way.",
+      "clue": "I mean you must not go in this way. Which sign am I?",
+      "tags": [
+        "careful"
+      ]
+    },
+    {
+      "id": "sg-crossing",
+      "label": "children crossing",
+      "emoji": "🚸",
+      "fact": "This sign tells drivers that children cross here.",
+      "clue": "I tell drivers that children cross the road here. Which sign am I?",
+      "tags": [
+        "careful"
+      ],
+      "claims": [
+        {
+          "text": "This sign tells drivers to slow down for children!",
+          "truth": true,
+          "why": "Yes! Children cross the road here."
+        }
+      ]
+    },
+    {
+      "id": "sg-warning",
+      "label": "warning",
+      "emoji": "⚠️",
+      "fact": "A warning sign means be careful.",
+      "clue": "My triangle means be careful! Which sign am I?",
+      "tags": [
+        "careful"
+      ]
+    },
+    {
+      "id": "sg-lights",
+      "label": "traffic lights",
+      "emoji": "🚦",
+      "fact": "Wait for the green person before you cross.",
+      "clue": "My red light means stop, and green means go. What am I?",
+      "tags": [
+        "careful"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "signs-that-help-1",
+      "title": "Where to go",
+      "focus": [
+        "sg-busstop",
+        "sg-parking",
+        "sg-toilets",
+        "sg-hospital",
+        "sg-wheelchair"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "signs-that-help-2",
+      "title": "Stop and be careful",
+      "focus": [
+        "sg-stop",
+        "sg-noentry",
+        "sg-crossing",
+        "sg-warning",
+        "sg-lights"
+      ],
+      "review": [
+        "sg-busstop"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "signs-that-help-3",
+      "title": "Which kind of sign?",
+      "focus": [],
+      "review": [
+        "sg-busstop",
+        "sg-parking",
+        "sg-toilets",
+        "sg-stop",
+        "sg-noentry",
+        "sg-crossing"
+      ],
+      "exercises": [
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "odd-one-out"
+        }
+      ]
+    },
+    {
+      "id": "signs-that-help-4",
+      "title": "Sign spotter",
+      "focus": [],
+      "review": [
+        "sg-busstop",
+        "sg-parking",
+        "sg-toilets",
+        "sg-hospital",
+        "sg-wheelchair",
+        "sg-stop",
+        "sg-noentry",
+        "sg-crossing",
+        "sg-warning",
+        "sg-lights"
+      ],
+      "exercises": [
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "odd-one-out"
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}

@@ -1,0 +1,314 @@
+{
+  "schema": "unit/1",
+  "id": "five-senses",
+  "subject": "body",
+  "title": "My five senses",
+  "band": "sprout",
+  "summary": "See, hear, smell, taste and touch: which sense helps with each thing?",
+  "status": "draft",
+  "groups": [
+    {
+      "id": "see",
+      "label": "See",
+      "emoji": "👀",
+      "say": "with your eyes"
+    },
+    {
+      "id": "hear",
+      "label": "Hear",
+      "emoji": "👂",
+      "say": "with your ears"
+    },
+    {
+      "id": "smell",
+      "label": "Smell",
+      "emoji": "👃",
+      "say": "with your nose"
+    },
+    {
+      "id": "taste",
+      "label": "Taste",
+      "emoji": "👅",
+      "say": "with your tongue"
+    },
+    {
+      "id": "touch",
+      "label": "Touch",
+      "emoji": "✋",
+      "say": "with your hands"
+    }
+  ],
+  "items": [
+    {
+      "id": "fs-rainbow",
+      "label": "rainbow",
+      "emoji": "🌈",
+      "fact": "You see a rainbow with your eyes.",
+      "clue": "You see me in the sky after rain. Which sense do you use? Tap me!",
+      "tags": [
+        "see"
+      ]
+    },
+    {
+      "id": "fs-stars",
+      "label": "stars",
+      "emoji": "✨",
+      "fact": "You see the stars at night.",
+      "clue": "We twinkle at night, and you look at us with your eyes. What are we?",
+      "tags": [
+        "see"
+      ]
+    },
+    {
+      "id": "fs-drum",
+      "label": "drum",
+      "emoji": "🥁",
+      "fact": "You hear a drum with your ears.",
+      "clue": "Boom, boom! You hear me with your ears. What am I?",
+      "tags": [
+        "hear"
+      ],
+      "claims": [
+        {
+          "text": "You hear a drum with your nose!",
+          "truth": false,
+          "why": "You hear a drum with your ears."
+        }
+      ]
+    },
+    {
+      "id": "fs-bell",
+      "label": "bell",
+      "emoji": "🔔",
+      "fact": "You hear a bell ring.",
+      "clue": "Ding, ding! You hear me with your ears. What am I?",
+      "tags": [
+        "hear"
+      ]
+    },
+    {
+      "id": "fs-flower",
+      "label": "flower",
+      "emoji": "🌸",
+      "fact": "You smell a flower with your nose.",
+      "clue": "I smell sweet. You sniff me with your nose. What am I?",
+      "tags": [
+        "smell"
+      ],
+      "claims": [
+        {
+          "text": "You smell a flower with your nose!",
+          "truth": true,
+          "why": "Yes! Sniff, sniff!"
+        }
+      ]
+    },
+    {
+      "id": "fs-bread",
+      "label": "fresh bread",
+      "emoji": "🍞",
+      "fact": "Fresh bread smells lovely.",
+      "clue": "You can smell me baking from far away. What am I?",
+      "tags": [
+        "smell"
+      ]
+    },
+    {
+      "id": "fs-lemon",
+      "label": "lemon",
+      "emoji": "🍋",
+      "fact": "A lemon tastes sour.",
+      "clue": "I taste very sour! What am I?",
+      "tags": [
+        "taste"
+      ],
+      "claims": [
+        {
+          "text": "A lemon tastes sweet!",
+          "truth": false,
+          "why": "A lemon tastes sour."
+        }
+      ]
+    },
+    {
+      "id": "fs-honey",
+      "label": "honey",
+      "emoji": "🍯",
+      "fact": "Honey tastes sweet.",
+      "clue": "Bees make me, and I taste sweet. What am I?",
+      "tags": [
+        "taste"
+      ]
+    },
+    {
+      "id": "fs-teddy",
+      "label": "teddy bear",
+      "emoji": "🧸",
+      "fact": "A teddy feels soft to touch.",
+      "clue": "I feel soft and cuddly when you touch me. What am I?",
+      "tags": [
+        "touch"
+      ]
+    },
+    {
+      "id": "fs-ice",
+      "label": "ice",
+      "emoji": "🧊",
+      "fact": "Ice feels cold to touch.",
+      "clue": "I feel cold and hard when you touch me. What am I?",
+      "tags": [
+        "touch"
+      ],
+      "claims": [
+        {
+          "text": "Ice feels cold!",
+          "truth": true,
+          "why": "Yes! Brrr, ice is cold to touch."
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "five-senses-1",
+      "title": "See and hear",
+      "focus": [
+        "fs-rainbow",
+        "fs-stars",
+        "fs-drum",
+        "fs-bell"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "sort",
+          "bins": 2
+        }
+      ]
+    },
+    {
+      "id": "five-senses-2",
+      "title": "Smell and taste",
+      "focus": [
+        "fs-flower",
+        "fs-bread",
+        "fs-lemon",
+        "fs-honey"
+      ],
+      "review": [
+        "fs-drum",
+        "fs-rainbow"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "sort",
+          "bins": 2
+        }
+      ]
+    },
+    {
+      "id": "five-senses-3",
+      "title": "Touch",
+      "focus": [
+        "fs-teddy",
+        "fs-ice"
+      ],
+      "review": [
+        "fs-lemon",
+        "fs-bell",
+        "fs-flower",
+        "fs-stars"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "sort",
+          "bins": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        }
+      ]
+    },
+    {
+      "id": "five-senses-4",
+      "title": "Sense detective",
+      "focus": [],
+      "review": [
+        "fs-rainbow",
+        "fs-stars",
+        "fs-drum",
+        "fs-bell",
+        "fs-flower",
+        "fs-bread",
+        "fs-lemon",
+        "fs-honey",
+        "fs-teddy",
+        "fs-ice"
+      ],
+      "exercises": [
+        {
+          "type": "sort",
+          "bins": 3
+        },
+        {
+          "type": "odd-one-out"
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "sort",
+          "bins": 3
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}

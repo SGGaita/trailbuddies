@@ -1,0 +1,310 @@
+{
+  "schema": "unit/1",
+  "id": "wheels-wings-sails",
+  "subject": "transport",
+  "title": "Wheels, wings and sails",
+  "band": "sprout",
+  "summary": "Count the wheels, spot the wings and find what floats.",
+  "status": "draft",
+  "groups": [
+    {
+      "id": "wheels",
+      "label": "Has wheels",
+      "emoji": "🛞",
+      "say": "has wheels"
+    },
+    {
+      "id": "flies",
+      "label": "Flies",
+      "emoji": "🪽",
+      "say": "flies"
+    },
+    {
+      "id": "floats",
+      "label": "Floats",
+      "emoji": "🌊",
+      "say": "floats"
+    }
+  ],
+  "items": [
+    {
+      "id": "ww2-bicycle",
+      "label": "bicycle",
+      "emoji": "🚲",
+      "fact": "A bicycle has two wheels.",
+      "clue": "I have two wheels and pedals. What am I?",
+      "tags": [
+        "wheels"
+      ],
+      "claims": [
+        {
+          "text": "A bicycle has two wheels!",
+          "truth": true,
+          "why": "Yes! Bi means two."
+        }
+      ]
+    },
+    {
+      "id": "ww2-scooter",
+      "label": "scooter",
+      "emoji": "🛴",
+      "fact": "You push a scooter along with one foot.",
+      "clue": "You stand on me and push along with one foot. What am I?",
+      "tags": [
+        "wheels"
+      ]
+    },
+    {
+      "id": "ww2-skateboard",
+      "label": "skateboard",
+      "emoji": "🛹",
+      "fact": "A skateboard has four small wheels.",
+      "clue": "I am a board with four small wheels. What am I?",
+      "tags": [
+        "wheels"
+      ]
+    },
+    {
+      "id": "ww2-tuktuk",
+      "label": "tuk-tuk",
+      "emoji": "🛺",
+      "fact": "A tuk-tuk has three wheels.",
+      "clue": "I have three wheels and carry people around town. What am I?",
+      "tags": [
+        "wheels"
+      ],
+      "claims": [
+        {
+          "text": "A tuk-tuk has four wheels!",
+          "truth": false,
+          "why": "A tuk-tuk has three wheels."
+        }
+      ]
+    },
+    {
+      "id": "ww2-lorry",
+      "label": "lorry",
+      "emoji": "🚚",
+      "fact": "A big lorry can have lots of wheels.",
+      "clue": "I carry heavy loads on lots of wheels. What am I?",
+      "tags": [
+        "wheels"
+      ]
+    },
+    {
+      "id": "ww2-plane",
+      "label": "aeroplane",
+      "emoji": "✈️",
+      "fact": "An aeroplane has two big wings.",
+      "clue": "I have two big wings and fly people far away. What am I?",
+      "tags": [
+        "flies"
+      ],
+      "claims": [
+        {
+          "text": "An aeroplane has wings!",
+          "truth": true,
+          "why": "Yes! Its wings help it fly."
+        }
+      ]
+    },
+    {
+      "id": "ww2-helicopter",
+      "label": "helicopter",
+      "emoji": "🚁",
+      "fact": "A helicopter's blades spin round on top.",
+      "clue": "My blades spin round on top. What am I?",
+      "tags": [
+        "flies"
+      ]
+    },
+    {
+      "id": "ww2-glider",
+      "label": "glider",
+      "emoji": "🪂",
+      "fact": "A parachute or glider floats gently down through the air.",
+      "clue": "I float gently down through the air. What am I?",
+      "tags": [
+        "flies"
+      ]
+    },
+    {
+      "id": "ww2-sailboat",
+      "label": "sailboat",
+      "emoji": "⛵",
+      "fact": "The wind pushes a sailboat's sail.",
+      "clue": "The wind pushes my sail across the water. What am I?",
+      "tags": [
+        "floats"
+      ]
+    },
+    {
+      "id": "ww2-canoe",
+      "label": "canoe",
+      "emoji": "🛶",
+      "fact": "You paddle a canoe.",
+      "clue": "You paddle me along the river. What am I?",
+      "tags": [
+        "floats"
+      ],
+      "claims": [
+        {
+          "text": "You pedal a canoe!",
+          "truth": false,
+          "why": "You paddle a canoe. You pedal a bicycle."
+        }
+      ]
+    },
+    {
+      "id": "ww2-ship",
+      "label": "ship",
+      "emoji": "🚢",
+      "fact": "A ship is a huge boat.",
+      "clue": "I am a huge boat that crosses the sea. What am I?",
+      "tags": [
+        "floats"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "wheels-wings-sails-1",
+      "title": "Count the wheels",
+      "focus": [
+        "ww2-bicycle",
+        "ww2-scooter",
+        "ww2-skateboard",
+        "ww2-tuktuk",
+        "ww2-lorry"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "wheels-wings-sails-2",
+      "title": "Wings and blades",
+      "focus": [
+        "ww2-plane",
+        "ww2-helicopter",
+        "ww2-glider"
+      ],
+      "review": [
+        "ww2-bicycle",
+        "ww2-tuktuk"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "sort",
+          "bins": 2
+        }
+      ]
+    },
+    {
+      "id": "wheels-wings-sails-3",
+      "title": "Sails and paddles",
+      "focus": [
+        "ww2-sailboat",
+        "ww2-canoe",
+        "ww2-ship"
+      ],
+      "review": [
+        "ww2-plane",
+        "ww2-scooter"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "sort",
+          "bins": 3
+        }
+      ]
+    },
+    {
+      "id": "wheels-wings-sails-4",
+      "title": "How does it move?",
+      "focus": [],
+      "review": [
+        "ww2-bicycle",
+        "ww2-scooter",
+        "ww2-skateboard",
+        "ww2-tuktuk",
+        "ww2-lorry",
+        "ww2-plane",
+        "ww2-helicopter",
+        "ww2-sailboat",
+        "ww2-canoe",
+        "ww2-ship"
+      ],
+      "exercises": [
+        {
+          "type": "sort",
+          "bins": 3
+        },
+        {
+          "type": "odd-one-out"
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "sort",
+          "bins": 3
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}

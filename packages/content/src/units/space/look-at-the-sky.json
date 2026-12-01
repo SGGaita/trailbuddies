@@ -1,0 +1,274 @@
+{
+  "schema": "unit/1",
+  "id": "look-at-the-sky",
+  "subject": "space",
+  "title": "Look at the sky",
+  "band": "seedling",
+  "summary": "The sun, the moon and the stars, and the rockets and astronauts that visit space.",
+  "status": "draft",
+  "groups": [
+    {
+      "id": "sky",
+      "label": "In the sky",
+      "emoji": "🌌",
+      "say": "in the sky"
+    },
+    {
+      "id": "people",
+      "label": "Made by people",
+      "emoji": "🚀",
+      "say": "made by people"
+    }
+  ],
+  "items": [
+    {
+      "id": "ls-sun",
+      "label": "sun",
+      "emoji": "☀️",
+      "fact": "The sun is a star. It keeps us warm.",
+      "clue": "I am a big hot star that keeps you warm. What am I?",
+      "tags": [
+        "sky"
+      ],
+      "claims": [
+        {
+          "text": "Never look straight at the sun!",
+          "truth": true,
+          "why": "Yes! It can hurt your eyes."
+        }
+      ]
+    },
+    {
+      "id": "ls-moon",
+      "label": "moon",
+      "emoji": "🌕",
+      "fact": "The moon goes round the Earth.",
+      "clue": "I shine at night and go round the Earth. What am I?",
+      "tags": [
+        "sky"
+      ]
+    },
+    {
+      "id": "ls-star",
+      "label": "star",
+      "emoji": "⭐",
+      "fact": "Stars are far away suns.",
+      "clue": "I twinkle far away at night. What am I?",
+      "tags": [
+        "sky"
+      ]
+    },
+    {
+      "id": "ls-earth",
+      "label": "Earth",
+      "emoji": "🌍",
+      "fact": "Earth is our home planet.",
+      "clue": "I am the planet where we live. What am I?",
+      "tags": [
+        "sky"
+      ],
+      "claims": [
+        {
+          "text": "We live on the moon!",
+          "truth": false,
+          "why": "We live on planet Earth."
+        }
+      ]
+    },
+    {
+      "id": "ls-comet",
+      "label": "comet",
+      "emoji": "☄️",
+      "fact": "A comet has a long shiny tail.",
+      "clue": "I zoom through space with a long shiny tail. What am I?",
+      "tags": [
+        "sky"
+      ]
+    },
+    {
+      "id": "ls-rocket",
+      "label": "rocket",
+      "emoji": "🚀",
+      "fact": "A rocket takes astronauts into space.",
+      "clue": "I blast off into space with a loud roar. What am I?",
+      "tags": [
+        "people"
+      ],
+      "claims": [
+        {
+          "text": "A rocket can fly to space!",
+          "truth": true,
+          "why": "Yes! Whoosh, up into space."
+        }
+      ]
+    },
+    {
+      "id": "ls-astronaut",
+      "label": "astronaut",
+      "emoji": "🧑‍🚀",
+      "fact": "An astronaut is a person who travels to space.",
+      "clue": "I wear a space suit and travel to space. Who am I?",
+      "tags": [
+        "people"
+      ]
+    },
+    {
+      "id": "ls-telescope",
+      "label": "telescope",
+      "emoji": "🔭",
+      "fact": "A telescope helps you see far away stars.",
+      "clue": "You look through me to see faraway stars. What am I?",
+      "tags": [
+        "people"
+      ]
+    },
+    {
+      "id": "ls-satellite",
+      "label": "satellite",
+      "emoji": "🛰️",
+      "fact": "Satellites go round the Earth and help with phones and weather.",
+      "clue": "I go round the Earth and help your phone work. What am I?",
+      "tags": [
+        "people"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "look-at-the-sky-1",
+      "title": "Up in the sky",
+      "focus": [
+        "ls-sun",
+        "ls-moon",
+        "ls-star",
+        "ls-earth"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "look-at-the-sky-2",
+      "title": "Off to space",
+      "focus": [
+        "ls-rocket",
+        "ls-astronaut",
+        "ls-telescope",
+        "ls-satellite"
+      ],
+      "review": [
+        "ls-moon"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "look-at-the-sky-3",
+      "title": "Space or people?",
+      "focus": [
+        "ls-comet"
+      ],
+      "review": [
+        "ls-sun",
+        "ls-star",
+        "ls-rocket",
+        "ls-astronaut",
+        "ls-earth"
+      ],
+      "exercises": [
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "odd-one-out"
+        }
+      ]
+    },
+    {
+      "id": "look-at-the-sky-4",
+      "title": "Sky watcher",
+      "focus": [],
+      "review": [
+        "ls-sun",
+        "ls-moon",
+        "ls-star",
+        "ls-earth",
+        "ls-comet",
+        "ls-rocket",
+        "ls-astronaut",
+        "ls-telescope",
+        "ls-satellite"
+      ],
+      "exercises": [
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "odd-one-out"
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 4
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}
