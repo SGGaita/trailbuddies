@@ -289,6 +289,111 @@
           "lessons": 3
         }
       ]
+    },
+    {
+      "id": "plants",
+      "name": "Plants",
+      "place": "Plant Grove",
+      "island": "plants",
+      "units": [
+        {
+          "id": "plants-around-us",
+          "title": "Plants around us",
+          "band": "seedling",
+          "status": "draft",
+          "lessons": 4
+        }
+      ]
+    },
+    {
+      "id": "opposites",
+      "name": "Opposites",
+      "place": "Opposite Bridge",
+      "island": "opposites",
+      "units": [
+        {
+          "id": "big-and-small",
+          "title": "Big and small",
+          "band": "seedling",
+          "status": "draft",
+          "lessons": 4
+        }
+      ]
+    },
+    {
+      "id": "transport",
+      "name": "Transport",
+      "place": "Transport Junction",
+      "island": "transport",
+      "units": [
+        {
+          "id": "things-that-go",
+          "title": "Things that go",
+          "band": "seedling",
+          "status": "draft",
+          "lessons": 4
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "name": "Sports",
+      "place": "Sports Stadium",
+      "island": "sports",
+      "units": [
+        {
+          "id": "lets-play",
+          "title": "Let's play!",
+          "band": "seedling",
+          "status": "draft",
+          "lessons": 4
+        }
+      ]
+    },
+    {
+      "id": "body",
+      "name": "My body",
+      "place": "Body Hill",
+      "island": "body",
+      "units": [
+        {
+          "id": "my-body",
+          "title": "My body",
+          "band": "seedling",
+          "status": "draft",
+          "lessons": 4
+        }
+      ]
+    },
+    {
+      "id": "positions",
+      "name": "Positions",
+      "place": "Hide-and-Seek House",
+      "island": "positions",
+      "units": [
+        {
+          "id": "up-high-down-low",
+          "title": "Up high, down low",
+          "band": "seedling",
+          "status": "draft",
+          "lessons": 4
+        }
+      ]
+    },
+    {
+      "id": "directions",
+      "name": "Directions & compass",
+      "place": "Compass Point",
+      "island": "directions",
+      "units": [
+        {
+          "id": "which-way",
+          "title": "Which way?",
+          "band": "seedling",
+          "status": "draft",
+          "lessons": 4
+        }
+      ]
     }
   ]
 }

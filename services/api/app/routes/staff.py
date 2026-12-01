@@ -299,6 +299,64 @@ def import_content(
     return summary(db)
 
 
+@router.post("/admin/content/import-new")
+def import_new(
+    body: ContentImportIn, s: Staff = Depends(staff), db: DbSession = Depends(get_session)
+) -> dict:
+    """CNT-05: bring in trails and units that a newer app release ships but the database doesn't
+    have yet. Only what's missing is added, into the draft, always as a draft unit; nothing staff
+    edited is touched. Trails come with only the units brought in with them."""
+    s.need("edit")
+    current, cat = editable(db)
+    have_units = {k for (kind, k) in current if kind == "unit"} | {
+        e["id"] for x in cat["subjects"] for e in x["units"]
+    }
+    by_subject = {x["id"]: x for x in cat["subjects"]}
+    bundled = {u.get("id"): u for u in body.units}
+    errs: list[str] = []
+    added_units: list[str] = []
+    added_trails: list[str] = []
+    new_docs: list[tuple[str, dict]] = []
+    for sub in body.catalogue.get("subjects", []):
+        entries = [
+            e for e in sub.get("units", []) if e.get("id") not in have_units and e.get("id") in bundled
+        ]
+        if not entries:
+            continue
+        target = by_subject.get(sub.get("id"))
+        if target is None:
+            target = {k: sub[k] for k in ("id", "name", "place", "island") if k in sub}
+            target["units"] = []
+            cat["subjects"].append(target)
+            by_subject[target["id"]] = target
+            added_trails.append(target["id"])
+        for e in entries:
+            unit = {**bundled[e["id"]], "status": "draft"}
+            errs += [f"{e['id']}: {m}" for m in cms.problems("unit", unit)]
+            new_docs.append((e["id"], unit))
+            target["units"].append({**e, "status": "draft"})
+            added_units.append(e["id"])
+    for uid, man in body.assets.items():
+        if uid in added_units:
+            errs += [f"{uid} assets: {m}" for m in cms.problems("assets", man)]
+    if errs:
+        raise HTTPException(
+            422,
+            {"code": "invalid", "message": "The new content didn't pass the checks.", "problems": errs[:50]},
+        )
+    if not added_units:
+        return {**summary(db), "added": {"trails": [], "units": []}}
+    draft = cms.ensure_draft(db, s.email)
+    for uid, unit in new_docs:
+        cms.put_doc(db, draft, "unit", uid, unit, s.email)
+        if uid in body.assets:
+            cms.put_doc(db, draft, "assets", uid, body.assets[uid], s.email)
+    out = save_catalogue(
+        db, s, cat, "content_import_new", "draft", {"trails": added_trails, "units": added_units[:100]}
+    )
+    return {**out, "added": {"trails": added_trails, "units": added_units}}
+
+
 def unit_doc(db: DbSession, unit_id: str, with_draft: bool):
     current = cms.docs(db, None, with_draft=with_draft)
     return current.get(("unit", unit_id)), current.get(("assets", unit_id)), current

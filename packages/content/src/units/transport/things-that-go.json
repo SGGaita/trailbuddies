@@ -1,0 +1,320 @@
+{
+  "schema": "unit/1",
+  "id": "things-that-go",
+  "subject": "transport",
+  "title": "Things that go",
+  "band": "seedling",
+  "summary": "Cars, buses, boats and planes: name them and say where they go.",
+  "status": "draft",
+  "groups": [
+    {
+      "id": "land",
+      "label": "On land",
+      "emoji": "🛣️",
+      "say": "on land"
+    },
+    {
+      "id": "water",
+      "label": "On water",
+      "emoji": "🌊",
+      "say": "on the water"
+    },
+    {
+      "id": "air",
+      "label": "In the air",
+      "emoji": "☁️",
+      "say": "in the air"
+    }
+  ],
+  "items": [
+    {
+      "id": "tr-car",
+      "label": "car",
+      "emoji": "🚗",
+      "fact": "A car has four wheels and drives on the road.",
+      "clue": "I have four wheels and drive a family on the road. What am I?",
+      "tags": [
+        "land"
+      ]
+    },
+    {
+      "id": "tr-bus",
+      "label": "bus",
+      "emoji": "🚌",
+      "fact": "A bus carries lots of people to school and to work.",
+      "clue": "I am long, and I carry lots of people to school. What am I?",
+      "tags": [
+        "land"
+      ],
+      "claims": [
+        {
+          "text": "A bus can fly!",
+          "truth": false,
+          "why": "A bus drives on the road."
+        }
+      ]
+    },
+    {
+      "id": "tr-bicycle",
+      "label": "bicycle",
+      "emoji": "🚲",
+      "fact": "A bicycle has two wheels. You push the pedals to make it go.",
+      "clue": "I have two wheels, and you pedal me with your feet. What am I?",
+      "tags": [
+        "land"
+      ]
+    },
+    {
+      "id": "tr-train",
+      "label": "train",
+      "emoji": "🚆",
+      "fact": "A train runs on rails.",
+      "clue": "I am long, and I run on rails. Choo choo! What am I?",
+      "tags": [
+        "land"
+      ],
+      "claims": [
+        {
+          "text": "A train runs on rails!",
+          "truth": true,
+          "why": "Yes! A train runs along rails."
+        }
+      ]
+    },
+    {
+      "id": "tr-boat",
+      "label": "boat",
+      "emoji": "⛵",
+      "fact": "A boat floats on water.",
+      "clue": "I float on the water, and the wind can push my sail. What am I?",
+      "tags": [
+        "water"
+      ],
+      "claims": [
+        {
+          "text": "A boat floats on water!",
+          "truth": true,
+          "why": "Yes! A boat floats on the water."
+        }
+      ]
+    },
+    {
+      "id": "tr-ship",
+      "label": "ship",
+      "emoji": "🚢",
+      "fact": "A ship is a very big boat that crosses the sea.",
+      "clue": "I am a very big boat that crosses the sea. What am I?",
+      "tags": [
+        "water"
+      ]
+    },
+    {
+      "id": "tr-plane",
+      "label": "aeroplane",
+      "emoji": "✈️",
+      "fact": "An aeroplane flies high in the sky.",
+      "clue": "I have wings, and I fly people high in the sky. What am I?",
+      "tags": [
+        "air"
+      ],
+      "claims": [
+        {
+          "text": "An aeroplane drives on the road!",
+          "truth": false,
+          "why": "An aeroplane flies in the air."
+        }
+      ]
+    },
+    {
+      "id": "tr-helicopter",
+      "label": "helicopter",
+      "emoji": "🚁",
+      "fact": "A helicopter has spinning blades on top.",
+      "clue": "My blades spin on top, and I can fly straight up. What am I?",
+      "tags": [
+        "air"
+      ]
+    },
+    {
+      "id": "tr-motorbike",
+      "label": "motorbike",
+      "emoji": "🏍️",
+      "fact": "A motorbike has two wheels and an engine. In Kenya, a motorbike taxi is a boda boda.",
+      "clue": "I have two wheels and an engine. People ride me as a boda boda. What am I?",
+      "tags": [
+        "land"
+      ]
+    },
+    {
+      "id": "tr-tuktuk",
+      "label": "tuk-tuk",
+      "emoji": "🛺",
+      "fact": "A tuk-tuk has three wheels.",
+      "clue": "I have three wheels and carry people around town. What am I?",
+      "tags": [
+        "land"
+      ]
+    },
+    {
+      "id": "tr-canoe",
+      "label": "canoe",
+      "emoji": "🛶",
+      "fact": "A canoe is a small boat you paddle.",
+      "clue": "I am a small boat, and you paddle me. What am I?",
+      "tags": [
+        "water"
+      ]
+    },
+    {
+      "id": "tr-balloon",
+      "label": "hot-air balloon",
+      "emoji": "🎈",
+      "fact": "A hot-air balloon floats up when the air inside is hot.",
+      "clue": "I float up into the sky with a basket under me. What am I?",
+      "tags": [
+        "air"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "things-that-go-1",
+      "title": "On the road",
+      "focus": [
+        "tr-car",
+        "tr-bus",
+        "tr-bicycle",
+        "tr-motorbike"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "true-false"
+        }
+      ]
+    },
+    {
+      "id": "things-that-go-2",
+      "title": "Rails and water",
+      "focus": [
+        "tr-train",
+        "tr-tuktuk",
+        "tr-boat",
+        "tr-ship"
+      ],
+      "review": [
+        "tr-car",
+        "tr-bus"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "things-that-go-3",
+      "title": "Up in the air",
+      "focus": [
+        "tr-plane",
+        "tr-helicopter",
+        "tr-canoe",
+        "tr-balloon"
+      ],
+      "review": [
+        "tr-boat",
+        "tr-train"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "sort",
+          "bins": 3
+        }
+      ]
+    },
+    {
+      "id": "things-that-go-4",
+      "title": "Where does it go?",
+      "focus": [],
+      "review": [
+        "tr-car",
+        "tr-bus",
+        "tr-bicycle",
+        "tr-train",
+        "tr-boat",
+        "tr-ship",
+        "tr-plane",
+        "tr-helicopter",
+        "tr-canoe",
+        "tr-balloon"
+      ],
+      "exercises": [
+        {
+          "type": "sort",
+          "bins": 3
+        },
+        {
+          "type": "odd-one-out"
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "sort",
+          "bins": 3
+        },
+        {
+          "type": "match"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}

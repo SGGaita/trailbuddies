@@ -139,6 +139,20 @@ export const ISL = {
     '<circle cx="56" cy="44" r="22" fill="#b5487a"/><ellipse cx="56" cy="44" rx="38" ry="9" fill="none" stroke="#ffc93c" stroke-width="4"/><circle cx="16" cy="16" r="3" fill="#fff"/><circle cx="100" cy="24" r="3" fill="#fff"/>',
   weather:
     '<circle cx="40" cy="34" r="16" fill="#ffc93c"/><path d="M40 58 h44 a14 14 0 0 0 -6 -26 a18 18 0 0 0 -34 6 a10 10 0 0 0 -4 20z" fill="#fff" stroke="#9aa7b4" stroke-width="3"/>',
+  plants:
+    '<path d="M38 52 h36 l-5 22 h-26 z" fill="#d9824a" stroke="#8f4a1f" stroke-width="3"/><path d="M56 52 V24" stroke="#2f7d3f" stroke-width="4"/><path d="M56 38 c-16 -2 -22 -12 -20 -22 c12 0 20 8 20 22z" fill="#4fae5f" stroke="#2f7d3f" stroke-width="2"/><path d="M56 32 c14 -4 18 -14 16 -22 c-12 2 -18 10 -16 22z" fill="#6cc274" stroke="#2f7d3f" stroke-width="2"/><circle cx="56" cy="20" r="7" fill="#ffc93c" stroke="#b07d00" stroke-width="2"/>',
+  opposites:
+    '<circle cx="34" cy="42" r="22" fill="#ffc93c" stroke="#b07d00" stroke-width="3"/><circle cx="84" cy="50" r="10" fill="#7cc0e4" stroke="#1d6b93" stroke-width="3"/><path d="M60 20 V70" stroke="#263322" stroke-width="3" stroke-dasharray="5 5"/>',
+  transport:
+    '<rect x="16" y="26" width="80" height="38" rx="8" fill="#ffc93c" stroke="#b07d00" stroke-width="3"/><rect x="24" y="33" width="18" height="13" rx="2" fill="#e1f2fb"/><rect x="47" y="33" width="18" height="13" rx="2" fill="#e1f2fb"/><rect x="70" y="33" width="18" height="13" rx="2" fill="#e1f2fb"/><circle cx="34" cy="66" r="8" fill="#263322"/><circle cx="78" cy="66" r="8" fill="#263322"/>',
+  sports:
+    '<circle cx="56" cy="42" r="28" fill="#fff" stroke="#263322" stroke-width="3"/><path d="M56 30 l11 8 -4 13 h-14 l-4 -13z" fill="#263322"/><path d="M56 14 v16 M67 38 l15 -6 M63 51 l9 13 M49 51 l-9 13 M45 38 l-15 -6" stroke="#263322" stroke-width="2.5"/>',
+  body:
+    '<path d="M44 74 V58 c-14 -6 -18 -20 -14 -34 c3 -4 8 -2 9 2 l3 14 V14 c0 -6 8 -6 8 0 v20 V10 c0 -6 8 -6 8 0 v24 V14 c0 -6 8 -6 8 0 v24 c4 -8 12 -6 10 2 c-4 14 -8 20 -14 26 V74 z" fill="#f2c4a0" stroke="#a6643a" stroke-width="3" stroke-linejoin="round"/>',
+  positions:
+    '<rect x="34" y="40" width="44" height="34" fill="#d9a066" stroke="#8f5a1f" stroke-width="3"/><path d="M34 40 l-10 -12 M78 40 l10 -12" stroke="#8f5a1f" stroke-width="3"/><circle cx="56" cy="22" r="10" fill="#e8664a" stroke="#a63d26" stroke-width="3"/><path d="M56 34 v6" stroke="#263322" stroke-width="3" stroke-linecap="round"/>',
+  directions:
+    '<circle cx="56" cy="44" r="30" fill="#fff" stroke="#263322" stroke-width="4"/><path d="M56 18 l8 26 h-16z" fill="#e8664a"/><path d="M56 70 l8 -26 h-16z" fill="#9aa7b4"/><text x="56" y="13" font-family="Baloo 2,sans-serif" font-weight="800" font-size="12" fill="#263322" text-anchor="middle">N</text>',
   family:
     '<path d="M24 74 V42 L56 18 L88 42 V74 Z" fill="#fff1c7" stroke="#b07d00" stroke-width="3"/><path d="M56 62 s-14 -8 -14 -17 a7 7 0 0 1 14 -3 a7 7 0 0 1 14 3 c0 9 -14 17 -14 17z" fill="#e8664a"/>',
   class:

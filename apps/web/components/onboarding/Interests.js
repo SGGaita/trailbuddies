@@ -25,6 +25,13 @@ const EMOJI = {
   space: "🚀",
   feelings: "😊",
   weather: "🌦️",
+  plants: "🌱",
+  opposites: "↔️",
+  transport: "🚌",
+  sports: "⚽",
+  body: "🖐️",
+  positions: "📦",
+  directions: "🧭",
 };
 const TOPICS = [
   { id: "vehicles", label: "Vehicles", emoji: "🚗" },

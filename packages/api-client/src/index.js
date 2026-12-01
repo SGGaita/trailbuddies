@@ -133,6 +133,8 @@ export function createClient({ baseUrl, fetch: f = (...a) => globalThis.fetch(..
     removeStaff: (email) => request(`/admin/staff/${encodeURIComponent(email)}`, { method: "DELETE" }),
     content: () => request("/admin/content"),
     importContent: (body) => post("/admin/content/import", body),
+    /** CNT-05: trails and units this app ships that the database doesn't have yet, as drafts. */
+    importNewContent: (body) => post("/admin/content/import-new", body),
     contentUnit: (id) => request(`/admin/content/units/${encodeURIComponent(id)}`),
     saveContentUnit: (id, unit, assets) =>
       request(`/admin/content/units/${encodeURIComponent(id)}`, { method: "PUT", json: assets ? { unit, assets } : { unit } }),

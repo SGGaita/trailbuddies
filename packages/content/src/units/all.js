@@ -31,6 +31,13 @@ import tellTheTime from "./time/tell-the-time.json" with { type: "json" };
 import myFirstSpaceMission from "./space/my-first-space-mission.json" with { type: "json" };
 import meetTheFeelings from "./feelings/meet-the-feelings.json" with { type: "json" };
 import watchTheWeather from "./weather/watch-the-weather.json" with { type: "json" };
+import plantsAroundUs from "./plants/plants-around-us.json" with { type: "json" };
+import bigAndSmall from "./opposites/big-and-small.json" with { type: "json" };
+import thingsThatGo from "./transport/things-that-go.json" with { type: "json" };
+import letsPlay from "./sports/lets-play.json" with { type: "json" };
+import myBody from "./body/my-body.json" with { type: "json" };
+import upHighDownLow from "./positions/up-high-down-low.json" with { type: "json" };
+import whichWay from "./directions/which-way.json" with { type: "json" };
 import counting15Assets from "./numbers/counting-1-5.assets.json" with { type: "json" };
 import counting610Assets from "./numbers/counting-6-10.assets.json" with { type: "json" };
 import numberShapes010Assets from "./numbers/number-shapes-0-10.assets.json" with { type: "json" };
@@ -62,9 +69,16 @@ import tellTheTimeAssets from "./time/tell-the-time.assets.json" with { type: "j
 import myFirstSpaceMissionAssets from "./space/my-first-space-mission.assets.json" with { type: "json" };
 import meetTheFeelingsAssets from "./feelings/meet-the-feelings.assets.json" with { type: "json" };
 import watchTheWeatherAssets from "./weather/watch-the-weather.assets.json" with { type: "json" };
+import plantsAroundUsAssets from "./plants/plants-around-us.assets.json" with { type: "json" };
+import bigAndSmallAssets from "./opposites/big-and-small.assets.json" with { type: "json" };
+import thingsThatGoAssets from "./transport/things-that-go.assets.json" with { type: "json" };
+import letsPlayAssets from "./sports/lets-play.assets.json" with { type: "json" };
+import myBodyAssets from "./body/my-body.assets.json" with { type: "json" };
+import upHighDownLowAssets from "./positions/up-high-down-low.assets.json" with { type: "json" };
+import whichWayAssets from "./directions/which-way.assets.json" with { type: "json" };
 
 /** @type {any[]} */
-export const ALL_UNITS = [counting15, counting610, numberShapes010, moreLessSame, numbers1120, lettersAE, letterSounds1, letterSounds2, upperLower, blendingCvc, whereAnimalsLive, animalSounds, domesticAnimals, farmAnimals, animalPatterns, wildAnimals, redYellowBlue, moreColours, coloursOfThings, sameDifferentColour, mixingColours, circleSquareTriangle, moreShapes, bigSmallShapes, shapesAroundUs, sidesAndCorners, clocksAndMyDay, tellTheTime, myFirstSpaceMission, meetTheFeelings, watchTheWeather];
+export const ALL_UNITS = [counting15, counting610, numberShapes010, moreLessSame, numbers1120, lettersAE, letterSounds1, letterSounds2, upperLower, blendingCvc, whereAnimalsLive, animalSounds, domesticAnimals, farmAnimals, animalPatterns, wildAnimals, redYellowBlue, moreColours, coloursOfThings, sameDifferentColour, mixingColours, circleSquareTriangle, moreShapes, bigSmallShapes, shapesAroundUs, sidesAndCorners, clocksAndMyDay, tellTheTime, myFirstSpaceMission, meetTheFeelings, watchTheWeather, plantsAroundUs, bigAndSmall, thingsThatGo, letsPlay, myBody, upHighDownLow, whichWay];
 
 /** Each unit's asset manifest (images and recordings with their review status), by unit id. */
 /** @type {Record<string, any>} */
@@ -100,4 +114,11 @@ export const ALL_ASSETS = {
   "my-first-space-mission": myFirstSpaceMissionAssets,
   "meet-the-feelings": meetTheFeelingsAssets,
   "watch-the-weather": watchTheWeatherAssets,
+  "plants-around-us": plantsAroundUsAssets,
+  "big-and-small": bigAndSmallAssets,
+  "things-that-go": thingsThatGoAssets,
+  "lets-play": letsPlayAssets,
+  "my-body": myBodyAssets,
+  "up-high-down-low": upHighDownLowAssets,
+  "which-way": whichWayAssets,
 };

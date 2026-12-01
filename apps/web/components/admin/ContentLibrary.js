@@ -94,6 +94,25 @@ function Approvals({ me, onDone, say }) {
  * go into a draft of the next version and children keep the published one until an admin
  * publishes it (the content packs devices download are rebuilt then).
  */
+/**
+ * CNT-05: how many trails and units in this app's bundle the content admin doesn't have.
+ * @param {{ id: string, units: { id: string }[] }[]} subjects what the admin has (live + draft)
+ */
+function newInApp(subjects) {
+  const have = new Set(subjects.flatMap((s) => s.units.map((u) => u.id)));
+  const known = new Set(subjects.map((s) => s.id));
+  const { catalogue, units } = bundledContent();
+  const shipped = new Set(units.map((u) => u.id));
+  let trails = 0;
+  let n = 0;
+  for (const s of catalogue.subjects) {
+    const missing = s.units.filter((u) => shipped.has(u.id) && !have.has(u.id)).length;
+    n += missing;
+    if (missing && !known.has(s.id)) trails += 1;
+  }
+  return { trails, units: n };
+}
+
 export default function ContentLibrary() {
   const me = useStaff();
   const [data, setData] = useState(/** @type {any} */ (null));
@@ -126,8 +145,22 @@ export default function ContentLibrary() {
     setBusy(false);
   };
 
+  // CNT-05: trails and units this app ships that the content admin doesn't have yet.
+  const bringIn = async () => {
+    setBusy(true);
+    try {
+      const out = await api.importNewContent(bundledContent());
+      say("success", t("cms.newImported", { trails: out.added.trails.length, units: out.added.units.length }));
+      refresh();
+    } catch (e) {
+      say("error", [e.message, ...(e.problems || []).slice(0, 5)].join(" · "));
+    }
+    setBusy(false);
+  };
+
   const subjects = data?.subjects || [];
   const units = subjects.reduce((n, s) => n + s.units.length, 0);
+  const fresh = data?.imported ? newInApp(subjects) : { trails: 0, units: 0 };
   return (
     <>
       <StaffHead title={t("cms.title")} sub={data?.imported ? t("cms.sub", { trails: subjects.length, units }) : t("cms.subEmpty")}>
@@ -165,6 +198,16 @@ export default function ContentLibrary() {
               <Typography sx={{ flex: "1 1 280px" }}>{t("cms.badgesImport")}</Typography>
               <Button variant="outlined" disabled={busy} onClick={importNow}>
                 {t("cms.badgesImportGo")}
+              </Button>
+            </Card>
+          )}
+          {fresh.units > 0 && can(me.role, "edit") && (
+            <Card data-new-content sx={{ p: 2, display: "flex", gap: 1.5, alignItems: "center", flexWrap: "wrap" }}>
+              <Typography sx={{ flex: "1 1 280px" }}>
+                {t("cms.newContent", { trails: fresh.trails, units: fresh.units })}
+              </Typography>
+              <Button variant="contained" disabled={busy} onClick={bringIn}>
+                {t("cms.newContentGo")}
               </Button>
             </Card>
           )}

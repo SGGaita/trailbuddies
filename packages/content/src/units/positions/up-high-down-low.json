@@ -1,0 +1,292 @@
+{
+  "schema": "unit/1",
+  "id": "up-high-down-low",
+  "subject": "positions",
+  "title": "Up high, down low",
+  "band": "seedling",
+  "summary": "Look up high and down low: who flies above us, and who lives on the ground?",
+  "status": "draft",
+  "groups": [
+    {
+      "id": "high",
+      "label": "Up high",
+      "emoji": "⬆️",
+      "say": "up high"
+    },
+    {
+      "id": "low",
+      "label": "Down low",
+      "emoji": "⬇️",
+      "say": "down low"
+    }
+  ],
+  "items": [
+    {
+      "id": "pos-bird",
+      "label": "bird",
+      "emoji": "🐦",
+      "fact": "Birds fly up high in the sky.",
+      "clue": "I fly up high and sing in the trees. What am I?",
+      "tags": [
+        "high"
+      ],
+      "claims": [
+        {
+          "text": "A bird flies up high!",
+          "truth": true,
+          "why": "Yes! A bird flies up in the sky."
+        }
+      ]
+    },
+    {
+      "id": "pos-cloud",
+      "label": "cloud",
+      "emoji": "☁️",
+      "fact": "Clouds float high up in the sky.",
+      "clue": "I float up high, and sometimes I bring rain. What am I?",
+      "tags": [
+        "high"
+      ]
+    },
+    {
+      "id": "pos-kite",
+      "label": "kite",
+      "emoji": "🪁",
+      "fact": "A kite flies up high when the wind blows.",
+      "clue": "The wind lifts me up high on a string. What am I?",
+      "tags": [
+        "high"
+      ]
+    },
+    {
+      "id": "pos-sun",
+      "label": "sun",
+      "emoji": "☀️",
+      "fact": "The sun is high up in the sky in the day.",
+      "clue": "I shine high up in the sky in the day. What am I?",
+      "tags": [
+        "high"
+      ],
+      "claims": [
+        {
+          "text": "The sun is down low on the ground!",
+          "truth": false,
+          "why": "The sun is high up in the sky."
+        }
+      ]
+    },
+    {
+      "id": "pos-worm",
+      "label": "worm",
+      "emoji": "🪱",
+      "fact": "A worm lives down low, in the soil.",
+      "clue": "I wiggle down low in the soil. What am I?",
+      "tags": [
+        "low"
+      ],
+      "claims": [
+        {
+          "text": "A worm lives up in the clouds!",
+          "truth": false,
+          "why": "A worm lives down low, in the soil."
+        }
+      ]
+    },
+    {
+      "id": "pos-snail",
+      "label": "snail",
+      "emoji": "🐌",
+      "fact": "A snail moves slowly along the ground.",
+      "clue": "I carry my shell slowly along the ground. What am I?",
+      "tags": [
+        "low"
+      ]
+    },
+    {
+      "id": "pos-shoe",
+      "label": "shoe",
+      "emoji": "👟",
+      "fact": "Shoes are down low, on your feet.",
+      "clue": "I am down low, on your foot. What am I?",
+      "tags": [
+        "low"
+      ]
+    },
+    {
+      "id": "pos-rock",
+      "label": "rock",
+      "emoji": "🪨",
+      "fact": "A rock sits on the ground.",
+      "clue": "I am hard and heavy, and I sit on the ground. What am I?",
+      "tags": [
+        "low"
+      ]
+    },
+    {
+      "id": "pos-plane",
+      "label": "aeroplane",
+      "emoji": "✈️",
+      "fact": "An aeroplane flies high above the clouds.",
+      "clue": "I fly people up high above the clouds. What am I?",
+      "tags": [
+        "high"
+      ],
+      "claims": [
+        {
+          "text": "An aeroplane flies up high!",
+          "truth": true,
+          "why": "Yes! It flies high in the sky."
+        }
+      ]
+    },
+    {
+      "id": "pos-tortoise",
+      "label": "tortoise",
+      "emoji": "🐢",
+      "fact": "A tortoise walks slowly on the ground.",
+      "clue": "I walk slowly on the ground with my shell. What am I?",
+      "tags": [
+        "low"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "up-high-down-low-1",
+      "title": "Look up!",
+      "focus": [
+        "pos-bird",
+        "pos-cloud",
+        "pos-kite",
+        "pos-sun"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "true-false"
+        }
+      ]
+    },
+    {
+      "id": "up-high-down-low-2",
+      "title": "Look down!",
+      "focus": [
+        "pos-worm",
+        "pos-snail",
+        "pos-shoe",
+        "pos-rock"
+      ],
+      "review": [
+        "pos-bird"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "up-high-down-low-3",
+      "title": "High or low?",
+      "focus": [
+        "pos-plane",
+        "pos-tortoise"
+      ],
+      "review": [
+        "pos-bird",
+        "pos-worm",
+        "pos-cloud",
+        "pos-rock"
+      ],
+      "exercises": [
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "odd-one-out"
+        }
+      ]
+    },
+    {
+      "id": "up-high-down-low-4",
+      "title": "Up and down check",
+      "focus": [],
+      "review": [
+        "pos-bird",
+        "pos-cloud",
+        "pos-kite",
+        "pos-sun",
+        "pos-plane",
+        "pos-worm",
+        "pos-snail",
+        "pos-shoe",
+        "pos-rock",
+        "pos-tortoise"
+      ],
+      "exercises": [
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "odd-one-out"
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "sort",
+          "bins": 2
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}

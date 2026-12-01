@@ -1,0 +1,286 @@
+{
+  "schema": "unit/1",
+  "id": "big-and-small",
+  "subject": "opposites",
+  "title": "Big and small",
+  "band": "seedling",
+  "summary": "Spot big things and small things, then sort them.",
+  "status": "draft",
+  "groups": [
+    {
+      "id": "big",
+      "label": "Big",
+      "emoji": "🐘",
+      "say": "big"
+    },
+    {
+      "id": "small",
+      "label": "Small",
+      "emoji": "🐭",
+      "say": "small"
+    }
+  ],
+  "items": [
+    {
+      "id": "opp-elephant",
+      "label": "elephant",
+      "emoji": "🐘",
+      "fact": "An elephant is one of the biggest animals on land.",
+      "clue": "I am a very big grey animal with a long trunk. What am I?",
+      "tags": [
+        "big"
+      ],
+      "claims": [
+        {
+          "text": "An elephant is small!",
+          "truth": false,
+          "why": "An elephant is big. Very big!"
+        }
+      ]
+    },
+    {
+      "id": "opp-mouse",
+      "label": "mouse",
+      "emoji": "🐭",
+      "fact": "A mouse is small enough to hide in a shoe.",
+      "clue": "I am a small animal with a long tail, and I squeak. What am I?",
+      "tags": [
+        "small"
+      ],
+      "claims": [
+        {
+          "text": "A mouse is small!",
+          "truth": true,
+          "why": "Yes! A mouse is small."
+        }
+      ]
+    },
+    {
+      "id": "opp-whale",
+      "label": "whale",
+      "emoji": "🐋",
+      "fact": "A whale is bigger than a bus.",
+      "clue": "I am bigger than a bus, and I swim in the sea. What am I?",
+      "tags": [
+        "big"
+      ]
+    },
+    {
+      "id": "opp-ant",
+      "label": "ant",
+      "emoji": "🐜",
+      "fact": "An ant is tiny, but it can carry things heavier than itself.",
+      "clue": "I am tiny, and I walk in a long line with my friends. What am I?",
+      "tags": [
+        "small"
+      ]
+    },
+    {
+      "id": "opp-bus",
+      "label": "bus",
+      "emoji": "🚌",
+      "fact": "A bus is big enough to carry lots of people.",
+      "clue": "I am big, and lots of people ride in me. What am I?",
+      "tags": [
+        "big"
+      ],
+      "claims": [
+        {
+          "text": "A bus is big!",
+          "truth": true,
+          "why": "Yes! A bus is big enough for lots of people."
+        }
+      ]
+    },
+    {
+      "id": "opp-button",
+      "label": "button",
+      "emoji": "🔘",
+      "fact": "A button is small. It keeps your shirt closed.",
+      "clue": "I am small and round, and I keep your shirt closed. What am I?",
+      "tags": [
+        "small"
+      ]
+    },
+    {
+      "id": "opp-mountain",
+      "label": "mountain",
+      "emoji": "⛰️",
+      "fact": "A mountain is a very big hill. Mount Kenya is a mountain.",
+      "clue": "I am a very big hill that goes up high. What am I?",
+      "tags": [
+        "big"
+      ]
+    },
+    {
+      "id": "opp-ladybird",
+      "label": "ladybird",
+      "emoji": "🐞",
+      "fact": "A ladybird is small enough to sit on your finger.",
+      "clue": "I am small and red with black spots. What am I?",
+      "tags": [
+        "small"
+      ],
+      "claims": [
+        {
+          "text": "A ladybird is big!",
+          "truth": false,
+          "why": "A ladybird is small. It can sit on your finger."
+        }
+      ]
+    },
+    {
+      "id": "opp-giraffe",
+      "label": "giraffe",
+      "emoji": "🦒",
+      "fact": "A giraffe is the tallest animal.",
+      "clue": "I am very big and tall, with a long neck. What am I?",
+      "tags": [
+        "big"
+      ]
+    },
+    {
+      "id": "opp-strawberry",
+      "label": "strawberry",
+      "emoji": "🍓",
+      "fact": "A strawberry is small and sweet.",
+      "clue": "I am a small red fruit with seeds on the outside. What am I?",
+      "tags": [
+        "small"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "big-and-small-1",
+      "title": "Big things",
+      "focus": [
+        "opp-elephant",
+        "opp-whale",
+        "opp-bus",
+        "opp-mountain"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "big-and-small-2",
+      "title": "Small things",
+      "focus": [
+        "opp-mouse",
+        "opp-ant",
+        "opp-button",
+        "opp-ladybird"
+      ],
+      "review": [
+        "opp-elephant"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        }
+      ]
+    },
+    {
+      "id": "big-and-small-3",
+      "title": "Big or small?",
+      "focus": [
+        "opp-giraffe",
+        "opp-strawberry"
+      ],
+      "review": [
+        "opp-elephant",
+        "opp-mouse",
+        "opp-bus",
+        "opp-ant"
+      ],
+      "exercises": [
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "odd-one-out"
+        }
+      ]
+    },
+    {
+      "id": "big-and-small-4",
+      "title": "Big and small check",
+      "focus": [],
+      "review": [
+        "opp-elephant",
+        "opp-whale",
+        "opp-bus",
+        "opp-mountain",
+        "opp-giraffe",
+        "opp-mouse",
+        "opp-ant",
+        "opp-button",
+        "opp-ladybird",
+        "opp-strawberry"
+      ],
+      "exercises": [
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "odd-one-out"
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "sort",
+          "bins": 2
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}

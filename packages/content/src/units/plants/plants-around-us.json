@@ -1,0 +1,323 @@
+{
+  "schema": "unit/1",
+  "id": "plants-around-us",
+  "subject": "plants",
+  "title": "Plants around us",
+  "band": "seedling",
+  "summary": "Meet trees, flowers and grass, watch a seed grow, and find the food that comes from plants.",
+  "status": "draft",
+  "groups": [
+    {
+      "id": "food",
+      "label": "We can eat it",
+      "emoji": "🍽️"
+    },
+    {
+      "id": "garden",
+      "label": "We don't eat it",
+      "emoji": "🌳"
+    }
+  ],
+  "items": [
+    {
+      "id": "plant-tree",
+      "label": "tree",
+      "emoji": "🌳",
+      "fact": "A tree is a very big plant with a strong trunk.",
+      "clue": "I am a very big plant. I have a strong trunk and lots of leaves. What am I?",
+      "tags": [
+        "garden"
+      ],
+      "claims": [
+        {
+          "text": "A tree is a tiny plant!",
+          "truth": false,
+          "why": "A tree is a very big plant."
+        }
+      ]
+    },
+    {
+      "id": "plant-flower",
+      "label": "flower",
+      "emoji": "🌸",
+      "fact": "Flowers are often bright, and bees visit them.",
+      "clue": "I am bright and pretty, and bees like to visit me. What am I?",
+      "tags": [
+        "garden"
+      ]
+    },
+    {
+      "id": "plant-grass",
+      "label": "grass",
+      "emoji": "🌿",
+      "fact": "Grass grows on the ground, and cows and goats eat it.",
+      "clue": "I grow on the ground, and cows love to eat me. What am I?",
+      "tags": [
+        "garden"
+      ]
+    },
+    {
+      "id": "plant-cactus",
+      "label": "cactus",
+      "emoji": "🌵",
+      "fact": "A cactus can live where it is very dry. Its spines are sharp.",
+      "clue": "I live where it is dry, and I have sharp spines. What am I?",
+      "tags": [
+        "garden"
+      ],
+      "claims": [
+        {
+          "text": "A cactus is soft to touch!",
+          "truth": false,
+          "why": "A cactus has sharp spines. Don't touch!"
+        }
+      ]
+    },
+    {
+      "id": "plant-seedling",
+      "label": "seedling",
+      "emoji": "🌱",
+      "fact": "A seedling is a baby plant that has just grown from a seed.",
+      "clue": "I am a baby plant, just out of my seed. What am I?",
+      "claims": [
+        {
+          "text": "A seedling is a baby plant!",
+          "truth": true,
+          "why": "Yes! A seedling has just grown from a seed."
+        }
+      ]
+    },
+    {
+      "id": "plant-leaf",
+      "label": "leaf",
+      "emoji": "🍃",
+      "fact": "Leaves catch sunlight to help the plant grow.",
+      "clue": "I am green and flat, and I catch the sunlight for my plant. What am I?",
+      "tags": [
+        "garden"
+      ]
+    },
+    {
+      "id": "plant-sunflower",
+      "label": "sunflower",
+      "emoji": "🌻",
+      "fact": "A sunflower can grow taller than a grown-up.",
+      "clue": "I am a tall yellow flower that looks like the sun. What am I?",
+      "claims": [
+        {
+          "text": "A sunflower is yellow!",
+          "truth": true,
+          "why": "Yes! A sunflower is bright yellow, like the sun."
+        }
+      ]
+    },
+    {
+      "id": "plant-water",
+      "label": "water",
+      "emoji": "💧",
+      "fact": "Plants need water to grow.",
+      "clue": "Plants drink me through their roots. What am I?",
+      "claims": [
+        {
+          "text": "Plants need water to grow!",
+          "truth": true,
+          "why": "Yes! Without water, a plant dries up."
+        }
+      ]
+    },
+    {
+      "id": "plant-apple",
+      "label": "apple",
+      "emoji": "🍎",
+      "fact": "An apple grows on a tree.",
+      "clue": "I am a round fruit that grows on a tree. What am I?",
+      "tags": [
+        "food"
+      ],
+      "claims": [
+        {
+          "text": "An apple grows on a tree!",
+          "truth": true,
+          "why": "Yes! Apples grow on apple trees."
+        }
+      ]
+    },
+    {
+      "id": "plant-carrot",
+      "label": "carrot",
+      "emoji": "🥕",
+      "fact": "A carrot is a root. It grows under the ground.",
+      "clue": "I am orange, and I grow under the ground. What am I?",
+      "tags": [
+        "food"
+      ],
+      "claims": [
+        {
+          "text": "A carrot grows up in the sky!",
+          "truth": false,
+          "why": "A carrot grows under the ground."
+        }
+      ]
+    },
+    {
+      "id": "plant-banana",
+      "label": "banana",
+      "emoji": "🍌",
+      "fact": "Bananas grow in bunches on a banana plant.",
+      "clue": "I am a long yellow fruit that grows in a bunch. What am I?",
+      "tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "plant-maize",
+      "label": "maize",
+      "emoji": "🌽",
+      "fact": "Maize grows on a tall plant. We use it to make ugali.",
+      "clue": "I grow on a tall plant, and we can make ugali from me. What am I?",
+      "tags": [
+        "food"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "plants-around-us-1",
+      "title": "Meet the plants",
+      "focus": [
+        "plant-tree",
+        "plant-flower",
+        "plant-grass",
+        "plant-cactus"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        }
+      ]
+    },
+    {
+      "id": "plants-around-us-2",
+      "title": "Watch it grow",
+      "focus": [
+        "plant-seedling",
+        "plant-leaf",
+        "plant-sunflower",
+        "plant-water"
+      ],
+      "review": [
+        "plant-tree",
+        "plant-flower"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "match"
+        }
+      ]
+    },
+    {
+      "id": "plants-around-us-3",
+      "title": "Food from plants",
+      "focus": [
+        "plant-apple",
+        "plant-carrot",
+        "plant-banana",
+        "plant-maize"
+      ],
+      "review": [
+        "plant-grass",
+        "plant-tree"
+      ],
+      "exercises": [
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "name-it",
+          "choices": 3
+        },
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "clue-tap",
+          "choices": 3
+        },
+        {
+          "type": "true-false"
+        }
+      ]
+    },
+    {
+      "id": "plants-around-us-4",
+      "title": "Plant check",
+      "focus": [],
+      "review": [
+        "plant-tree",
+        "plant-flower",
+        "plant-grass",
+        "plant-cactus",
+        "plant-leaf",
+        "plant-apple",
+        "plant-carrot",
+        "plant-banana",
+        "plant-maize"
+      ],
+      "exercises": [
+        {
+          "type": "sort",
+          "bins": 2
+        },
+        {
+          "type": "odd-one-out"
+        },
+        {
+          "type": "true-false"
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "listen-tap",
+          "choices": 4
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}
