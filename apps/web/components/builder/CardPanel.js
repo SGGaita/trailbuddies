@@ -1,4 +1,5 @@
 "use client";
+import TraceMaker from "./TraceMaker";
 import { useRef, useState } from "react";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
@@ -292,6 +293,9 @@ export default function CardPanel({
           slotProps={{ htmlInput: { min: 0, max: NUMBER_MAX, inputMode: "numeric" } }}
           sx={{ ...inputSx, maxWidth: 160 }}
         />
+      </Field>
+      <Field label={t("builder.trace")} id="card-trace">
+        <TraceMaker value={card.trace} label={String(card.label || "")} onChange={(trace) => set({ trace })} />
       </Field>
       <Field label={t("builder.group")} id="card-group">
         <Box

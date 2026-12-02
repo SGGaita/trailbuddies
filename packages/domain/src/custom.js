@@ -7,6 +7,7 @@
  */
 import { shuffle } from "./random.js";
 import { buildExercise } from "./lesson.js";
+import { DRAW_LIMITS, GLYPHS, TRACE_LIBRARY, textGlyph } from "./trace.js";
 
 /** @typedef {import("./random.js").Rng} Rng */
 /**
@@ -19,6 +20,12 @@ import { buildExercise } from "./lesson.js";
  * @property {string} [group] category for 'Sort into groups'
  * @property {string} [fact]  a fun fact the buddy says after the word when the card is met
  * @property {number} [number] how many are in the picture, for counting (BLD-03)
+ * @property {CardTrace} [trace] something to trace (BLD-17)
+ */
+/**
+ * @typedef {{ strokes: number[][][] } | { shape: string } | { text: string }} CardTrace
+ * A drawing (points in the 100-unit box, already normalised), a library shape, or a word or
+ * name to trace from the app's letter paths. Only points are kept, never a picture.
  */
 /**
  * @typedef {object} LessonOptions grown-up settings for a custom lesson (BLD-06)
@@ -42,7 +49,7 @@ import { buildExercise } from "./lesson.js";
 
 export const TEMPLATES = /** @type {const} */ (["learn", "sort", "puzzle"]);
 export const CARD_LIMITS = { min: 3, max: 12 };
-export const LIMITS = { title: 60, label: 40, question: 80, group: 24, fact: 120 };
+export const LIMITS = { title: 60, label: 40, question: 80, group: 24, fact: 120, traceText: 12 };
 export const NUMBER_MAX = 20;
 export const ACTIVITIES = { min: 3, max: 8 };
 export const HINTS = /** @type {const} */ (["full", "light", "none"]);
@@ -72,6 +79,41 @@ const clean = (s, max) =>
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, max);
+
+/**
+ * BLD-17: a card's tracing, tidied for saving; null when there's nothing usable.
+ * @param {any} t
+ * @returns {CardTrace | null}
+ */
+export function cleanTrace(t) {
+  if (!t || typeof t !== "object") return null;
+  if (typeof t.shape === "string" && TRACE_LIBRARY[t.shape]) return { shape: t.shape };
+  if (typeof t.text === "string") {
+    const text = clean(t.text, LIMITS.traceText).replace(/[^A-Za-z ]/g, "").trim();
+    return textGlyph(text) ? { text } : null;
+  }
+  if (Array.isArray(t.strokes)) {
+    const strokes = t.strokes
+      .slice(0, DRAW_LIMITS.strokes)
+      .map((s) =>
+        (Array.isArray(s) ? s : [])
+          .slice(0, DRAW_LIMITS.points)
+          .filter((p) => Array.isArray(p) && p.length === 2 && p.every((v) => Number.isFinite(v) && v >= 0 && v <= 100))
+          .map(([x, y]) => [Math.round(x * 10) / 10, Math.round(y * 10) / 10]),
+      )
+      .filter((s) => s.length >= 2);
+    return strokes.length ? { strokes } : null;
+  }
+  return null;
+}
+
+/** The strokes a card's tracing makes, in the 100-unit box. @param {CardTrace | undefined} t */
+export function traceStrokesOf(t) {
+  if (!t) return null;
+  if ("shape" in t) return TRACE_LIBRARY[t.shape] || null;
+  if ("text" in t) return textGlyph(t.text);
+  return t.strokes?.length ? t.strokes : null;
+}
 
 /** Distinct groups across the cards, in first-seen order. @param {Card[]} cards */
 export function groupsOf(cards) {
@@ -121,6 +163,8 @@ export function normaliseLesson(lesson) {
       if (g) out.group = g;
       const fact = clean(c.fact, LIMITS.fact);
       if (fact) out.fact = fact;
+      const trace = cleanTrace(c.trace);
+      if (trace) out.trace = trace;
       const n = Number(c.number);
       if (c.number !== undefined && c.number !== null && c.number !== "" && Number.isInteger(n) && n >= 0 && n <= NUMBER_MAX)
         out.number = n;
@@ -171,6 +215,8 @@ const toItem = (/** @type {Card} */ c) => ({
   ...(c.group ? { tags: [`g:${c.group.toLowerCase()}`] } : {}),
   ...(c.fact ? { fact: c.fact } : {}),
   ...(typeof c.number === "number" ? { number: c.number } : {}),
+  ...(traceStrokesOf(c.trace) ? { traceStrokes: traceStrokesOf(c.trace) } : {}),
+  ...(c.trace && "text" in c.trace ? { traceText: c.trace.text } : {}),
 });
 
 /** The custom lesson as a unit, so the regular exercise builders can use it. */
@@ -199,6 +245,9 @@ export const TEMPLATE_STEPS = {
 export function activityTypes(lesson) {
   const base = [...(TEMPLATE_STEPS[lesson.template] || TEMPLATE_STEPS.learn)];
   if (lesson.cards.filter((c) => typeof c.number === "number").length >= 2) base.splice(2, 0, "count");
+  // BLD-17: one trace activity for each card with tracing (up to 3), early so it's never cut.
+  const traced = lesson.cards.filter((c) => traceStrokesOf(c.trace)).length;
+  base.splice(1, 0, ...Array(Math.min(3, traced)).fill("trace"));
   const n = lesson.options?.activities || base.length;
   return Array.from({ length: n }, (_, i) => base[i % base.length]);
 }
@@ -261,6 +310,9 @@ export function buildCustomLesson(lesson, { level: childLevel, band: childBand, 
     return queue.shift();
   };
   const types = activityTypes(lesson);
+  // BLD-17: each card with tracing is traced once before any repeats.
+  const toTrace = shuffle(all.filter((i) => i.traceStrokes), r);
+  const nextTrace = () => toTrace.shift();
   const steps = [
     {
       id: `${id}-intro`,
@@ -273,11 +325,34 @@ export function buildCustomLesson(lesson, { level: childLevel, band: childBand, 
     ...types.map((type, i) =>
       buildExercise(
         { type },
-        { id: `${id}-ex${i + 1}`, next, pool: all, all, level, band, r, groups: unit.groups },
+        { id: `${id}-ex${i + 1}`, next, nextTrace, pool: all, all, level, band, r, groups: unit.groups },
       ),
     ),
   ];
-  return { ...base, steps };
+  return { ...base, steps: steps.flatMap(spellTrace) };
+}
+
+/**
+ * BLD-17: a name or word is traced one full-size letter at a time, in order, and read out
+ * at the end ("A, m, a, n, i ... Amani!").
+ */
+function spellTrace(step) {
+  const name = step.type === "trace" && step.target?.traceText;
+  if (!name) return [step];
+  const letters = [...name].filter((ch) => GLYPHS[ch] || GLYPHS[ch.toUpperCase()]);
+  return letters.map((ch, k) => {
+    const glyph = GLYPHS[ch] ? ch : ch.toUpperCase();
+    const last = k === letters.length - 1;
+    const { explain, ...rest } = step;
+    return {
+      ...rest,
+      id: `${step.id}-${k + 1}`,
+      prompt: `${name}: trace ${ch}`,
+      say: k === 0 ? `Let's trace ${name}, one letter at a time. Start with ${ch}.` : `Now ${ch}.`,
+      extra: { ...step.extra, glyph, strokes: GLYPHS[glyph], letter: { at: k + 1, of: letters.length } },
+      ...(last && explain ? { explain } : {}),
+    };
+  });
 }
 
 /** Lessons assigned to a learner, newest first. @param {CustomLesson[]} lessons @param {string} learnerId */

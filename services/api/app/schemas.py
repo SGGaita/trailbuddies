@@ -259,6 +259,45 @@ class MediaIn(Strict):
     bytes: int = Field(gt=0)
 
 
+TRACE_SHAPES = (
+    "star",
+    "heart",
+    "kite",
+    "house",
+    "fish",
+    "moon",
+    "sun",
+    "flower",
+    "circle",
+    "square",
+    "triangle",
+    "diamond",
+)
+Coord = Annotated[float, Field(ge=0, le=100)]
+
+
+class CardTrace(Strict):
+    """BLD-17: something to trace on a card. Only points, never a picture."""
+
+    strokes: (
+        list[
+            Annotated[
+                list[Annotated[list[Coord], Field(min_length=2, max_length=2)]],
+                Field(min_length=2, max_length=400),
+            ]
+        ]
+        | None
+    ) = Field(default=None, min_length=1, max_length=8)
+    shape: Literal[TRACE_SHAPES] | None = None
+    text: str | None = Field(default=None, min_length=1, max_length=12, pattern=r"^[A-Za-z ]+$")
+
+    @model_validator(mode="after")
+    def _one(self):
+        if sum(v is not None for v in (self.strokes, self.shape, self.text)) != 1:
+            raise ValueError("a trace is a drawing, a shape or a word")
+        return self
+
+
 class CardIn(Strict):
     """One card. Free text from a grown-up's screen, kept short and on one line."""
 
@@ -270,6 +309,7 @@ class CardIn(Strict):
     group: str | None = Field(default=None, max_length=24)
     fact: str | None = Field(default=None, max_length=120)
     number: int | None = Field(default=None, ge=0, le=20, description="how many, for counting (BLD-03)")
+    trace: CardTrace | None = None
 
     _clean = field_validator("label", "group", "fact")(lambda v: _one_line(v))
 
