@@ -159,3 +159,13 @@ test("an opposite points at another item, and back (CNT-10)", () => {
   u.items[2].opposite = "nine";
   expect(unitChecks(u).join(" ")).toMatch(/"three": its opposite "nine" is not another item/);
 });
+
+test("word building points at words in the unit and spells out (CNT-12)", () => {
+  const u = unit();
+  u.items[1] = { ...u.items[1], build: { from: u.items[0].id, add: "s" } };
+  expect(unitChecks(u).join(" ")).toMatch(/doesn't make/);
+  u.items[1] = { ...u.items[1], label: `${u.items[0].label}s` };
+  expect(unitChecks(u).filter((e) => /build|make/.test(e))).toEqual([]);
+  u.items[2] = { ...u.items[2], build: { join: [u.items[0].id, "nope"] } };
+  expect(unitChecks(u).join(" ")).toMatch(/join points at a word that isn't in this unit/);
+});

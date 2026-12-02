@@ -55,6 +55,7 @@ const words = (/** @type {Item} */ it) => it.say || it.label;
 /** How a letter is said, without a hint that gives the answer away ("c, like in cat" → "c"). */
 const letterSound = (/** @type {Item} */ it) => words(it).split(",")[0].trim();
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+const COUNT_WORDS = ["zero", "one", "two", "three", "four", "five", "six"];
 
 /** Items introduced up to and including lesson `index` (plus its review items). */
 export function introducedUpTo(unit, index) {
@@ -422,13 +423,91 @@ export function buildExercise(cfg, ctx) {
   }
 
   if (type === "build-word") {
-    // LES-11: the word's letters plus 0-2 spare letters by level.
-    const target = nextOf(isWord, wordItems);
+    // LES-11: the word's letters plus 0-2 spare letters by level. CNT-12: when the lesson's
+    // new words are built from others (hat from cat), build those.
+    const builtNew = wordItems.some((i) => i.build && focusIds.includes(i.id));
+    const fits = (i) => isWord(i) && (!builtNew || !!i.build);
+    const target = nextOf(fits, wordItems.filter(fits));
     const unitLetters = all.filter(isLetter);
-    const tileFor = (ch, i) => {
+    const sayLetter = (ch) => {
       const it = unitLetters.find((l) => l.letter === ch);
-      return { id: `${target.id}-${i}`, letter: ch, label: ch, say: it ? words(it) : ch };
+      return it ? words(it) : ch;
     };
+    const tileFor = (ch, i) => ({ id: `${target.id}-${i}`, letter: ch, label: ch, say: sayLetter(ch) });
+    const spareLetters = (avoid, n) =>
+      shuffle(
+        [...new Set([...unitLetters.map((l) => l.letter), ..."bcdfghlmnprst"])].filter((ch) => !avoid.includes(ch)),
+        r,
+      )
+        .slice(0, n)
+        .map((ch, i) => ({ id: `${target.id}-x${i}`, letter: ch, label: ch, say: sayLetter(ch) }));
+    const build = target.build;
+    const from = build?.from && all.find((i) => i.id === build.from);
+    const parts = build?.join?.map((pid) => all.find((i) => i.id === pid)).filter(Boolean);
+
+    if (parts?.length === 2) {
+      // CNT-12: join two word tiles (sun + flower = sunflower), with a spare word by level.
+      const slots = parts.map((p, i) => ({ id: `${target.id}-w${i}`, letter: p.label, label: p.label, say: words(p), part: p }));
+      const spare = shuffle(all.filter((i) => isWord(i) && !i.build && !parts.includes(i) && i.id !== target.id), r)
+        .slice(0, clamp(level - 1, 0, 2))
+        .map((w, i) => ({ id: `${target.id}-wx${i}`, letter: w.label, label: w.label, say: words(w), part: w }));
+      return {
+        id,
+        type,
+        prompt: cfg.prompt || `Join ${parts[0].label} and ${parts[1].label}.`,
+        say: `Join ${words(parts[0])} and ${words(parts[1])}. What word do they make?`,
+        target,
+        items: slots,
+        options: shuffle([...slots, ...spare], r),
+        itemIds: [target.id, ...parts.map((p) => p.id)],
+        extra: { mode: "join", parts },
+        explain: { event: "lesson.word-joined", vars: { a: words(parts[0]), b: words(parts[1]), word: words(target) } },
+      };
+    }
+
+    if (from && build.add) {
+      // CNT-12: one dog, three dogs: the word is there; add the ending.
+      const base = [...from.label.toLowerCase()].map((ch, i) => ({ ...tileFor(ch, i), given: true }));
+      const add = [...build.add].map((ch, i) => tileFor(ch, base.length + i));
+      return {
+        id,
+        type,
+        prompt: cfg.prompt || `One ${from.label}. ${COUNT_WORDS[build.count || 3].replace(/^./, (c) => c.toUpperCase())} …?`,
+        say: `Here is one ${words(from)}. What do we say for ${COUNT_WORDS[build.count || 3]}?`,
+        target,
+        items: [...base, ...add],
+        // Spares never repeat a letter of the word, so the only move is the ending.
+        options: shuffle([...base, ...add, ...spareLetters([...target.label.toLowerCase()], clamp(level, 1, 3))], r),
+        itemIds: [target.id, from.id],
+        extra: { mode: "plural", from, count: build.count || 3 },
+        explain: { event: "lesson.word-plural", vars: { one: words(from), many: words(target), n: COUNT_WORDS[build.count || 3] } },
+      };
+    }
+
+    if (from) {
+      // CNT-12: word families: start from a word and change the letters that differ (cat → hat).
+      const a = from.label.toLowerCase();
+      const b = target.label.toLowerCase();
+      const slots = [...b].map((ch, i) => ({ ...tileFor(ch, i), given: a[i] === ch }));
+      const changed = slots.filter((x) => !x.given);
+      const swap = changed.map((x) => `${a[slots.indexOf(x)] || ""} to ${x.letter}`).join(" and ");
+      const family = all.filter((i) => isWord(i) && i.family && i.family === target.family);
+      return {
+        id,
+        type,
+        prompt: cfg.prompt || `${from.label}: change the ${swap}.`,
+        say: `This says ${words(from)}. Change the ${swap}. What word is it now?`,
+        target,
+        items: slots,
+        options: shuffle([...slots, ...spareLetters([...b, ...a], clamp(level, 1, 3))], r),
+        itemIds: [target.id, from.id],
+        extra: { mode: "change", from },
+        explain: family.length > 1
+          ? { event: "lesson.word-family", vars: { words: family.map(words).join(", ") } }
+          : { event: "lesson.word-done", vars: { word: words(target) } },
+      };
+    }
+
     const slots = [...target.label.toLowerCase()].map(tileFor);
     const spare = shuffle(unitLetters.filter((l) => !target.label.includes(l.letter)), r)
       .slice(0, clamp(level - 1, 0, 2))

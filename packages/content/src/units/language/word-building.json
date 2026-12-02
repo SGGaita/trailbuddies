@@ -1,0 +1,444 @@
+{
+  "schema": "unit/1",
+  "id": "word-building",
+  "subject": "language",
+  "title": "Word building",
+  "band": "explorer",
+  "summary": "Make new words from words you know: change a letter, add s for more than one, join two words.",
+  "status": "draft",
+  "requires": [
+    "blending-cvc"
+  ],
+  "items": [
+    {
+      "id": "wb-cat",
+      "label": "cat",
+      "emoji": "🐈",
+      "fact": "A cat says meow.",
+      "tags": [
+        "word"
+      ],
+      "family": "at"
+    },
+    {
+      "id": "wb-hat",
+      "label": "hat",
+      "emoji": "👒",
+      "fact": "A hat keeps the sun off your head.",
+      "tags": [
+        "word"
+      ],
+      "family": "at",
+      "build": {
+        "from": "wb-cat"
+      }
+    },
+    {
+      "id": "wb-bat",
+      "label": "bat",
+      "emoji": "🦇",
+      "fact": "A bat flies at night.",
+      "tags": [
+        "word"
+      ],
+      "family": "at",
+      "build": {
+        "from": "wb-hat"
+      }
+    },
+    {
+      "id": "wb-rat",
+      "label": "rat",
+      "emoji": "🐀",
+      "fact": "A rat has a long tail.",
+      "tags": [
+        "word"
+      ],
+      "family": "at",
+      "build": {
+        "from": "wb-bat"
+      }
+    },
+    {
+      "id": "wb-can",
+      "label": "can",
+      "emoji": "🥫",
+      "fact": "Beans come in a can.",
+      "tags": [
+        "word"
+      ],
+      "family": "an"
+    },
+    {
+      "id": "wb-fan",
+      "label": "fan",
+      "emoji": "🪭",
+      "fact": "A fan keeps you cool.",
+      "tags": [
+        "word"
+      ],
+      "family": "an",
+      "build": {
+        "from": "wb-can"
+      }
+    },
+    {
+      "id": "wb-van",
+      "label": "van",
+      "emoji": "🚐",
+      "fact": "A van carries lots of things.",
+      "tags": [
+        "word"
+      ],
+      "family": "an",
+      "build": {
+        "from": "wb-fan"
+      }
+    },
+    {
+      "id": "wb-pig",
+      "label": "pig",
+      "emoji": "🐖",
+      "fact": "A pig rolls in the mud.",
+      "tags": [
+        "word"
+      ],
+      "family": "ig"
+    },
+    {
+      "id": "wb-pan",
+      "label": "pan",
+      "emoji": "🍳",
+      "fact": "We cook eggs in a pan.",
+      "tags": [
+        "word"
+      ],
+      "family": "an",
+      "build": {
+        "from": "wb-van"
+      }
+    },
+    {
+      "id": "wb-dig",
+      "label": "dig",
+      "emoji": "⛏️",
+      "fact": "We dig in the shamba.",
+      "tags": [
+        "word"
+      ],
+      "family": "ig",
+      "build": {
+        "from": "wb-pig"
+      }
+    },
+    {
+      "id": "wb-big",
+      "label": "big",
+      "emoji": "🐘",
+      "fact": "An elephant is big.",
+      "tags": [
+        "word"
+      ],
+      "family": "ig",
+      "build": {
+        "from": "wb-dig"
+      }
+    },
+    {
+      "id": "wb-dog",
+      "label": "dog",
+      "emoji": "🐕",
+      "fact": "A dog wags its tail.",
+      "tags": [
+        "word"
+      ]
+    },
+    {
+      "id": "wb-dogs",
+      "label": "dogs",
+      "emoji": "🐕",
+      "fact": "Three dogs. Woof, woof, woof!",
+      "tags": [
+        "word"
+      ],
+      "build": {
+        "from": "wb-dog",
+        "add": "s"
+      }
+    },
+    {
+      "id": "wb-hen",
+      "label": "hen",
+      "emoji": "🐔",
+      "fact": "A hen lays eggs.",
+      "tags": [
+        "word"
+      ]
+    },
+    {
+      "id": "wb-hens",
+      "label": "hens",
+      "emoji": "🐔",
+      "fact": "Lots of hens in the yard.",
+      "tags": [
+        "word"
+      ],
+      "build": {
+        "from": "wb-hen",
+        "add": "s"
+      }
+    },
+    {
+      "id": "wb-cup",
+      "label": "cup",
+      "emoji": "☕",
+      "fact": "A cup of chai.",
+      "tags": [
+        "word"
+      ]
+    },
+    {
+      "id": "wb-cups",
+      "label": "cups",
+      "emoji": "☕",
+      "fact": "Cups for everyone!",
+      "tags": [
+        "word"
+      ],
+      "build": {
+        "from": "wb-cup",
+        "add": "s"
+      }
+    },
+    {
+      "id": "wb-sun",
+      "label": "sun",
+      "emoji": "☀️",
+      "fact": "The sun keeps us warm.",
+      "tags": [
+        "word"
+      ]
+    },
+    {
+      "id": "wb-flower",
+      "label": "flower",
+      "emoji": "🌸",
+      "fact": "A flower smells sweet.",
+      "tags": [
+        "word"
+      ]
+    },
+    {
+      "id": "wb-sunflower",
+      "label": "sunflower",
+      "emoji": "🌻",
+      "fact": "A sunflower turns to face the sun.",
+      "tags": [
+        "word"
+      ],
+      "build": {
+        "join": [
+          "wb-sun",
+          "wb-flower"
+        ]
+      }
+    },
+    {
+      "id": "wb-foot",
+      "label": "foot",
+      "emoji": "🦶",
+      "fact": "You have two feet.",
+      "tags": [
+        "word"
+      ]
+    },
+    {
+      "id": "wb-ball",
+      "label": "ball",
+      "emoji": "🏀",
+      "fact": "A ball bounces.",
+      "tags": [
+        "word"
+      ]
+    },
+    {
+      "id": "wb-football",
+      "label": "football",
+      "emoji": "⚽",
+      "fact": "You kick a football with your foot.",
+      "tags": [
+        "word"
+      ],
+      "build": {
+        "join": [
+          "wb-foot",
+          "wb-ball"
+        ]
+      }
+    },
+    {
+      "id": "wb-rain",
+      "label": "rain",
+      "emoji": "🌧️",
+      "fact": "Rain falls from the clouds.",
+      "tags": [
+        "word"
+      ]
+    },
+    {
+      "id": "wb-bow",
+      "label": "bow",
+      "emoji": "🎀",
+      "fact": "A bow is a ribbon tied in loops.",
+      "tags": [
+        "word"
+      ]
+    },
+    {
+      "id": "wb-rainbow",
+      "label": "rainbow",
+      "emoji": "🌈",
+      "fact": "A rainbow comes when the sun shines through rain.",
+      "tags": [
+        "word"
+      ],
+      "build": {
+        "join": [
+          "wb-rain",
+          "wb-bow"
+        ]
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "word-building-1",
+      "title": "Word family: -at",
+      "focus": [
+        "wb-cat",
+        "wb-hat",
+        "wb-bat",
+        "wb-rat"
+      ],
+      "exercises": [
+        {
+          "type": "build-word"
+        },
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "build-word"
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "build-word"
+        }
+      ]
+    },
+    {
+      "id": "word-building-2",
+      "title": "Word families: -an and -ig",
+      "focus": [
+        "wb-can",
+        "wb-fan",
+        "wb-van",
+        "wb-pan",
+        "wb-pig",
+        "wb-dig",
+        "wb-big"
+      ],
+      "review": [
+        "wb-cat"
+      ],
+      "exercises": [
+        {
+          "type": "build-word"
+        },
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "build-word"
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "build-word"
+        }
+      ]
+    },
+    {
+      "id": "word-building-3",
+      "title": "More than one",
+      "focus": [
+        "wb-dog",
+        "wb-dogs",
+        "wb-hen",
+        "wb-hens",
+        "wb-cup",
+        "wb-cups"
+      ],
+      "exercises": [
+        {
+          "type": "build-word"
+        },
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "build-word"
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "build-word"
+        }
+      ]
+    },
+    {
+      "id": "word-building-4",
+      "title": "Joining words",
+      "focus": [
+        "wb-sun",
+        "wb-flower",
+        "wb-sunflower",
+        "wb-foot",
+        "wb-ball",
+        "wb-football",
+        "wb-rain",
+        "wb-bow",
+        "wb-rainbow"
+      ],
+      "exercises": [
+        {
+          "type": "build-word"
+        },
+        {
+          "type": "listen-tap",
+          "choices": 3
+        },
+        {
+          "type": "build-word"
+        },
+        {
+          "type": "match"
+        },
+        {
+          "type": "build-word"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "review": 4,
+    "game": "memory"
+  }
+}

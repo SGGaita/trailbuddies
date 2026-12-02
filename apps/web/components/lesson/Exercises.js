@@ -672,8 +672,9 @@ const Slot = ({ filled, ok, label, children, drop, onClick, sx }) => (
  * go back. Tap a filled slot to take a card out.
  */
 export function Sequence({ step, hint, done, onTry, e2e }) {
-  const n = step.items.length;
-  const [slots, setSlots] = useState(() => Array(n).fill(null));
+  // CNT-12: word families and endings start with the word's other letters in place.
+  const [slots, setSlots] = useState(() => step.items.map((x) => (x.given ? x.id : null)));
+  const mode = step.extra?.mode;
   const [locked, setLocked] = useState(/** @type {number[]} */ ([]));
   const [shakeId, shake] = useShake();
   const byId = Object.fromEntries(step.options.map((o) => [o.id, o]));
@@ -886,8 +887,9 @@ export function Sort({ step, hint, done, onTry, e2e, band, voice, buddy, say }) 
  * is said as it goes in; a wrong letter wiggles back; the word is read when complete.
  */
 export function BuildWord({ step, hint, done, onTry, e2e, band, voice, buddy }) {
-  const n = step.items.length;
-  const [slots, setSlots] = useState(() => Array(n).fill(null));
+  // CNT-12: word families and endings start with the word's other letters in place.
+  const [slots, setSlots] = useState(() => step.items.map((x) => (x.given ? x.id : null)));
+  const mode = step.extra?.mode;
   const [shakeId, shake] = useShake();
   const byId = Object.fromEntries(step.options.map((o) => [o.id, o]));
   const used = slots.filter(Boolean);
@@ -916,9 +918,7 @@ export function BuildWord({ step, hint, done, onTry, e2e, band, voice, buddy }) 
       sx={{ display: "flex", flexDirection: "column", alignItems: "center", gap: { xs: 2, sm: 3 } }}
       {...(e2e ? { "data-word": step.target.label } : {})}
     >
-      <Box aria-hidden="true" sx={{ fontSize: { xs: 84, sm: 112 }, lineHeight: 1 }}>
-        <ItemFace it={step.target} />
-      </Box>
+      <BuildPicture step={step} mode={mode} done={done} />
       <Row sx={{ gap: { xs: 1, sm: 1.5 } }}>
         {slots.map((id, i) => (
           <Slot
@@ -926,8 +926,8 @@ export function BuildWord({ step, hint, done, onTry, e2e, band, voice, buddy }) 
             drop={`slot-${i}`}
             filled={!!id}
             ok={!!id}
-            label={id ? `Letter ${i + 1}: ${byId[id].letter}` : `Letter ${i + 1}: empty`}
-            sx={{ textTransform: "lowercase" }}
+            label={id ? `${mode === "join" ? "Word" : "Letter"} ${i + 1}: ${byId[id].letter}` : `${mode === "join" ? "Word" : "Letter"} ${i + 1}: empty`}
+            sx={{ textTransform: "lowercase", ...(mode === "join" ? { minWidth: { xs: 120, sm: 170 } } : {}), ...(step.items[i].given ? { opacity: 0.85 } : {}) }}
           >
             {id ? byId[id].label : ""}
           </Slot>
@@ -943,7 +943,7 @@ export function BuildWord({ step, hint, done, onTry, e2e, band, voice, buddy }) 
             onClick={() => tap(tile)}
             data={{ onPointerDown: drag.start(tile.id), ...(e2e ? { "data-letter": tile.letter } : {}) }}
             sx={{
-              minWidth: { xs: 72, sm: 96 },
+              minWidth: { xs: mode === "join" ? 110 : 72, sm: mode === "join" ? 150 : 96 },
               minHeight: { xs: 72, sm: 96 },
               textTransform: "lowercase",
               touchAction: "none",
@@ -955,6 +955,63 @@ export function BuildWord({ step, hint, done, onTry, e2e, band, voice, buddy }) 
           </Tile>
         ))}
       </Row>
+    </Box>
+  );
+}
+
+/**
+ * CNT-12: what build-word shows above the slots. A word to spell shows its picture; a word
+ * family shows the word it starts from; an ending shows one thing and then several; joining
+ * shows the two parts, and the joined picture once it's made.
+ */
+function BuildPicture({ step, mode, done }) {
+  const big = { fontSize: { xs: 72, sm: 104 }, lineHeight: 1 };
+  if (mode === "plural") {
+    const many = Array.from({ length: step.extra.count }, (_, i) => <ItemFace key={i} it={step.extra.from} />);
+    return (
+      <Row sx={{ gap: { xs: 2, sm: 4 }, alignItems: "center" }} aria-hidden="true">
+        <Box sx={{ ...big, fontSize: { xs: 56, sm: 80 } }}>
+          <ItemFace it={step.extra.from} />
+        </Box>
+        <Box sx={{ fontSize: 32, color: "text.secondary" }}>→</Box>
+        <Box sx={{ ...big, fontSize: { xs: 40, sm: 64 }, display: "flex", gap: 0.5 }}>{many}</Box>
+      </Row>
+    );
+  }
+  if (mode === "join") {
+    return (
+      <Row sx={{ gap: { xs: 1.5, sm: 3 }, alignItems: "center" }} aria-hidden="true">
+        {step.extra.parts.map((p, i) => (
+          <Box key={p.id} sx={{ display: "flex", alignItems: "center", gap: { xs: 1.5, sm: 3 } }}>
+            {i > 0 && <Box sx={{ fontSize: 32, color: "text.secondary" }}>+</Box>}
+            <Box sx={{ ...big, fontSize: { xs: 56, sm: 80 } }}>
+              <ItemFace it={p} />
+            </Box>
+          </Box>
+        ))}
+        <Box sx={{ fontSize: 32, color: "text.secondary" }}>=</Box>
+        <Box sx={{ ...big, opacity: done ? 1 : 0.25, filter: done ? "none" : "grayscale(1)" }} data-joined={done ? "yes" : "no"}>
+          {done ? <ItemFace it={step.target} /> : "?"}
+        </Box>
+      </Row>
+    );
+  }
+  if (mode === "change") {
+    return (
+      <Row sx={{ gap: { xs: 2, sm: 4 }, alignItems: "center" }} aria-hidden="true">
+        <Box sx={{ ...big, fontSize: { xs: 56, sm: 80 }, opacity: 0.7 }}>
+          <ItemFace it={step.extra.from} />
+        </Box>
+        <Box sx={{ fontSize: 32, color: "text.secondary" }}>→</Box>
+        <Box sx={big}>
+          <ItemFace it={step.target} />
+        </Box>
+      </Row>
+    );
+  }
+  return (
+    <Box aria-hidden="true" sx={{ fontSize: { xs: 84, sm: 112 }, lineHeight: 1 }}>
+      <ItemFace it={step.target} />
     </Box>
   );
 }

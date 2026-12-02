@@ -119,6 +119,13 @@
           "band": "explorer",
           "status": "draft",
           "lessons": 4
+        },
+        {
+          "id": "word-building",
+          "title": "Word building",
+          "band": "explorer",
+          "status": "draft",
+          "lessons": 4
         }
       ]
     },

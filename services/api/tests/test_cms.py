@@ -416,3 +416,17 @@ def test_scene_hunts_point_at_real_items():
     assert any('points at "hunt-hexagon"' in e for e in errs)
     del bad["scenes"]
     assert 'scene-hunt steps need a scene (add "scenes")' in cms.problems("unit", bad)
+
+
+def test_word_building_points_at_real_words():
+    """CNT-12: the server checks word building like the content package does."""
+    unit = json.loads((ROOT / "packages/content/src/units/language/word-building.json").read_text())
+    assert cms.problems("unit", unit) == []
+    bad = json.loads(json.dumps(unit))
+    dogs = next(i for i in bad["items"] if i["id"] == "wb-dogs")
+    dogs["label"] = "doggies"
+    sunflower = next(i for i in bad["items"] if i["id"] == "wb-sunflower")
+    sunflower["build"]["join"] = ["wb-sun", "wb-moon"]
+    errs = cms.problems("unit", bad)
+    assert any("dog + s doesn't make doggies" in e for e in errs)
+    assert any("join points at a word that isn't in this unit" in e for e in errs)
