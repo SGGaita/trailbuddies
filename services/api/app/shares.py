@@ -74,6 +74,10 @@ def lesson_package(lesson, voice: bool, removed: set[str]) -> dict:
             card.pop("photo")
         if not voice or card.get("voice") in removed:
             card.pop("voice", None)
+        # BLD-17: a drawing or a library shape travels; a typed name never does.
+        trace = c.get("trace") or {}
+        if trace.get("strokes") or trace.get("shape"):
+            card["trace"] = {k: trace[k] for k in ("strokes", "shape") if trace.get(k)}
         cards.append(card)
     out = _pick({k: getattr(lesson, k) for k in LESSON_FIELDS}, LESSON_FIELDS)
     return {**out, "cards": cards, "options": _pick(lesson.options or {}, OPTION_FIELDS)}

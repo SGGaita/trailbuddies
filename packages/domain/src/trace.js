@@ -124,6 +124,112 @@ export const GLYPHS = {
   hexagon: [polygon(regular(6, 50, 50, 40))],
 };
 
+/* ---------- BLD-17: grown-ups' own tracing ---------- */
+
+/**
+ * Ready-made shapes a grown-up can pick for a card. The glyph shapes plus a few things children
+ * love to draw; each is in the 100-unit box and drawn the way a child would.
+ * @type {Record<string, Stroke[]>}
+ */
+export const TRACE_LIBRARY = {
+  star: GLYPHS.star,
+  heart: GLYPHS.heart,
+  kite: [polygon([[50, 8], [78, 40], [50, 92], [22, 40]])],
+  house: [polygon([[50, 10], [86, 44], [86, 90], [14, 90], [14, 44]])],
+  fish: [join(arc(42, 50, 30, 22, 180, 360), line(72, 50, 90, 32), line(90, 32, 90, 68), line(90, 68, 72, 50), arc(42, 50, 30, 22, 0, 180))],
+  moon: [join(arc(50, 50, 38, 38, -90, 90), arc(40, 50, 24, 38, 90, -90))],
+  sun: [arc(50, 50, 20, 20, -90, 270), line(50, 22, 50, 8), line(78, 50, 92, 50), line(50, 78, 50, 92), line(22, 50, 8, 50)],
+  flower: [
+    arc(50, 24, 12, 12, 90, 450),
+    arc(72, 44, 12, 12, 180, 540),
+    arc(50, 64, 12, 12, -90, 270),
+    arc(28, 44, 12, 12, 0, 360),
+    line(50, 76, 50, 96),
+  ],
+  circle: GLYPHS.circle,
+  square: GLYPHS.square,
+  triangle: GLYPHS.triangle,
+  diamond: GLYPHS.diamond,
+};
+
+const lengthOfStroke = (s) => s.reduce((n, p, i) => (i ? n + Math.hypot(p[0] - s[i - 1][0], p[1] - s[i - 1][1]) : 0), 0);
+
+/** Ramer-Douglas-Peucker: drop points that sit on a nearly straight run. */
+function simplify(pts, eps) {
+  if (pts.length < 3) return pts;
+  const [a, b] = [pts[0], pts[pts.length - 1]];
+  const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  let worst = 0;
+  let at = 0;
+  for (let i = 1; i < pts.length - 1; i++) {
+    const p = pts[i];
+    // A closed stroke starts and ends at the same point: measure from that point instead.
+    const d = len < 1e-6 ? Math.hypot(p[0] - a[0], p[1] - a[1]) : Math.abs((b[0] - a[0]) * (a[1] - p[1]) - (a[0] - p[0]) * (b[1] - a[1])) / len;
+    if (d > worst) [worst, at] = [d, i];
+  }
+  if (worst <= eps) return [a, b];
+  return [...simplify(pts.slice(0, at + 1), eps).slice(0, -1), ...simplify(pts.slice(at), eps)];
+}
+
+/** Points every `step` units along a stroke, so a drawn path checks like a built-in one. */
+function resample(pts, step = 3) {
+  const out = [pts[0]];
+  for (let i = 1; i < pts.length; i++) {
+    const [x1, y1] = pts[i - 1];
+    const [x2, y2] = pts[i];
+    const n = Math.max(1, Math.ceil(Math.hypot(x2 - x1, y2 - y1) / step));
+    for (let k = 1; k <= n; k++) out.push([r1(x1 + ((x2 - x1) * k) / n), r1(y1 + ((y2 - y1) * k) / n)]);
+  }
+  return out;
+}
+
+export const DRAW_LIMITS = { strokes: 8, points: 400, minSize: 20, margin: 10 };
+
+/**
+ * A grown-up's drawing made ready to trace (BLD-17). Strokes come in the pad's 100-unit box;
+ * slips (strokes shorter than 3 units) are dropped, wobbles are smoothed, the drawing is fitted
+ * to the box with a margin, and each stroke keeps its start and direction.
+ * @param {number[][][]} raw strokes of [x, y] points
+ * @returns {{ strokes: Stroke[] } | { error: "empty" | "small" | "many" }}
+ */
+export function normaliseStrokes(raw) {
+  const strokes = (Array.isArray(raw) ? raw : [])
+    .map((s) => (Array.isArray(s) ? s : []).filter((p) => Array.isArray(p) && p.length >= 2 && p.every(Number.isFinite)).map(([x, y]) => [x, y]))
+    .filter((s) => s.length >= 2 && lengthOfStroke(s) >= 3);
+  if (!strokes.length) return { error: "empty" };
+  if (strokes.length > DRAW_LIMITS.strokes) return { error: "many" };
+  const all = strokes.flat();
+  const xs = all.map((p) => p[0]);
+  const ys = all.map((p) => p[1]);
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const size = Math.max(x1 - x0, y1 - y0);
+  if (size < DRAW_LIMITS.minSize) return { error: "small" };
+  const k = (100 - 2 * DRAW_LIMITS.margin) / size;
+  const cx = (x0 + x1) / 2;
+  const cy = (y0 + y1) / 2;
+  const fit = ([x, y]) => [50 + (x - cx) * k, 50 + (y - cy) * k];
+  return {
+    strokes: strokes.map((s) => resample(simplify(s.map(fit), 1.2)).slice(0, DRAW_LIMITS.points)),
+  };
+}
+
+/**
+ * A word laid out for tracing (BLD-17): its letters side by side in the box, from the app's
+ * letter paths, one after another. Letters the app can't trace are skipped.
+ * @param {string} text
+ * @returns {Stroke[] | null}
+ */
+export function textGlyph(text) {
+  const letters = [...String(text || "")].filter((ch) => GLYPHS[ch] || GLYPHS[ch.toUpperCase()]).slice(0, 10);
+  if (!letters.length) return null;
+  const n = letters.length;
+  const scale = Math.min(1, 1.6 / n);
+  const cell = 100 / n;
+  return letters.flatMap((ch, i) =>
+    (GLYPHS[ch] || GLYPHS[ch.toUpperCase()]).map((s) => s.map(([x, y]) => [r1(cell * i + cell / 2 + (x - 50) * scale), r1(50 + (y - 50) * scale)])),
+  );
+}
+
 /**
  * What a child would trace for an item: its letter (in the case it's shown), its number (0-10),
  * or its shape. Null when there's nothing to trace.

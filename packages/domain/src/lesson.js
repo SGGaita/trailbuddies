@@ -140,7 +140,8 @@ export function buildExercise(cfg, ctx) {
   }
   if (type === "case-match" && letters.length < 2) type = "listen-tap";
   if (type === "build-word" && !wordItems.length) type = "listen-tap";
-  const traceable = pool.filter((i) => glyphFor(i));
+  // BLD-17: a grown-up's card can carry its own strokes (a drawing, a library shape or a name).
+  const traceable = pool.filter((i) => i.traceStrokes?.length || glyphFor(i));
   if (type === "trace" && !traceable.length) type = "listen-tap";
   const clockable = pool.filter((i) => timeFor(i));
   if (type === "clock" && !clockable.length) type = "listen-tap";
@@ -361,9 +362,18 @@ export function buildExercise(cfg, ctx) {
   if (type === "trace") {
     // LES-12: trace a letter, number or shape, stroke by stroke from the start dot.
     // LES-20: a lesson traces its new items in order, each once; after that (or in a trophy) any.
-    const target = nextTrace?.() || nextOf((i) => !!glyphFor(i), traceable);
-    const glyph = glyphFor(target);
-    const what = typeof target.number === "number" ? `the number ${words(target)}` : isLetter(target) ? `the letter ${words(target)}` : `a ${words(target)}`;
+    const target = nextTrace?.() || nextOf((i) => traceable.includes(i), traceable);
+    const own = target.traceStrokes?.length ? target.traceStrokes : null;
+    const glyph = own ? null : glyphFor(target);
+    const what = own
+      ? target.traceText
+        ? words(target)
+        : `the ${words(target)}`
+      : typeof target.number === "number"
+        ? `the number ${words(target)}`
+        : isLetter(target)
+          ? `the letter ${words(target)}`
+          : `a ${words(target)}`;
     return {
       id,
       type,
@@ -371,7 +381,9 @@ export function buildExercise(cfg, ctx) {
       say: `Let's trace ${what}. Start at the green dot.`,
       target,
       itemIds: [target.id],
-      extra: { glyph, strokes: GLYPHS[glyph], tolerance: traceTolerance(band) },
+      extra: { glyph, strokes: own || GLYPHS[glyph], tolerance: traceTolerance(band) },
+      // BLD-17: a traced name or word is read out at the end.
+      ...(target.traceText ? { explain: { event: "lesson.word-done", vars: { word: target.traceText } } } : {}),
     };
   }
 
