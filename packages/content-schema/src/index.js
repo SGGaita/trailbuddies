@@ -113,6 +113,23 @@ export function unitChecks(unit) {
   });
   const unused = ids.filter((id) => !introduced.has(id));
   if (unused.length) errors.push(`items never introduced in a lesson: ${unused.join(", ")}`);
+  // CNT-12: word building points at words in this unit and spells out.
+  const byLabel = (id) => unit.items.find((x) => x.id === id);
+  for (const it of unit.items) {
+    const b = it.build;
+    if (!b) continue;
+    const word = it.label.toLowerCase();
+    if (b.join) {
+      const [p, q] = b.join.map(byLabel);
+      if (!p || !q) errors.push(`item "${it.id}": join points at a word that isn't in this unit`);
+      else if (p.label.toLowerCase() + q.label.toLowerCase() !== word) errors.push(`item "${it.id}": ${p.label} + ${q.label} doesn't make ${it.label}`);
+    } else if (b.from) {
+      const f = byLabel(b.from);
+      if (!f || f.id === it.id) errors.push(`item "${it.id}": builds from "${b.from}", which is not another item in this unit`);
+      else if (b.add && f.label.toLowerCase() + b.add !== word) errors.push(`item "${it.id}": ${f.label} + ${b.add} doesn't make ${it.label}`);
+      else if (!b.add && f.label.length !== it.label.length) errors.push(`item "${it.id}": ${f.label} and ${it.label} need the same number of letters to change one`);
+    } else errors.push(`item "${it.id}": build needs from or join`);
+  }
   // CNT-10: an opposite points at another item in the unit, and back.
   for (const it of unit.items)
     if (it.opposite) {

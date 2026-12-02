@@ -45,6 +45,18 @@
       }
     },
     "clue": { "$ref": "common.json#/$defs/text" },
+    "family": { "$ref": "common.json#/$defs/id", "description": "CNT-12: a word family (\"at\" for cat, hat, mat, sat); the buddy reads the family together" },
+    "build": {
+      "description": "CNT-12: how build-word makes this word. from: change letters of another word (cat → hat); from + add: add an ending (dog + s); join: two words (sun + flower)",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "from": { "$ref": "common.json#/$defs/id" },
+        "add": { "type": "string", "pattern": "^[a-z]{1,3}$" },
+        "count": { "type": "integer", "minimum": 2, "maximum": 6 },
+        "join": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "$ref": "common.json#/$defs/id" } }
+      }
+    },
     "opposite": { "$ref": "common.json#/$defs/id", "description": "CNT-10: the id of this item's opposite in the same unit (hot → cold)" }
   }
 }

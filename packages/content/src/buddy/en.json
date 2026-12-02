@@ -104,6 +104,18 @@
       "Not that basket. That's {bin}.",
       "Hmm, that one is {bin}. Try another!"
     ],
+    "lesson.word-family": [
+      "{words}. They all sound the same at the end!",
+      "{words}! One word family."
+    ],
+    "lesson.word-plural": [
+      "One {one}, {n} {many}!",
+      "Yes! One {one}, lots of {many}."
+    ],
+    "lesson.word-joined": [
+      "{a} and {b} make {word}!",
+      "{word}! You joined {a} and {b}."
+    ],
     "lesson.word-done": [
       "You made the word {word}!",
       "{word}! You built it!"

@@ -113,6 +113,33 @@ def unit_checks(unit: dict) -> list[str]:
     unused = [i for i in ids if i not in introduced]
     if unused:
         errors.append(f"items never introduced in a lesson: {', '.join(unused)}")
+    # CNT-12: word building points at words in this unit and spells out.
+    by_id_all = {i["id"]: i for i in unit["items"]}
+    for it in unit["items"]:
+        b = it.get("build")
+        if not b:
+            continue
+        word = it["label"].lower()
+        if b.get("join"):
+            p, q = (by_id_all.get(x) for x in b["join"])
+            if not p or not q:
+                errors.append(f'item "{it["id"]}": join points at a word that isn\'t in this unit')
+            elif p["label"].lower() + q["label"].lower() != word:
+                errors.append(f'item "{it["id"]}": {p["label"]} + {q["label"]} doesn\'t make {it["label"]}')
+        elif b.get("from"):
+            f = by_id_all.get(b["from"])
+            if not f or f["id"] == it["id"]:
+                errors.append(
+                    f'item "{it["id"]}": builds from "{b["from"]}", which is not another item in this unit'
+                )
+            elif b.get("add") and f["label"].lower() + b["add"] != word:
+                errors.append(f'item "{it["id"]}": {f["label"]} + {b["add"]} doesn\'t make {it["label"]}')
+            elif not b.get("add") and len(f["label"]) != len(it["label"]):
+                errors.append(
+                    f'item "{it["id"]}": {f["label"]} and {it["label"]} need the same number of letters'
+                )
+        else:
+            errors.append(f'item "{it["id"]}": build needs from or join')
     # CNT-10: an opposite points at another item in the unit, and back.
     by_id = {i["id"]: i for i in unit["items"]}
     for it in unit["items"]:

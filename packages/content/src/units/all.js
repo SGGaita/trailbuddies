@@ -15,6 +15,7 @@ import blendingCvc from "./language/blending-cvc.json" with { type: "json" };
 import traceCapitalLetters from "./language/trace-capital-letters.json" with { type: "json" };
 import traceSmallLetters from "./language/trace-small-letters.json" with { type: "json" };
 import blendsAndDigraphs from "./language/blends-and-digraphs.json" with { type: "json" };
+import wordBuilding from "./language/word-building.json" with { type: "json" };
 import whereAnimalsLive from "./animals/where-animals-live.json" with { type: "json" };
 import animalSounds from "./animals/animal-sounds.json" with { type: "json" };
 import domesticAnimals from "./animals/domestic-animals.json" with { type: "json" };
@@ -86,6 +87,7 @@ import blendingCvcAssets from "./language/blending-cvc.assets.json" with { type:
 import traceCapitalLettersAssets from "./language/trace-capital-letters.assets.json" with { type: "json" };
 import traceSmallLettersAssets from "./language/trace-small-letters.assets.json" with { type: "json" };
 import blendsAndDigraphsAssets from "./language/blends-and-digraphs.assets.json" with { type: "json" };
+import wordBuildingAssets from "./language/word-building.assets.json" with { type: "json" };
 import whereAnimalsLiveAssets from "./animals/where-animals-live.assets.json" with { type: "json" };
 import animalSoundsAssets from "./animals/animal-sounds.assets.json" with { type: "json" };
 import domesticAnimalsAssets from "./animals/domestic-animals.assets.json" with { type: "json" };
@@ -144,7 +146,7 @@ import signsThatHelpAssets from "./directions/signs-that-help.assets.json" with 
 import compassAndMapsAssets from "./directions/compass-and-maps.assets.json" with { type: "json" };
 
 /** @type {any[]} */
-export const ALL_UNITS = [counting15, counting610, numberShapes010, moreLessSame, traceMyNumbers, numbers1120, numberBonds10, lettersAE, letterSounds1, letterSounds2, upperLower, blendingCvc, traceCapitalLetters, traceSmallLetters, blendsAndDigraphs, whereAnimalsLive, animalSounds, domesticAnimals, farmAnimals, animalPatterns, wildAnimals, animalGroups, redYellowBlue, moreColours, coloursOfThings, sameDifferentColour, mixingColours, colourHuntAtTheMarket, warmAndCool, circleSquareTriangle, moreShapes, bigSmallShapes, shapesAroundUs, sidesAndCorners, traceShapes, shapeHuntInTown, solidShapes, dayAndNight, clocksAndMyDay, tellTheTime, quarterPastAndTo, lookAtTheSky, myFirstSpaceMission, planetsInOrder, meetTheFeelings, beingAGoodFriend, bigFeelings, watchTheWeather, mySeasons, wildWeather, plantsAroundUs, fruitAndVegetables, howPlantsGrow, bigAndSmall, opposites, oppositePairs, thingsThatGo, wheelsWingsSails, vehiclesAtWork, letsPlay, sportsKit, teamOrSolo, myBody, fiveSenses, insideMyBody, upHighDownLow, whereIsIt, insideOrOutside, whichWay, signsThatHelp, compassAndMaps];
+export const ALL_UNITS = [counting15, counting610, numberShapes010, moreLessSame, traceMyNumbers, numbers1120, numberBonds10, lettersAE, letterSounds1, letterSounds2, upperLower, blendingCvc, traceCapitalLetters, traceSmallLetters, blendsAndDigraphs, wordBuilding, whereAnimalsLive, animalSounds, domesticAnimals, farmAnimals, animalPatterns, wildAnimals, animalGroups, redYellowBlue, moreColours, coloursOfThings, sameDifferentColour, mixingColours, colourHuntAtTheMarket, warmAndCool, circleSquareTriangle, moreShapes, bigSmallShapes, shapesAroundUs, sidesAndCorners, traceShapes, shapeHuntInTown, solidShapes, dayAndNight, clocksAndMyDay, tellTheTime, quarterPastAndTo, lookAtTheSky, myFirstSpaceMission, planetsInOrder, meetTheFeelings, beingAGoodFriend, bigFeelings, watchTheWeather, mySeasons, wildWeather, plantsAroundUs, fruitAndVegetables, howPlantsGrow, bigAndSmall, opposites, oppositePairs, thingsThatGo, wheelsWingsSails, vehiclesAtWork, letsPlay, sportsKit, teamOrSolo, myBody, fiveSenses, insideMyBody, upHighDownLow, whereIsIt, insideOrOutside, whichWay, signsThatHelp, compassAndMaps];
 
 /** Each unit's asset manifest (images and recordings with their review status), by unit id. */
 /** @type {Record<string, any>} */
@@ -164,6 +166,7 @@ export const ALL_ASSETS = {
   "trace-capital-letters": traceCapitalLettersAssets,
   "trace-small-letters": traceSmallLettersAssets,
   "blends-and-digraphs": blendsAndDigraphsAssets,
+  "word-building": wordBuildingAssets,
   "where-animals-live": whereAnimalsLiveAssets,
   "animal-sounds": animalSoundsAssets,
   "domestic-animals": domesticAnimalsAssets,
