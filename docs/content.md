@@ -113,3 +113,14 @@ pnpm content units:index && pnpm content:validate
 Then open a PR. Uploaded pictures stay on the server, so their manifest entries point at `/api/content/assets/<id>`.
 
 The JSON Schemas are copied for the API by `pnpm --filter @trailbuddies/content-schema schemas:api` (writes `services/api/app/content_schemas.json`). Run it after changing a schema; a test fails if the copy is out of date.
+
+## Reviewing every unit one by one (CMS-14)
+
+The **Review every unit** card at the top of `/admin/content` tracks your own check of each unit, separately from publishing. Checking a unit never changes what children can play.
+
+1. Press **Start reviewing** (or **Carry on reviewing**). The first unit still to review opens, in trail order.
+2. Press **Preview as a child** at the top and play it.
+3. In **Your review**, press **Looks good**, or **Needs changes** and write what (a note is required). **Back to review** clears it.
+4. Press **Next: …** to open the next unit still to review. The card shows how many are left.
+
+The filter chips show units to review, needing changes, or looking good. Editing a unit marked **Looks good** puts it back on the list. Reviewers and admins can mark units; editors can see the checks. Each check is kept with who made it and when (`content_checks`, migration 0017), and every change is in the admin log.

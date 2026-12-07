@@ -770,6 +770,18 @@ class ContentDoc(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
+class ContentCheck(Base):
+    """CMS-14: the owner's review of a built-in unit, one by one. No row means "to review".
+    Separate from publishing: a unit children can play stays playable whatever its check."""
+
+    __tablename__ = "content_checks"
+    unit_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    state: Mapped[str] = mapped_column(String(10), doc="ok or changes")
+    note: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    checked_by: Mapped[str] = mapped_column(String(320))
+    checked_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
 class ContentAsset(Base):
     """CMS-03: a picture staff uploaded for a built-in unit. It passes the image check, then a
     reviewer or admin approves it before it can be published to children."""

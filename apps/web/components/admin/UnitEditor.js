@@ -28,6 +28,7 @@ import { ChoiceChip, Field, Pill, inputSx } from "@/components/builder/parts";
 import { api } from "@/lib/account";
 import { previewHref } from "@/lib/cmsPreview";
 import { uploadContentPicture } from "@/lib/contentUpload";
+import ReviewCheck from "./ReviewCheck";
 import SceneEditor from "./SceneEditor";
 import StaffDialog from "./StaffDialog";
 import { StaffHead, useStaff } from "./StaffShell";
@@ -330,6 +331,7 @@ function Editor({ loaded, me, onSaved, flash }) {
           {msg.text}
         </Alert>
       )}
+      {(can(me.role, "review") || can(me.role, "edit")) && <ReviewCheck unitId={unit.id} canCheck={can(me.role, "review")} />}
       <Card sx={{ p: 1.75, bgcolor: loaded.changes.length || dirty ? colors.sun.soft : "background.paper" }} data-testid="unit-status">
         <Typography sx={{ fontSize: 14 }}>
           {dirty ? t("cms.unsaved") : loaded.changes.length ? t("cms.inDraft", { list: loaded.changes.join("; ") }) : t("cms.sameAsLive")}

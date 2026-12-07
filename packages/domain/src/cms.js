@@ -257,3 +257,34 @@ export function ruleText(rule, unitName = (id) => id) {
 
 /** The trails children see on the map: archived ones are hidden (progress is kept). */
 export const mapSubjects = (subjects) => subjects.filter((s) => !s.archived);
+
+/* ---------- CMS-14: the owner's review, one unit at a time ---------- */
+
+/**
+ * A unit's check: "to-review" (no check yet, or edited since), "ok" or "changes".
+ * @param {Record<string, { state: string }>} checks @param {string} id
+ */
+export const checkOf = (checks, id) => checks?.[id]?.state || "to-review";
+
+/**
+ * Units in trail order (the order children meet them), each with its check, and the counts.
+ * Only units that have content can be reviewed.
+ * @param {Array<{ id: string, units: Array<{ id: string, has_content?: boolean }> }>} subjects
+ * @param {Record<string, { state: string }>} checks
+ */
+export function checkList(subjects, checks) {
+  const units = subjects.flatMap((s) => s.units.filter((u) => u.has_content !== false).map((u) => ({ ...u, subject: s.id, check: checkOf(checks, u.id) })));
+  const count = (st) => units.filter((u) => u.check === st).length;
+  return { units, counts: { "to-review": count("to-review"), ok: count("ok"), changes: count("changes"), all: units.length } };
+}
+
+/**
+ * The next unit to review after this one (wrapping round to the start), or null when
+ * everything has been checked.
+ * @param {ReturnType<typeof checkList>["units"]} units @param {string | null} after
+ */
+export function nextToCheck(units, after = null) {
+  const at = after ? units.findIndex((u) => u.id === after) : -1;
+  const ordered = [...units.slice(at + 1), ...units.slice(0, at + 1)];
+  return ordered.find((u) => u.check === "to-review" && u.id !== after) || null;
+}

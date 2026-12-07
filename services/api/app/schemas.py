@@ -702,6 +702,13 @@ class ContentImportIn(Strict):
     badges: list[dict] | None = Field(default=None, max_length=500)
 
 
+class CheckIn(Strict):
+    """CMS-14: the owner's check of one unit. to-review clears it."""
+
+    state: Literal["to-review", "ok", "changes"]
+    note: str | None = Field(default=None, max_length=500)
+
+
 class UnitSaveIn(Strict):
     unit: dict
     assets: dict | None = None

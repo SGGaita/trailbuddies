@@ -7,12 +7,13 @@ import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
 import Typography from "@mui/material/Typography";
 import { bundledContent } from "@trailbuddies/content";
-import { can } from "@trailbuddies/domain";
+import { can, checkList, checkOf, nextToCheck } from "@trailbuddies/domain";
 import { t } from "@trailbuddies/i18n";
 import { colors } from "@trailbuddies/tokens";
-import { Pill } from "@/components/builder/parts";
+import { ChoiceChip, Pill } from "@/components/builder/parts";
 import { api } from "@/lib/account";
 import DraftBanner from "./DraftBanner";
+import { CheckPill, reviewHref } from "./ReviewCheck";
 import { StaffHead, useStaff } from "./StaffShell";
 
 /** Save the published version as a file, for `pnpm content export:apply` (CMS-02). */
@@ -113,12 +114,53 @@ function newInApp(subjects) {
   return { trails, units: n };
 }
 
+/**
+ * CMS-14: how far the owner's review has got, filters, and a button to start (or carry on)
+ * reviewing units one by one in trail order. Children keep playing everything meanwhile.
+ */
+function Checklist({ subjects, checks, show, setShow }) {
+  const { units, counts } = checkList(subjects, checks);
+  const next = nextToCheck(units);
+  return (
+    <Card sx={{ p: 2, display: "flex", flexDirection: "column", gap: 1.25 }} data-testid="checklist">
+      <Box sx={{ display: "flex", gap: 1.5, alignItems: "center", flexWrap: "wrap" }}>
+        <Box sx={{ flex: "1 1 280px" }}>
+          <Typography component="h2" sx={{ fontWeight: 800, fontSize: 18 }}>
+            {t("check.listTitle")}
+          </Typography>
+          <Typography sx={{ fontSize: 14, color: "text.secondary" }}>{t("check.listSub", { ok: counts.ok, all: counts.all })}</Typography>
+        </Box>
+        {next ? (
+          <Button variant="contained" component={Link} href={reviewHref(next.id)} data-start-review>
+            {counts.ok + counts.changes ? t("check.carryOn") : t("check.start")}
+          </Button>
+        ) : (
+          <Typography sx={{ fontWeight: 700, color: colors.leaf.deep }}>{t("check.allDone")}</Typography>
+        )}
+      </Box>
+      <Box sx={{ height: 10, borderRadius: 5, bgcolor: colors.sand, overflow: "hidden", display: "flex" }} aria-hidden="true">
+        <Box sx={{ width: `${(100 * counts.ok) / Math.max(1, counts.all)}%`, bgcolor: colors.leaf.main }} />
+        <Box sx={{ width: `${(100 * counts.changes) / Math.max(1, counts.all)}%`, bgcolor: colors.bad.main }} />
+      </Box>
+      <Box role="group" aria-label={t("check.filter")} sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
+        {["all", "to-review", "changes", "ok"].map((k) => (
+          <ChoiceChip key={k} on={show === k} onClick={() => setShow(k)}>
+            {t(`check.show.${k}`, { n: counts[k] })}
+          </ChoiceChip>
+        ))}
+      </Box>
+    </Card>
+  );
+}
+
 export default function ContentLibrary() {
   const me = useStaff();
   const [data, setData] = useState(/** @type {any} */ (null));
   const [msg, setMsg] = useState(/** @type {{ tone: "success" | "error" | "info", text: string } | null} */ (null));
   const [reload, setReload] = useState(0);
   const [busy, setBusy] = useState(false);
+  const [checks, setChecks] = useState(/** @type {Record<string, any> | null} */ (null));
+  const [show, setShow] = useState("all");
   const say = (tone, text) => setMsg({ tone, text });
   const refresh = () => setReload((n) => n + 1);
 
@@ -127,6 +169,10 @@ export default function ContentLibrary() {
     api.content().then(
       (d) => live && setData(d),
       (e) => live && setMsg({ tone: "error", text: e.message }),
+    );
+    api.contentChecks().then(
+      (d) => live && setChecks(d.checks || {}),
+      () => live && setChecks(null),
     );
     return () => {
       live = false;
@@ -212,13 +258,14 @@ export default function ContentLibrary() {
             </Card>
           )}
           {can(me.role, "approve-asset") && <Approvals me={me} onDone={refresh} say={say} />}
+          {checks && <Checklist subjects={subjects} checks={checks} show={show} setShow={setShow} />}
           <Box sx={{ display: "grid", gap: 2, gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 320px), 1fr))", alignItems: "start" }}>
             {subjects.map((s) => (
               <Card key={s.id} sx={{ p: 2, display: "flex", flexDirection: "column", gap: 0.5 }} data-subject={s.id}>
                 <Typography component="h2" sx={{ fontWeight: 800, fontSize: 18, mb: 0.5 }}>
                   {s.name}
                 </Typography>
-                {s.units.map((u) => {
+                {s.units.filter((u) => show === "all" || !checks || (u.has_content && checkOf(checks, u.id) === show)).map((u) => {
                   const body = (
                     <>
                       <Box sx={{ flex: 1, minWidth: 0 }}>
@@ -229,8 +276,13 @@ export default function ContentLibrary() {
                         <Box component="span" sx={{ color: "text.secondary", fontSize: 13 }}>
                           {u.has_content ? t("cms.unitLine", { n: u.items, band: t(`band.${u.band}`) }) : t("cms.planned")}
                         </Box>
+                        {(u.edited || u.status === "draft" || (checks && u.has_content)) && (
+                          <Box sx={{ mt: 0.5, display: "flex", gap: 0.75, flexWrap: "wrap" }}>
+                            {u.edited ? <Pill tone="sun">{t("cms.edited")}</Pill> : u.status === "draft" && <Pill>{t("cms.status.draft")}</Pill>}
+                            {checks && u.has_content && <CheckPill state={checkOf(checks, u.id)} />}
+                          </Box>
+                        )}
                       </Box>
-                      {u.edited ? <Pill tone="sun">{t("cms.edited")}</Pill> : u.status === "draft" && <Pill>{t("cms.status.draft")}</Pill>}
                       {u.has_content && (
                         <Box component="span" sx={{ color: colors.leaf.deep, fontWeight: 700, fontSize: 14, whiteSpace: "nowrap" }}>
                           {can(me.role, "edit") ? t("cms.edit") : t("cms.view")} ›
