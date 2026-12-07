@@ -136,6 +136,10 @@ export function createClient({ baseUrl, fetch: f = (...a) => globalThis.fetch(..
     /** CNT-05: trails and units this app ships that the database doesn't have yet, as drafts. */
     importNewContent: (body) => post("/admin/content/import-new", body),
     contentUnit: (id) => request(`/admin/content/units/${encodeURIComponent(id)}`),
+    /** CMS-14: the owner's check of each unit (missing = still to review). */
+    contentChecks: () => request("/admin/content/checks"),
+    /** CMS-14: state is "ok", "changes" (with a note) or "to-review". */
+    setContentCheck: (id, state, note) => request(`/admin/content/checks/${encodeURIComponent(id)}`, { method: "PUT", json: { state, note } }),
     saveContentUnit: (id, unit, assets) =>
       request(`/admin/content/units/${encodeURIComponent(id)}`, { method: "PUT", json: assets ? { unit, assets } : { unit } }),
     discardDraft: () => request("/admin/content/draft", { method: "DELETE" }),

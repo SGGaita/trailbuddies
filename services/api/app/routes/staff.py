@@ -22,10 +22,11 @@ from sqlalchemy.orm import Session as DbSession
 from .. import cms
 from ..db import get_session, utcnow
 from ..media_check import Rejected, check_photo
-from ..models import AdminLog, ContentAsset, ContentDoc, ContentVersion, StaffMember, User
+from ..models import AdminLog, ContentAsset, ContentCheck, ContentDoc, ContentVersion, StaffMember, User
 from ..schemas import (
     AssetDecisionIn,
     BadgeSaveIn,
+    CheckIn,
     ContentAssetIn,
     ContentImportIn,
     MediaCompleteIn,
@@ -475,8 +476,56 @@ def save_unit(
     cms.log(
         db, s.email, "unit_save", unit_id, {"version": draft.id, "changes": cms.diff_unit(old.data, unit)}
     )
+    # CMS-14: a unit that was checked goes back on the review list once it's edited.
+    check = db.get(ContentCheck, unit_id)
+    if check and check.state == "ok" and cms.diff_unit(old.data, unit):
+        db.delete(check)
     db.commit()
     return get_unit(unit_id, s, db)
+
+
+def check_out(c: ContentCheck) -> dict:
+    return {"state": c.state, "note": c.note, "by": c.checked_by, "at": iso(c.checked_at)}
+
+
+@router.get("/admin/content/checks")
+def checks(s: Staff = Depends(staff), db: DbSession = Depends(get_session)) -> dict:
+    """CMS-14: the owner's review of each unit; a unit missing here is still to review."""
+    if not (cms.can(s.role, "edit") or cms.can(s.role, "review")):
+        s.need("review")
+    return {"checks": {c.unit_id: check_out(c) for c in db.scalars(select(ContentCheck))}}
+
+
+@router.put("/admin/content/checks/{unit_id}")
+def set_check(
+    unit_id: str, body: CheckIn, s: Staff = Depends(staff), db: DbSession = Depends(get_session)
+) -> dict:
+    """CMS-14: mark one unit as looking good, needing changes, or back to review.
+    It never changes what children can play."""
+    s.need("review")
+    u, _, _ = unit_doc(db, unit_id, True)
+    if not u:
+        raise HTTPException(404, "No content for that unit")
+    if body.state == "changes" and not (body.note or "").strip():
+        raise HTTPException(
+            422,
+            {"code": "invalid", "message": "Say what needs changing.", "problems": ["/note is needed"]},
+        )
+    c = db.get(ContentCheck, unit_id)
+    if body.state == "to-review":
+        if c:
+            db.delete(c)
+    else:
+        if not c:
+            c = ContentCheck(unit_id=unit_id, state=body.state, checked_by=s.email)
+            db.add(c)
+        c.state = body.state
+        c.note = (body.note or "").strip() or None
+        c.checked_by = s.email
+        c.checked_at = utcnow()
+    cms.log(db, s.email, "unit_check", unit_id, {"state": body.state})
+    db.commit()
+    return {"unit": unit_id, "check": check_out(c) if body.state != "to-review" else None}
 
 
 @router.delete("/admin/content/draft", status_code=204)

@@ -207,6 +207,23 @@ function staffRoutes(srv, route, { path, method, body, user }) {
     cmsLog(srv, email, "content_import", "v1", { units: body.units.length });
     return json(route, 201, cmsSummary(srv));
   }
+  // CMS-14: the owner's review of each unit, one by one; never changes what children play.
+  if (path === "/admin/content/checks" && method === "GET")
+    return cmsCan(srv, email, "edit") || cmsCan(srv, email, "review") ? json(route, 200, { checks: srv.cms.checks || {} }) : need("review");
+  const chk = path.match(/^\/admin\/content\/checks\/([^/]+)$/);
+  if (chk && method === "PUT") {
+    const no = need("review");
+    if (no) return no;
+    const id = decodeURIComponent(chk[1]);
+    if (!cmsCurrent(srv)?.units?.[id]) return json(route, 404, { detail: "No content for that unit" });
+    if (body.state === "changes" && !String(body.note || "").trim())
+      return json(route, 422, { detail: { code: "invalid", message: "Say what needs changing.", problems: ["/note is needed"] } });
+    srv.cms.checks = srv.cms.checks || {};
+    if (body.state === "to-review") delete srv.cms.checks[id];
+    else srv.cms.checks[id] = { state: body.state, note: String(body.note || "").trim() || null, by: email, at: new Date().toISOString() };
+    cmsLog(srv, email, "unit_check", id, { state: body.state });
+    return json(route, 200, { unit: id, check: srv.cms.checks[id] || null });
+  }
   if (path === "/admin/content/import-new" && method === "POST") {
     // CNT-05: what the bundle ships and the database lacks, into the draft, as drafts.
     const no = need("edit");
@@ -287,6 +304,7 @@ function staffRoutes(srv, route, { path, method, body, user }) {
     const cat = cur.catalogue;
     d.catalogue = { ...cat, subjects: cat.subjects.map((sub) => ({ ...sub, units: sub.units.map((e) => (e.id === id ? syncEntry(e, unit) : e)) })) };
     cmsLog(srv, email, "unit_save", id, { version: d.version });
+    if (srv.cms.checks?.[id]?.state === "ok") delete srv.cms.checks[id]; // CMS-14: back on the list
     return json(route, 200, unitOut());
   }
   if (path === "/admin/content/draft" && method === "DELETE") {
