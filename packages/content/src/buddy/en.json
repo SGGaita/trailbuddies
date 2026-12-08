@@ -133,6 +133,14 @@
       "Hooray! You earned the {badge} badge!",
       "A new badge! {badge}! I'm so proud of you!"
     ],
+    "badge.secret": [
+      "Ooh, a secret badge! You found {badge}! Dance with me!",
+      "Shh, it's a secret! You discovered {badge}! Let's dance!"
+    ],
+    "badge.secret-hint": [
+      "That one's a secret! Keep exploring and you might find it.",
+      "Hmm, a mystery badge! Try new things to discover it."
+    ],
     "shop.need-more": [
       "Just {n} more treasures and it's yours! Shall we save for it?"
     ],

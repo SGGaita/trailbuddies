@@ -48,9 +48,9 @@ describe("economy (RWD-03, RWD-09)", () => {
 
 const base = { progress: {}, stars: 0, badges: [], answers: [], results: [], games: [], mastery: {}, byDay: {}, goal: 2, now: NOW };
 describe("badge engine (BDG-01, BDG-02)", () => {
-  test("15 built-in badges across five categories with tiers", () => {
-    expect(badges).toHaveLength(15);
-    expect(new Set(badges.map((b) => b.category))).toEqual(new Set(["learning", "mastery", "effort", "consistency", "exploration"]));
+  test("18 built-in badges across five categories plus secret ones, with tiers", () => {
+    expect(badges).toHaveLength(18);
+    expect(new Set(badges.map((b) => b.category))).toEqual(new Set(["learning", "mastery", "effort", "consistency", "exploration", "hidden"]));
     expect(badges.every((b) => b.tier && b.icon && b.how)).toBe(true);
   });
   test("first lesson earns First Steps; already earned badges aren't earned again", () => {

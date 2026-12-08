@@ -136,7 +136,9 @@
                 "game-kinds",
                 "jigsaws",
                 "memory-games",
-                "mastered-items"
+                "mastered-items",
+                "replayed-lessons",
+                "subjects-in-a-day"
               ]
             },
             "n": {

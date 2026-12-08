@@ -5,6 +5,7 @@
  * add lessons (custom lessons finished) and assignment (class work done this week).
  */
 import { goalDaysWithin } from "./streak.js";
+import { dayKey } from "./buddy.js";
 
 /**
  * Everything the rules look at, worked out from a learner's derived state.
@@ -38,6 +39,12 @@ export function badgeStats(s) {
     jigsaws: s.games.filter((g) => g.game === "jigsaw").length,
     "memory-games": s.games.filter((g) => g.game === "memory").length,
     "mastered-items": Object.values(s.mastery || {}).filter((m) => m.mastered).length,
+    // BDG-05 secret badges: the same lesson played three times, and the most subjects in one day.
+    "replayed-lessons": Object.values(countBy(lessons, (r) => r.lessonId)).filter((n) => n >= 3).length,
+    "subjects-in-a-day": Math.max(
+      0,
+      ...Object.values(groupSets(lessons, (r) => dayKey(new Date(r.at)), (r) => r.subjectId)).map((set) => set.size),
+    ),
   };
 }
 
@@ -98,3 +105,19 @@ export function newBadges(catalogue, s) {
 
 /** Treasures a badge pays (by tier, from the economy config). */
 export const badgePayout = (badge, payouts) => (badge.tier ? payouts[badge.tier] : badge.reward || 0);
+
+/** @template T @param {T[]} list @param {(x: T) => any} key */
+function countBy(list, key) {
+  const out = {};
+  for (const x of list) if (key(x)) out[key(x)] = (out[key(x)] || 0) + 1;
+  return out;
+}
+/** @template T @param {T[]} list @param {(x: T) => string} key @param {(x: T) => any} value */
+function groupSets(list, key, value) {
+  const out = {};
+  for (const x of list) if (value(x)) (out[key(x)] ||= new Set()).add(value(x));
+  return out;
+}
+
+/** BDG-05: secret badges show as "???" in the badge book until they're earned. */
+export const isSecret = (badge) => badge?.category === "hidden";

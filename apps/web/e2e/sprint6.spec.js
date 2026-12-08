@@ -182,7 +182,7 @@ test("a stretch break after a lesson once enough play has passed (PAR-04)", asyn
   await page.goto("/play/lesson/counting-1-5/1");
   await playThrough(page);
   // Her first badge celebrates first; the stretch follows.
-  const badge = page.getByRole("dialog", { name: "New badge!" });
+  const badge = page.getByRole("dialog", { name: /^(New|Secret) badge!$/ }); // BDG-05: then Practice Pal
   await expect(badge).toBeVisible({ timeout: 6000 });
   for (let i = 0; i < 20 && (await badge.isVisible()); i++) {
     await badge.getByRole("button").click();
@@ -195,6 +195,38 @@ test("a stretch break after a lesson once enough play has passed (PAR-04)", asyn
   await expect(page.getByRole("button", { name: "Back to playing" })).toBeVisible({ timeout: 35_000 });
   await page.getByRole("button", { name: "Back to playing" }).click();
   await expect(stretch).toHaveCount(0);
+});
+
+test("a secret badge: ??? in the badge book until found, then the buddy dances (BDG-05)", async ({ page }, testInfo) => {
+  await as(page, "Zawadi");
+  // Before: the secret badges are mysteries; tapping one only hints.
+  await page.goto("/play/more/badges");
+  const secrets = page.getByRole("region", { name: "Secret badges" });
+  await expect(secrets.locator('[data-secret="yes"]')).toHaveCount(3);
+  await expect(secrets).not.toContainText("Practice Pal");
+  await expect(secrets.getByText("???").first()).toBeVisible();
+  await noSideScroll(page);
+  await shot(page, testInfo, "bdg05-book-before");
+  // Counting 1–5 lesson 1, for the third time: First Steps, then the secret Practice Pal.
+  await page.goto("/play/lesson/counting-1-5/1");
+  await playThrough(page);
+  const secret = page.getByRole("dialog", { name: "Secret badge!" });
+  const party = page.getByRole("dialog", { name: /^(New|Secret) badge!$/ });
+  await expect(party).toBeVisible({ timeout: 6000 });
+  for (let i = 0; i < 5 && !(await secret.isVisible()); i++) {
+    await party.getByRole("button").click();
+    await page.waitForTimeout(900);
+  }
+  await expect(secret).toContainText("Practice Pal");
+  await expect(secret.locator('[data-dance="yes"]')).toBeVisible();
+  await noSideScroll(page);
+  await shot(page, testInfo, "bdg05-secret");
+  await secret.getByRole("button").click();
+  await expect(party).toHaveCount(0, { timeout: 5000 });
+  // After: found, with its real name; the other two stay secret.
+  await page.goto("/play/more/badges");
+  await expect(secrets.locator('[data-secret="yes"]')).toHaveCount(2);
+  await expect(secrets.locator('[data-earned="yes"]')).toContainText("Practice Pal");
 });
 
 test("lesson settings and card numbers (BLD-03, BLD-06)", async ({ page }, testInfo) => {

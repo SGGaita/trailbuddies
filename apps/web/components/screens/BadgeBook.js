@@ -5,21 +5,22 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { colors } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
-import { builtInBadges } from "@trailbuddies/content";
-import { earnedCustom } from "@trailbuddies/domain";
+import { builtInBadges, buddyLine } from "@trailbuddies/content";
+import { earnedCustom, isSecret } from "@trailbuddies/domain";
 import { useFamily, useHydrated, useLearner } from "@/lib/store";
 import { speak } from "@/lib/speech";
 import LearnerShell from "@/components/shell/LearnerShell";
 import BadgeArt from "@/components/rewards/BadgeArt";
 import Loading from "@/components/Loading";
 
-const ORDER = ["learning", "mastery", "effort", "consistency", "exploration"];
+const ORDER = ["learning", "mastery", "effort", "consistency", "exploration", "hidden"];
 const TITLES = {
   learning: "Learning",
   mastery: "Mastery",
   effort: "Effort",
   consistency: "Every day",
   exploration: "Exploring",
+  hidden: t("badges.secrets"),
 };
 
 /**
@@ -74,7 +75,7 @@ export default function BadgeBook() {
             </Box>
           </Box>
         )}
-        {ORDER.map((cat) => (
+        {ORDER.filter((cat) => shown.some((b) => b.category === cat)).map((cat) => (
           <Box key={cat} component="section" aria-label={TITLES[cat]}>
             <Typography variant="h6" component="h2" sx={{ mb: 1 }}>
               {TITLES[cat]}
@@ -90,6 +91,32 @@ export default function BadgeBook() {
                 .filter((b) => b.category === cat)
                 .map((b) => {
                   const has = earned.has(b.id);
+                  // BDG-05: a secret badge is a mystery until it's found.
+                  if (isSecret(b) && !has)
+                    return (
+                      <Box
+                        key={b.id}
+                        component="button"
+                        type="button"
+                        data-earned="no"
+                        data-secret="yes"
+                        onClick={() =>
+                          speak(buddyLine("badge.secret-hint", {}, b.id.length, learner.buddy), {
+                            band: learner.band,
+                            buddy: learner.buddy,
+                            enabled: voice,
+                          })
+                        }
+                        aria-label={t("badges.secretHow")}
+                        sx={secretTile}
+                      >
+                        <Box aria-hidden="true" sx={mystery}>
+                          ?
+                        </Box>
+                        <Typography sx={{ fontWeight: 800, lineHeight: 1.2 }}>{t("badges.secretName")}</Typography>
+                        <Typography sx={{ fontSize: 13, color: "text.secondary", lineHeight: 1.25 }}>{t("badges.secretHow")}</Typography>
+                      </Box>
+                    );
                   const tier = has ? learner.badgeTiers[b.id] || b.tier : b.tier;
                   const nextTier = b.upgrades && has && { bronze: "silver", silver: "gold" }[tier];
                   const how = nextTier
@@ -148,4 +175,30 @@ const tile = {
   cursor: "pointer",
   color: "text.primary",
   textAlign: "center",
+};
+
+const secretTile = {
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  gap: 0.75,
+  p: 1.75,
+  bgcolor: "background.paper",
+  border: `2px dashed ${colors.line}`,
+  borderRadius: 4.5,
+  cursor: "pointer",
+  color: "text.primary",
+  textAlign: "center",
+};
+const mystery = {
+  display: "grid",
+  placeItems: "center",
+  width: 76,
+  height: 76,
+  borderRadius: "50%",
+  bgcolor: colors.line,
+  color: "text.secondary",
+  fontFamily: "var(--font-display)",
+  fontWeight: 800,
+  fontSize: 40,
 };

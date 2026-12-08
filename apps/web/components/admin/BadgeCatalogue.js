@@ -19,7 +19,7 @@ import DraftBanner from "./DraftBanner";
 import StaffDialog, { DialogSection } from "./StaffDialog";
 import { StaffHead, useStaff } from "./StaffShell";
 
-const CATEGORIES = ["learning", "mastery", "effort", "consistency", "exploration"];
+const CATEGORIES = ["learning", "mastery", "effort", "consistency", "exploration", "hidden"];
 const TIERS = ["bronze", "silver", "gold"];
 
 /** A badge's picture: its uploaded art (staff see it before approval) or its emoji. */

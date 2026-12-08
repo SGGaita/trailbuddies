@@ -201,5 +201,44 @@
       "metric": "jigsaws",
       "n": 5
     }
+  },
+  {
+    "id": "practice-pal",
+    "name": "Practice Pal",
+    "how": "Play the same lesson three times",
+    "category": "hidden",
+    "tier": "bronze",
+    "icon": "🔄",
+    "rule": {
+      "type": "count",
+      "metric": "replayed-lessons",
+      "n": 1
+    }
+  },
+  {
+    "id": "busy-bee",
+    "name": "Busy Bee",
+    "how": "Play lessons from three different subjects in one day",
+    "category": "hidden",
+    "tier": "bronze",
+    "icon": "🐝",
+    "rule": {
+      "type": "count",
+      "metric": "subjects-in-a-day",
+      "n": 3
+    }
+  },
+  {
+    "id": "elephant-memory",
+    "name": "Elephant Memory",
+    "how": "Play memory flip five times",
+    "category": "hidden",
+    "tier": "bronze",
+    "icon": "🐘",
+    "rule": {
+      "type": "count",
+      "metric": "memory-games",
+      "n": 5
+    }
   }
 ]

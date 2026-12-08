@@ -206,6 +206,8 @@ def summary(db: DbSession) -> dict:
         else None,
         "draft": draft_out(db, draft) if draft else None,
         "has_badges": cms.BADGES in current,
+        # BDG-05/CNT-05: which badges the admin has, so newer built-in ones can be brought in.
+        "badge_ids": [b.get("id") for b in (current[cms.BADGES].data or [])] if cms.BADGES in current else [],
         "subjects": [
             {
                 "id": sub["id"],
@@ -344,22 +346,40 @@ def import_new(
     for uid, man in body.assets.items():
         if uid in added_units:
             errs += [f"{uid} assets: {m}" for m in cms.problems("assets", man)]
+    # Built-in badges a newer release ships (BDG-05 secret badges), added after the admin's own.
+    kept = current.get(cms.BADGES)
+    have_badges = {b.get("id") for b in (kept.data or [])} if kept else set()
+    added_badges = [b for b in (body.badges or []) if kept and b.get("id") not in have_badges]
+    if added_badges:
+        errs += [f"badges: {m}" for m in cms.problems("badges", [*kept.data, *added_badges])]
     if errs:
         raise HTTPException(
             422,
             {"code": "invalid", "message": "The new content didn't pass the checks.", "problems": errs[:50]},
         )
-    if not added_units:
-        return {**summary(db), "added": {"trails": [], "units": []}}
+    added_ids = [b["id"] for b in added_badges]
+    if not added_units and not added_badges:
+        return {**summary(db), "added": {"trails": [], "units": [], "badges": []}}
     draft = cms.ensure_draft(db, s.email)
+    if added_badges:
+        cms.put_doc(db, draft, *cms.BADGES, [*kept.data, *added_badges], s.email)
+        if not added_units:
+            cms.log(db, s.email, "content_import_new", "draft", {"badges": added_ids})
+            db.commit()
+            return {**summary(db), "added": {"trails": [], "units": [], "badges": added_ids}}
     for uid, unit in new_docs:
         cms.put_doc(db, draft, "unit", uid, unit, s.email)
         if uid in body.assets:
             cms.put_doc(db, draft, "assets", uid, body.assets[uid], s.email)
     out = save_catalogue(
-        db, s, cat, "content_import_new", "draft", {"trails": added_trails, "units": added_units[:100]}
+        db,
+        s,
+        cat,
+        "content_import_new",
+        "draft",
+        {"trails": added_trails, "units": added_units[:100], "badges": added_ids},
     )
-    return {**out, "added": {"trails": added_trails, "units": added_units}}
+    return {**out, "added": {"trails": added_trails, "units": added_units, "badges": added_ids}}
 
 
 def unit_doc(db: DbSession, unit_id: str, with_draft: bool):
