@@ -218,7 +218,11 @@ function worker(BUILD_ID, PAGES, EXTRAS) {
     e.respondWith(
       fetch(req)
         .then((r) => {
-          if (r.ok) caches.open(CACHE).then((c) => c.put(req, r.clone()));
+          // Copy before handing the response back: once the page reads it, it can't be cloned.
+          if (r.ok) {
+            const copy = r.clone();
+            caches.open(CACHE).then((c) => c.put(req, copy));
+          }
           return r;
         })
         .catch(async () => (await caches.match(req, { ignoreSearch: true })) || Response.error()),

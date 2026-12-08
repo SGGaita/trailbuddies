@@ -1019,7 +1019,7 @@ def finish_voice(
         a.status = "rejected"
         db.commit()
         raise HTTPException(422, {"code": r.code, "message": r.message}) from None
-    storage.put(a.id, clean)
+    storage.put(a.id, clean, "audio/wav")
     # Recordings are reviewed with the rest of the draft before children hear them.
     a.status, a.bytes, a.approval, a.scan = (
         "ready",
