@@ -17,6 +17,8 @@ import economy from "./economy.json" with { type: "json" };
 export const UNITS = Object.fromEntries(ALL_UNITS.map((u) => [u.id, u]));
 /** Units shipped inside this build (they have their own pages); others come from packs. */
 export const BUILT_IN_UNIT_IDS = new Set(ALL_UNITS.map((u) => u.id));
+/** Every bundled unit (CMS-09 voice lines). */
+export const ALL_UNITS_LIST = ALL_UNITS;
 export { ALL_ASSETS };
 
 export { catalogue, builtInBadges };
@@ -192,6 +194,9 @@ export function lessonIds(entry) {
 
 /** Buddy script table (BUD-08): lines by language, buddy and event. Writers add lines in JSON. */
 const SCRIPTS = { en: { all: buddyEn, zip: zipEn, tumi: tumiEn, jumbo: jumboEn, kiki: kikiEn } };
+
+/** CMS-09: the buddy scripts for a language, for the voice lines list in /admin. */
+export const buddyScripts = (lang = "en") => SCRIPTS[lang] || SCRIPTS.en;
 
 /** Warnings for missing lines, in development only. */
 const warn = (msg) => {

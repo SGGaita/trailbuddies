@@ -48,3 +48,4 @@ export * from "./signature.js";
 export * from "./quiz.js";
 export * from "./legendary.js";
 export * from "./scene.js";
+export * from "./voices.js";
