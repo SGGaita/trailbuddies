@@ -35,6 +35,7 @@ ROLE_CAN = {
 }
 OPEN = ("draft", "submitted", "approved")  # a version not yet published (CMS-06)
 BADGES = ("badges", "built-in")  # the built-in badges document (CMS-08)
+VOICES = ("voices", "all")  # recordings by line and buddy (CMS-10)
 ROLES = tuple(ROLE_CAN)
 UPLOAD_PREFIX = "uploads/"
 
@@ -414,6 +415,22 @@ def diff_badges(before: list | None, after: list) -> list[str]:
     return out
 
 
+def diff_voices(before: dict | None, after: dict) -> list[str]:
+    """CMS-10: recordings added, replaced or removed, by line and buddy."""
+    was = before or {}
+    out = []
+    for line in sorted(set(was) | set(after)):
+        a, b = was.get(line, {}), after.get(line, {})
+        for buddy in sorted(set(a) | set(b)):
+            if buddy not in a:
+                out.append(f"recorded {line} for {buddy.title()}")
+            elif buddy not in b:
+                out.append(f"removed {line} for {buddy.title()}")
+            elif a[buddy] != b[buddy]:
+                out.append(f"re-recorded {line} for {buddy.title()}")
+    return out
+
+
 def draft_changes(db: DbSession) -> list[dict]:
     """What the draft changes, one entry per unit, the map and the badges (the draft banner and
     the reviewer's list, CMS-06)."""
@@ -434,6 +451,8 @@ def draft_changes(db: DbSession) -> list[dict]:
             # Unit titles and bands are mirrored here from the unit; those show on the unit.
         elif doc.kind == "badges":
             lines, title = diff_badges(before.data if before else None, doc.data), "Badges"
+        elif doc.kind == "voices":
+            lines, title = diff_voices(before.data if before else None, doc.data), "Voices"
         else:
             continue
         if lines:

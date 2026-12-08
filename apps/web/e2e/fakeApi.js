@@ -395,6 +395,7 @@ function staffRoutes(srv, route, { path, method, body, user }) {
     if (blocked.length) return json(route, 409, { detail: { code: "assets", message: "Some pictures aren't approved yet.", problems: blocked } });
     goLive(cur, d.version, body.note || d.note, { created_by: d.created_by, authors: d.authors, submitted_by: d.submitted_by, approved_by: d.approved_by });
     srv.cms.draft = null;
+    if (srv.voicesDraft) [srv.voicesLive, srv.voicesDraft] = [srv.voicesDraft, null]; // CMS-10
     cmsLog(srv, email, "content_publish", `v${d.version}`, { note: body.note || d.note, approved_by: d.approved_by });
     return json(route, 200, cmsSummary(srv));
   }
@@ -502,6 +503,45 @@ function staffRoutes(srv, route, { path, method, body, user }) {
   }
   const assetOut = (id) => ({ id, ...srv.contentAssets[id] });
   if (path === "/admin/content/assets" && method === "GET") return canSee ? json(route, 200, { assets: Object.keys(srv.contentAssets).filter((id) => srv.contentAssets[id].status === "ready").map(assetOut) }) : need("approve-asset");
+  // CMS-10: recordings by line and buddy, in the draft until published.
+  if (path === "/admin/voices" && method === "GET") {
+    if (!canSee && !cmsCan(srv, email, "review")) return need("edit");
+    return json(route, 200, { recordings: clone(srv.voicesDraft || srv.voicesLive || {}), live: clone(srv.voicesLive || {}) });
+  }
+  if (path === "/admin/voices/uploads" && method === "POST") {
+    const no = need("edit");
+    if (no) return no;
+    if (body.bytes > 2_000_000) return json(route, 422, { detail: "too big" });
+    srv.contentAssets[body.id] = { status: "pending", approval: "approved", label: body.label || null, uploaded_by: email };
+    srv.media[body.id] = { family: null, kind: "content", type: "audio/wav", bytes: null, status: "pending" };
+    return json(route, 201, { ...assetOut(body.id), upload: { url: `/api/media/blob/${body.id}`, method: "PUT", headers: { "Content-Type": "audio/wav" } } });
+  }
+  m = path.match(/^\/admin\/voices\/uploads\/([^/]+)\/complete$/);
+  if (m && method === "POST") {
+    const md = srv.media[m[1]];
+    if (!md?.bytes) return json(route, 409, { detail: { code: "not_uploaded", message: "The file hasn't arrived yet." } });
+    const b = Buffer.from(md.bytes);
+    if (b.toString("ascii", 0, 4) !== "RIFF") return json(route, 422, { detail: { code: "bad_file", message: "That isn't a recording we can use." } });
+    const seconds = Math.round((b.readUInt32LE(40) / b.readUInt32LE(28)) * 100) / 100;
+    if (seconds > 30) return json(route, 422, { detail: { code: "too_long", message: "The recording is longer than 30 seconds." } });
+    srv.contentAssets[m[1]].status = "ready";
+    md.status = "ready";
+    srv.contentAssets[m[1]].seconds = seconds;
+    return json(route, 200, { ...assetOut(m[1]), seconds });
+  }
+  if (path === "/admin/voices/set" && method === "POST") {
+    const no = need("edit");
+    if (no) return no;
+    const rec = clone(srv.voicesDraft || srv.voicesLive || {});
+    if (body.asset) (rec[body.line] = rec[body.line] || {})[body.buddy] = { asset: body.asset, hash: body.hash, seconds: srv.contentAssets[body.asset]?.seconds ?? body.seconds };
+    else {
+      delete rec[body.line]?.[body.buddy];
+      if (rec[body.line] && !Object.keys(rec[body.line]).length) delete rec[body.line];
+    }
+    srv.voicesDraft = rec;
+    cmsLog(srv, email, body.asset ? "voice_set" : "voice_remove", body.line, { buddy: body.buddy });
+    return json(route, 200, { recordings: clone(rec), live: clone(srv.voicesLive || {}) });
+  }
   if (path === "/admin/content/assets" && method === "POST") {
     const no = need("edit");
     if (no) return no;

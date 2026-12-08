@@ -791,6 +791,26 @@ class ContentAssetIn(Strict):
     label: str | None = Field(default=None, max_length=80)
 
 
+class VoiceUploadIn(Strict):
+    """CMS-10: start uploading a recording (already re-encoded to WAV on the staff device)."""
+
+    id: str = _ulid()
+    bytes: int = Field(gt=0, le=2_000_000)
+    label: str | None = Field(default=None, max_length=80)
+
+
+class VoiceSetIn(Strict):
+    """CMS-10: put a recording on a line for one buddy, or take it off (asset None)."""
+
+    line: str = Field(
+        max_length=160, pattern=r"^(buddy(\.(zip|tumi|jumbo|kiki))?|word|fact|clue|screen)/[A-Za-z0-9._\-/]+$"
+    )
+    buddy: Literal["zip", "tumi", "jumbo", "kiki"]
+    asset: str | None = Field(default=None, max_length=40)
+    hash: str | None = Field(default=None, max_length=16, pattern=r"^[0-9a-z]+$")
+    seconds: float | None = Field(default=None, gt=0, le=30)
+
+
 class AssetDecisionIn(Strict):
     approve: bool
     reason: str | None = Field(default=None, max_length=300)

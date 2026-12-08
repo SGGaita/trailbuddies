@@ -158,6 +158,12 @@ export function createClient({ baseUrl, fetch: f = (...a) => globalThis.fetch(..
     /** CMS-08 badges. */
     contentBadges: () => request("/admin/content/badges"),
     saveBadge: (badge) => request(`/admin/content/badges/${encodeURIComponent(badge.id)}`, { method: "PUT", json: { badge } }),
+    /** CMS-10 recordings: the draft and live recordings by line and buddy. */
+    voices: () => request("/admin/voices"),
+    startVoiceUpload: (body) => post("/admin/voices/uploads", body),
+    finishVoiceUpload: (id) => post(`/admin/voices/uploads/${encodeURIComponent(id)}/complete`, {}),
+    /** Put a recording on a line for a buddy; without `asset` it takes it off. */
+    setVoice: (body) => post("/admin/voices/set", body),
     contentAssets: () => request("/admin/content/assets"),
     startContentAsset: (body) => post("/admin/content/assets", body),
     completeContentAsset: (id, scan) =>
