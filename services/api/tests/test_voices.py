@@ -4,7 +4,16 @@ import struct
 from urllib.parse import urlsplit
 
 from app.media_check import Rejected, clean_wav
-from tests.test_cms import ADMIN, EDITOR, as_, first_admin, imported, staff_team, storage, through_review  # noqa: F401
+from tests.test_cms import (  # noqa: F401
+    ADMIN,
+    EDITOR,
+    as_,
+    first_admin,
+    imported,
+    staff_team,
+    storage,
+    through_review,
+)
 
 LINE = "buddy/lesson.correct/0"
 
