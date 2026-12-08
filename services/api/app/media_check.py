@@ -48,3 +48,51 @@ def check_voice(data: bytes) -> str:
     if data[4:8] == b"ftyp":
         return "audio/mp4"
     raise Rejected("bad_file", "That isn't a voice clip we can play.")
+
+
+VOICE_MAX = 2_000_000
+VOICE_SECONDS = 30.0
+
+
+def clean_wav(data: bytes, max_seconds: float = VOICE_SECONDS) -> tuple[bytes, float]:
+    """CMS-10: a staff recording arrives as plain PCM WAV (the browser re-encodes it). Check it
+    and rebuild it from only its format and sound, so no metadata (names, devices, dates) is
+    kept. Returns the clean file and its length in seconds, or raises Rejected."""
+    if len(data) > VOICE_MAX:
+        raise Rejected("too_big", "The recording is over 2 MB.")
+    if data[:4] != b"RIFF" or data[8:12] != b"WAVE":
+        raise Rejected("bad_file", "That isn't a recording we can use.")
+    fmt = sound = None
+    at = 12
+    while at + 8 <= len(data):
+        cid, size = data[at : at + 4], int.from_bytes(data[at + 4 : at + 8], "little")
+        body = data[at + 8 : at + 8 + size]
+        if cid == b"fmt ":
+            fmt = body[:16]
+        elif cid == b"data":
+            sound = body
+        at += 8 + size + (size & 1)
+    if not fmt or sound is None or len(fmt) < 16:
+        raise Rejected("bad_file", "That isn't a recording we can use.")
+    audio_format = int.from_bytes(fmt[0:2], "little")
+    channels = int.from_bytes(fmt[2:4], "little")
+    rate = int.from_bytes(fmt[4:8], "little")
+    byte_rate = int.from_bytes(fmt[8:12], "little")
+    bits = int.from_bytes(fmt[14:16], "little")
+    if (
+        audio_format != 1
+        or channels not in (1, 2)
+        or bits != 16
+        or not 8000 <= rate <= 48000
+        or not byte_rate
+    ):
+        raise Rejected("bad_file", "That isn't a recording we can use.")
+    seconds = len(sound) / byte_rate
+    if seconds > max_seconds:
+        raise Rejected("too_long", f"The recording is longer than {int(max_seconds)} seconds.")
+    if seconds < 0.1:
+        raise Rejected("too_short", "The recording is empty.")
+    out = b"RIFF" + (4 + 24 + 8 + len(sound)).to_bytes(4, "little") + b"WAVE"
+    out += b"fmt " + (16).to_bytes(4, "little") + fmt
+    out += b"data" + len(sound).to_bytes(4, "little") + sound
+    return out, round(seconds, 2)

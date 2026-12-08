@@ -21,7 +21,7 @@ from sqlalchemy.orm import Session as DbSession
 
 from .. import cms
 from ..db import get_session, utcnow
-from ..media_check import Rejected, check_photo
+from ..media_check import VOICE_MAX, Rejected, check_photo, clean_wav
 from ..models import AdminLog, ContentAsset, ContentCheck, ContentDoc, ContentVersion, StaffMember, User
 from ..schemas import (
     AssetDecisionIn,
@@ -41,6 +41,8 @@ from ..schemas import (
     TrailIn,
     TrailPatch,
     UnitSaveIn,
+    VoiceSetIn,
+    VoiceUploadIn,
 )
 from ..security import aware, current_user
 from ..settings import get_settings
@@ -929,6 +931,110 @@ def save_badge(
     cms.log(db, s.email, "badge_save", badge_id, {"new": was is None, "retired": bool(badge.get("retired"))})
     db.commit()
     return badges(s, db)
+
+
+# ---------- voice recordings (CMS-10) ----------
+
+
+def voices_doc(db: DbSession, with_draft: bool) -> dict:
+    doc = cms.docs(db, None, with_draft=with_draft).get(cms.VOICES)
+    return json.loads(json.dumps(doc.data)) if doc else {}
+
+
+@router.get("/admin/voices")
+def voices(s: Staff = Depends(staff), db: DbSession = Depends(get_session)) -> dict:
+    """CMS-10: the recordings in the draft (what staff are working on) and what children hear."""
+    if not (cms.can(s.role, "edit") or cms.can(s.role, "review")):
+        s.need("edit")
+    return {"recordings": voices_doc(db, True), "live": voices_doc(db, False)}
+
+
+@router.post("/admin/voices/uploads", status_code=201)
+def start_voice(
+    body: VoiceUploadIn,
+    s: Staff = Depends(staff),
+    db: DbSession = Depends(get_session),
+    storage=Depends(get_storage),
+) -> dict:
+    s.need("edit")
+    a = db.get(ContentAsset, body.id)
+    if a and a.status == "ready":
+        return {**asset_out(a), "upload": None}
+    if not a:
+        a = ContentAsset(
+            id=body.id, content_type="audio/wav", bytes=body.bytes, label=body.label, uploaded_by=s.email
+        )
+        db.add(a)
+    db.commit()
+    url = storage.upload_url(a.id, "audio/wav")
+    return {**asset_out(a), "upload": {"url": url, "method": "PUT", "headers": {"Content-Type": "audio/wav"}}}
+
+
+@router.post("/admin/voices/uploads/{asset_id}/complete")
+def finish_voice(
+    asset_id: str,
+    s: Staff = Depends(staff),
+    db: DbSession = Depends(get_session),
+    storage=Depends(get_storage),
+) -> dict:
+    """Checks the recording (WAV, at most 2 MB and 30 seconds) and keeps only its sound."""
+    s.need("edit")
+    a = db.get(ContentAsset, asset_id)
+    if not a or a.content_type != "audio/wav":
+        raise HTTPException(404, "Not found")
+    if a.status == "ready":
+        return {**asset_out(a), "seconds": (a.scan or {}).get("seconds")}
+    data = storage.get(a.id, VOICE_MAX + 1)
+    if data is None:
+        raise HTTPException(409, {"code": "not_uploaded", "message": "The file hasn't arrived yet."})
+    try:
+        clean, seconds = clean_wav(data)
+    except Rejected as r:
+        storage.delete(a.id)
+        a.status = "rejected"
+        db.commit()
+        raise HTTPException(422, {"code": r.code, "message": r.message}) from None
+    storage.put(a.id, clean)
+    # Recordings are reviewed with the rest of the draft before children hear them.
+    a.status, a.bytes, a.approval, a.scan = "ready", len(clean), "approved", {"seconds": seconds}
+    cms.log(db, s.email, "voice_upload", a.id, {"seconds": seconds})
+    db.commit()
+    return {**asset_out(a), "seconds": seconds}
+
+
+@router.post("/admin/voices/set")
+def set_voice(body: VoiceSetIn, s: Staff = Depends(staff), db: DbSession = Depends(get_session)) -> dict:
+    """Put a recording on a line for one buddy (or take it off) in the draft. Children hear it
+    once the draft is published; a buddy without a recording uses the device voice, never
+    another buddy's recording."""
+    s.need("edit")
+    rec = voices_doc(db, True)
+    if body.asset:
+        a = db.get(ContentAsset, body.asset)
+        if not a or a.status != "ready" or a.content_type != "audio/wav":
+            raise HTTPException(
+                422, {"code": "invalid", "message": "Upload the recording first.", "problems": ["/asset"]}
+            )
+        if not body.hash:
+            raise HTTPException(
+                422, {"code": "invalid", "message": "Say which words were recorded.", "problems": ["/hash"]}
+            )
+        rec.setdefault(body.line, {})[body.buddy] = {
+            "asset": a.id,
+            "hash": body.hash,
+            "seconds": (a.scan or {}).get("seconds") or body.seconds,
+        }
+        what = "voice_set"
+    else:
+        rec.get(body.line, {}).pop(body.buddy, None)
+        if body.line in rec and not rec[body.line]:
+            del rec[body.line]
+        what = "voice_remove"
+    draft = cms.ensure_draft(db, s.email)
+    cms.put_doc(db, draft, *cms.VOICES, rec, s.email)
+    cms.log(db, s.email, what, body.line, {"buddy": body.buddy})
+    db.commit()
+    return voices(s, db)
 
 
 # ---------- uploaded pictures (CMS-03) ----------

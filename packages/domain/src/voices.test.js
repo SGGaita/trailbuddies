@@ -1,4 +1,4 @@
-import { findLines, gapsIn, recordingState, voiceLines, wordsHash } from "./index.js";
+import { encodeWav, findLines, gapsIn, recordingState, trimQuiet, voiceFileProblem, voiceLines, wordsHash } from "./index.js";
 
 const scripts = {
   all: { events: { "lesson.correct": ["Yes!", "Well done!"], "badge.new": ["You earned the {badge} badge!"], hello: ["Hello!"] } },
@@ -47,5 +47,31 @@ describe("CMS-09 every spoken line in one list", () => {
     expect(counts.tumi.recorded).toBe(1);
     expect(counts.tumi.total).toBe(lines.filter((l) => l.buddies.includes("tumi")).length);
     expect(findLines(lines, { q: "moo" }).shown.map((l) => l.id)).toEqual(["fact/farm/cow", "clue/farm/cow"]);
+  });
+});
+
+describe("CMS-10 recordings", () => {
+  test("only MP3, M4A, WAV, OGG or WebM audio up to 2 MB can be tried", () => {
+    expect(voiceFileProblem({ name: "yes.mp3", type: "audio/mpeg", size: 50_000 })).toBeNull();
+    expect(voiceFileProblem({ name: "yes.m4a", type: "", size: 50_000 })).toBeNull();
+    expect(voiceFileProblem({ name: "yes.flac", type: "audio/flac", size: 50_000 })).toBe("type");
+    expect(voiceFileProblem({ name: "yes.wav", type: "audio/wav", size: 2_500_000 })).toBe("size");
+  });
+
+  test("a plain mono WAV with only the sound", () => {
+    const wav = encodeWav(new Float32Array([0, 0.5, -1, 2]), 22050);
+    const text = (a, b) => String.fromCharCode(...wav.slice(a, b));
+    expect([text(0, 4), text(8, 12), text(12, 16), text(36, 40)]).toEqual(["RIFF", "WAVE", "fmt ", "data"]);
+    const v = new DataView(wav.buffer);
+    expect([v.getUint16(22, true), v.getUint32(24, true), v.getUint16(34, true), v.getUint32(40, true)]).toEqual([1, 22050, 16, 8]);
+    expect([v.getInt16(46, true), v.getInt16(48, true), v.getInt16(50, true)]).toEqual([16383, -32768, 32767]);
+  });
+
+  test("quiet ends are trimmed, with a short pad", () => {
+    const rate = 100;
+    const s = new Float32Array(300);
+    s.fill(0.5, 100, 200);
+    const out = trimQuiet(s, rate);
+    expect(out.length).toBe(100 + 2 * 8);
   });
 });
