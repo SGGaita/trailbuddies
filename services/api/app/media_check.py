@@ -89,10 +89,49 @@ def clean_wav(data: bytes, max_seconds: float = VOICE_SECONDS) -> tuple[bytes, f
         raise Rejected("bad_file", "That isn't a recording we can use.")
     seconds = len(sound) / byte_rate
     if seconds > max_seconds:
-        raise Rejected("too_long", f"The recording is longer than {int(max_seconds)} seconds.")
+        raise Rejected("too_long", f"It's longer than {int(max_seconds)} seconds.")
     if seconds < 0.1:
         raise Rejected("too_short", "The recording is empty.")
     out = b"RIFF" + (4 + 24 + 8 + len(sound)).to_bytes(4, "little") + b"WAVE"
     out += b"fmt " + (16).to_bytes(4, "little") + fmt
     out += b"data" + len(sound).to_bytes(4, "little") + sound
     return out, round(seconds, 2)
+
+
+SOUND_SECONDS = 3.0
+SOUND_MAX_LOUD_DB = -9.0
+
+
+def loudest_db(wav: bytes) -> float:
+    """CMS-11: the loudest 50 ms of a clean 16-bit WAV (RMS), in dB below full scale. Mirrors
+    `loudness` in packages/domain/src/voices.js."""
+    import array
+    import math
+
+    channels = int.from_bytes(wav[22:24], "little")
+    rate = int.from_bytes(wav[24:28], "little")
+    samples = array.array("h")
+    samples.frombytes(wav[44 : 44 + (len(wav) - 44) // 2 * 2])
+    if channels == 2:
+        samples = array.array("h", samples[::2])
+    win = max(1, round(rate * 0.05))
+    total = loud = 0.0
+    for i, v in enumerate(samples):
+        x = v / 32768
+        total += x * x
+        if i >= win:
+            y = samples[i - win] / 32768
+            total -= y * y
+        if i >= win - 1:
+            loud = max(loud, math.sqrt(max(0.0, total) / win))
+    if len(samples) < win:
+        loud = math.sqrt(total / max(1, len(samples)))
+    return round(20 * math.log10(loud), 1) if loud > 0 else -120.0
+
+
+def check_sound(data: bytes) -> tuple[bytes, float]:
+    """CMS-11: a sound effect is a clean WAV of at most 3 seconds, never loud enough to startle."""
+    clean, seconds = clean_wav(data, SOUND_SECONDS)
+    if loudest_db(clean) > SOUND_MAX_LOUD_DB:
+        raise Rejected("too_loud", "The sound is too loud. Make it quieter so it never startles a child.")
+    return clean, seconds

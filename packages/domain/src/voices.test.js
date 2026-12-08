@@ -1,4 +1,4 @@
-import { encodeWav, findLines, gapsIn, recordingState, trimQuiet, voiceFileProblem, voiceLines, wordsHash } from "./index.js";
+import { SOUND_SLOTS, encodeWav, findLines, gapsIn, loudness, recordingState, soundFor, soundProblem, trimQuiet, voiceFileProblem, voiceLines, wordsHash } from "./index.js";
 
 const scripts = {
   all: { events: { "lesson.correct": ["Yes!", "Well done!"], "badge.new": ["You earned the {badge} badge!"], hello: ["Hello!"] } },
@@ -73,5 +73,24 @@ describe("CMS-10 recordings", () => {
     s.fill(0.5, 100, 200);
     const out = trimQuiet(s, rate);
     expect(out.length).toBe(100 + 2 * 8);
+  });
+});
+
+describe("CMS-11 sound effects", () => {
+  const tone = (amp, seconds, rate = 8000) => Float32Array.from({ length: Math.round(seconds * rate) }, (_, i) => amp * Math.sin((2 * Math.PI * 440 * i) / rate));
+
+  test("every slot, built-in until an upload replaces it", () => {
+    expect(SOUND_SLOTS).toEqual(expect.arrayContaining(["right", "miss", "done", "trophy", "badge", "unlock", "treasure", "tap", "game-start", "game-win"]));
+    expect(soundFor({}, "miss")).toEqual({ kind: "built-in" });
+    expect(soundFor({ miss: { asset: "A1" } }, "miss")).toEqual({ kind: "upload", asset: "A1" });
+  });
+
+  test("kind sounds only: short and not too loud", () => {
+    const soft = loudness(tone(0.2, 1), 8000);
+    expect(soft.loudestDb).toBeCloseTo(-17, 0);
+    expect(soundProblem({ seconds: 1, ...soft })).toBeNull();
+    expect(soundProblem({ seconds: 1, ...loudness(tone(0.9, 1), 8000) })).toBe("loud");
+    expect(soundProblem({ seconds: 3.5, ...soft })).toBe("long");
+    expect(loudness(new Float32Array(10), 8000).peakDb).toBe(-120);
   });
 });

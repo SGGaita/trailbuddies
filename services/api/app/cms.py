@@ -36,6 +36,21 @@ ROLE_CAN = {
 OPEN = ("draft", "submitted", "approved")  # a version not yet published (CMS-06)
 BADGES = ("badges", "built-in")  # the built-in badges document (CMS-08)
 VOICES = ("voices", "all")  # recordings by line and buddy (CMS-10)
+SOUNDS = ("sounds", "all")  # sound effects by slot (CMS-11)
+SOUND_SLOTS = (
+    "right",
+    "miss",
+    "done",
+    "trophy",
+    "badge",
+    "unlock",
+    "treasure",
+    "tap",
+    "game-start",
+    "game-win",
+    "game-flip",
+    "game-match",
+)
 ROLES = tuple(ROLE_CAN)
 UPLOAD_PREFIX = "uploads/"
 
@@ -431,6 +446,17 @@ def diff_voices(before: dict | None, after: dict) -> list[str]:
     return out
 
 
+def diff_sounds(before: dict | None, after: dict) -> list[str]:
+    """CMS-11: sound effects replaced or reset to the built-in ones."""
+    was = before or {}
+    out = []
+    for slot in SOUND_SLOTS:
+        if was.get(slot) == after.get(slot):
+            continue
+        out.append(f"new sound for {slot}" if after.get(slot) else f"{slot} back to the built-in sound")
+    return out
+
+
 def draft_changes(db: DbSession) -> list[dict]:
     """What the draft changes, one entry per unit, the map and the badges (the draft banner and
     the reviewer's list, CMS-06)."""
@@ -451,6 +477,8 @@ def draft_changes(db: DbSession) -> list[dict]:
             # Unit titles and bands are mirrored here from the unit; those show on the unit.
         elif doc.kind == "badges":
             lines, title = diff_badges(before.data if before else None, doc.data), "Badges"
+        elif doc.kind == "sounds":
+            lines, title = diff_sounds(before.data if before else None, doc.data), "Sound effects"
         elif doc.kind == "voices":
             lines, title = diff_voices(before.data if before else None, doc.data), "Voices"
         else:

@@ -21,7 +21,7 @@ from sqlalchemy.orm import Session as DbSession
 
 from .. import cms
 from ..db import get_session, utcnow
-from ..media_check import VOICE_MAX, Rejected, check_photo, clean_wav
+from ..media_check import VOICE_MAX, Rejected, check_photo, check_sound, clean_wav
 from ..models import AdminLog, ContentAsset, ContentCheck, ContentDoc, ContentVersion, StaffMember, User
 from ..schemas import (
     AssetDecisionIn,
@@ -35,12 +35,14 @@ from ..schemas import (
     PublishIn,
     ReviewIn,
     RollbackIn,
+    SoundSetIn,
     StaffIn,
     StaffPatch,
     SubmitIn,
     TrailIn,
     TrailPatch,
     UnitSaveIn,
+    UploadDoneIn,
     VoiceSetIn,
     VoiceUploadIn,
 )
@@ -973,11 +975,13 @@ def start_voice(
 @router.post("/admin/voices/uploads/{asset_id}/complete")
 def finish_voice(
     asset_id: str,
+    body: UploadDoneIn | None = None,
     s: Staff = Depends(staff),
     db: DbSession = Depends(get_session),
     storage=Depends(get_storage),
 ) -> dict:
-    """Checks the recording (WAV, at most 2 MB and 30 seconds) and keeps only its sound."""
+    """Checks the recording (WAV, at most 2 MB and 30 seconds; a sound effect at most 3 seconds
+    and not too loud) and keeps only its sound."""
     s.need("edit")
     a = db.get(ContentAsset, asset_id)
     if not a or a.content_type != "audio/wav":
@@ -988,7 +992,8 @@ def finish_voice(
     if data is None:
         raise HTTPException(409, {"code": "not_uploaded", "message": "The file hasn't arrived yet."})
     try:
-        clean, seconds = clean_wav(data)
+        kind = body.kind if body else "voice"
+        clean, seconds = check_sound(data) if kind == "sound" else clean_wav(data)
     except Rejected as r:
         storage.delete(a.id)
         a.status = "rejected"
@@ -996,7 +1001,12 @@ def finish_voice(
         raise HTTPException(422, {"code": r.code, "message": r.message}) from None
     storage.put(a.id, clean)
     # Recordings are reviewed with the rest of the draft before children hear them.
-    a.status, a.bytes, a.approval, a.scan = "ready", len(clean), "approved", {"seconds": seconds}
+    a.status, a.bytes, a.approval, a.scan = (
+        "ready",
+        len(clean),
+        "approved",
+        {"seconds": seconds, "kind": kind},
+    )
     cms.log(db, s.email, "voice_upload", a.id, {"seconds": seconds})
     db.commit()
     return {**asset_out(a), "seconds": seconds}
@@ -1035,6 +1045,44 @@ def set_voice(body: VoiceSetIn, s: Staff = Depends(staff), db: DbSession = Depen
     cms.log(db, s.email, what, body.line, {"buddy": body.buddy})
     db.commit()
     return voices(s, db)
+
+
+# ---------- sound effects (CMS-11) ----------
+
+
+def sounds_doc(db: DbSession, with_draft: bool) -> dict:
+    doc = cms.docs(db, None, with_draft=with_draft).get(cms.SOUNDS)
+    return json.loads(json.dumps(doc.data)) if doc else {}
+
+
+@router.get("/admin/sounds")
+def sounds(s: Staff = Depends(staff), db: DbSession = Depends(get_session)) -> dict:
+    """The sound for each slot in the draft and what children hear; a missing slot is built-in."""
+    if not (cms.can(s.role, "edit") or cms.can(s.role, "review")):
+        s.need("edit")
+    return {"slots": list(cms.SOUND_SLOTS), "sounds": sounds_doc(db, True), "live": sounds_doc(db, False)}
+
+
+@router.post("/admin/sounds/set")
+def set_sound(body: SoundSetIn, s: Staff = Depends(staff), db: DbSession = Depends(get_session)) -> dict:
+    """Use an uploaded sound for a slot, or put the built-in one back. Children hear it once
+    the draft is published."""
+    s.need("edit")
+    cur = sounds_doc(db, True)
+    if body.asset:
+        a = db.get(ContentAsset, body.asset)
+        if not a or a.status != "ready" or (a.scan or {}).get("kind") != "sound":
+            raise HTTPException(
+                422, {"code": "invalid", "message": "Upload the sound first.", "problems": ["/asset"]}
+            )
+        cur[body.slot] = {"asset": a.id, "seconds": (a.scan or {}).get("seconds")}
+    else:
+        cur.pop(body.slot, None)
+    draft = cms.ensure_draft(db, s.email)
+    cms.put_doc(db, draft, *cms.SOUNDS, cur, s.email)
+    cms.log(db, s.email, "sound_set" if body.asset else "sound_reset", body.slot)
+    db.commit()
+    return sounds(s, db)
 
 
 # ---------- uploaded pictures (CMS-03) ----------

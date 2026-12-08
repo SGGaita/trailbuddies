@@ -14,6 +14,7 @@ import { Pill } from "@/components/builder/parts";
 import { api } from "@/lib/account";
 import { uploadRecording } from "@/lib/voiceUpload";
 import { StaffHead, useStaff } from "./StaffShell";
+import VoicesTabs from "./VoicesTabs";
 
 const PAGE = 60;
 const MARK = { yes: "✓", old: "↻", no: "–" };
@@ -121,6 +122,7 @@ export default function VoiceLines() {
   return (
     <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
       <StaffHead title={t("voices.title")} sub={t("voices.sub", { n: lines.length })} />
+      <VoicesTabs />
       <Card sx={{ p: 2, display: "flex", flexDirection: "column", gap: 1.5 }}>
         <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }} data-testid="voice-counts">
           {VOICE_BUDDIES.map((b) => (
