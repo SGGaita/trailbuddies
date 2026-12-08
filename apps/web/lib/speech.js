@@ -1,7 +1,7 @@
 // Speech service. Recorded clips (buddy lines, content words, a parent's own voice)
 // play when one exists; otherwise the device voice says the text. Ported from Martha's
 // Learning Corner. Clips arrive with the voice packs (Sprint 6) and parent recordings (Sprint 5).
-import { chooseClip } from "@trailbuddies/domain";
+import { chooseClip, voiceKey } from "@trailbuddies/domain";
 import { useFamily } from "./store";
 
 let voice = null;
@@ -75,7 +75,13 @@ export const clearTextClips = () => textClips.clear();
  * LES-18: which recording to play. A grown-up's own recording wins over a voice pack clip,
  * and either wins over the device voice. @param {string} text @param {string} [clip]
  */
-export const clipFor = (text, clip) => chooseClip(text, clip, { parent: textClips, pack: clips });
+export const clipFor = (text, clip, buddy) =>
+  chooseClip(text, clip, { parent: textClips, pack: clips }) || (buddy && buddyVoices.get(buddy)?.get(voiceKey(text))) || null;
+
+/** CMS-12: each buddy's published recordings, by their words (voicePacks.js fills these in). */
+const buddyVoices = new Map();
+/** @param {string} buddy @param {Map<string, string>} byWords words → playable URL */
+export const registerBuddyVoice = (buddy, byWords) => buddyVoices.set(buddy, byWords);
 
 export function stop() {
   token++;
@@ -154,7 +160,9 @@ export function speak(text, { rate, band, buddy, clip, done, enabled = true } = 
     setTimeout(finish, Math.max(1600, text.length * 110));
   };
 
-  const url = clipFor(text, clip);
+  // A grown-up's own recording, then a voice pack clip, then this buddy's recording (CMS-12);
+  // never another buddy's. Without one, the device voice says it.
+  const url = clipFor(text, clip, speaker);
   if (url) {
     try {
       audio = new Audio(url);

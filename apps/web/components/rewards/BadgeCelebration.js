@@ -37,7 +37,7 @@ export default function BadgeCelebration({ badges, learner, voice, onDone }) {
   const name = upgrade ? `${badge.name} · ${t(`badges.${badge.tier}`)}` : badge?.name;
   const message = badge?.custom?.note || "";
   const announce = useEffectEvent(() => {
-    playSound("done");
+    playSound("badge");
     const line = buddyLine("badge.earned", { badge: name, name: learner.name }, i, learner.buddy);
     // BST-01: a grown-up's badge plays their recorded message, or the buddy reads their note.
     const clip = badge.custom?.voice;

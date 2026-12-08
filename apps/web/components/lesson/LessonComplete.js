@@ -97,7 +97,7 @@ export default function LessonComplete({ lesson, outcome, learner, goal, back, p
   ].filter(Boolean);
 
   useEffect(() => {
-    playSound("done");
+    playSound(trophy ? "trophy" : "done");
     speak([message, ...extras].join(" "), { band: learner.band, buddy: learner.buddy, enabled: voice });
     // Say it once when the screen opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -2,6 +2,7 @@
 // routing on /api/*. It follows the real API's contract (see services/api/tests) so the
 // web app's sign-in, onboarding and sync can be tested at every screen size.
 
+import { createHash } from "node:crypto";
 import { validate } from "@trailbuddies/content-schema";
 import { buildPacks } from "../../../packages/content/scripts/packs.js";
 import {
@@ -397,6 +398,26 @@ function staffRoutes(srv, route, { path, method, body, user }) {
     srv.cms.draft = null;
     if (srv.voicesDraft) [srv.voicesLive, srv.voicesDraft] = [srv.voicesDraft, null]; // CMS-10
     if (srv.soundsDraft) [srv.soundsLive, srv.soundsDraft] = [srv.soundsDraft, null]; // CMS-11
+    // CMS-12: like app/cms.py build_packs, a voices file per buddy and a sounds file.
+    const man = srv.manifest.preview;
+    if (man) {
+      const voices = {};
+      for (const buddy of ["zip", "tumi", "jumbo", "kiki"]) {
+        const rec = Object.fromEntries(Object.entries(srv.voicesLive || {}).filter(([, by]) => by[buddy]).map(([line, by]) => [line, by[buddy]]));
+        if (!Object.keys(rec).length) continue;
+        const body = { schema: "voices/1", buddy, recordings: rec };
+        const h = createHash("sha256").update(JSON.stringify(body)).digest("hex").slice(0, 16);
+        srv.packs[`voices-${buddy}.${h}.json`] = { ...body, hash: h };
+        voices[buddy] = { hash: h, file: `voices-${buddy}.${h}.json`, count: Object.keys(rec).length, seconds: Object.values(rec).reduce((n, r) => n + (r.seconds || 0), 0) };
+      }
+      if (Object.keys(voices).length) man.voices = voices;
+      if (srv.soundsLive && Object.keys(srv.soundsLive).length) {
+        const body = { schema: "sounds/1", sounds: srv.soundsLive };
+        const h = createHash("sha256").update(JSON.stringify(body)).digest("hex").slice(0, 16);
+        srv.packs[`sounds.${h}.json`] = { ...body, hash: h };
+        man.sounds = { hash: h, file: `sounds.${h}.json` };
+      }
+    }
     cmsLog(srv, email, "content_publish", `v${d.version}`, { note: body.note || d.note, approved_by: d.approved_by });
     return json(route, 200, cmsSummary(srv));
   }
@@ -903,6 +924,13 @@ export async function fakeApi(context, srv) {
       const man = srv.manifest[url.searchParams.get("channel") || "production"];
       const channel = url.searchParams.get("channel") || "production";
       return json(route, 200, man || { schema: "packs/1", release: null, channel, packs: [] });
+    }
+    // CMS-12: a published recording or sound (the real API redirects to storage).
+    m0 = path.match(/^\/content\/assets\/([^/]+)$/);
+    if (m0 && method === "GET") {
+      const md = srv.media[m0[1]];
+      if (!md?.bytes || srv.contentAssets[m0[1]]?.status !== "ready") return json(route, 404, { detail: "Not found" });
+      return route.fulfill({ status: 200, contentType: md.type, body: md.bytes });
     }
     m0 = path.match(/^\/content\/packs\/([^/]+)$/);
     if (m0)

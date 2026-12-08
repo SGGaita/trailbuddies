@@ -5,6 +5,7 @@ import { activeSubjects, packPlan, unusedPacks } from "@trailbuddies/domain";
 import { api } from "./account";
 import { useFamily } from "./store";
 import { classroomPackSubjects } from "./classWork";
+import { installVoices, syncVoices } from "./voicePacks";
 
 /**
  * Content packs on this device (CNT-02, OFF-02). Downloaded packs are kept in IndexedDB and
@@ -23,6 +24,8 @@ const store = () => {
     db.version(1).stores({ packs: "subject" });
     // CMS-05/08: the published map and badges, applied at every launch (offline too).
     db.version(2).stores({ packs: "subject", meta: "key" });
+    // CMS-12: recordings and sound effects, by asset id, so they play offline.
+    db.version(3).stores({ packs: "subject", meta: "key", audio: "id" });
   }
   return db;
 };
@@ -35,6 +38,7 @@ export async function installStoredPacks() {
     const meta = Object.fromEntries((await store().meta.toArray()).map((m) => [m.key, m.value]));
     installMap(meta.map);
     installBadges(meta.badges?.doc);
+    await installVoices(store());
     useFamily.setState({
       packs: {
         ...useFamily.getState().packs,
@@ -125,6 +129,9 @@ export async function syncPacks({ force = false, learners } = {}) {
   } catch {
     /* offline or no room: the bundled map and badges keep working */
   }
+  // CMS-12: the children's buddies' recordings and the sound effects (next launch, like packs).
+  const buddies = [...new Set((learners || st.learners).map((l) => l.buddy).filter(Boolean))];
+  await syncVoices(store(), manifest, buddies.length ? buddies : ["zip"], wanted, await freeBytes());
   useFamily.setState({
     packs: {
       release: manifest.release,
