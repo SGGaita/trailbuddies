@@ -198,6 +198,7 @@ class LearnerIn(Strict):
         default=None, description="removal asked for (FAM-03); null undoes it"
     )
     picture_lock: PictureLock | None = None
+    buddy_mode: Literal["quiet"] | None = Field(default=None, description="BUD-10: quiet buddy")
     lesson_plan: LessonPlan = Field(default_factory=LessonPlan)
     updated_at: datetime
 

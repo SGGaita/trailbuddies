@@ -170,7 +170,7 @@ export default function Trail({ subjectId }) {
   const celebrateUnlock = useEffectEvent(() => {
     if (freshKey) {
       playSound("unlock");
-      speak(buddySays("trail.unlocked", { buddy: learner.buddy }), {
+      speak(buddySays("trail.unlocked", { buddy: learner.voice }), {
         band: learner.band,
         buddy: learner.buddy,
         enabled: voice,
@@ -186,7 +186,7 @@ export default function Trail({ subjectId }) {
 
   const online = useOnline();
   const rest = useRest(learner);
-  useSpokenPrompt(ready && learner && !rest ? buddyLine("trail.start") : "", learner?.band);
+  useSpokenPrompt(ready && learner && !rest ? buddyLine("trail.start", {}, 0, learner?.voice) : "", learner?.band);
   if (!ready || !learner || !subject) return <Loading />;
   if (rest) return <RestScreen reason={rest} learner={learner} />;
   // OFF-07: a subject with nothing on this device yet needs the internet: offer the others.
@@ -229,7 +229,7 @@ export default function Trail({ subjectId }) {
         const tid = `${before.id}-trophy`;
         setPointAt(tid);
       }
-      return say(buddySays("trail.locked", { buddy: learner.buddy }));
+      return say(buddySays("trail.locked", { buddy: learner.voice }));
     }
     const u = getUnit(node.unitId);
     const title =
@@ -550,7 +550,7 @@ export default function Trail({ subjectId }) {
           <Box sx={{ flex: 1 }} />
           <Box sx={{ display: "flex", alignItems: "flex-end", gap: 1 }}>
             <Buddy id={learner.buddy} outfit={learner.outfit} size={80} mood={pointAt ? "point" : "happy"} />
-            <Bubble small>{buddyLine("trail.start")}</Bubble>
+            <Bubble small>{buddyLine("trail.start", {}, 0, learner?.voice)}</Bubble>
           </Box>
         </Box>
       </Box>

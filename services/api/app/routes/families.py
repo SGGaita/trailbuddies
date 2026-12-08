@@ -105,6 +105,7 @@ def learner_out(lr: Learner) -> dict:
         "wish": lr.wish,
         "removing_at": aware(lr.removing_at).isoformat() if lr.removing_at else None,
         "picture_lock": lr.picture_lock,
+        "buddy_mode": lr.buddy_mode,
         "purge_after": aware(lr.removing_at + timedelta(days=UNDO_DAYS)).isoformat()
         if lr.removing_at
         else None,

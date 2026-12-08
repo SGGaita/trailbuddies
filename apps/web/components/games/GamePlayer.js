@@ -132,7 +132,7 @@ function Play({ game, unit, learner, trail }) {
       : typeof arg === "string"
         ? arg
         : null;
-    say(line || buddySays(trail ? "trail.trophy" : "game.done", { buddy: learner.buddy, vars: { name: learner.name, trail: unit.title } }));
+    say(line || buddySays(trail ? "trail.trophy" : "game.done", { buddy: learner.voice, vars: { name: learner.name, trail: unit.title } }));
     setResult({ ...r, quiz: quiz && { ...quiz, best: newBest ? quiz.score : best, record: newBest } });
     if (r.badges.length) setTimeout(() => setCelebrate(true), 1600);
   };

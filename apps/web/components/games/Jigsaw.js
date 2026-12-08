@@ -41,7 +41,7 @@ export default function Jigsaw({ unit, learner, seed, onDone, art, side: fixedSi
       const now = [...placed, id];
       setPlaced(now);
       if (now.length === pieces.length)
-        onDone(buddyLine("game.picture", { topic: unit.title }, 0, learner.buddy));
+        onDone(buddyLine("game.picture", { topic: unit.title }, 0, learner.voice));
     } else {
       setShake(id);
       setTimeout(() => setShake(null), 380);

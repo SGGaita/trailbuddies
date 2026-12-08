@@ -93,7 +93,7 @@ export default function Quiz({ learner, seed, say, onDone }) {
           buddy={learner.buddy}
           heard={heard}
           onHeard={(id) => setHeard((h) => (h.includes(id) ? h : [...h, id]))}
-          say={(event, vars = {}) => buddySays(event, { buddy: learner.buddy, vars })}
+          say={(event, vars = {}) => buddySays(event, { buddy: learner.voice, vars })}
         />
       </Box>
       <Typography aria-live="polite" data-quiz-note sx={{ minHeight: 28, fontWeight: 800 }}>

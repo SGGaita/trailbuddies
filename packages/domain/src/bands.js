@@ -43,6 +43,20 @@ export function bandForAge(age) {
 /** @param {number} age */
 export const isAdult = (age) => age >= 18;
 
+/** BUD-10: from 8 the buddy talks like a coach (grown-up tone, calmer movement). */
+export const COACH_AGE = 8;
+/** BUD-10: teens and adults can set their buddy to quiet. */
+export const QUIET_AGE = 13;
+/** "coach" from 8, otherwise "playful". @param {number} age */
+export const buddyStyle = (age) => (age >= COACH_AGE ? "coach" : "playful");
+/**
+ * The key buddy lines are looked up by: the buddy, with ":coach" from 8 (BUD-10).
+ * @param {string | null | undefined} buddy @param {number} age
+ */
+export const buddyVoice = (buddy, age) => (buddy ? (age >= COACH_AGE ? `${buddy}:coach` : buddy) : age >= COACH_AGE ? "zip:coach" : null);
+/** Quiet buddy (BUD-10): a teen or adult who chose it. @param {number} age @param {string | null | undefined} mode */
+export const buddyQuiet = (age, mode) => age >= QUIET_AGE && mode === "quiet";
+
 /** A PIN replaces the arithmetic gate once any learner on the account is 8 or older. */
 export const needsPin = (/** @type {number[]} */ ages) => ages.some((a) => a >= 8);
 

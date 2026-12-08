@@ -3,6 +3,7 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
+import { BUDDIES } from "@/lib/art";
 import IconButton from "@mui/material/IconButton";
 import Dialog from "@mui/material/Dialog";
 import Typography from "@mui/material/Typography";
@@ -122,6 +123,8 @@ function Player({ where, learner }) {
   );
   const [heard, setHeard] = useState(/** @type {string[]} */ ([]));
   const [leaving, setLeaving] = useState(false);
+  // BUD-10: the step a quiet buddy was asked to help with.
+  const [asked, setAsked] = useState(/** @type {string | null} */ (null));
   const [outcome, setOutcome] = useState(/** @type {any} */ (null));
   const results = useRef(/** @type {Record<string, { firstTry: boolean, misses: number }>} */ ({}));
 
@@ -138,7 +141,7 @@ function Player({ where, learner }) {
   const lastLine = useRef(/** @type {Record<string, string>} */ ({}));
   /** A line for an event in this learner's buddy's words, never the same twice in a row. */
   const line = (event, vars = {}) => {
-    const text = buddySays(event, { buddy, vars, last: lastLine.current[event] });
+    const text = buddySays(event, { buddy: learner.voice, vars, last: lastLine.current[event] });
     lastLine.current[event] = text;
     return text;
   };
@@ -227,7 +230,7 @@ function Player({ where, learner }) {
     if (due) {
       keepAnswers();
       const vars = { name: learner.name };
-      say(buddySays(due === "bedtime" ? "rest.bedtime" : "rest.goodbye", { buddy, vars }));
+      say(buddySays(due === "bedtime" ? "rest.bedtime" : "rest.goodbye", { buddy: learner.voice, vars }));
       setRest(due);
       return;
     }
@@ -378,12 +381,29 @@ function Player({ where, learner }) {
             minHeight: { xs: 70, sm: 120 },
           }}
         >
-          <Box sx={{ display: { xs: "block", sm: "none" }, flex: "none" }}>
-            <Buddy id={learner.buddy} outfit={learner.outfit} mood={mood} size={72} />
-          </Box>
-          <Box sx={{ display: { xs: "none", sm: "block" }, flex: "none" }}>
-            <Buddy id={learner.buddy} outfit={learner.outfit} mood={mood} size={100} />
-          </Box>
+          {learner.quietBuddy && asked !== step.id ? (
+            // BUD-10: a quiet buddy stays away until asked; questions are still read out.
+            <Button
+              variant="outlined"
+              onClick={() => {
+                setAsked(step.id);
+                say(bubble);
+              }}
+              data-ask-buddy
+              sx={{ flex: "none", minHeight: 48, borderWidth: 2, fontWeight: 800 }}
+            >
+              {t("buddies.ask", { buddy: BUDDIES[learner.buddy]?.name || BUDDIES.zip.name })}
+            </Button>
+          ) : (
+            <>
+              <Box sx={{ display: { xs: "block", sm: "none" }, flex: "none" }}>
+                <Buddy id={learner.buddy} outfit={learner.outfit} mood={mood} size={72} />
+              </Box>
+              <Box sx={{ display: { xs: "none", sm: "block" }, flex: "none" }}>
+                <Buddy id={learner.buddy} outfit={learner.outfit} mood={mood} size={100} />
+              </Box>
+            </>
+          )}
           <Bubble key={bubble} sx={{ flex: 1, minWidth: 0, maxWidth: 680 }}>
             <span role="status">{bubble}</span>
           </Bubble>

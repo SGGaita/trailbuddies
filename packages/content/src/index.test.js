@@ -11,6 +11,7 @@ import {
   setVariant,
   lessonIds,
   buddyLine,
+  buddyScripts,
   buddySays,
   linesFor,
   catalogue,
@@ -149,4 +150,15 @@ describe("My seasons follows the family's country (CNT-06)", () => {
     setVariant({ seasons: "east-africa" });
     expect(getUnit("watch-the-weather").variant).toBeUndefined();
   });
+});
+
+test("BUD-10: older learners hear the coach tone, from every buddy, and the rest stays", () => {
+  expect(buddyLine("lesson.correct", {}, 0, "zip:coach")).toBe("Correct.");
+  expect(buddyLine("lesson.correct", {}, 0, "zip")).toBe("Beep beep! Correct!");
+  expect(buddyLine("badge.earned", { badge: "Counter" }, 0, "kiki:coach")).toBe("Badge earned: Counter.");
+  // Events the coach has no line for fall back to the buddy's own, then the shared ones.
+  expect(linesFor("buddy.intro", { buddy: "zip:coach" })[0]).toMatch(/Zip the robot/);
+  // No coach line repeats a child's name or talks down.
+  for (const lines of Object.values(buddyScripts().coach.events))
+    for (const l of lines) expect(l).not.toMatch(/\{name\}|friend|Hooray|Wow/);
 });

@@ -140,6 +140,9 @@ class Learner(Timestamped, Base):
     removing_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True, doc="removal asked for; deleted 7 days later (FAM-03)"
     )
+    buddy_mode: Mapped[str | None] = mapped_column(
+        String(8), nullable=True, doc="BUD-10: 'quiet' keeps the buddy away until asked (teens and adults)"
+    )
     picture_lock: Mapped[dict | None] = mapped_column(
         JSON,
         nullable=True,

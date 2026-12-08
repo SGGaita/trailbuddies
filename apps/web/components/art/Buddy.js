@@ -2,6 +2,7 @@
 
 import { BUDDIES, OUTFITS, buddySrc } from "@/lib/art";
 import { useFamily } from "@/lib/store";
+import { ageFrom, COACH_AGE } from "@trailbuddies/domain";
 import BuddyMotion from "./BuddyMotion";
 
 // Hat, eyes and neck anchors on the illustrated portraits inside the shared viewBox.
@@ -26,6 +27,11 @@ export default function Buddy({
   still = false,
 }) {
   const selected = useFamily((s) => id === undefined && s.learners.find((l) => l.id === s.activeId)?.buddy);
+  // BUD-10: with a learner of 8 or more playing, the same buddy moves more calmly.
+  const coach = useFamily((s) => {
+    const l = s.learners.find((x) => x.id === s.activeId);
+    return !!l?.birth && ageFrom(l.birth) >= COACH_AGE;
+  });
   const candidate = id || selected || fallback;
   const key = Object.hasOwn(BUDDIES, candidate) ? candidate : "zip";
   const buddy = BUDDIES[key];
@@ -33,7 +39,8 @@ export default function Buddy({
   const src = buddySrc(key, size);
   return (
     <svg
-      className={still || mood === "sleep" ? undefined : "buddy"}
+      className={still || mood === "sleep" ? undefined : coach ? "buddy coach" : "buddy"}
+      data-style={coach ? "coach" : "playful"}
       viewBox={pointing ? "0 0 250 260" : "0 0 220 260"}
       width={pointing ? Math.round((size * 250) / 220) : size}
       height={Math.round((size * 260) / 220)}

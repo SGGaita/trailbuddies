@@ -10,6 +10,7 @@ import zipEn from "./buddy/en.zip.json" with { type: "json" };
 import tumiEn from "./buddy/en.tumi.json" with { type: "json" };
 import jumboEn from "./buddy/en.jumbo.json" with { type: "json" };
 import kikiEn from "./buddy/en.kiki.json" with { type: "json" };
+import coachEn from "./buddy/en.coach.json" with { type: "json" };
 import builtInBadges from "./badges/built-in.json" with { type: "json" };
 import economy from "./economy.json" with { type: "json" };
 
@@ -193,7 +194,8 @@ export function lessonIds(entry) {
 }
 
 /** Buddy script table (BUD-08): lines by language, buddy and event. Writers add lines in JSON. */
-const SCRIPTS = { en: { all: buddyEn, zip: zipEn, tumi: tumiEn, jumbo: jumboEn, kiki: kikiEn } };
+// BUD-10: "coach" lines are the grown-up tone every buddy uses with learners aged 8 and up.
+const SCRIPTS = { en: { all: buddyEn, zip: zipEn, tumi: tumiEn, jumbo: jumboEn, kiki: kikiEn, coach: coachEn } };
 
 /** CMS-09: the buddy scripts for a language, for the voice lines list in /admin. */
 export const buddyScripts = (lang = "en") => SCRIPTS[lang] || SCRIPTS.en;
@@ -207,11 +209,16 @@ const warn = (msg) => {
  * Every line for an event: the buddy's own lines first, then the shared ones, then the
  * generic fallback (with a development warning).
  * @param {string} event
- * @param {{ buddy?: string | null, lang?: string }} [opts]
+ * @param {{ buddy?: string | null, lang?: string }} [opts] buddy may carry a style: "zip:coach"
  * @returns {string[]}
  */
 export function linesFor(event, { buddy, lang = "en" } = {}) {
   const table = SCRIPTS[lang] || SCRIPTS.en;
+  // BUD-10: "zip:coach" is Zip speaking in the coach tone; coach lines come first.
+  const [who, style] = String(buddy || "").split(":");
+  buddy = who || null;
+  const coach = style === "coach" && table.coach?.events[event];
+  if (coach?.length) return coach;
   const own = buddy && table[buddy]?.events[event];
   if (own?.length) return own;
   const shared = table.all.events[event];

@@ -43,6 +43,19 @@ a {
 .buddy {
   animation: bob 3s ease-in-out infinite;
 }
+/* BUD-10: the same buddy, calmer, for learners aged 8 and up. */
+.buddy.coach {
+  animation: bob-coach 5s ease-in-out infinite;
+}
+@keyframes bob-coach {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
 .buddy-motion {
   display: block;
   width: 100%;
