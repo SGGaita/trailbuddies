@@ -127,7 +127,7 @@ export default function GamesCorner() {
                   component="button"
                   type="button"
                   aria-label={`${tp.title}, ${t("games.locked")}`}
-                  onClick={() => say(buddyLine("games.locked", { topic: tp.title }, 0, learner.buddy))}
+                  onClick={() => say(buddyLine("games.locked", { topic: tp.title }, 0, learner.voice))}
                   sx={tile(false)}
                 >
                   <TopicFace tp={tp} locked />

@@ -173,6 +173,7 @@ def family_record(db: DbSession, fam: Family) -> dict:
                     "wish",
                     "removing_at",
                     "picture_lock",
+                    "buddy_mode",
                     "created_at",
                     "updated_at",
                 ],

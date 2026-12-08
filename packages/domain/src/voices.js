@@ -52,6 +52,9 @@ export function voiceLines({ scripts, units, screens }) {
     });
   for (const b of VOICE_BUDDIES)
     for (const [event, lines] of Object.entries(scripts[b]?.events || {})) lines.forEach((text, i) => push(`buddy.${b}/${event}/${i}`, "buddy", text, event, [b]));
+  // BUD-10: coach lines are said by every buddy to older learners.
+  for (const [event, lines] of Object.entries(scripts.coach?.events || {}))
+    lines.forEach((text, i) => push(`buddy.coach/${event}/${i}`, "buddy", text, event, VOICE_BUDDIES));
   for (const u of units)
     for (const it of u.items || []) {
       push(`word/${u.id}/${it.id}`, "word", it.say || it.label, u.title, VOICE_BUDDIES);

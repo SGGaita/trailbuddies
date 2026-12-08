@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Dialog from "@mui/material/Dialog";
+import Switch from "@mui/material/Switch";
 import Typography from "@mui/material/Typography";
 import { buddyLine } from "@trailbuddies/content";
 import { t } from "@trailbuddies/i18n";
@@ -229,6 +230,23 @@ function BuddyPicker({ learner }) {
               >
                 {unchanged ? t("buddies.return") : t("buddies.pickBuddy", { buddy: buddy.name })}
               </Button>
+              {learner.canQuiet && (
+                // BUD-10: a teen or adult can keep the buddy out of the way until they ask.
+                <Box
+                  component="label"
+                  sx={{ mt: 2, display: "flex", alignItems: "center", gap: 1.5, cursor: "pointer", p: 1.5, borderRadius: 4, border: "2px solid #e8d9bd", bgcolor: "#fff" }}
+                >
+                  <Box sx={{ flex: 1 }}>
+                    <Typography sx={{ fontWeight: 800 }}>{t("buddies.quiet")}</Typography>
+                    <Typography sx={{ fontSize: 14, color: "#5c4a77" }}>{t("buddies.quietHelp", { buddy: BUDDIES[current || id].name })}</Typography>
+                  </Box>
+                  <Switch
+                    checked={learner.buddyMode === "quiet"}
+                    onChange={(e) => updateLearner(learner.id, { buddyMode: e.target.checked ? "quiet" : null })}
+                    inputProps={{ "aria-label": t("buddies.quiet") }}
+                  />
+                </Box>
+              )}
             </Box>
             <Box component="section" aria-label={t("buddies.preview")} sx={PANEL}>
               <Typography component="h2" sx={{ ...DISPLAY, fontSize: "1.5rem", lineHeight: 1.15 }}>

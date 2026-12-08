@@ -8,6 +8,10 @@ import {
   foldMastery,
   dueForReview,
   isAdult,
+  buddyStyle,
+  buddyVoice,
+  buddyQuiet,
+  QUIET_AGE,
   lessonsByDay,
   streakInfo,
 } from "@trailbuddies/domain";
@@ -70,6 +74,11 @@ export function learnerView(learner, events, now = new Date(), { goal = 2 } = {}
     age,
     band,
     adult: isAdult(age),
+    // BUD-10: from 8 the buddy talks like a coach; teens and adults can make it quiet.
+    buddyStyle: buddyStyle(age),
+    voice: buddyVoice(learner.buddy, age),
+    canQuiet: age >= QUIET_AGE,
+    quietBuddy: buddyQuiet(age, learner.buddyMode),
     today: act.lessonsToday,
     minutes: act.minutesToday,
     // PAR-04: today's lessons, for break reminders.

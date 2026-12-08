@@ -41,7 +41,7 @@ export default function BadgeCelebration({ badges, learner, voice, onDone }) {
   const message = badge?.custom?.note || "";
   const announce = useEffectEvent(() => {
     playSound("badge");
-    const line = buddyLine(secret ? "badge.secret" : "badge.earned", { badge: name }, i, learner.buddy);
+    const line = buddyLine(secret ? "badge.secret" : "badge.earned", { badge: name }, i, learner.voice);
     // BST-01: a grown-up's badge plays their recorded message, or the buddy reads their note.
     const clip = badge.custom?.voice;
     speak(clip || !message ? line : `${line} ${message}`, { band: learner.band, buddy: learner.buddy, enabled: voice });

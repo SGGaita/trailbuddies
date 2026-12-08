@@ -134,3 +134,17 @@ def test_a_lesson_plan_for_one_child_is_ids_only(client, outbox):
         == 422
     )
     assert client.put(url, json=learner_body(lesson_plan={"note": "x"}, updated_at=LATER)).status_code == 422
+
+
+def test_a_quiet_buddy_is_kept_and_nothing_else_is_accepted(client, outbox):
+    """BUD-10: a teen or adult can make the buddy quiet; it's the only other value."""
+    fam = family_with_consent(client, outbox)
+    url = f"/families/{fam['id']}/learners/{LEARNER}"
+    body = learner_body(name="Nia", birth_year=2012)
+    assert client.put(url, json=body).json()["buddy_mode"] is None
+    r = client.put(url, json=body | {"buddy_mode": "quiet", "updated_at": LATER})
+    assert r.status_code == 200 and r.json()["buddy_mode"] == "quiet"
+    assert (
+        client.put(url, json=body | {"buddy_mode": "loud", "updated_at": "2031-01-01T00:00:00Z"}).status_code
+        == 422
+    )

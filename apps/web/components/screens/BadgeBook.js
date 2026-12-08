@@ -101,7 +101,7 @@ export default function BadgeBook() {
                         data-earned="no"
                         data-secret="yes"
                         onClick={() =>
-                          speak(buddyLine("badge.secret-hint", {}, b.id.length, learner.buddy), {
+                          speak(buddyLine("badge.secret-hint", {}, b.id.length, learner.voice), {
                             band: learner.band,
                             buddy: learner.buddy,
                             enabled: voice,

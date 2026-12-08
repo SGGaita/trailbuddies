@@ -36,7 +36,7 @@ export default function FamilyIsland() {
     if (ready && !learner) router.replace("/play");
   }, [ready, learner, router]);
   const hello = useEffectEvent(() =>
-    speak(buddyLine("island.hello", {}, 0, learner.buddy), {
+    speak(buddyLine("island.hello", {}, 0, learner.voice), {
       band: learner.band,
       buddy: learner.buddy,
       enabled: voice,

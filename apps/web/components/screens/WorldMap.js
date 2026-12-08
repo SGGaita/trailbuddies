@@ -360,7 +360,7 @@ export default function WorldMap() {
   const rest = useRest(learner);
   const first = !!learner && Object.keys(learner.progress).length === 0;
   const greet = learner ? greetingOf(learner, memory?.greeted[learner.id] ?? null) : null;
-  const greeting = greet ? buddyLine(greet.event, greet.vars, 0, learner.buddy) : "";
+  const greeting = greet ? buddyLine(greet.event, greet.vars, 0, learner.voice) : "";
   // BUD-03: the first visit of the day is spoken for everyone; after that, for non-readers.
   const sayGreeting = useEffectEvent(() => {
     if (greet.firstToday || isNonReader(learner.band))
@@ -653,7 +653,7 @@ export default function WorldMap() {
           "shop.returned",
           { item: OUTFITS[returned[0]?.itemId]?.name || returned[0]?.itemId || "" },
           0,
-          learner.buddy,
+          learner.voice,
         )}
         anchorOrigin={{ vertical: "top", horizontal: "center" }}
       />

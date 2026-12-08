@@ -94,7 +94,7 @@ export default function Shop() {
   const buy = () => {
     if (need > 0) {
       setDialog("need");
-      return say(buddyLine("shop.need-more", { n: need }, 0, learner.buddy));
+      return say(buddyLine("shop.need-more", { n: need }, 0, learner.voice));
     }
     setDialog("buy");
   };
@@ -106,7 +106,7 @@ export default function Shop() {
     });
     setDialog(null);
     playSound("done");
-    say(buddyLine("shop.bought", { item: sel.name }, 0, learner.buddy));
+    say(buddyLine("shop.bought", { item: sel.name }, 0, learner.voice));
   };
   const wear = () => {
     const outfit = { ...learner.outfitChosen };
@@ -117,7 +117,7 @@ export default function Shop() {
   const saveFor = () => {
     updateLearner(learner.id, { wish: sel.id });
     setDialog(null);
-    say(buddyLine("shop.saving", { item: sel.name }, 0, learner.buddy));
+    say(buddyLine("shop.saving", { item: sel.name }, 0, learner.voice));
   };
 
   return (
@@ -177,7 +177,7 @@ export default function Shop() {
                 )}
               </>
             ) : (
-              <Typography sx={{ color: "text.secondary", textAlign: "center" }}>{buddyLine("shop.try", {}, 0, learner.buddy)}</Typography>
+              <Typography sx={{ color: "text.secondary", textAlign: "center" }}>{buddyLine("shop.try", {}, 0, learner.voice)}</Typography>
             )}
             <SavingGoal learner={learner} compact />
             <Typography sx={{ color: "text.secondary", fontSize: 13 }}>⭐ {learner.stars} · stars are always kept</Typography>
@@ -285,7 +285,7 @@ export default function Shop() {
           <>
             <Buddy id={learner.buddy} outfit={learner.outfit} mood="think" size={100} />
             <Typography variant="h5" component="h2">
-              {buddyLine("shop.need-more", { n: need }, 0, learner.buddy)}
+              {buddyLine("shop.need-more", { n: need }, 0, learner.voice)}
             </Typography>
             <Box sx={{ display: "flex", gap: 1.5 }}>
               <Button variant="outlined" sx={{ borderWidth: 2 }} onClick={() => setDialog(null)}>

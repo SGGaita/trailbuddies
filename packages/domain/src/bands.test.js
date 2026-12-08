@@ -29,3 +29,16 @@ describe("ADP-06 band per subject", () => {
     expect(setBand({ time: "voyager" }, "time", "nope", "explorer")).toEqual({});
   });
 });
+
+describe("BUD-10 buddy grows up", () => {
+  test("from 8 the buddy talks like a coach; teens and adults can make it quiet", async () => {
+    const { buddyStyle, buddyVoice, buddyQuiet } = await import("./bands.js");
+    expect([5, 7, 8, 12, 30].map(buddyStyle)).toEqual(["playful", "playful", "coach", "coach", "coach"]);
+    expect(buddyVoice("tumi", 7)).toBe("tumi");
+    expect(buddyVoice("tumi", 8)).toBe("tumi:coach");
+    expect(buddyVoice(null, 10)).toBe("zip:coach");
+    expect(buddyQuiet(12, "quiet")).toBe(false);
+    expect(buddyQuiet(13, "quiet")).toBe(true);
+    expect(buddyQuiet(40, null)).toBe(false);
+  });
+});

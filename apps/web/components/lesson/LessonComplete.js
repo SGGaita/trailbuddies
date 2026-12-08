@@ -83,7 +83,7 @@ export default function LessonComplete({ lesson, outcome, learner, goal, back, p
   );
   const today = learner.today;
   // From the script table, in this learner's buddy's words (BUD-08).
-  const b = learner.buddy;
+  const b = learner.voice; // BUD-10: coach tone from 8
   const message = legendary
     ? t("legendary.done")
     : trophy
@@ -92,8 +92,8 @@ export default function LessonComplete({ lesson, outcome, learner, goal, back, p
       ? buddyLine("lesson.perfect", { name: learner.name }, outcome.firstTry, b)
       : buddyLine("lesson.done", { name: learner.name }, outcome.stars, b);
   const extras = [
-    outcome.reachedGoal ? buddyLine("lesson.goal") : "",
-    outcome.keptGoing ? buddyLine("lesson.kept-going") : "",
+    outcome.reachedGoal ? buddyLine("lesson.goal", {}, 0, b) : "",
+    outcome.keptGoing ? buddyLine("lesson.kept-going", {}, 0, b) : "",
   ].filter(Boolean);
 
   useEffect(() => {

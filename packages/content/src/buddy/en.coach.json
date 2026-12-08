@@ -1,0 +1,115 @@
+{
+  "schema": "buddy-script/1",
+  "buddy": "coach",
+  "lang": "en",
+  "events": {
+    "greet.first": [
+      "Hey! Good to meet you. Let's get started."
+    ],
+    "greet.back": [
+      "Welcome back. Ready when you are.",
+      "Good to see you again. Let's pick up where we left off."
+    ],
+    "greet.again": [
+      "Welcome back.",
+      "Back again, nice."
+    ],
+    "greet.today": [
+      "Last time: {last}. Up next: {next}.",
+      "You finished {last}. {next} is next if you're up for it."
+    ],
+    "greet.today-new": [
+      "Hey! Good to meet you. Let's get started."
+    ],
+    "map.pick": [
+      "Where to today?",
+      "Pick a place to work on."
+    ],
+    "trail.start": [
+      "Your next lesson is ready.",
+      "Tap the next stone when you're set."
+    ],
+    "trail.locked": [
+      "This opens after the trophy lesson."
+    ],
+    "lesson.correct": [
+      "Correct.",
+      "That's right.",
+      "Nice work.",
+      "Spot on.",
+      "Good, keep going."
+    ],
+    "lesson.repeat": [
+      "Listen once more.",
+      "Have another listen."
+    ],
+    "lesson.eliminate": [
+      "Close. I've taken one option away.",
+      "Not quite. One fewer choice now, try again."
+    ],
+    "lesson.reveal": [
+      "This is the one. Tap it to carry on.",
+      "Here's the answer. Tap it and we'll move on."
+    ],
+    "lesson.done": [
+      "Lesson complete.",
+      "Done. Solid work."
+    ],
+    "lesson.kept-going": [
+      "That got tricky and you stuck with it. That's how progress happens."
+    ],
+    "lesson.goal": [
+      "Daily goal reached."
+    ],
+    "lesson.trophy": [
+      "Trophy won. The next part of the trail is open."
+    ],
+    "lesson.leave": [
+      "Stopping here? Your answers so far are saved."
+    ],
+    "lesson.perfect": [
+      "Every answer right first time. Impressive.",
+      "A perfect run. No misses."
+    ],
+    "trail.unlocked": [
+      "New part of the trail unlocked.",
+      "Next section open. Nice going."
+    ],
+    "badge.earned": [
+      "Badge earned: {badge}.",
+      "You've unlocked the {badge} badge. Well earned."
+    ],
+    "badge.secret": [
+      "Secret badge found: {badge}. Not many people find that one."
+    ],
+    "game.done": [
+      "Game over. Well played.",
+      "Nice game."
+    ],
+    "games.pick": [
+      "Pick a game, then a topic you've covered."
+    ],
+    "rest.goodbye": [
+      "That's today's time. Take a break, see you tomorrow."
+    ],
+    "island.hello": [
+      "Here's what your family set up for you."
+    ],
+    "shop.need-more": [
+      "{n} more treasures and it's yours. Want to save up?"
+    ],
+    "shop.bought": [
+      "The {item} looks good.",
+      "Nice pick, the {item}."
+    ],
+    "trail.trophy": [
+      "Trail complete. The trophy's yours."
+    ],
+    "trail.next": [
+      "Next stop on the trail is the highlighted one."
+    ],
+    "calm.oops": [
+      "Something went wrong there. Let's try again."
+    ]
+  }
+}

@@ -30,6 +30,7 @@ export const learnerToApi = (l) => ({
   wish: l.wish || null,
   removing_at: l.removing_at || null,
   picture_lock: l.picture_lock || null,
+  buddy_mode: l.buddyMode || null,
   updated_at: l.updated_at,
 });
 export const learnerFromApi = (a) => ({
@@ -48,6 +49,7 @@ export const learnerFromApi = (a) => ({
   wish: a.wish ?? null,
   removing_at: a.removing_at || null,
   picture_lock: a.picture_lock || null,
+  buddyMode: a.buddy_mode || null,
   updated_at: a.updated_at,
 });
 
