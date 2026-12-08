@@ -5,13 +5,13 @@ on:
   push:
     branches: [main]
 
-# One run at a time across the whole repo (CI and the API image share this queue): a new run
-# waits for the one in progress instead of running beside it or cancelling it. GitHub keeps
-# only one waiting run per queue, so a newer waiting run replaces an older waiting one.
-# Migrations keep their own queue (migrate.yml): they wait for approval and mustn't block CI.
+# One run at a time per branch. A new push to a pull request cancels that pull request's older
+# run (only the latest code matters); runs on main never cancel and queue one after another.
+# The API image (api-image.yml) and migrations (migrate.yml) have their own queues, so a merge
+# never drops its CI run. (A shared queue keeps only one waiting run, which cancelled main's CI.)
 concurrency:
-  group: trailbuddies-actions
-  cancel-in-progress: false
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   web-and-packages:

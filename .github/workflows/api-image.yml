@@ -9,9 +9,10 @@ on:
     paths: ["services/api/**", "infra/**", ".github/workflows/api-image.yml"]
   workflow_dispatch:
 
-# Shares CI's queue: one run at a time across the repo (see ci.yml).
+# Its own queue: one image build at a time; a newer waiting build replaces an older one, so the
+# latest main is always the one built. Separate from CI so a merge never cancels CI (see ci.yml).
 concurrency:
-  group: trailbuddies-actions
+  group: api-image
   cancel-in-progress: false
 
 permissions:
