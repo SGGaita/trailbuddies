@@ -170,3 +170,57 @@ export function trimQuiet(samples, rate, floor = 0.01) {
   const pad = Math.round(rate * 0.08);
   return samples.subarray(Math.max(0, a - pad), Math.min(samples.length, b + pad + 1));
 }
+
+/* ---------- CMS-11: sound effects ---------- */
+
+/** Every sound slot staff can set, in the order they're listed. */
+export const SOUND_SLOTS = [
+  "right",
+  "miss",
+  "done",
+  "trophy",
+  "badge",
+  "unlock",
+  "treasure",
+  "tap",
+  "game-start",
+  "game-win",
+  "game-flip",
+  "game-match",
+];
+
+/** Kind sounds only: short, and never loud enough to startle a child. */
+export const SOUND_RULES = { maxSeconds: 3, maxLoudDb: -9 };
+
+/**
+ * How loud a sound is: its peak and its loudest 50 ms (RMS), in dB below full scale.
+ * @param {Float32Array | number[]} samples @param {number} rate
+ */
+export function loudness(samples, rate) {
+  const win = Math.max(1, Math.round(rate * 0.05));
+  let peak = 0;
+  let loudest = 0;
+  let sum = 0;
+  for (let i = 0; i < samples.length; i++) {
+    const x = samples[i];
+    peak = Math.max(peak, Math.abs(x));
+    sum += x * x;
+    if (i >= win) sum -= samples[i - win] * samples[i - win];
+    if (i >= win - 1) loudest = Math.max(loudest, Math.sqrt(Math.max(0, sum) / win));
+  }
+  if (samples.length < win) loudest = Math.sqrt(sum / Math.max(1, samples.length));
+  const db = (v) => (v > 0 ? Math.round(20 * Math.log10(v) * 10) / 10 : -120);
+  return { peakDb: db(peak), loudestDb: db(loudest) };
+}
+
+/**
+ * Why a decoded sound can't be used: "long" or "loud"; null when it's kind.
+ * @param {{ seconds: number, loudestDb: number }} s
+ */
+export const soundProblem = (s) => (s.seconds > SOUND_RULES.maxSeconds + 0.05 ? "long" : s.loudestDb > SOUND_RULES.maxLoudDb ? "loud" : null);
+
+/**
+ * The sound a slot plays: the published upload, or the built-in one.
+ * @param {Record<string, { asset: string }>} sounds @param {string} slot
+ */
+export const soundFor = (sounds, slot) => (sounds?.[slot]?.asset ? { kind: "upload", asset: sounds[slot].asset } : { kind: "built-in" });

@@ -396,6 +396,7 @@ function staffRoutes(srv, route, { path, method, body, user }) {
     goLive(cur, d.version, body.note || d.note, { created_by: d.created_by, authors: d.authors, submitted_by: d.submitted_by, approved_by: d.approved_by });
     srv.cms.draft = null;
     if (srv.voicesDraft) [srv.voicesLive, srv.voicesDraft] = [srv.voicesDraft, null]; // CMS-10
+    if (srv.soundsDraft) [srv.soundsLive, srv.soundsDraft] = [srv.soundsDraft, null]; // CMS-11
     cmsLog(srv, email, "content_publish", `v${d.version}`, { note: body.note || d.note, approved_by: d.approved_by });
     return json(route, 200, cmsSummary(srv));
   }
@@ -523,11 +524,33 @@ function staffRoutes(srv, route, { path, method, body, user }) {
     const b = Buffer.from(md.bytes);
     if (b.toString("ascii", 0, 4) !== "RIFF") return json(route, 422, { detail: { code: "bad_file", message: "That isn't a recording we can use." } });
     const seconds = Math.round((b.readUInt32LE(40) / b.readUInt32LE(28)) * 100) / 100;
-    if (seconds > 30) return json(route, 422, { detail: { code: "too_long", message: "The recording is longer than 30 seconds." } });
+    if (seconds > (body.kind === "sound" ? 3 : 30)) return json(route, 422, { detail: { code: "too_long", message: "It's too long." } });
+    if (body.kind === "sound") {
+      let peak = 0;
+      for (let i = 44; i + 1 < b.length; i += 2) peak = Math.max(peak, Math.abs(b.readInt16LE(i)) / 32768);
+      if (peak > 0.9) return json(route, 422, { detail: { code: "too_loud", message: "The sound is too loud." } });
+      srv.contentAssets[m[1]].kind = "sound";
+    }
     srv.contentAssets[m[1]].status = "ready";
     md.status = "ready";
     srv.contentAssets[m[1]].seconds = seconds;
     return json(route, 200, { ...assetOut(m[1]), seconds });
+  }
+  // CMS-11: a sound per slot; missing = built-in.
+  if (path === "/admin/sounds" && method === "GET") {
+    if (!canSee && !cmsCan(srv, email, "review")) return need("edit");
+    return json(route, 200, { sounds: clone(srv.soundsDraft || srv.soundsLive || {}), live: clone(srv.soundsLive || {}) });
+  }
+  if (path === "/admin/sounds/set" && method === "POST") {
+    const no = need("edit");
+    if (no) return no;
+    const cur = clone(srv.soundsDraft || srv.soundsLive || {});
+    if (body.asset) {
+      if (srv.contentAssets[body.asset]?.kind !== "sound") return json(route, 422, { detail: { code: "invalid", message: "Upload the sound first." } });
+      cur[body.slot] = { asset: body.asset, seconds: srv.contentAssets[body.asset].seconds };
+    } else delete cur[body.slot];
+    srv.soundsDraft = cur;
+    return json(route, 200, { sounds: clone(cur), live: clone(srv.soundsLive || {}) });
   }
   if (path === "/admin/voices/set" && method === "POST") {
     const no = need("edit");

@@ -161,7 +161,10 @@ export function createClient({ baseUrl, fetch: f = (...a) => globalThis.fetch(..
     /** CMS-10 recordings: the draft and live recordings by line and buddy. */
     voices: () => request("/admin/voices"),
     startVoiceUpload: (body) => post("/admin/voices/uploads", body),
-    finishVoiceUpload: (id) => post(`/admin/voices/uploads/${encodeURIComponent(id)}/complete`, {}),
+    finishVoiceUpload: (id, kind = "voice") => post(`/admin/voices/uploads/${encodeURIComponent(id)}/complete`, { kind }),
+    /** CMS-11 sound effects by slot (missing = the built-in sound). */
+    soundEffects: () => request("/admin/sounds"),
+    setSoundEffect: (slot, asset) => post("/admin/sounds/set", asset ? { slot, asset } : { slot }),
     /** Put a recording on a line for a buddy; without `asset` it takes it off. */
     setVoice: (body) => post("/admin/voices/set", body),
     contentAssets: () => request("/admin/content/assets"),

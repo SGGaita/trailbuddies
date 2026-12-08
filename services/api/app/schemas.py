@@ -799,6 +799,48 @@ class VoiceUploadIn(Strict):
     label: str | None = Field(default=None, max_length=80)
 
 
+SOUND_SLOTS = (
+    "right",
+    "miss",
+    "done",
+    "trophy",
+    "badge",
+    "unlock",
+    "treasure",
+    "tap",
+    "game-start",
+    "game-win",
+    "game-flip",
+    "game-match",
+)
+
+
+class UploadDoneIn(Strict):
+    """CMS-11: a recording for a line, or a short sound effect (stricter checks)."""
+
+    kind: Literal["voice", "sound"] = "voice"
+
+
+class SoundSetIn(Strict):
+    """CMS-11: a slot's sound; no asset puts the built-in sound back."""
+
+    slot: Literal[
+        "right",
+        "miss",
+        "done",
+        "trophy",
+        "badge",
+        "unlock",
+        "treasure",
+        "tap",
+        "game-start",
+        "game-win",
+        "game-flip",
+        "game-match",
+    ]
+    asset: str | None = Field(default=None, max_length=40)
+
+
 class VoiceSetIn(Strict):
     """CMS-10: put a recording on a line for one buddy, or take it off (asset None)."""
 
