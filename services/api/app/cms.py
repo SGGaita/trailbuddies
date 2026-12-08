@@ -585,6 +585,36 @@ def build_packs(current: dict, channel: str, release: str) -> tuple[dict, list[t
         name = f"badges.{h}.json"
         files.append((name, text))
         manifest["badges"] = {"hash": h, "bytes": len(text.encode()), "file": name}
+    # CMS-12: recordings travel as one small file per buddy (a device takes only its children's
+    # buddies), and the sound effects as one file; the audio itself is fetched by asset id.
+    voices = current.get(VOICES)
+    if voices and voices.data:
+        manifest["voices"] = {}
+        for buddy in ("zip", "tumi", "jumbo", "kiki"):
+            rec = {line: by[buddy] for line, by in sorted(voices.data.items()) if buddy in by}
+            if not rec:
+                continue
+            body = {"schema": "voices/1", "buddy": buddy, "recordings": rec}
+            h = hashlib.sha256(_js(body).encode()).hexdigest()[:16]
+            text = _js({**body, "release": release, "hash": h})
+            name = f"voices-{buddy}.{h}.json"
+            files.append((name, text))
+            seconds = sum(r.get("seconds") or 0 for r in rec.values())
+            manifest["voices"][buddy] = {
+                "hash": h,
+                "bytes": len(text.encode()),
+                "file": name,
+                "count": len(rec),
+                "seconds": round(seconds, 1),
+            }
+    sounds = current.get(SOUNDS)
+    if sounds and sounds.data:
+        body = {"schema": "sounds/1", "sounds": sounds.data}
+        h = hashlib.sha256(_js(body).encode()).hexdigest()[:16]
+        text = _js({**body, "release": release, "hash": h})
+        name = f"sounds.{h}.json"
+        files.append((name, text))
+        manifest["sounds"] = {"hash": h, "bytes": len(text.encode()), "file": name}
     return manifest, files
 
 

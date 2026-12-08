@@ -81,6 +81,11 @@ def test_upload_a_recording_for_a_buddy_and_publish_it(client, outbox, storage, 
     assert client.get("/admin/voices").json()["live"][LINE]["jumbo"]["asset"] == mid
     # Anyone can now load the published recording.
     assert client.get(f"/content/assets/{mid}", follow_redirects=False).status_code == 307
+    # CMS-12: devices find it through the manifest: one small file for Jumbo only.
+    m = client.get("/content/manifest?channel=production").json()
+    assert set(m["voices"]) == {"jumbo"} and m["voices"]["jumbo"]["count"] == 1
+    pack = client.get(f"/content/packs/{m['voices']['jumbo']['file']}").json()
+    assert pack["recordings"] == {LINE: {"asset": mid, "hash": "abc12", "seconds": 1.5}}
 
     # Remove it again (a new draft).
     as_(client, outbox, EDITOR)
@@ -148,7 +153,15 @@ def test_sound_effects_replace_and_reset(client, outbox, storage, first_admin): 
     assert r.json()["sounds"]["miss"]["asset"] == "01JC0000000000000000SNDXX3"
     changes = client.get("/admin/content").json()["draft"]["changes"]
     assert any(c["kind"] == "sounds" and "new sound for miss" in c["changes"] for c in changes)
+    # Published, it reaches devices through the manifest (CMS-12).
+    staff_team(client, outbox)
+    through_review(client, outbox, note="A kinder wrong sound")
+    assert client.post("/admin/content/publish", json={"note": "A kinder wrong sound"}).status_code == 200
+    m = client.get("/content/manifest?channel=production").json()
+    pack = client.get(f"/content/packs/{m['sounds']['file']}").json()
+    assert pack["sounds"]["miss"]["asset"] == "01JC0000000000000000SNDXX3"
     # Reset to built-in.
+    as_(client, outbox, ADMIN)
     r = client.post("/admin/sounds/set", json={"slot": "miss"})
     assert "miss" not in r.json()["sounds"]
     assert client.post("/admin/sounds/set", json={"slot": "boom"}).status_code == 422

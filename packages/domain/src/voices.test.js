@@ -1,4 +1,4 @@
-import { SOUND_SLOTS, encodeWav, findLines, gapsIn, loudness, recordingState, soundFor, soundProblem, trimQuiet, voiceFileProblem, voiceLines, wordsHash } from "./index.js";
+import { SOUND_SLOTS, audioPlan, encodeWav, findLines, gapsIn, loudness, recordingState, soundFor, soundProblem, trimQuiet, voiceFileProblem, voiceIndex, voiceKey, voiceLines, wordsHash } from "./index.js";
 
 const scripts = {
   all: { events: { "lesson.correct": ["Yes!", "Well done!"], "badge.new": ["You earned the {badge} badge!"], hello: ["Hello!"] } },
@@ -92,5 +92,40 @@ describe("CMS-11 sound effects", () => {
     expect(soundProblem({ seconds: 1, ...loudness(tone(0.9, 1), 8000) })).toBe("loud");
     expect(soundProblem({ seconds: 3.5, ...soft })).toBe("long");
     expect(loudness(new Float32Array(10), 8000).peakDb).toBe(-120);
+  });
+});
+
+describe("CMS-12 recordings and sounds on the device", () => {
+  const lines = voiceLines({ scripts, units, screens });
+
+  test("speak finds a buddy's recording by its words; old words and gap lines use the device voice", () => {
+    const rec = {
+      "buddy/lesson.correct/0": { asset: "A1", hash: wordsHash("Yes!") },
+      "word/farm/cow": { asset: "A2", hash: wordsHash("a cow") }, // older words
+      "buddy/badge.new/0": { asset: "A3", hash: wordsHash("You earned the {badge} badge!") },
+    };
+    const index = voiceIndex(lines, rec);
+    expect(index.get(voiceKey("  yes! "))).toBe("A1");
+    expect(index.has(voiceKey("cow"))).toBe(false);
+    expect(index.size).toBe(1);
+  });
+
+  test("a device keeps its sounds and its buddies' lines for the subjects it keeps", () => {
+    const voices = {
+      tumi: { "buddy/hello/0": { asset: "T1", seconds: 1 }, "word/farm/cow": { asset: "T2", seconds: 0.5 }, "word/space/moon": { asset: "T3", seconds: 0.6 } },
+      zip: { "buddy/hello/0": { asset: "Z1", seconds: 1 } },
+    };
+    const plan = audioPlan({
+      voices,
+      sounds: { miss: { asset: "S1" } },
+      buddies: ["tumi"],
+      unitSubject: (u) => ({ farm: "animals", space: "space" })[u],
+      subjects: ["animals"],
+      have: ["T1", "OLD"],
+    });
+    expect(plan.want.sort()).toEqual(["S1", "T1", "T2"]);
+    expect(plan.fetch.sort()).toEqual(["S1", "T2"]);
+    expect(plan.drop).toEqual(["OLD"]);
+    expect(plan.seconds).toBe(1.5);
   });
 });

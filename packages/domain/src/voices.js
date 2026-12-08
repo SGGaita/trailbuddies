@@ -224,3 +224,50 @@ export const soundProblem = (s) => (s.seconds > SOUND_RULES.maxSeconds + 0.05 ? 
  * @param {Record<string, { asset: string }>} sounds @param {string} slot
  */
 export const soundFor = (sounds, slot) => (sounds?.[slot]?.asset ? { kind: "upload", asset: sounds[slot].asset } : { kind: "built-in" });
+
+/* ---------- CMS-12: playing recordings and sounds on the device ---------- */
+
+const norm = (text) => String(text || "").trim().replace(/\s+/g, " ").toLowerCase();
+
+/**
+ * What a buddy's published recordings say, by the words as they are now: speak(text) finds a
+ * recording by its words. A recording made for older words is left out (the device voice says
+ * the new words instead), and lines with a {gap} always use the device voice.
+ * @param {VoiceLine[]} lines @param {Record<string, { asset: string, hash: string }>} recordings one buddy's
+ * @returns {Map<string, string>} words → asset id
+ */
+export function voiceIndex(lines, recordings) {
+  const out = new Map();
+  for (const l of lines) {
+    const r = recordings?.[l.id];
+    if (!r || l.gaps.length || r.hash !== wordsHash(l.text)) continue;
+    if (!out.has(norm(l.text))) out.set(norm(l.text), r.asset);
+  }
+  return out;
+}
+
+/** The key speak() looks a line up by. @param {string} text */
+export const voiceKey = norm;
+
+/**
+ * Which audio files this device should keep: every sound effect, its children's buddies' lines
+ * (buddy and screen lines always; words, facts and clues only for subjects it keeps), and which
+ * kept files are no longer needed.
+ * @param {{ voices: Record<string, Record<string, { asset: string, seconds?: number }>>, sounds: Record<string, { asset: string }>,
+ *   buddies: string[], unitSubject: (unitId: string) => string | null, subjects: string[], have: string[] }} p
+ * @returns {{ want: string[], fetch: string[], drop: string[], seconds: number }}
+ */
+export function audioPlan({ voices = {}, sounds = {}, buddies = [], unitSubject, subjects = [], have = [] }) {
+  const keep = new Set(subjects);
+  const want = new Set(Object.values(sounds).map((s) => s.asset));
+  let seconds = 0;
+  for (const b of buddies)
+    for (const [line, r] of Object.entries(voices[b] || {})) {
+      const [kind, unit] = line.split("/");
+      if (["word", "fact", "clue"].includes(kind) && !keep.has(unitSubject(unit))) continue;
+      if (!want.has(r.asset)) seconds += r.seconds || 0;
+      want.add(r.asset);
+    }
+  const had = new Set(have);
+  return { want: [...want], fetch: [...want].filter((a) => !had.has(a)), drop: have.filter((a) => !want.has(a)), seconds: Math.round(seconds * 10) / 10 };
+}

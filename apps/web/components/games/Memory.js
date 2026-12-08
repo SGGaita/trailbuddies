@@ -6,6 +6,7 @@ import Typography from "@mui/material/Typography";
 import { colors } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import { memoryDeck, rng } from "@trailbuddies/domain";
+import { playSound } from "@/lib/sounds";
 
 const words = (it) => it.say || it.label;
 
@@ -31,12 +32,13 @@ export default function Memory({ unit, learner, seed, say, onDone }) {
     if (busy.current || up.includes(card.key) || found.includes(card.pairId)) return;
     const now = [...up, card.key];
     setUp(now);
-    if (now.length < 2) return;
+    if (now.length < 2) return playSound("game-flip");
     const [a, b] = now.map((k) => deck.find((c) => c.key === k));
     if (a.pairId === b.pairId) {
       const f = [...found, a.pairId];
       setFound(f);
       setUp([]);
+      playSound("game-match");
       say(words(a.item));
       if (f.length === pairs) setTimeout(() => onDone(), 700);
     } else {

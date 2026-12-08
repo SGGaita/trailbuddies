@@ -169,7 +169,7 @@ export default function Trail({ subjectId }) {
   // Unlock moment: chime and the buddy's line, then remember what's open now.
   const celebrateUnlock = useEffectEvent(() => {
     if (freshKey) {
-      playSound("done");
+      playSound("unlock");
       speak(buddySays("trail.unlocked", { buddy: learner.buddy }), {
         band: learner.band,
         buddy: learner.buddy,

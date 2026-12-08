@@ -83,9 +83,32 @@ function synth(name) {
   }
 }
 
+/** CMS-12: published sound effects by slot (voicePacks.js fills these in). */
+const overrides = new Map();
+/** @param {string} slot @param {string} url */
+export const registerSound = (slot, url) => {
+  overrides.set(slot, url);
+  files.delete(slot);
+};
+
 /** @param {SoundName} name */
 export function playSound(name) {
   if (typeof window === "undefined" || !useFamily.getState().settings?.sound) return;
+  if (overrides.has(name)) {
+    let el = files.get(name);
+    if (!el) {
+      el = new Audio(overrides.get(name));
+      files.set(name, el);
+    }
+    try {
+      el.currentTime = 0;
+      const p = el.play();
+      if (p && p.catch) p.catch(() => synth(name));
+    } catch {
+      synth(name);
+    }
+    return;
+  }
   if (!SHIPPED.has(name)) return synth(name);
   let el = files.get(name);
   if (!el) {

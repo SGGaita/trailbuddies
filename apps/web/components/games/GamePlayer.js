@@ -88,6 +88,10 @@ function Play({ game, unit, learner }) {
   const restNow = useRest(learner);
   const [rest] = useState(restNow);
   const [seed] = useState(() => Date.now());
+  // CMS-11/12: the game's start sound, once.
+  useEffect(() => {
+    playSound("game-start");
+  }, []);
   const [round, setRound] = useState(0);
   const [result, setResult] = useState(/** @type {any} */ (null));
   const [celebrate, setCelebrate] = useState(false);
@@ -101,7 +105,7 @@ function Play({ game, unit, learner }) {
     const best = bestQuiz(learner.games);
     const r = gameEvents(learner, profile, st.events, { game, unitId: unit.id, settings: st.settings, goal, score: quiz?.score, total: quiz?.total });
     record(r.events);
-    playSound("done");
+    playSound("game-win");
     const newBest = quiz && (best === null || quiz.score > best);
     const line = quiz
       ? `${t("quiz.final", { n: quiz.score, total: quiz.total })} ${newBest ? t("quiz.newBest") : t("quiz.best", { n: best })}`
