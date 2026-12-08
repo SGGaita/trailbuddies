@@ -38,6 +38,7 @@ export function newServer() {
     lessons: {}, // id -> lesson (with family_id)
     badges: {}, // S11 Badge Studio: id -> badge (with family_id or class_id)
     wishes: {}, // S11: id -> wish (with family_id)
+    trails: {}, // BLD-11: id -> custom trail (with family_id)
     media: {}, // id -> { family, kind, type, bytes: Buffer | null, status }
     tokens: {},
     sent: [],
@@ -1675,20 +1676,35 @@ export async function fakeApi(context, srv) {
       return json(route, 204);
     }
     // Badge Studio (S11): family badges and wishes, newest edit wins.
-    m = path.match(/^\/families\/([^/]+)\/(badges|wishes)$/);
+    m = path.match(/^\/families\/([^/]+)\/(badges|wishes|trails)$/);
     if (m && method === "GET") {
-      const store = m[2] === "badges" ? srv.badges : srv.wishes;
+      const store = m[2] === "badges" ? srv.badges : m[2] === "trails" ? srv.trails : srv.wishes;
       const rows = Object.values(store).filter((x) => x.family_id === m[1]);
       return json(route, 200, {
         [m[2]]: rows.map((x) => (m[2] === "badges" ? badgeOut(x) : (({ family_id: _f, ...w }) => w)(x))),
       });
     }
-    m = path.match(/^\/families\/([^/]+)\/(badges|wishes)\/([^/]+)$/);
+    m = path.match(/^\/families\/([^/]+)\/(badges|wishes|trails)\/([^/]+)$/);
     if (m && method === "PUT") {
       if (role === "viewer") return forbidViewer();
       const kids = Object.values(srv.learners).filter((l) => l.family_id === m[1]).map((l) => l.id);
-      const store = m[2] === "badges" ? srv.badges : srv.wishes;
-      if (m[2] === "badges") {
+      const store = m[2] === "badges" ? srv.badges : m[2] === "trails" ? srv.trails : srv.wishes;
+      if (m[2] === "trails") {
+        // Like app/routes/rewards.py put_trail.
+        const t = String(body.title || "").trim();
+        const ok =
+          t &&
+          t.length <= 40 &&
+          Array.isArray(body.lessons) &&
+          body.lessons.length >= 2 &&
+          body.lessons.length <= 6 &&
+          new Set(body.lessons).size === body.lessons.length &&
+          ["jigsaw", "memory", "none"].includes(body.checkpoint) &&
+          Array.isArray(body.assigned) &&
+          body.assigned.length > 0 &&
+          body.assigned.every((a) => kids.includes(a));
+        if (!ok) return json(route, 422, { detail: "trail" });
+      } else if (m[2] === "badges") {
         const lessons = Object.values(srv.lessons).filter((l) => l.family_id === m[1]).map((l) => l.id);
         const lessonOk = [body.rule, ...(body.rule?.all || [])].every((r) => !r?.lesson || lessons.includes(r.lesson));
         const audienceOk = Array.isArray(body.audience) && body.audience.length > 0 && body.audience.every((a) => kids.includes(a));
@@ -1706,7 +1722,7 @@ export async function fakeApi(context, srv) {
     }
     if (m && method === "DELETE") {
       if (role === "viewer") return forbidViewer();
-      delete (m[2] === "badges" ? srv.badges : srv.wishes)[m[3]];
+      delete (m[2] === "badges" ? srv.badges : m[2] === "trails" ? srv.trails : srv.wishes)[m[3]];
       return json(route, 204);
     }
 

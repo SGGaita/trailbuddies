@@ -27,6 +27,7 @@ from .models import (
     Consent,
     CustomBadge,
     CustomLesson,
+    CustomTrail,
     DataExport,
     EditHistory,
     ErrorReport,
@@ -208,6 +209,10 @@ def family_record(db: DbSession, fam: Family) -> dict:
             _row(w, ["id", "learner_id", "title", "price", "emoji", "updated_at"])
             for w in db.scalars(select(Wish).where(Wish.family_id == fid))
         ],
+        "trails": [
+            _row(t, ["id", "title", "lessons", "checkpoint", "assigned", "updated_at"])
+            for t in db.scalars(select(CustomTrail).where(CustomTrail.family_id == fid))
+        ],
         "shares": [
             _row(x, ["code", "kind", "title", "status", "checklist", "created_at", "expires_at", "imports"])
             for x in db.scalars(select(Share).where(Share.family_id == fid))
@@ -337,6 +342,7 @@ def purge_family(db: DbSession, storage, family_id: str) -> None:
     for model in (
         Event,
         Wish,
+        CustomTrail,
         Learner,
         CustomLesson,
         CustomBadge,

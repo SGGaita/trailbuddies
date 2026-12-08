@@ -9,7 +9,7 @@ import Typography from "@mui/material/Typography";
 import { colors } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import { getUnit, buddySays } from "@trailbuddies/content";
-import { bestQuiz, canMaze, canQuiz, canRace, gameTopics, customUnit, LESSON_GAMES, signatureGame, signatureOpen } from "@trailbuddies/domain";
+import { bestQuiz, canMaze, canQuiz, canRace, gameTopics, customUnit, LESSON_GAMES, signatureGame, signatureOpen, trailOpen, trailUnit } from "@trailbuddies/domain";
 import { useFamily, useHydrated, useLearner } from "@/lib/store";
 import { gameEvents } from "@/lib/rewards";
 import { speak } from "@/lib/speech";
@@ -55,9 +55,25 @@ export default function GamePlayer({ game, unitId }) {
     (lesson.assigned || []).includes(learner.id) &&
     (lesson.options?.games ?? LESSON_GAMES).includes(game) &&
     lesson.cards.length >= 3;
+  // BLD-11: a custom trail's checkpoint opens once the child has walked all its lessons.
+  const trails = useFamily((s) => s.trails);
+  const lessons = useFamily((s) => s.lessons);
+  const trail = unitId === "trail" ? trails.find((x) => x.id === q.get("trail")) : null;
+  const trailReady =
+    !!trail && !!learner && trail.checkpoint === game && trailOpen(trails, lessons, learner, "checkpoint", trail.id);
   // GAM-09: the quiz show draws on every finished unit ("all").
   const unit =
-    unitId === "all" ? { id: "all", title: t("quiz.allUnits") } : unitId === "family" ? (familyOpen ? customUnit(lesson) : null) : getUnit(unitId);
+    unitId === "all"
+      ? { id: "all", title: t("quiz.allUnits") }
+      : unitId === "family"
+        ? familyOpen
+          ? customUnit(lesson)
+          : null
+        : unitId === "trail"
+          ? trailReady
+            ? trailUnit(trail, lessons)
+            : null
+          : getUnit(unitId);
   const sig = signatureGame(game);
   const open =
     !!learner &&
@@ -69,7 +85,9 @@ export default function GamePlayer({ game, unitId }) {
         ? signatureOpen(sig, unit, learner.progress)
         : unitId === "family"
           ? familyOpen
-          : gameTopics([unit], learner.progress)[0].open) &&
+          : unitId === "trail"
+            ? trailReady
+            : gameTopics([unit], learner.progress)[0].open) &&
     // GAM-06: the sorting race needs a topic whose items sort into homes.
     (game !== "race" || canRace(unit)) &&
     (game !== "maze" || canMaze(unit));
@@ -78,10 +96,12 @@ export default function GamePlayer({ game, unitId }) {
     else if (ready && learner && !open) router.replace("/play/more/games");
   }, [ready, learner, open, router]);
   if (!ready || !learner || !open) return <Loading />;
-  return <Play key={`${game}-${unitId}`} game={game} unit={unit} learner={learner} />;
+  return <Play key={`${game}-${unitId}`} game={game} unit={unit} learner={learner} trail={unitId === "trail"} />;
 }
 
-function Play({ game, unit, learner }) {
+function Play({ game, unit, learner, trail }) {
+  // BLD-11: a trail's checkpoint comes back to the trail, and winning it wins the trophy.
+  const back = trail ? { href: "/play/more/island", label: t("trail.backToIsland") } : { href: "/play/more/games", label: t("games.backToGames") };
   const voice = useFamily((s) => s.settings.voice);
   const goal = useFamily((s) => s.settings.goal);
   const record = useFamily((s) => s.record);
@@ -105,14 +125,14 @@ function Play({ game, unit, learner }) {
     const best = bestQuiz(learner.games);
     const r = gameEvents(learner, profile, st.events, { game, unitId: unit.id, settings: st.settings, goal, score: quiz?.score, total: quiz?.total });
     record(r.events);
-    playSound("game-win");
+    playSound(trail ? "trophy" : "game-win");
     const newBest = quiz && (best === null || quiz.score > best);
     const line = quiz
       ? `${t("quiz.final", { n: quiz.score, total: quiz.total })} ${newBest ? t("quiz.newBest") : t("quiz.best", { n: best })}`
       : typeof arg === "string"
         ? arg
         : null;
-    say(line || buddySays("game.done", { buddy: learner.buddy, vars: { name: learner.name } }));
+    say(line || buddySays(trail ? "trail.trophy" : "game.done", { buddy: learner.buddy, vars: { name: learner.name, trail: unit.title } }));
     setResult({ ...r, quiz: quiz && { ...quiz, best: newBest ? quiz.score : best, record: newBest } });
     if (r.badges.length) setTimeout(() => setCelebrate(true), 1600);
   };
@@ -129,8 +149,8 @@ function Play({ game, unit, learner }) {
       >
         <IconButton
           component={Link}
-          href="/play/more/games"
-          aria-label={t("games.backToGames")}
+          href={back.href}
+          aria-label={back.label}
           sx={{ border: `2px solid ${colors.line}`, borderRadius: 4, width: 52, height: 52, bgcolor: "background.paper" }}
         >
           <Icon name="back" size={24} />
@@ -156,14 +176,19 @@ function Play({ game, unit, learner }) {
                 </Typography>
               </Box>
             )}
+            {trail && (
+              <Typography data-trophy sx={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 26, color: colors.leaf.deep }}>
+                🏆 {t("trail.trophyWon")}
+              </Typography>
+            )}
             {result.treasures > 0 && (
               <Box sx={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 24 }} aria-label={`+${result.treasures} treasures`}>
                 💎 <CountUp value={result.treasures} prefix="+" />
               </Box>
             )}
             <Box sx={{ display: "flex", gap: 1.5, flexWrap: "wrap", justifyContent: "center" }}>
-              <Button component={Link} href="/play/more/games" variant="outlined" sx={{ borderWidth: 2 }}>
-                {t("games.backToGames")}
+              <Button component={Link} href={back.href} variant="outlined" sx={{ borderWidth: 2 }}>
+                {back.label}
               </Button>
               <Button
                 variant="contained"

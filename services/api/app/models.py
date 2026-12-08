@@ -229,7 +229,7 @@ class EditHistory(Base):
     __tablename__ = "edit_history"
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     family_id: Mapped[str] = mapped_column(ForeignKey("families.id", ondelete="CASCADE"), index=True)
-    entity: Mapped[str] = mapped_column(String(16), doc="learner, family, lesson, badge or wish")
+    entity: Mapped[str] = mapped_column(String(16), doc="learner, family, lesson, badge, wish or trail")
     entity_id: Mapped[str] = mapped_column(String(26), index=True)
     data: Mapped[dict] = mapped_column(JSON)
     reason: Mapped[str] = mapped_column(
@@ -337,6 +337,22 @@ class CustomBadge(Base):
     reward: Mapped[str | None] = mapped_column(String(80), nullable=True, doc="real-world reward (BST-04)")
     audience: Mapped[list | str] = mapped_column(JSON, default=list, doc='learner/student ids, or "class"')
     source_share: Mapped[str | None] = mapped_column(ULID, nullable=True, doc="imported from this share")
+    created_by: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class CustomTrail(Base):
+    """BLD-11: family lessons chained into a mini-trail with a checkpoint game and a trophy.
+    Children walk it in order on Family Island; where they are comes from their events."""
+
+    __tablename__ = "custom_trails"
+    id: Mapped[str] = mapped_column(ULID, primary_key=True)
+    family_id: Mapped[str] = mapped_column(ForeignKey("families.id", ondelete="CASCADE"), index=True)
+    title: Mapped[str] = mapped_column(String(40))
+    lessons: Mapped[list] = mapped_column(JSON, default=list, doc="custom lesson ids, in order")
+    checkpoint: Mapped[str] = mapped_column(String(8), default="jigsaw", doc="jigsaw, memory or none")
+    assigned: Mapped[list] = mapped_column(JSON, default=list, doc="learner ids")
     created_by: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

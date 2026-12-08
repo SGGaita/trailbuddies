@@ -138,10 +138,19 @@ export const wishToApi = (w) => ({
   updated_at: w.updated_at,
 });
 
+/** BLD-11: a trail as the API takes it. */
+export const trailToApi = (x) => ({
+  title: x.title,
+  lessons: x.lessons,
+  checkpoint: x.checkpoint,
+  assigned: x.assigned,
+  updated_at: x.updated_at,
+});
+
 /**
- * Merge a list from the server (badges, wishes): a dirty local edit wins only if it's newer,
+ * Merge a list from the server (badges, wishes, trails): a dirty local edit wins only if it's newer,
  * and things deleted on this device stay deleted.
- * @param {"customBadges" | "wishes"} field @param {"removedBadges" | "removedWishes"} removedField
+ * @param {"customBadges" | "wishes" | "trails"} field @param {"removedBadges" | "removedWishes" | "removedTrails"} removedField
  */
 function applyList(field, removedField, remote) {
   const s = get();
@@ -418,6 +427,7 @@ export async function syncNow() {
     await pushLessons();
     await pushList("customBadges", "removedBadges", api.putBadge, api.deleteBadge, badgeToApi);
     await pushList("wishes", "removedWishes", api.putWish, api.deleteWish, wishToApi);
+    await pushList("trails", "removedTrails", api.putTrail, api.deleteTrail, trailToApi);
     // Carers only read: their devices pull progress but never upload.
     if (get().family?.role === "viewer") await syncer.pull();
     else await syncer.syncOnce();
@@ -425,6 +435,7 @@ export async function syncNow() {
     applyLessons((await api.lessons(s.family.id)).lessons);
     applyList("customBadges", "removedBadges", (await api.badges(s.family.id)).badges);
     applyList("wishes", "removedWishes", (await api.wishes(s.family.id)).wishes);
+    applyList("trails", "removedTrails", (await api.trails(s.family.id)).trails);
     useFamily.setState({ hiddenMedia: (await api.hiddenMedia(s.family.id)).hidden });
     await loadClassWork(api); // MAP-06b: work from the children's teachers
     useFamily.setState({ sync: { state: "idle", at: Date.now(), pending: await pendingCount(db) } });

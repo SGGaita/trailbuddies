@@ -17,13 +17,15 @@ export const generateStaticParams = () =>
     ),
     // A family lesson's cards (BLD-06): /play/game/memory/family?lesson=<id>
     { game, unit: "family" },
+    // A custom trail's checkpoint (BLD-11): /play/game/jigsaw/trail?trail=<id>
+    ...(game === "jigsaw" || game === "memory" ? [{ game, unit: "trail" }] : []),
   ])
     .concat(SIGNATURE_GAMES.filter((g) => getUnit(g.unit)).map((g) => ({ game: g.id, unit: g.unit }))) // GAM-08
     .concat([{ game: "quiz", unit: "all" }]); // GAM-09
 
 export async function generateMetadata({ params }) {
   const { game, unit } = await params;
-  const what = unit === "family" ? "Family lesson" : unit === "all" ? "Everything I know" : getUnit(unit)?.title || "";
+  const what = unit === "family" ? "Family lesson" : unit === "trail" ? "Family trail" : unit === "all" ? "Everything I know" : getUnit(unit)?.title || "";
   const name = { memory: "Memory flip", jigsaw: "Jigsaw", race: "Sorting race", maze: "Maze", mixer: "Colour mixer", feed: "Feed the animal", planets: "Planet line-up", ladder: "Timeline ladder", wear: "What to wear", tangram: "Tangram", quiz: "Quiz show" }[game] || "Game";
   return { title: `${name} · ${what} · Trailbuddies` };
 }
@@ -31,7 +33,7 @@ export async function generateMetadata({ params }) {
 export default async function GamePage({ params }) {
   const { game, unit } = await params;
   const quiz = game === "quiz" && unit === "all";
-  if (!quiz && ((unit !== "family" && !getUnit(unit)) || !(GAMES.includes(game) || SIGNATURE_IDS.includes(game)))) notFound();
+  if (!quiz && ((unit !== "family" && unit !== "trail" && !getUnit(unit)) || !(GAMES.includes(game) || SIGNATURE_IDS.includes(game)))) notFound();
   return (
     <Suspense fallback={<Loading />}>
       <GamePlayer game={game} unitId={unit} />

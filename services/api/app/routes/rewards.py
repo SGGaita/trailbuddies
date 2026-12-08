@@ -15,9 +15,9 @@ from sqlalchemy.orm import Session as DbSession
 
 from ..db import get_session, utcnow
 from ..ids import is_ulid, ulid
-from ..models import ClassEvent, ClassStudent, CustomBadge, CustomLesson, Learner, User, Wish
+from ..models import ClassEvent, ClassStudent, CustomBadge, CustomLesson, CustomTrail, Learner, User, Wish
 from ..privacy import claim_media, release_media
-from ..schemas import AwardIn, BadgeIn, WishIn
+from ..schemas import AwardIn, BadgeIn, CustomTrailIn, WishIn
 from ..security import aware, current_user, membership
 from .families import keep, require_consent
 from .teach import may_sync, own_class
@@ -259,6 +259,91 @@ def delete_wish(
         raise HTTPException(404, "Wish not found")
     keep(db, family_id, "wish", wish_id, wish_out(w), "deleted")
     db.delete(w)
+    db.commit()
+
+
+# ---------- custom trails (BLD-11) ----------
+
+
+def trail_out(t: CustomTrail) -> dict:
+    return {
+        "id": t.id,
+        "title": t.title,
+        "lessons": t.lessons,
+        "checkpoint": t.checkpoint,
+        "assigned": t.assigned,
+        "updated_at": t.updated_at,
+    }
+
+
+@router.get("/families/{family_id}/trails")
+def list_trails(family_id: str, user: User = Depends(current_user), db: DbSession = Depends(get_session)):
+    membership(db, user, family_id)
+    rows = db.scalars(select(CustomTrail).where(CustomTrail.family_id == family_id).order_by(CustomTrail.id))
+    return {"trails": [trail_out(t) for t in rows]}
+
+
+@router.put("/families/{family_id}/trails/{trail_id}")
+def put_trail(
+    family_id: str,
+    trail_id: str,
+    body: CustomTrailIn,
+    user: User = Depends(current_user),
+    db: DbSession = Depends(get_session),
+):
+    """Like lessons and wishes: the id is made on the device and the newest edit stands."""
+    membership(db, user, family_id, write=True)
+    require_consent(db, family_id)
+    if not is_ulid(trail_id):
+        raise HTTPException(422, "trail id must be a ULID")
+    kids = set(db.scalars(select(Learner.id).where(Learner.family_id == family_id)))
+    if not set(body.assigned) <= kids:
+        raise HTTPException(422, "Trails are for this family's learners")
+    others = db.scalars(
+        select(CustomLesson.id).where(CustomLesson.id.in_(body.lessons), CustomLesson.family_id != family_id)
+    ).first()
+    if others:
+        raise HTTPException(422, "Trails use this family's lessons")
+    t = db.get(CustomTrail, trail_id)
+    if t and t.family_id != family_id:
+        raise HTTPException(404, "Trail not found")
+    fields = {
+        "title": body.title,
+        "lessons": body.lessons,
+        "checkpoint": body.checkpoint,
+        "assigned": body.assigned,
+    }
+    if not t:
+        t = CustomTrail(
+            id=trail_id,
+            family_id=family_id,
+            created_by=user.id,
+            created_at=utcnow(),
+            updated_at=body.updated_at,
+            **fields,
+        )
+        db.add(t)
+    elif aware(body.updated_at) <= aware(t.updated_at):
+        keep(db, family_id, "trail", trail_id, body.model_dump(mode="json"), "lost")
+    else:
+        keep(db, family_id, "trail", trail_id, trail_out(t), "replaced")
+        for k, v in fields.items():
+            setattr(t, k, v)
+        t.updated_at = body.updated_at
+    db.commit()
+    return trail_out(t)
+
+
+@router.delete("/families/{family_id}/trails/{trail_id}", status_code=204)
+def delete_trail(
+    family_id: str, trail_id: str, user: User = Depends(current_user), db: DbSession = Depends(get_session)
+) -> None:
+    membership(db, user, family_id, write=True)
+    t = db.get(CustomTrail, trail_id)
+    if not t or t.family_id != family_id:
+        raise HTTPException(404, "Trail not found")
+    keep(db, family_id, "trail", trail_id, trail_out(t), "deleted")
+    db.delete(t)
     db.commit()
 
 

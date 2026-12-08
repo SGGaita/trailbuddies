@@ -92,8 +92,9 @@ function Player({ where, learner }) {
   const settings = useFamily((s) => s.settings);
 
   const [plan] = useState(() => {
-    const own = useFamily.getState().lessons;
+    const { lessons: own, trails } = useFamily.getState();
     const p = planLesson(where, learner, Date.now(), [...own, ...assignedLessons(learner.id)], {
+      trails,
       assigned: where.kind === "lesson" && isAssignedUnit(learner.id, where.unitId),
     });
     if (p.blocked) return p;

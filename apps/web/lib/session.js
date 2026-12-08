@@ -1,5 +1,6 @@
 import { getUnit, getReadyUnits, SHOW_DRAFTS } from "@trailbuddies/content";
 import {
+  trailOpen,
   buildLesson,
   buildTrophy,
   buildLegendary,
@@ -25,9 +26,9 @@ const canPlayFor = (learner, unit, step) => {
  * @param {any} learner learnerView
  * @param {number} seed
  * @param {any[]} [lessons] the family's custom lessons, and lessons a teacher assigned
- * @param {{ assigned?: boolean }} [opts] `assigned`: a teacher set this unit, so its trail locks don't apply (ASN-01)
+ * @param {{ assigned?: boolean, trails?: any[] }} [opts] `assigned`: a teacher set this unit, so its trail locks don't apply (ASN-01); `trails`: the family's custom trails (BLD-11)
  */
-export function planLesson(where, learner, seed, lessons = [], { assigned = false } = {}) {
+export function planLesson(where, learner, seed, lessons = [], { assigned = false, trails = [] } = {}) {
   const r = rng(seed);
   if (where.kind === "custom") {
     // A lesson from the Lesson Builder: for children it's assigned to, or a grown-up's preview.
@@ -35,6 +36,8 @@ export function planLesson(where, learner, seed, lessons = [], { assigned = fals
     const custom = lessons.find((l) => l.id === where.id);
     if (!custom || (!where.preview && !(custom.assigned || []).includes(learner.id)))
       return { blocked: back };
+    // BLD-11: on a custom trail, lessons open in order.
+    if (!where.preview && !trailOpen(trails, lessons, learner, "lesson", custom.id)) return { blocked: back };
     const lesson = buildCustomLesson(normaliseLesson(custom), {
       level: learner.levelFor("family"),
       band: learner.band,

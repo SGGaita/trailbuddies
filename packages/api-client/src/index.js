@@ -102,6 +102,12 @@ export function createClient({ baseUrl, fetch: f = (...a) => globalThis.fetch(..
       request(`${fam(familyId)}/wishes/${encodeURIComponent(wishId)}`, { method: "PUT", json: body }),
     deleteWish: (familyId, wishId) =>
       request(`${fam(familyId)}/wishes/${encodeURIComponent(wishId)}`, { method: "DELETE" }),
+    // BLD-11: custom trails.
+    trails: (familyId) => request(`${fam(familyId)}/trails`),
+    putTrail: (familyId, trailId, body) =>
+      request(`${fam(familyId)}/trails/${encodeURIComponent(trailId)}`, { method: "PUT", json: body }),
+    deleteTrail: (familyId, trailId) =>
+      request(`${fam(familyId)}/trails/${encodeURIComponent(trailId)}`, { method: "DELETE" }),
     startMedia: (familyId, body) => request(`${fam(familyId)}/media`, { method: "POST", json: body }),
     /** Ask the server to check an uploaded file. @param {string} familyId @param {string} mediaId */
     completeMedia: (familyId, mediaId, scan) =>
