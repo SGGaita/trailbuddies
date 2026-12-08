@@ -6,6 +6,8 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator, model_validator
 
+from .ids import is_ulid
+
 AvatarColor = Literal["coral", "sky", "leaf", "berry", "sun", "night"]
 BuddyId = Literal["zip", "tumi", "jumbo", "kiki"]
 Difficulty = Literal["auto", "1", "2", "3"]
@@ -422,6 +424,26 @@ class WishIn(Strict):
     updated_at: datetime
 
     _clean = field_validator("title")(lambda v: _one_line(v))
+
+
+class CustomTrailIn(Strict):
+    """BLD-11: a custom trail. Lessons are ids from the same family (they may still be on their
+    way from another device, so they aren't looked up)."""
+
+    title: str = Field(min_length=1, max_length=40)
+    lessons: list[str] = Field(min_length=2, max_length=6)
+    checkpoint: Literal["jigsaw", "memory", "none"] = "jigsaw"
+    assigned: list[str] = Field(min_length=1, max_length=20)
+    updated_at: datetime
+
+    _clean = field_validator("title")(lambda v: _one_line(v))
+
+    @field_validator("lessons", "assigned")
+    @classmethod
+    def _ids(cls, v: list[str]) -> list[str]:
+        if any(not is_ulid(x) for x in v) or len(set(v)) != len(v):
+            raise ValueError("ULIDs, once each")
+        return v
 
 
 class AwardIn(Strict):

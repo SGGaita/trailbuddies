@@ -7,7 +7,7 @@ import Typography from "@mui/material/Typography";
 import { colors } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import { buddyLine } from "@trailbuddies/content";
-import { customId, lessonsFor } from "@trailbuddies/domain";
+import { customId, lessonsFor, onTrails, trailsFor } from "@trailbuddies/domain";
 import { useFamily, useHydrated, useLearner } from "@/lib/store";
 import { speak } from "@/lib/speech";
 import LearnerShell from "@/components/shell/LearnerShell";
@@ -16,6 +16,7 @@ import { CardPic } from "@/components/builder/parts";
 import SubjectArt from "@/components/art/SubjectArt";
 import { useTeacherWork, assignmentHref } from "@/lib/classWork";
 import { getUnit } from "@trailbuddies/content";
+import TrailPath from "./TrailPath";
 
 const KIND = { learn: "builder.tpl.learn", sort: "builder.tpl.sort", puzzle: "builder.tpl.puzzle" };
 
@@ -24,6 +25,7 @@ export default function FamilyIsland() {
   const ready = useHydrated();
   const learner = useLearner();
   const lessons = useFamily((s) => s.lessons);
+  const trails = useFamily((s) => s.trails);
   // MAP-06b: work from the teacher, due work first. A class device shows only this.
   const work = useTeacherWork(learner);
   const classDevice = useFamily((s) => s.mode === "class");
@@ -45,7 +47,10 @@ export default function FamilyIsland() {
     if (ready && learnerId) hello();
   }, [ready, learnerId]);
   if (!ready || !learner) return <Loading />;
-  const mine = lessonsFor(lessons, learner.id);
+  // BLD-11: the child's trails first; their lessons are walked there, in order, not listed loose.
+  const myTrails = trailsFor(trails, lessons, learner.id);
+  const walked = onTrails(trails, lessons, learner.id);
+  const mine = lessonsFor(lessons, learner.id).filter((l) => !walked.has(l.id));
 
   return (
     <LearnerShell learner={learner} title={t("map.familyIsland")} back="/play/map" goal={goal}>
@@ -64,9 +69,12 @@ export default function FamilyIsland() {
       >
         {!classDevice && (
           <Section title={t("island.family")}>
-            {mine.length === 0 && (
+            {mine.length === 0 && myTrails.length === 0 && (
               <Typography sx={{ color: "text.secondary" }}>{t("island.none")}</Typography>
             )}
+            {myTrails.map((tr) => (
+              <TrailPath key={tr.id} trail={tr} lessons={lessons} learner={learner} />
+            ))}
             {mine.map((l) => {
               const stars = learner.progress[customId(l.id)] || 0;
               return (

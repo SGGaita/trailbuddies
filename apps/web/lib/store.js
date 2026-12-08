@@ -3,7 +3,7 @@ import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import { useEffect, useMemo, useState } from "react";
 import { ulid } from "@trailbuddies/sync";
-import { normaliseLesson, nextVersion, overdueRemovals, flagOn, DEMO_FLAGS, countryRules } from "@trailbuddies/domain";
+import { normaliseLesson, normaliseTrail, nextVersion, overdueRemovals, flagOn, DEMO_FLAGS, countryRules } from "@trailbuddies/domain";
 import { setVariant, currentVariant } from "@trailbuddies/content";
 import { seedFamily } from "./seed";
 import { learnerView } from "./learner";
@@ -87,6 +87,9 @@ const empty = () => ({
   /** Wishes (BST-07): real-world rewards set up for each child. */
   wishes: /** @type {any[]} */ ([]),
   removedWishes: /** @type {string[]} */ ([]),
+  /** BLD-11: the family's custom trails (lessons in order, a checkpoint game, a trophy). */
+  trails: /** @type {any[]} */ ([]),
+  removedTrails: /** @type {string[]} */ ([]),
   /**
    * Badges a grown-up awarded from another device that this device has celebrated, per learner
    * (BST-05: the child sees the celebration the next time they open the app).
@@ -173,6 +176,7 @@ export const useFamily = create(
           customBadges: seed.badges || [],
           celebrateFrom: Date.now(),
           wishes: seed.wishes || [],
+          trails: seed.trails || [],
           waiting: seed.waiting,
           events: seed.events,
           eventsReady: true,
@@ -359,6 +363,31 @@ export const useFamily = create(
         }));
         afterChange();
       },
+      /**
+       * BLD-11: save a trail (new or edited). Its lessons are given to its children too, so they
+       * can play them. Returns it.
+       */
+      saveTrail: (draft) => {
+        const id = draft.id || ulid();
+        const saved = { ...normaliseTrail({ ...draft, id }), updated_at: now(), dirty: true };
+        set((s) => ({
+          trails: s.trails.some((x) => x.id === id) ? s.trails.map((x) => (x.id === id ? saved : x)) : [...s.trails, saved],
+        }));
+        for (const l of get().lessons.filter((x) => saved.lessons.includes(x.id))) {
+          const missing = saved.assigned.filter((a) => !(l.assigned || []).includes(a));
+          if (missing.length) get().saveLesson({ ...l, assigned: [...(l.assigned || []), ...missing] });
+        }
+        afterChange();
+        return saved;
+      },
+      /** @param {string} id */
+      deleteTrail: (id) => {
+        set((s) => ({
+          trails: s.trails.filter((x) => x.id !== id),
+          removedTrails: s.mode === "account" ? [...s.removedTrails, id] : s.removedTrails,
+        }));
+        afterChange();
+      },
       /** @param {string} learnerId @param {string[]} eventIds */
       markCelebrated: (learnerId, eventIds) => {
         set((s) => ({
@@ -443,6 +472,8 @@ export const useFamily = create(
         classBadges,
         wishes,
         removedWishes,
+        trails,
+        removedTrails,
         celebrated,
         celebrateFrom,
         hiddenMedia,
@@ -454,6 +485,8 @@ export const useFamily = create(
         removedBadges,
         wishes,
         removedWishes,
+        trails,
+        removedTrails,
         celebrated,
         classWork,
         teacher,

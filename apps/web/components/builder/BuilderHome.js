@@ -60,6 +60,11 @@ export default function BuilderHome() {
           </Button>
         )}
         {editable && (
+          <Button component={Link} href="/family/create/trail" variant="outlined" startIcon={<Icon name="trail" size={18} />}>
+            {t("trail.make")}
+          </Button>
+        )}
+        {editable && (
           <Button component={Link} href="/family/create/badge" variant="outlined">
             {t("builder.tile.badge")}
           </Button>
@@ -73,6 +78,55 @@ export default function BuilderHome() {
           </Button>
         )}
       </Box>
+
+      {s.trails.length > 0 && (
+        <>
+          <Typography variant="h6" component="h2">
+            {t("trail.mine")}
+          </Typography>
+          <Box
+            component="ul"
+            aria-label={t("trail.mine")}
+            sx={{ listStyle: "none", m: 0, p: 0, display: "grid", gap: 1.5, gridTemplateColumns: { xs: "1fr", md: "repeat(2, minmax(0, 1fr))" } }}
+          >
+            {s.trails.map((tr) => {
+              const names = tr.assigned.map(nameOf).filter(Boolean);
+              const steps = tr.lessons.filter((id) => s.lessons.some((l) => l.id === id)).length;
+              return (
+                <li key={tr.id}>
+                  <Card
+                    component={Link}
+                    href={`/family/create/trail?id=${tr.id}`}
+                    data-trail={tr.title}
+                    sx={{ p: 1.5, display: "flex", alignItems: "center", gap: 1.5, textDecoration: "none", color: "text.primary" }}
+                  >
+                    <Box
+                      aria-hidden="true"
+                      sx={{ width: 64, height: 64, flex: "none", borderRadius: 3.5, bgcolor: colors.leaf.soft, color: colors.leaf.deep, display: "grid", placeItems: "center" }}
+                    >
+                      <Icon name="trail" size={32} />
+                    </Box>
+                    <Box sx={{ flex: 1, minWidth: 0 }}>
+                      <Typography sx={{ fontWeight: 800, fontSize: 17 }} noWrap>
+                        {tr.title}
+                      </Typography>
+                      <Typography sx={{ color: "text.secondary", fontSize: 14 }}>
+                        {t("trail.summary", { n: steps })} · {t(`trail.cp.${tr.checkpoint}`)}
+                      </Typography>
+                      <Typography sx={{ color: "text.secondary", fontSize: 14 }} noWrap>
+                        {names.length ? t("builder.forWho", { names: names.join(", ") }) : t("builder.forNobody")}
+                      </Typography>
+                    </Box>
+                    <Box sx={{ transform: "scaleX(-1)", display: "flex" }}>
+                      <Icon name="back" size={20} />
+                    </Box>
+                  </Card>
+                </li>
+              );
+            })}
+          </Box>
+        </>
+      )}
 
       <Typography variant="h6" component="h2">
         {t("builder.mine")}

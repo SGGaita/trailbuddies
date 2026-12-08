@@ -133,6 +133,14 @@
       "Hooray! You earned the {badge} badge!",
       "A new badge! {badge}! I'm so proud of you!"
     ],
+    "trail.trophy": [
+      "You finished the whole trail! The trophy is yours!",
+      "Trail complete! What a journey. Here's your trophy!"
+    ],
+    "trail.next": [
+      "Follow the trail! The glowing stone is next.",
+      "Off we go along the trail. Tap the glowing stone!"
+    ],
     "badge.secret": [
       "Ooh, a secret badge! You found {badge}! Dance with me!",
       "Shh, it's a secret! You discovered {badge}! Let's dance!"

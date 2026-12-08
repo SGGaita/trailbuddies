@@ -49,12 +49,11 @@ def bundle(ids=("where-animals-live", "wild-animals")):
     return {"catalogue": cat, "units": units, "assets": assets}
 
 
-_jars: dict = {}
-
-
 def as_(client, outbox, email):
-    """Switch to a staff member, signing in once per test (magic links are rate limited)."""
-    jars = _jars.setdefault(id(client), {})
+    """Switch to a staff member, signing in once per test (magic links are rate limited).
+    The saved sign-ins live on the client itself: keyed by id(client) they leaked into later
+    tests whose client reused a freed id, and those tests failed with 401."""
+    jars = client.__dict__.setdefault("_staff_jars", {})
     if getattr(client, "_who", None):
         jars[client._who] = dict(client.cookies)
     client.cookies.clear()
