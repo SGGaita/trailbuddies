@@ -113,7 +113,7 @@ export async function clockStep(page) {
  * test runs, so one can appear over a finished lesson).
  */
 export async function dismissBadges(page) {
-  const party = page.getByRole("dialog", { name: "New badge!" });
+  const party = page.getByRole("dialog", { name: /^(New|Secret) badge!$/ }); // BDG-05
   await page.waitForTimeout(1800); // a celebration opens shortly after the lesson ends
   for (let i = 0; i < 20 && (await party.isVisible()); i++) {
     await party

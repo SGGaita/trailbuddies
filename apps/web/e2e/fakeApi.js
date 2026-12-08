@@ -129,6 +129,7 @@ function cmsSummary(srv) {
   return {
     imported: true,
     has_badges: !!cur.badges,
+    badge_ids: (cur.badges || []).map((b) => b.id),
     live: { version: live.version, published_at: live.at, by: live.by, note: live.note },
     draft: draft
       ? { version: draft.version, status: draft.status, note: draft.note || null, changes, created_by: draft.created_by, authors: draft.authors, submitted_by: draft.submitted_by || null, approved_by: draft.approved_by || null, review_note: draft.review_note || null }
@@ -260,6 +261,13 @@ function staffRoutes(srv, route, { path, method, body, user }) {
       }
       d.catalogue = cat;
       cmsLog(srv, email, "content_import_new", "draft", added);
+    }
+    // BDG-05: newer built-in badges join the admin's own, in the draft.
+    const keptIds = new Set((cur.badges || []).map((b) => b.id));
+    added.badges = cur.badges ? (body.badges || []).filter((b) => !keptIds.has(b.id)).map((b) => b.id) : [];
+    if (added.badges.length) {
+      const d = draftFor(srv, email);
+      d.badges = [...cur.badges, ...body.badges.filter((b) => added.badges.includes(b.id))];
     }
     return json(route, 200, { ...cmsSummary(srv), added });
   }

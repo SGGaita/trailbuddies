@@ -6,6 +6,7 @@ import Typography from "@mui/material/Typography";
 import { colors } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import { buddyLine } from "@trailbuddies/content";
+import { isSecret } from "@trailbuddies/domain";
 import { speak } from "@/lib/speech";
 import { mediaUrl } from "@/lib/media";
 import { playSound } from "@/lib/sounds";
@@ -33,12 +34,14 @@ export default function BadgeCelebration({ badges, learner, voice, onDone }) {
   const [flying, setFlying] = useState(false);
   const badge = badges[i];
   const upgrade = Boolean(badge?.previousTier);
-  const heading = t(upgrade ? "badges.upgraded" : "badges.new");
+  // BDG-05: a secret badge gets its own heading, line and the buddy's special dance.
+  const secret = !upgrade && isSecret(badge);
+  const heading = t(upgrade ? "badges.upgraded" : secret ? "badges.secret" : "badges.new");
   const name = upgrade ? `${badge.name} · ${t(`badges.${badge.tier}`)}` : badge?.name;
   const message = badge?.custom?.note || "";
   const announce = useEffectEvent(() => {
     playSound("badge");
-    const line = buddyLine("badge.earned", { badge: name, name: learner.name }, i, learner.buddy);
+    const line = buddyLine(secret ? "badge.secret" : "badge.earned", { badge: name }, i, learner.buddy);
     // BST-01: a grown-up's badge plays their recorded message, or the buddy reads their note.
     const clip = badge.custom?.voice;
     speak(clip || !message ? line : `${line} ${message}`, { band: learner.band, buddy: learner.buddy, enabled: voice });
@@ -170,7 +173,9 @@ export default function BadgeCelebration({ badges, learner, voice, onDone }) {
             bgcolor: "rgba(255,255,255,.28)",
           }}
         >
-          <Buddy id={learner.buddy} outfit={learner.outfit} mood="cheer" size={90} />
+          <Box key={`${badge.id}-dance`} className={secret ? "buddy-dance" : undefined} data-dance={secret ? "yes" : undefined}>
+            <Buddy id={learner.buddy} outfit={learner.outfit} mood="cheer" size={90} />
+          </Box>
         </Box>
         <Button
           variant="contained"

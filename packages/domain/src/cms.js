@@ -238,6 +238,8 @@ export const BADGE_METRICS = [
   "jigsaws",
   "memory-games",
   "mastered-items",
+  "replayed-lessons",
+  "subjects-in-a-day",
 ];
 
 /**

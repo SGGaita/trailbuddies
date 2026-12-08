@@ -99,10 +99,10 @@ function Approvals({ me, onDone, say }) {
  * CNT-05: how many trails and units in this app's bundle the content admin doesn't have.
  * @param {{ id: string, units: { id: string }[] }[]} subjects what the admin has (live + draft)
  */
-function newInApp(subjects) {
+function newInApp(subjects, badgeIds) {
   const have = new Set(subjects.flatMap((s) => s.units.map((u) => u.id)));
   const known = new Set(subjects.map((s) => s.id));
-  const { catalogue, units } = bundledContent();
+  const { catalogue, units, badges } = bundledContent();
   const shipped = new Set(units.map((u) => u.id));
   let trails = 0;
   let n = 0;
@@ -111,7 +111,9 @@ function newInApp(subjects) {
     n += missing;
     if (missing && !known.has(s.id)) trails += 1;
   }
-  return { trails, units: n };
+  // BDG-05: built-in badges (the secret ones) newer than the admin's badges.
+  const kept = badgeIds ? new Set(badgeIds) : null;
+  return { trails, units: n, badges: kept ? badges.filter((b) => !kept.has(b.id)).length : 0 };
 }
 
 /**
@@ -196,7 +198,15 @@ export default function ContentLibrary() {
     setBusy(true);
     try {
       const out = await api.importNewContent(bundledContent());
-      say("success", t("cms.newImported", { trails: out.added.trails.length, units: out.added.units.length }));
+      say(
+        "success",
+        [
+          out.added.units.length ? t("cms.newImported", { trails: out.added.trails.length, units: out.added.units.length }) : "",
+          out.added.badges?.length ? t("cms.newBadgesImported", { n: out.added.badges.length }) : "",
+        ]
+          .filter(Boolean)
+          .join(" "),
+      );
       refresh();
     } catch (e) {
       say("error", [e.message, ...(e.problems || []).slice(0, 5)].join(" · "));
@@ -206,7 +216,7 @@ export default function ContentLibrary() {
 
   const subjects = data?.subjects || [];
   const units = subjects.reduce((n, s) => n + s.units.length, 0);
-  const fresh = data?.imported ? newInApp(subjects) : { trails: 0, units: 0 };
+  const fresh = data?.imported ? newInApp(subjects, data.has_badges ? data.badge_ids || [] : null) : { trails: 0, units: 0, badges: 0 };
   return (
     <>
       <StaffHead title={t("cms.title")} sub={data?.imported ? t("cms.sub", { trails: subjects.length, units }) : t("cms.subEmpty")}>
@@ -247,10 +257,15 @@ export default function ContentLibrary() {
               </Button>
             </Card>
           )}
-          {fresh.units > 0 && can(me.role, "edit") && (
+          {(fresh.units > 0 || fresh.badges > 0) && can(me.role, "edit") && (
             <Card data-new-content sx={{ p: 2, display: "flex", gap: 1.5, alignItems: "center", flexWrap: "wrap" }}>
               <Typography sx={{ flex: "1 1 280px" }}>
-                {t("cms.newContent", { trails: fresh.trails, units: fresh.units })}
+                {[
+                  fresh.units > 0 ? t("cms.newContent", { trails: fresh.trails, units: fresh.units }) : "",
+                  fresh.badges > 0 ? t("cms.newBadges", { n: fresh.badges }) : "",
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
               </Typography>
               <Button variant="contained" disabled={busy} onClick={bringIn}>
                 {t("cms.newContentGo")}
