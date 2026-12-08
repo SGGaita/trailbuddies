@@ -50,7 +50,7 @@ class LocalStorage:
     def path(self, media_id: str) -> Path:
         return self.root / _key(media_id)
 
-    def put(self, media_id: str, data: bytes) -> None:
+    def put(self, media_id: str, data: bytes, content_type: str = "application/octet-stream") -> None:
         p = self.path(media_id)
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_bytes(data)
@@ -138,6 +138,11 @@ class S3Storage:
 
     def delete(self, media_id: str) -> None:
         self.client.delete_object(Bucket=self.bucket, Key=_key(media_id))
+
+    def put(self, media_id: str, data: bytes, content_type: str = "application/octet-stream") -> None:
+        """Replace an upload with its cleaned copy (recordings and sounds, CMS-10/11)."""
+        self._ensure_bucket()
+        self.client.put_object(Bucket=self.bucket, Key=_key(media_id), Body=data, ContentType=content_type)
 
     def copy(self, src: str, dst: str) -> None:
         self.client.copy_object(
