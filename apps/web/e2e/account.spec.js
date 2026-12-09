@@ -146,6 +146,7 @@ test("a parent signs up, sets up the family in 7 steps and hands over", async ({
       "birth_month",
       "birth_year",
       "buddy",
+      "buddy_mode", // BUD-10: null or "quiet"
       "difficulty",
       "family_id",
       "id",
