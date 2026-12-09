@@ -338,6 +338,8 @@ test("the time limit ends a lesson after the current activity; bedtime leaves on
 });
 
 test("at bedtime the buddy sleeps and only the grown-ups button works", async ({ page }) => {
+  // Midday, so the 00:00-23:59 bedtime is always on, whenever the run happens.
+  await page.clock.setFixedTime(new Date(new Date().setHours(12, 0, 0, 0)));
   await demo(page);
   await page.evaluate(() => {
     const k = "trailbuddies-family-v3";
