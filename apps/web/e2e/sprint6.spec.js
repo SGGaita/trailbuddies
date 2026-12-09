@@ -174,6 +174,8 @@ test("calm mode and captions (ACC-02, ACC-03)", async ({ page }, testInfo) => {
 });
 
 test("a stretch break after a lesson once enough play has passed (PAR-04)", async ({ page }, testInfo) => {
+  // Midday, so "played 12 minutes today" can't reset at midnight during the run.
+  await page.clock.setFixedTime(new Date(new Date().setHours(12, 0, 0, 0)));
   await demo(page);
   await page.goto("/family/settings");
   await passGate(page);
