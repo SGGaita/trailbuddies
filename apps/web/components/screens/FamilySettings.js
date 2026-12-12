@@ -30,6 +30,8 @@ import Loading from "@/components/Loading";
 import { FamilySettingsForm, PinSetup } from "@/components/SettingsForm";
 import { CountrySection, DevicesSection, OfflineSection, SubjectLocks } from "@/components/screens/SettingsSections";
 import SectionLabel from "@/components/SectionLabel";
+import InstallButton from "@/components/InstallButton";
+import { useInstall } from "@/lib/install";
 
 const Section = ({ title, sub, children }) => (
   <Card sx={{ p: { xs: 2, sm: 3 } }}>
@@ -40,6 +42,17 @@ const Section = ({ title, sub, children }) => (
     {children}
   </Card>
 );
+
+/** Install the app on this device (hidden once installed, or where the browser can't). */
+function InstallSection() {
+  const state = useInstall();
+  if (state === "installed" || state === "none") return null;
+  return (
+    <Section title={t("install.title")} sub={t("install.sub")}>
+      <InstallButton variant="contained" />
+    </Section>
+  );
+}
 
 /** Account and sync status for this device. */
 function AccountSection() {
@@ -345,6 +358,7 @@ export default function FamilySettings() {
     <FamilyShell title={t("nav.settings")} family={family} active="/family/settings" back="/family">
       <Box sx={{ display: "flex", flexDirection: "column", gap: 2, maxWidth: 760 }}>
         <AccountSection />
+        <InstallSection />
         {viewer && <Alert severity="info">{t("settings.viewerNote")}</Alert>}
         {!viewer && (
           <>

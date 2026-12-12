@@ -1,5 +1,6 @@
 "use client";
 import { useEffect } from "react";
+import "@/lib/install"; // catch the browser's install prompt as soon as the page loads
 
 /**
  * Registers the offline service worker in production builds only (in `next dev` it would
