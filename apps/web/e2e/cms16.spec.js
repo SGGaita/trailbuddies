@@ -87,7 +87,8 @@ test("staff upload brand pictures; devices show them after publishing", async ({
   })), { timeout: 15_000 }).toBe(2);
   await p.getByRole("button", { name: /Wanjiru/ }).first().click();
   await p.goto("/play/more/badges");
-  await expect(p.locator('img[data-nav-icon="learner.games"]').first()).toBeVisible();
+  // The published picture replaces the built-in icon (on phones the rail sits in a menu).
+  await expect(p.locator('img[data-nav-icon="learner.games"]').first()).toHaveAttribute("src", /^blob:/);
   await shot(p, testInfo, "cms16-nav-icon");
   await device.close();
 });

@@ -38,8 +38,12 @@ export default function Splash() {
       const id = setTimeout(() => setPhase("gone"), 0);
       return () => clearTimeout(id);
     }
+    // Time on screen is counted in ticks, not from the clock, so a device whose clock jumps or
+    // stands still (time zones, tests) never keeps the splash up.
+    let shown = 0;
     const tick = setInterval(() => {
-      const p = splashPhase({ ready: boot.ready, elapsed: Date.now() - boot.startedAt });
+      shown += 100;
+      const p = splashPhase({ ready: boot.ready, elapsed: shown });
       if (p === "done") {
         clearInterval(tick);
         try {
@@ -52,7 +56,7 @@ export default function Splash() {
       } else setPhase(p);
     }, 100);
     return () => clearInterval(tick);
-  }, [boot.ready, boot.startedAt]);
+  }, [boot.ready]);
 
   if (phase === "gone") return null;
   const progress = loadProgress(boot.progress);
