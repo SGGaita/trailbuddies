@@ -149,7 +149,8 @@ export function createClient({ baseUrl, fetch: f = (...a) => globalThis.fetch(..
     saveContentUnit: (id, unit, assets) =>
       request(`/admin/content/units/${encodeURIComponent(id)}`, { method: "PUT", json: assets ? { unit, assets } : { unit } }),
     discardDraft: () => request("/admin/content/draft", { method: "DELETE" }),
-    publishContent: (note) => post("/admin/content/publish", { note }),
+    /** @param {string} note @param {{ alone?: boolean }} [opts] alone: an admin publishes their own changes unreviewed */
+    publishContent: (note, { alone = false } = {}) => post("/admin/content/publish", alone ? { note, alone } : { note }),
     /** CMS-06 review, CMS-07 roll back. */
     submitContent: (note) => post("/admin/content/submit", { note }),
     reviewContent: (approve, comment) => post("/admin/content/review", { approve, ...(comment ? { comment } : {}) }),

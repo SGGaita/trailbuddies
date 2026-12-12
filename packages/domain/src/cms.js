@@ -152,7 +152,7 @@ export function fieldErrors(errors) {
  * @returns {{ submit: boolean, approve: boolean, sendBack: boolean, publish: boolean, why: string | null }}
  */
 export function reviewActions(draft, me) {
-  const none = { submit: false, approve: false, sendBack: false, publish: false, why: null };
+  const none = { submit: false, approve: false, sendBack: false, publish: false, publishAlone: false, why: null };
   if (!draft) return none;
   const worked = (draft.authors || []).includes(me.email) || draft.submitted_by === me.email;
   const out = { ...none };
@@ -164,6 +164,10 @@ export function reviewActions(draft, me) {
   if (draft.status === "approved") {
     out.publish = can(me.role, "publish");
     out.sendBack = can(me.role, "review") && !worked;
+  }
+  // An admin on their own (no second reviewer) can publish their own changes; marked in the log.
+  if (me.role === "admin" && worked && (draft.status === "draft" || draft.status === "submitted")) {
+    out.publishAlone = (draft.changes?.length ?? 1) > 0;
   }
   return out;
 }

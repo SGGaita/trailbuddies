@@ -116,7 +116,10 @@ function cmsChanges(srv) {
       else if (JSON.stringify(was[b.id]) !== JSON.stringify(b)) badges.push(`edited “${b.name}”`);
     }
   }
+  // CMS-16: brand pictures in the draft (app/cms.py diff_brand).
+  const brand = srv.brandDraft ? Object.keys({ ...srv.brandDraft, ...(srv.brandLive || {}) }).filter((k) => JSON.stringify(srv.brandDraft[k] || null) !== JSON.stringify(srv.brandLive?.[k] || null)).map((k) => `changed ${k}`) : [];
   return [
+    ...(brand.length ? [{ kind: "brand", unit: "all", title: "Logo, icons and splash", changes: brand, by: draft.created_by }] : []),
     ...(badges.length ? [{ kind: "badges", unit: "built-in", title: "Badges", changes: badges, by: draft.created_by }] : []),
     ...(map.length ? [{ kind: "catalogue", unit: "catalogue", title: "Map & trails", changes: map, by: draft.created_by }] : []),
     ...units,
@@ -401,11 +404,17 @@ function staffRoutes(srv, route, { path, method, body, user }) {
     if (no) return no;
     const d = srv.cms.draft;
     if (!d) return json(route, 409, { detail: { code: "no_draft", message: "There's nothing to publish." } });
+    if (body.alone) {
+      // An admin on their own publishes unreviewed (app/routes/staff.py publish).
+      if (role !== "admin") return json(route, 403, { detail: { code: "admin_only", message: "Only an admin can publish without a review." } });
+      if (d.status !== "approved") Object.assign(d, { status: "approved", approved_by: d.approved_by || email, self_published: true });
+      d.submitted_by ||= email;
+    }
     if (d.status !== "approved") return json(route, 409, { detail: { code: "not_approved", message: "A reviewer must approve it first." } });
     const cur = cmsCurrent(srv);
     const blocked = assetsBlocked(cur);
     if (blocked.length) return json(route, 409, { detail: { code: "assets", message: "Some pictures aren't approved yet.", problems: blocked } });
-    goLive(cur, d.version, body.note || d.note, { created_by: d.created_by, authors: d.authors, submitted_by: d.submitted_by, approved_by: d.approved_by });
+    goLive(cur, d.version, body.note || d.note, { created_by: d.created_by, authors: d.authors, submitted_by: d.submitted_by, approved_by: d.approved_by, self_published: Boolean(d.self_published) });
     srv.cms.draft = null;
     if (srv.voicesDraft) [srv.voicesLive, srv.voicesDraft] = [srv.voicesDraft, null]; // CMS-10
     if (srv.soundsDraft) [srv.soundsLive, srv.soundsDraft] = [srv.soundsDraft, null]; // CMS-11
@@ -595,6 +604,7 @@ function staffRoutes(srv, route, { path, method, body, user }) {
       if (!["image/png", "image/webp"].includes(srv.media[body.asset]?.type)) return json(route, 422, { detail: { code: "invalid", message: "Brand pictures must be PNG or WebP." } });
       cur[body.slot] = { asset: body.asset };
     } else delete cur[body.slot];
+    draftFor(srv, email); // like the real API: a brand change is part of the content draft
     srv.brandDraft = cur;
     return json(route, 200, brandOut());
   }

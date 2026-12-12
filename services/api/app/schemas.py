@@ -739,6 +739,8 @@ class UnitSaveIn(Strict):
 
 class PublishIn(Strict):
     note: str = Field(min_length=3, max_length=300)
+    # An admin with no second reviewer publishes their own changes; the log marks it.
+    alone: bool = False
 
     _clean = field_validator("note")(lambda v: _one_line(v))
 

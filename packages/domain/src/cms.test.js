@@ -110,6 +110,13 @@ describe("Sprint 13: review, trails and badges (CMS-05…08)", () => {
     expect(reviewActions(ok, rev)).toMatchObject({ publish: false, sendBack: true });
     expect(reviewActions(ok, adm)).toMatchObject({ publish: true });
     expect(reviewActions(null, adm).publish).toBe(false);
+    // An admin on their own can publish their own changes without a reviewer.
+    expect(reviewActions({ ...sub, authors: [adm.email], submitted_by: adm.email }, adm).publishAlone).toBe(true);
+    expect(reviewActions({ status: "draft", authors: [adm.email], changes: [{}] }, adm).publishAlone).toBe(true);
+    expect(reviewActions({ status: "draft", authors: [adm.email], changes: [] }, adm).publishAlone).toBe(false);
+    expect(reviewActions({ status: "draft", authors: [ed.email], changes: [{}] }, adm).publishAlone).toBe(false); // review it instead
+    expect(reviewActions({ status: "draft", authors: [ed.email], changes: [{}] }, ed).publishAlone).toBe(false);
+    expect(reviewActions(ok, adm).publishAlone).toBe(false);
   });
 
   test("reordering moves one place and stops at the ends", () => {
