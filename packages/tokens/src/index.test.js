@@ -25,11 +25,13 @@ function contrast(a, b) {
 test("ACC-08: the brand palette, with readable text on it", async () => {
   const { brand } = await import("./index.js");
   expect(Object.keys(brand)).toHaveLength(9);
-  expect(colors.primary.main).toBe("#168be8");
+  expect(colors.primary.main).toBe("#a879e8");
   expect(colors.ink).toBe("#173b64");
   expect(colors.cream).toBe("#fff5e3");
   // White text on every "deep" shade, and navy text on cream and yellow, pass WCAG AA (4.5:1).
   for (const name of ["primary", "leaf", "coral", "berry", "sky"]) expect(contrast("#ffffff", colors[name].deep)).toBeGreaterThanOrEqual(4.5);
+  // Navy text on a Soft Lavender section label.
+  expect(contrast(colors.ink, colors.lavender)).toBeGreaterThanOrEqual(4.5);
   expect(contrast(colors.ink, colors.cream)).toBeGreaterThanOrEqual(4.5);
   expect(contrast(colors.ink, colors.sun.main)).toBeGreaterThanOrEqual(4.5);
   expect(contrast(colors.muted, colors.cream)).toBeGreaterThanOrEqual(4.5);

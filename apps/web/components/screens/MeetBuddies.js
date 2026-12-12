@@ -10,6 +10,7 @@ import Switch from "@mui/material/Switch";
 import Typography from "@mui/material/Typography";
 import { buddyLine } from "@trailbuddies/content";
 import { t } from "@trailbuddies/i18n";
+import { buddyColors, colors } from "@trailbuddies/tokens";
 import { useFamily, useHydrated, useLearner } from "@/lib/store";
 import { speak, stop } from "@/lib/speech";
 import { BUDDIES, BUDDY_ART } from "@/lib/art";
@@ -17,15 +18,16 @@ import BuddyMotion from "@/components/art/BuddyMotion";
 import Loading from "@/components/Loading";
 
 const ART = BUDDY_ART;
-const TINTS = { zip: "#e0e6fa", tumi: "#f8e9c7", jumbo: "#f5e5ef", kiki: "#e8f1cf" };
+// Each buddy's colour from the brand sheet: Zip blue, Tumi purple, Jumbo green, Kiki orange.
+const TINTS = Object.fromEntries(Object.entries(buddyColors).map(([k, c]) => [k, c.soft]));
 const PANEL = {
-  bgcolor: "#fcf8ee",
-  border: "1px solid #e4d3b6",
+  bgcolor: colors.card,
+  border: `1px solid ${colors.line}`,
   borderRadius: 5,
   p: { xs: 1.5, sm: 2 },
   boxShadow: "0 4px 0 #ac87302b",
 };
-const DISPLAY = { fontFamily: "Georgia, serif", fontWeight: 900, color: "#32204f" };
+const DISPLAY = { fontFamily: "var(--font-hero), var(--font-display), sans-serif", fontWeight: 700, color: colors.ink };
 const PLAY_ACTIONS = ["talk", "walk", "wave"];
 
 function Portrait({ id, sx, ...props }) {
@@ -105,8 +107,8 @@ function BuddyPicker({ learner }) {
   }
 
   return (
-    <Box sx={{ minHeight: "100dvh", color: "#32204f", bgcolor: "#fff5d9" }}>
-      <Box component="header" sx={{ bgcolor: "#fcf8ec", borderBottom: "1px solid #e8d9bd" }}>
+    <Box sx={{ minHeight: "100dvh", color: colors.ink, bgcolor: colors.cream }}>
+      <Box component="header" sx={{ bgcolor: colors.card, borderBottom: `1px solid ${colors.line}` }}>
         <Box
           sx={{
             maxWidth: 1200,
@@ -204,12 +206,12 @@ function BuddyPicker({ learner }) {
                       p: 1,
                       borderRadius: 3,
                       border: "2px solid",
-                      borderColor: key === id ? "#7450a8" : "#564a3b32",
+                      borderColor: key === id ? buddyColors[key].deep : "#564a3b32",
                       bgcolor: TINTS[key],
-                      color: "#32204f",
+                      color: colors.ink,
                       cursor: "pointer",
-                      boxShadow: key === id ? "0 2px 0 #7450a855" : "none",
-                      "&:focus-visible": { outline: "3px solid #32204f", outlineOffset: 2 },
+                      boxShadow: key === id ? `0 2px 0 ${buddyColors[key].main}` : "none",
+                      "&:focus-visible": { outline: `3px solid ${colors.primary.deep}`, outlineOffset: 2 },
                     }}
                   >
                     <Portrait id={key} sx={{ width: "min(100%, 88px)", height: { xs: 64, sm: 80 } }} />
@@ -234,11 +236,11 @@ function BuddyPicker({ learner }) {
                 // BUD-10: a teen or adult can keep the buddy out of the way until they ask.
                 <Box
                   component="label"
-                  sx={{ mt: 2, display: "flex", alignItems: "center", gap: 1.5, cursor: "pointer", p: 1.5, borderRadius: 4, border: "2px solid #e8d9bd", bgcolor: "#fff" }}
+                  sx={{ mt: 2, display: "flex", alignItems: "center", gap: 1.5, cursor: "pointer", p: 1.5, borderRadius: 4, border: `2px solid ${colors.line}`, bgcolor: colors.card }}
                 >
                   <Box sx={{ flex: 1 }}>
                     <Typography sx={{ fontWeight: 800 }}>{t("buddies.quiet")}</Typography>
-                    <Typography sx={{ fontSize: 14, color: "#5c4a77" }}>{t("buddies.quietHelp", { buddy: BUDDIES[current || id].name })}</Typography>
+                    <Typography sx={{ fontSize: 14, color: colors.muted }}>{t("buddies.quietHelp", { buddy: BUDDIES[current || id].name })}</Typography>
                   </Box>
                   <Switch
                     checked={learner.buddyMode === "quiet"}
@@ -266,7 +268,7 @@ function BuddyPicker({ learner }) {
                   display: "block",
                   aspectRatio: "3 / 2",
                   overflow: "hidden",
-                  border: "1px solid #c9b8de",
+                  border: `1px solid ${colors.lavender}`,
                   borderRadius: 3,
                   cursor: "pointer",
                   background: `url("${ART}/world.webp") center / cover no-repeat, ${TINTS[id]}`,
@@ -293,9 +295,9 @@ function BuddyPicker({ learner }) {
                   my: 1,
                   p: 1,
                   minHeight: 48,
-                  border: "1px solid #e3d4ed",
+                  border: `1px solid ${colors.lavender}`,
                   borderRadius: 2,
-                  bgcolor: "#fffdf7",
+                  bgcolor: colors.card,
                   fontWeight: 700,
                 }}
               >
@@ -309,10 +311,10 @@ function BuddyPicker({ learner }) {
                     onClick={() => play(name)}
                     sx={{
                       px: 0.5,
-                      bgcolor: name === "talk" ? "#5d3b91" : "#f3eafb",
-                      color: name === "talk" ? "#fff" : "#44316a",
-                      borderColor: "#dac9eb",
-                      "&:hover": { bgcolor: name === "talk" ? "#4d2c7d" : "#e7d9f5" },
+                      bgcolor: name === "talk" ? colors.primary.deep : colors.primary.soft,
+                      color: name === "talk" ? "#fff" : colors.ink,
+                      borderColor: colors.lavender,
+                      "&:hover": { bgcolor: name === "talk" ? "#6440a8" : "#e6d6fb" },
                     }}
                   >
                     {t(`buddies.${name}`)}

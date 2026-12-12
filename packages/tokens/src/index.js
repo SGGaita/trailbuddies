@@ -1,9 +1,9 @@
 /**
  * Design tokens for every Trailbuddies client. No React or MUI imports here,
  * so the same values feed the MUI theme (web) and React Native Paper (mobile).
- * Colours follow the Trailbuddies brand identity (ACC-08): Adventure Blue for actions,
- * Sunshine Yellow, Jungle Green for progress, Coral Orange, Playful Purple, on Warm Cream
- * with Deep Navy text.
+ * Colours follow the Trailbuddies brand identity (ACC-08): Playful Purple for actions and rewards,
+ * Adventure Blue, Sunshine Yellow, Jungle Green for progress, Coral Orange, on Warm Cream with
+ * Deep Navy text and Soft Lavender labels.
  */
 
 /** @typedef {{ main: string, deep?: string, soft?: string }} Swatch */
@@ -27,8 +27,8 @@ export const brand = {
  * tint for backgrounds.
  */
 export const colors = {
-  /** Actions: buttons, links, selection, focus. */
-  primary: { main: brand.adventureBlue, deep: "#0e66b8", soft: "#e3f1fd" },
+  /** Actions: buttons, links, selection, focus (Playful Purple). */
+  primary: { main: brand.playfulPurple, deep: "#7a4fc4", soft: "#f1e8fd" },
   sky: { main: brand.adventureBlue, deep: "#0e66b8", soft: "#e3f1fd" },
   sun: { main: brand.sunshineYellow, deep: "#e0a21b", soft: "#fff3cf" },
   /** Progress, done and success. */
@@ -51,6 +51,14 @@ export const colors = {
 };
 
 /** Avatar colours for learner profiles. */
+/** Each buddy's own colour, as on the brand sheet's name pills. */
+export const buddyColors = {
+  zip: { main: brand.adventureBlue, deep: "#0e66b8", soft: "#e3f1fd" },
+  tumi: { main: brand.playfulPurple, deep: "#7a4fc4", soft: "#f1e8fd" },
+  jumbo: { main: brand.jungleGreen, deep: "#27804a", soft: "#e3f5ea" },
+  kiki: { main: brand.coralOrange, deep: "#c4521f", soft: "#ffebe1" },
+};
+
 export const avatarColors = {
   coral: "#c4521f",
   sky: "#1278d0",

@@ -26,6 +26,7 @@ import {
 import { useFamily } from "@/lib/store";
 import { changeCountry, listDevices, signOutDevice } from "@/lib/account";
 import { syncPacks, clearUnusedPacks } from "@/lib/packs";
+import SectionLabel from "@/components/SectionLabel";
 
 /** Settings sections share this frame (FamilySettings' Section). */
 export const Frame = ({ title, sub, children, label }) => (
@@ -34,9 +35,9 @@ export const Frame = ({ title, sub, children, label }) => (
     aria-label={label || title}
     sx={{ bgcolor: "background.paper", border: `2px solid ${colors.line}`, borderRadius: 4.5, p: { xs: 2, sm: 3 } }}
   >
-    <Typography variant="h6" component="h2">
+    <SectionLabel>
       {title}
-    </Typography>
+    </SectionLabel>
     {sub && <Typography sx={{ color: "text.secondary", fontSize: 14, mb: 1.5 }}>{sub}</Typography>}
     {children}
   </Box>
