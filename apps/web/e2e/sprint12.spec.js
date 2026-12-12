@@ -151,7 +151,9 @@ test("nobody approves their own changes; moderation moved under the role", async
   await s.getByRole("button", { name: "Submit for review" }).click();
   await expect(s.getByText("You worked on these changes, so someone else must review them.")).toBeVisible();
   await expect(s.getByRole("button", { name: "Approve" })).toHaveCount(0);
-  await expect(s.getByRole("button", { name: "Publish" })).toHaveCount(0);
+  await expect(s.getByRole("button", { name: "Publish", exact: true })).toHaveCount(0);
+  // An admin on their own could still publish it unreviewed (marked in the change log).
+  await expect(s.getByRole("button", { name: "Publish without a review" })).toBeVisible();
 
   const m = await staffDevice(browser, srv, "safety@trailbuddies.africa");
   await m.goto("/admin");

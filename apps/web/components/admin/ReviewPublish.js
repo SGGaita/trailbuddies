@@ -224,13 +224,13 @@ export default function ReviewPublish() {
                   onChange={(e) => setText(e.target.value)}
                   multiline
                   minRows={2}
-                  placeholder={t(acts.submit ? "cms.rv.submitPh" : acts.publish ? "cms.rv.publishPh" : "cms.rv.commentPh")}
-                  slotProps={{ htmlInput: { "aria-label": t(acts.submit ? "cms.rv.whatChanged" : acts.publish ? "cms.note" : "cms.rv.comment"), maxLength: 300 } }}
+                  placeholder={t(acts.submit ? "cms.rv.submitPh" : acts.publish || acts.publishAlone ? "cms.rv.publishPh" : "cms.rv.commentPh")}
+                  slotProps={{ htmlInput: { "aria-label": t(acts.submit ? "cms.rv.whatChanged" : acts.publish || acts.publishAlone ? "cms.note" : "cms.rv.comment"), maxLength: 300 } }}
                   sx={inputSx}
                 />
               )}
               <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap", justifyContent: "flex-end", alignItems: "center" }}>
-                {acts.why === "own" && !acts.publishAlone && <Typography sx={{ color: "text.secondary", fontSize: 14, flex: 1 }}>{t("cms.rv.own")}</Typography>}
+                {acts.why === "own" && <Typography sx={{ color: "text.secondary", fontSize: 14, flex: 1 }}>{t("cms.rv.own")}</Typography>}
                 {draft.status === "submitted" && !can(me.role, "review") && <Typography sx={{ color: "text.secondary", fontSize: 14, flex: 1 }}>{t("cms.rv.waiting")}</Typography>}
                 {draft.status === "approved" && !acts.publish && <Typography sx={{ color: "text.secondary", fontSize: 14, flex: 1 }}>{t("cms.rv.adminPublishes")}</Typography>}
                 {can(me.role, "edit") && (
@@ -254,7 +254,7 @@ export default function ReviewPublish() {
                   </Button>
                 )}
                 {acts.publishAlone && (
-                  <Button variant="outlined" disabled={busy || !draft.changes.length} onClick={() => needText() && setAlone(true)}>
+                  <Button variant="outlined" disabled={busy || !draft.changes.length} onClick={() => (draft.note && !text.trim() ? true : needText()) && setAlone(true)}>
                     {t("cms.rv.alone")}
                   </Button>
                 )}
@@ -308,7 +308,7 @@ export default function ReviewPublish() {
           onSubmit={(e) => {
             e.preventDefault();
             setAlone(false);
-            run(() => api.publishContent(text.trim(), { alone: true }), t("cms.published", { v: draft.version }));
+            run(() => api.publishContent(text.trim() || draft.note, { alone: true }), t("cms.published", { v: draft.version }));
           }}
           actions={
             <>
