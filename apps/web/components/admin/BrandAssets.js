@@ -115,7 +115,7 @@ export default function BrandAssets() {
                       }}
                     >
                       {cur ? (
-                        <Box component="img" src={api.contentAssetUrl(cur.asset)} alt="" sx={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain" }} />
+                        <Box component="img" src={api.contentAssetUrl(cur.asset)} alt="" sx={{ width: "100%", height: "100%", minHeight: 0, objectFit: "contain", display: "block" }} />
                       ) : (
                         <Typography sx={{ color: "text.secondary", fontSize: 13, px: 1, textAlign: "center" }}>{t("brand.builtInLook")}</Typography>
                       )}

@@ -677,9 +677,28 @@ def publish(
     storage=Depends(get_storage),
 ) -> dict:
     """CMS-06: an admin publishes an approved draft. Devices download the new packs on their
-    next sync; the change log keeps who changed, approved and published it."""
+    next sync; the change log keeps who changed, approved and published it.
+
+    With `alone`, an admin publishes a draft nobody else has reviewed (a team of one). It's
+    still only an admin, only with a note, and the version and the log say it was self-published."""
     s.need("publish")
     d = open_draft(db)
+    if body.alone:
+        if s.role != "admin":
+            raise HTTPException(
+                403, {"code": "admin_only", "message": "Only an admin can publish without a review."}
+            )
+        if d.status not in ("draft", "submitted", "approved"):
+            raise HTTPException(409, {"code": "state", "message": "There's nothing to publish."})
+        if not cms.draft_changes(db):
+            raise HTTPException(409, {"code": "empty", "message": "The draft doesn't change anything yet."})
+        now = utcnow()
+        if not d.submitted_by:
+            d.submitted_by, d.submitted_at = s.email, now
+        if d.status != "approved":
+            d.approved_by, d.approved_at = s.email, now
+        d.self_published = d.approved_by == s.email
+        d.status = "approved"
     if d.status != "approved":
         raise HTTPException(409, {"code": "not_approved", "message": "A reviewer must approve it first."})
     release = ship(db, storage, cms.docs(db, None, with_draft=True), d.id)
@@ -690,7 +709,12 @@ def publish(
         s.email,
         "content_publish",
         f"v{d.id}",
-        {"release": release, "note": d.note, "approved_by": d.approved_by},
+        {
+            "release": release,
+            "note": d.note,
+            "approved_by": d.approved_by,
+            "self_published": d.self_published,
+        },
     )
     db.commit()
     return summary(db)
@@ -715,6 +739,7 @@ def versions(s: Staff = Depends(staff), db: DbSession = Depends(get_session)) ->
                 "submitted_by": v.submitted_by,
                 "approved_by": v.approved_by,
                 "published_by": v.published_by,
+                "self_published": bool(v.self_published),
                 "published_at": iso(v.published_at) if v.published_at else None,
                 "rolled_back_from": v.rolled_back_from,
                 "release": v.release,

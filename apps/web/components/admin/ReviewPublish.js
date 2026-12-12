@@ -128,6 +128,7 @@ export default function ReviewPublish() {
   const [busy, setBusy] = useState(false);
   const [rollTo, setRollTo] = useState(/** @type {any} */ (null));
   const [rollNote, setRollNote] = useState("");
+  const [alone, setAlone] = useState(false);
   const [reload, setReload] = useState(0);
 
   useEffect(() => {
@@ -217,7 +218,7 @@ export default function ReviewPublish() {
                 <SideBySide key={`${d.kind}:${d.key}`} doc={d} />
               ))}
 
-              {(acts.submit || acts.approve || acts.sendBack || acts.publish) && (
+              {(acts.submit || acts.approve || acts.sendBack || acts.publish || acts.publishAlone) && (
                 <TextField
                   value={text}
                   onChange={(e) => setText(e.target.value)}
@@ -229,7 +230,7 @@ export default function ReviewPublish() {
                 />
               )}
               <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap", justifyContent: "flex-end", alignItems: "center" }}>
-                {acts.why === "own" && <Typography sx={{ color: "text.secondary", fontSize: 14, flex: 1 }}>{t("cms.rv.own")}</Typography>}
+                {acts.why === "own" && !acts.publishAlone && <Typography sx={{ color: "text.secondary", fontSize: 14, flex: 1 }}>{t("cms.rv.own")}</Typography>}
                 {draft.status === "submitted" && !can(me.role, "review") && <Typography sx={{ color: "text.secondary", fontSize: 14, flex: 1 }}>{t("cms.rv.waiting")}</Typography>}
                 {draft.status === "approved" && !acts.publish && <Typography sx={{ color: "text.secondary", fontSize: 14, flex: 1 }}>{t("cms.rv.adminPublishes")}</Typography>}
                 {can(me.role, "edit") && (
@@ -250,6 +251,11 @@ export default function ReviewPublish() {
                 {acts.submit && (
                   <Button variant="contained" disabled={busy || !draft.changes.length} onClick={() => needText() && run(() => api.submitContent(text.trim()), t("cms.rv.submittedMsg"))}>
                     {t("cms.rv.submit")}
+                  </Button>
+                )}
+                {acts.publishAlone && (
+                  <Button variant="outlined" disabled={busy || !draft.changes.length} onClick={() => needText() && setAlone(true)}>
+                    {t("cms.rv.alone")}
                   </Button>
                 )}
                 {acts.publish && (
@@ -276,7 +282,7 @@ export default function ReviewPublish() {
                   <b>v{v.version}</b> · {v.note || ""}
                   <br />
                   <Box component="span" sx={{ color: "text.secondary", fontSize: 13 }}>
-                    {when(v.published_at)} · {v.rolled_back_from ? t("cms.rv.rolledBack", { v: v.rolled_back_from, who: v.published_by }) : t("cms.rv.line", { who: v.authors.join(", ") || v.created_by, approved: v.approved_by || "—", published: v.published_by })}
+                    {when(v.published_at)} · {v.rolled_back_from ? t("cms.rv.rolledBack", { v: v.rolled_back_from, who: v.published_by }) : t(v.self_published ? "cms.rv.lineAlone" : "cms.rv.line", { who: v.authors.join(", ") || v.created_by, approved: v.approved_by || "—", published: v.published_by })}
                   </Box>
                 </Box>
                 {v.live ? (
@@ -293,6 +299,31 @@ export default function ReviewPublish() {
           {draft && can(me.role, "publish") && <Typography sx={{ fontSize: 13, color: "text.secondary" }}>{t("cms.rv.draftFirst")}</Typography>}
         </Card>
       </Box>
+
+      {alone && (
+        <StaffDialog
+          size="xs"
+          title={t("cms.rv.aloneTitle")}
+          onClose={() => setAlone(false)}
+          onSubmit={(e) => {
+            e.preventDefault();
+            setAlone(false);
+            run(() => api.publishContent(text.trim(), { alone: true }), t("cms.published", { v: draft.version }));
+          }}
+          actions={
+            <>
+              <Button color="inherit" onClick={() => setAlone(false)}>
+                {t("cms.cancel")}
+              </Button>
+              <Button type="submit" variant="contained" disabled={busy}>
+                {t("cms.rv.aloneGo")}
+              </Button>
+            </>
+          }
+        >
+          <Typography sx={{ color: "text.secondary" }}>{t("cms.rv.aloneBody")}</Typography>
+        </StaffDialog>
+      )}
 
       {rollTo && (
         <StaffDialog

@@ -429,3 +429,34 @@ def test_word_building_points_at_real_words():
     errs = cms.problems("unit", bad)
     assert any("dog + s doesn't make doggies" in e for e in errs)
     assert any("join points at a word that isn't in this unit" in e for e in errs)
+
+
+def test_an_admin_on_their_own_publishes_without_a_review_and_the_log_says_so(
+    client,
+    outbox,
+    storage,  # noqa: F811
+    engine,
+):
+    staff_team(client, outbox)
+    imported(client, outbox)
+    unit = client.get("/admin/content/units/wild-animals").json()["unit"]
+    # Nothing changed yet: nothing to publish.
+    assert client.post("/admin/content/publish", json={"note": "Nothing", "alone": True}).status_code == 409
+    client.put("/admin/content/units/wild-animals", json={"unit": {**unit, "summary": "Lions and zebras."}})
+    # Without `alone` it still needs a reviewer.
+    assert (
+        client.post("/admin/content/publish", json={"note": "Summary"}).json()["detail"]["code"]
+        == "not_approved"
+    )
+    # Only an admin may skip the review, not an editor.
+    as_(client, outbox, EDITOR)
+    r = client.post("/admin/content/publish", json={"note": "Summary", "alone": True})
+    assert r.status_code == 403
+    as_(client, outbox, ADMIN)
+    r = client.post("/admin/content/publish", json={"note": "Summary", "alone": True})
+    assert r.status_code == 200, r.text
+    v = client.get("/admin/content/versions").json()["versions"][0]
+    assert v["live"] and v["self_published"] and v["approved_by"] == ADMIN and v["published_by"] == ADMIN
+    with Session(engine) as db:
+        row = db.scalars(select(AdminLog).where(AdminLog.action == "content_publish")).all()[-1]
+        assert row.detail["self_published"] is True

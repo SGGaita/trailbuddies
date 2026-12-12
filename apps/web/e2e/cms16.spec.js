@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import { createHash } from "node:crypto";
 import { expect, test } from "@playwright/test";
 import { noSideScroll, passGate, settled, shot, watchErrors } from "./helpers.js";
 import { fakeApi, newServer, seedServer } from "./fakeApi.js";
@@ -9,17 +8,6 @@ import { fakeApi, newServer, seedServer } from "./fakeApi.js";
 test.describe.configure({ timeout: 120_000 });
 const STEVE = "steve@trailbuddies.africa";
 const fixture = (name) => readFileSync(new URL(`./fixtures/${name}`, import.meta.url));
-
-/** What publishing does on the real API: the draft goes live and the manifest names it. */
-function publishBrand(srv) {
-  for (const v of Object.values(srv.brandDraft)) srv.contentAssets[v.asset].approval = "approved";
-  srv.brandLive = srv.brandDraft;
-  srv.brandDraft = null;
-  const body = { schema: "brand/1", brand: srv.brandLive };
-  const h = createHash("sha256").update(JSON.stringify(body)).digest("hex").slice(0, 16);
-  srv.packs[`brand.${h}.json`] = { ...body, hash: h };
-  srv.manifest.preview = { schema: "packs/1", release: "2027.01.cms9", channel: "preview", packs: [], brand: { hash: h, file: `brand.${h}.json` } };
-}
 
 test("staff upload brand pictures; devices show them after publishing", async ({ browser }, testInfo) => {
   const srv = seedServer(newServer());
@@ -32,7 +20,9 @@ test("staff upload brand pictures; devices show them after publishing", async ({
   await s.getByRole("button", { name: "Email me a sign-in link" }).click();
   await s.goto(`/auth/verify?token=${encodeURIComponent(srv.sent.at(-1).token)}`);
   await expect(s).not.toHaveURL(/\/auth\/verify/);
-  await s.goto("/admin/content");
+  await s.goto("/admin");
+  await s.getByRole("button", { name: "Import the content" }).click();
+  await expect(s.getByText("Imported as version 1", { exact: false })).toBeVisible();
   await s.getByRole("link", { name: "Logo & icons" }).click();
   await expect(s.getByRole("heading", { name: "Logo, icons and splash" })).toBeVisible();
   for (const name of ["Logo", "Wordmark", "App icon", "Splash picture"]) await expect(s.locator("[data-brand-slot]").filter({ hasText: name }).first()).toContainText("Built-in");
@@ -60,11 +50,24 @@ test("staff upload brand pictures; devices show them after publishing", async ({
   await settled(s);
   await noSideScroll(s);
   await shot(s, testInfo, "cms16-admin");
+
+  // Steve is the only one on the team: he publishes his own changes without a review, and
+  // the change log says so.
+  for (const v of Object.values(srv.brandDraft)) srv.contentAssets[v.asset].approval = "approved";
+  await s.getByRole("link", { name: "Review & publish" }).first().click();
+  await expect(s.getByText("Logo, icons and splash").first()).toBeVisible();
+  await s.getByRole("textbox", { name: "What changed" }).fill("New logo and Games icon");
+  await s.getByRole("button", { name: "Publish without a review" }).click();
+  const dlg = s.getByRole("dialog", { name: "Publish your own changes?" });
+  await shot(s, testInfo, "cms16-publish-alone");
+  await dlg.getByRole("button", { name: "Publish now" }).click();
+  await expect(s.getByText(/is published/)).toBeVisible();
+  await expect(s.getByText(/without a review/)).toBeVisible();
+  expect(srv.manifest.preview.brand?.file).toMatch(/^brand\./);
   expect(s.errors).toEqual([]);
   await staff.close();
 
-  // Approved and published: a child's device picks them up and shows them from then on.
-  publishBrand(srv);
+  // Published: a child's device picks them up and shows them from then on.
   const device = await browser.newContext();
   await fakeApi(device, srv);
   const p = await device.newPage();
