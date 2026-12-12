@@ -33,4 +33,7 @@ test("ACC-08: the brand palette, with readable text on it", async () => {
   expect(contrast(colors.ink, colors.cream)).toBeGreaterThanOrEqual(4.5);
   expect(contrast(colors.ink, colors.sun.main)).toBeGreaterThanOrEqual(4.5);
   expect(contrast(colors.muted, colors.cream)).toBeGreaterThanOrEqual(4.5);
+  // Blue action text on every pale tint (links and outlined buttons sit on tinted cards).
+  for (const name of ["primary", "leaf", "sun", "coral", "berry"]) expect(contrast(colors.primary.deep, colors[name].soft)).toBeGreaterThanOrEqual(4.5);
+  expect(contrast(colors.primary.deep, colors.sand)).toBeGreaterThanOrEqual(4.5);
 });

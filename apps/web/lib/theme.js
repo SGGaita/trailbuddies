@@ -20,7 +20,7 @@ const theme = createTheme({
     text: { primary: colors.ink, secondary: colors.muted },
     divider: colors.line,
     // Adventure Blue; buttons use its deeper shade so white text passes WCAG AA.
-    primary: { main: colors.primary.deep, light: colors.primary.main, dark: "#0E66B8", contrastText: "#fff" },
+    primary: { main: colors.primary.deep, light: colors.primary.main, dark: "#0b579f", contrastText: "#fff" },
     secondary: { main: colors.sun.main, dark: colors.sun.deep, contrastText: colors.ink },
     success: { main: colors.leaf.deep, light: colors.leaf.main },
     info: { main: colors.sky.deep },

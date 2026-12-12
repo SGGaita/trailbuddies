@@ -23,12 +23,13 @@ export const brand = {
 
 /**
  * Working colours. `main` is the brand colour; `deep` is a darker shade that white text can sit
- * on (WCAG AA, 4.5:1) and that reads as text on cream; `soft` is a pale tint for backgrounds.
+ * on, and that reads as text on cream and on every `soft` tint (WCAG AA, 4.5:1); `soft` is a pale
+ * tint for backgrounds.
  */
 export const colors = {
   /** Actions: buttons, links, selection, focus. */
-  primary: { main: brand.adventureBlue, deep: "#1278d0", soft: "#e3f1fd" },
-  sky: { main: brand.adventureBlue, deep: "#1278d0", soft: "#e3f1fd" },
+  primary: { main: brand.adventureBlue, deep: "#0e66b8", soft: "#e3f1fd" },
+  sky: { main: brand.adventureBlue, deep: "#0e66b8", soft: "#e3f1fd" },
   sun: { main: brand.sunshineYellow, deep: "#e0a21b", soft: "#fff3cf" },
   /** Progress, done and success. */
   leaf: { main: brand.jungleGreen, deep: "#27804a", soft: "#e3f5ea" },

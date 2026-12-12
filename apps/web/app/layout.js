@@ -9,7 +9,6 @@ import "./globals.css";
 // Fredoka: big titles; Baloo 2: smaller headings, buttons, numbers; Nunito: text (ACC-08).
 const hero = localFont({
   src: [
-    { path: "./fonts/fredoka-latin-600-normal.woff2", weight: "600" },
     { path: "./fonts/fredoka-latin-700-normal.woff2", weight: "700" },
   ],
   variable: "--font-hero",
