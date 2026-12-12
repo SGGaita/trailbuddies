@@ -11,6 +11,7 @@ import { useFamily, useHydrated } from "@/lib/store";
 import { api, refreshAccount } from "@/lib/account";
 import Loading from "@/components/Loading";
 import OnboardingShell from "@/components/onboarding/OnboardingShell";
+import SectionLabel from "@/components/SectionLabel";
 
 /** ONB-13 (T00): a teacher's name as children say it, and their school. */
 export default function TeacherStart() {
@@ -58,9 +59,9 @@ export default function TeacherStart() {
       {error && <Alert severity="warning">{error}</Alert>}
       {offer ? (
         <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
-          <Typography variant="h6" component="h2">
+          <SectionLabel>
             {t("teach.offer", { school: offer.name })}
-          </Typography>
+          </SectionLabel>
           <Typography>{t("teach.offerSub", { domain: offer.domain })}</Typography>
           <Button
             variant="contained"

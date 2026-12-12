@@ -29,12 +29,13 @@ import LearnerAvatar from "@/components/LearnerAvatar";
 import Loading from "@/components/Loading";
 import { FamilySettingsForm, PinSetup } from "@/components/SettingsForm";
 import { CountrySection, DevicesSection, OfflineSection, SubjectLocks } from "@/components/screens/SettingsSections";
+import SectionLabel from "@/components/SectionLabel";
 
 const Section = ({ title, sub, children }) => (
   <Card sx={{ p: { xs: 2, sm: 3 } }}>
-    <Typography variant="h6" component="h2">
+    <SectionLabel>
       {title}
-    </Typography>
+    </SectionLabel>
     {sub && <Typography sx={{ color: "text.secondary", mb: 1.5 }}>{sub}</Typography>}
     {children}
   </Card>

@@ -52,7 +52,7 @@ export function SavingGoal({ learner, compact = false }) {
         variant="determinate"
         value={(have / it.price) * 100}
         aria-label={t("shop.savingFor", { item: it.name })}
-        sx={{ height: 8, borderRadius: 1, bgcolor: colors.sand, "& .MuiLinearProgress-bar": { bgcolor: colors.sky.main } }}
+        sx={{ height: 8, borderRadius: 1, bgcolor: colors.sand, "& .MuiLinearProgress-bar": { bgcolor: colors.berry.main } }}
       />
     </Box>
   );
@@ -229,7 +229,7 @@ export default function Shop() {
                     justifyContent: "center",
                     gap: 0.5,
                     bgcolor: "background.paper",
-                    border: `3px solid ${tryOn === it.id ? colors.sky.main : colors.line}`,
+                    border: `3px solid ${tryOn === it.id ? colors.berry.main : colors.line}`,
                     borderRadius: 5.5,
                     cursor: "pointer",
                     color: "text.primary",

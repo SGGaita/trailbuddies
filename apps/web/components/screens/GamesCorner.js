@@ -12,6 +12,7 @@ import { useFamily, useHydrated, useLearner } from "@/lib/store";
 import { speak } from "@/lib/speech";
 import LearnerShell from "@/components/shell/LearnerShell";
 import Loading from "@/components/Loading";
+import SectionLabel from "@/components/SectionLabel";
 
 const GAMES = [
   { id: "memory", emoji: "🃏", title: "games.memory", sub: "games.memorySub", color: "sky" },
@@ -97,9 +98,9 @@ export default function GamesCorner() {
             );
           })}
         </Box>
-        <Typography variant="h6" component="h2">
+        <SectionLabel>
           {t("games.topic")}
-        </Typography>
+        </SectionLabel>
         <Box
           component="ul"
           sx={{
@@ -205,9 +206,9 @@ function SubjectGames({ learner, say }) {
   if (!games.length) return null;
   return (
     <>
-      <Typography variant="h6" component="h2" sx={{ mt: 1 }}>
+      <SectionLabel sx={{ mt: 1 }}>
         {t("games.subject")}
-      </Typography>
+      </SectionLabel>
       <Box component="ul" data-subject-games sx={{ listStyle: "none", m: 0, p: 0, display: "grid", gridTemplateColumns: { xs: "repeat(2, minmax(0, 1fr))", sm: "repeat(3, minmax(0, 1fr))", lg: "repeat(4, minmax(0, 1fr))" }, gap: { xs: 1.25, sm: 1.75 } }}>
         {games.map(({ game: g, unit }) => {
           const open = signatureOpen(g, unit, learner.progress);

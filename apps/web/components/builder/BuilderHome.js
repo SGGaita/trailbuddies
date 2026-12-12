@@ -12,6 +12,7 @@ import FamilyShell from "@/components/shell/FamilyShell";
 import Icon from "@/components/Icon";
 import Loading from "@/components/Loading";
 import { CardPic, UploadBanner } from "./parts";
+import SectionLabel from "@/components/SectionLabel";
 
 const TEMPLATE = { learn: "builder.tpl.learn", sort: "builder.tpl.sort", puzzle: "builder.tpl.puzzle" };
 
@@ -81,9 +82,9 @@ export default function BuilderHome() {
 
       {s.trails.length > 0 && (
         <>
-          <Typography variant="h6" component="h2">
+          <SectionLabel>
             {t("trail.mine")}
-          </Typography>
+          </SectionLabel>
           <Box
             component="ul"
             aria-label={t("trail.mine")}
@@ -128,9 +129,9 @@ export default function BuilderHome() {
         </>
       )}
 
-      <Typography variant="h6" component="h2">
+      <SectionLabel>
         {t("builder.mine")}
-      </Typography>
+      </SectionLabel>
       {lessons.length === 0 ? (
         <Card sx={{ p: 2, bgcolor: colors.sun.soft, borderColor: colors.sun.main }}>
           <Typography>{t("builder.none")}</Typography>

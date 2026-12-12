@@ -12,6 +12,7 @@ import { speak } from "@/lib/speech";
 import LearnerShell from "@/components/shell/LearnerShell";
 import BadgeArt from "@/components/rewards/BadgeArt";
 import Loading from "@/components/Loading";
+import SectionLabel from "@/components/SectionLabel";
 
 const ORDER = ["learning", "mastery", "effort", "consistency", "exploration", "hidden"];
 const TITLES = {
@@ -53,9 +54,9 @@ export default function BadgeBook() {
         </Typography>
         {mine.length > 0 && (
           <Box component="section" aria-label={t("badges.fromGrownUps")}>
-            <Typography variant="h6" component="h2" sx={{ mb: 1 }}>
+            <SectionLabel sx={{ mb: 1 }}>
               {t("badges.fromGrownUps")}
-            </Typography>
+            </SectionLabel>
             <Box sx={grid}>
               {mine.map((b) => (
                 <Box
@@ -77,9 +78,9 @@ export default function BadgeBook() {
         )}
         {ORDER.filter((cat) => shown.some((b) => b.category === cat)).map((cat) => (
           <Box key={cat} component="section" aria-label={TITLES[cat]}>
-            <Typography variant="h6" component="h2" sx={{ mb: 1 }}>
+            <SectionLabel sx={{ mb: 1 }}>
               {TITLES[cat]}
-            </Typography>
+            </SectionLabel>
             <Box
               sx={{
                 display: "grid",
@@ -137,7 +138,7 @@ export default function BadgeBook() {
                         alignItems: "center",
                         gap: 0.75,
                         p: 1.75,
-                        bgcolor: "background.paper",
+                        bgcolor: has ? colors.berry.soft : "background.paper",
                         border: `2px solid ${has ? colors.sun.main : colors.line}`,
                         borderRadius: 4.5,
                         cursor: "pointer",

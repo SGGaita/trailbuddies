@@ -14,6 +14,8 @@ import Buddy from "@/components/art/Buddy";
 import BadgeArt from "./BadgeArt";
 import CountUp from "./CountUp";
 
+/** The darkest reward purple: text shadows and button edges on the celebration. */
+const REWARD_DARK = "#5d3b98";
 const CONFETTI_COLOURS = [colors.sun.main, colors.coral.main, colors.sky.main, colors.berry.main, "#ffffff"];
 /** Fixed confetti layout (no Math.random in render), spread evenly with a little jitter. */
 const CONFETTI = Array.from({ length: 36 }, (_, n) => ({
@@ -78,8 +80,9 @@ export default function BadgeCelebration({ badges, learner, voice, onDone }) {
         color: "#fff",
         // A solid celebration green, so the screen underneath never shows through: bright
         // behind the badge, deeper where the white text sits.
-        bgcolor: colors.cheer.main,
-        backgroundImage: `radial-gradient(circle at 50% 34%, ${colors.cheer.bright} 0%, ${colors.cheer.bright} 12%, ${colors.cheer.main} 38%, ${colors.cheer.deep} 100%)`,
+        // ACC-08: rewards are Playful Purple, like the brand sheet's Buddy Badge.
+        bgcolor: colors.berry.deep,
+        backgroundImage: `radial-gradient(circle at 50% 34%, ${colors.lavender} 0%, ${colors.berry.main} 30%, ${colors.berry.deep} 70%, ${REWARD_DARK} 100%)`,
       }}
     >
       {!upgrade && <Box className="badge-rays" aria-hidden="true" />}
@@ -112,7 +115,7 @@ export default function BadgeCelebration({ badges, learner, voice, onDone }) {
         <Typography
           variant="h4"
           component="h2"
-          sx={{ color: "#fff", letterSpacing: ".04em", textShadow: `0 3px 0 ${colors.cheer.deep}` }}
+          sx={{ color: "#fff", letterSpacing: ".04em", textShadow: `0 3px 0 ${REWARD_DARK}` }}
         >
           {heading}
         </Typography>
@@ -125,7 +128,7 @@ export default function BadgeCelebration({ badges, learner, voice, onDone }) {
             fontWeight: 800,
             fontSize: 28,
             color: "#fff",
-            textShadow: `0 2px 0 ${colors.cheer.deep}`,
+            textShadow: `0 2px 0 ${REWARD_DARK}`,
           }}
         >
           {name}
@@ -140,7 +143,7 @@ export default function BadgeCelebration({ badges, learner, voice, onDone }) {
               px: 2.5,
               py: 1.25,
               fontWeight: 700,
-              boxShadow: `0 4px 0 ${colors.cheer.deep}`,
+              boxShadow: `0 4px 0 ${REWARD_DARK}`,
             }}
           >
             {badge.how || `“${message}”`}
@@ -185,9 +188,9 @@ export default function BadgeCelebration({ badges, learner, voice, onDone }) {
           sx={{
             minWidth: 200,
             bgcolor: "#fff",
-            color: colors.leaf.deep,
-            boxShadow: `0 4px 0 ${colors.cheer.deep}`,
-            "&:hover": { bgcolor: colors.leaf.soft, boxShadow: `0 4px 0 ${colors.cheer.deep}` },
+            color: colors.berry.deep,
+            boxShadow: `0 4px 0 ${REWARD_DARK}`,
+            "&:hover": { bgcolor: colors.berry.soft, boxShadow: `0 4px 0 ${REWARD_DARK}` },
           }}
         >
           {i + 1 < badges.length ? t("lesson.next") : t("badges.toBook")}
