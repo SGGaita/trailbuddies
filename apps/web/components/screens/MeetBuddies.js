@@ -16,6 +16,7 @@ import { speak, stop } from "@/lib/speech";
 import { BUDDIES, BUDDY_ART } from "@/lib/art";
 import BuddyMotion from "@/components/art/BuddyMotion";
 import Loading from "@/components/Loading";
+import Wordmark from "@/components/brand/Wordmark";
 
 const ART = BUDDY_ART;
 // Each buddy's colour from the brand sheet: Zip blue, Tumi purple, Jumbo green, Kiki orange.
@@ -130,7 +131,7 @@ function BuddyPicker({ learner }) {
               id={current || id}
               sx={{ width: 42, height: 42, p: 0.5, borderRadius: 3, bgcolor: TINTS[current || id] }}
             />
-            Trailbuddies
+            <Wordmark height={28} />
           </Box>
           <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
             {current && (

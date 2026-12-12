@@ -37,6 +37,21 @@ OPEN = ("draft", "submitted", "approved")  # a version not yet published (CMS-06
 BADGES = ("badges", "built-in")  # the built-in badges document (CMS-08)
 VOICES = ("voices", "all")  # recordings by line and buddy (CMS-10)
 SOUNDS = ("sounds", "all")  # sound effects by slot (CMS-11)
+BRAND = ("brand", "all")  # logo, wordmark, app icon, splash art and nav icons by slot (CMS-16)
+NAV_ICONS = {
+    "learner": ("map", "games", "shop", "room", "badges", "wishes"),
+    "family": ("home", "progress", "create", "rewards", "settings"),
+    "teach": ("home", "class", "assign", "progress", "badges", "classroom"),
+}
+# Same as packages/domain/src/brand.js: (slot, shape, smallest side).
+BRAND_SLOTS = (
+    ("logo", "whole", 300),
+    ("wordmark", "whole", 120),
+    ("icon", "square", 512),
+    ("splash", "whole", 600),
+    *((f"{area}.{item}", "square", 96) for area, items in NAV_ICONS.items() for item in items),
+)
+BRAND_SLOT_IDS = tuple(s[0] for s in BRAND_SLOTS)
 SOUND_SLOTS = (
     "right",
     "miss",
@@ -457,6 +472,17 @@ def diff_sounds(before: dict | None, after: dict) -> list[str]:
     return out
 
 
+def diff_brand(before: dict | None, after: dict) -> list[str]:
+    """CMS-16: brand pictures replaced or reset to the built-in ones."""
+    was = before or {}
+    out = []
+    for slot in BRAND_SLOT_IDS:
+        a, b = (was.get(slot) or {}).get("asset"), (after.get(slot) or {}).get("asset")
+        if a != b:
+            out.append(f"new picture for {slot}" if b else f"{slot} back to the built-in one")
+    return out
+
+
 def draft_changes(db: DbSession) -> list[dict]:
     """What the draft changes, one entry per unit, the map and the badges (the draft banner and
     the reviewer's list, CMS-06)."""
@@ -479,6 +505,8 @@ def draft_changes(db: DbSession) -> list[dict]:
             lines, title = diff_badges(before.data if before else None, doc.data), "Badges"
         elif doc.kind == "sounds":
             lines, title = diff_sounds(before.data if before else None, doc.data), "Sound effects"
+        elif doc.kind == "brand":
+            lines, title = diff_brand(before.data if before else None, doc.data), "Logo, icons and splash"
         elif doc.kind == "voices":
             lines, title = diff_voices(before.data if before else None, doc.data), "Voices"
         else:
@@ -530,6 +558,10 @@ def asset_problems(db: DbSession, current: dict) -> list[str]:
     for b in badges.data if badges else []:
         if b.get("art") and not b.get("retired") and not _upload_ok(db, b["art"]):
             out.append(f"badge {b['id']}: the art for “{b['name']}” isn't approved yet")
+    brand = current.get(BRAND)
+    for slot, v in (brand.data if brand else {}).items():
+        if v and v.get("asset") and not _upload_ok(db, v["asset"]):
+            out.append(f"brand {slot}: the picture isn't approved yet")
     return out
 
 
@@ -615,6 +647,14 @@ def build_packs(current: dict, channel: str, release: str) -> tuple[dict, list[t
         name = f"sounds.{h}.json"
         files.append((name, text))
         manifest["sounds"] = {"hash": h, "bytes": len(text.encode()), "file": name}
+    brand = current.get(BRAND)
+    if brand and brand.data:
+        body = {"schema": "brand/1", "brand": brand.data}
+        h = hashlib.sha256(_js(body).encode()).hexdigest()[:16]
+        text = _js({**body, "release": release, "hash": h})
+        name = f"brand.{h}.json"
+        files.append((name, text))
+        manifest["brand"] = {"hash": h, "bytes": len(text.encode()), "file": name}
     return manifest, files
 
 

@@ -171,6 +171,9 @@ export function createClient({ baseUrl, fetch: f = (...a) => globalThis.fetch(..
     /** CMS-11 sound effects by slot (missing = the built-in sound). */
     soundEffects: () => request("/admin/sounds"),
     setSoundEffect: (slot, asset) => post("/admin/sounds/set", asset ? { slot, asset } : { slot }),
+    // CMS-16: logo, wordmark, app icon, splash art and navigation icons.
+    brand: () => request("/admin/brand"),
+    setBrand: (slot, asset) => post("/admin/brand/set", asset ? { slot, asset } : { slot }),
     /** Put a recording on a line for a buddy; without `asset` it takes it off. */
     setVoice: (body) => post("/admin/voices/set", body),
     contentAssets: () => request("/admin/content/assets"),

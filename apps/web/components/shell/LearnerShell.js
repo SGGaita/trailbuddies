@@ -11,17 +11,18 @@ import Icon from "@/components/Icon";
 import UiIcon from "@/components/art/UiIcon";
 import LearnerAvatar from "@/components/LearnerAvatar";
 import { Coin } from "@/components/Coins";
+import NavIcon from "@/components/brand/NavIcon";
 
 /** Week strip colours (RWD-08): never a "lost" state, a missed day is just plain sand. */
 const STRIP = { goal: colors.leaf.main, rest: colors.sky.soft, missed: colors.sand, today: colors.sun.soft };
 
 export const LEARNER_NAV = [
-  { href: "/play/map", icon: "map", key: "nav.map", phoneOnly: true },
-  { href: "/play/more/games", icon: "game", art: "games", key: "nav.games" },
-  { href: "/play/more/shop", icon: "shop", art: "shop", key: "nav.shop" },
-  { href: "/play/more/room", icon: "room", art: "room", key: "nav.room" },
-  { href: "/play/more/badges", icon: "badge", art: "badges", key: "nav.badges" },
-  { href: "/play/more/wishes", icon: "wish", art: "wishes", key: "nav.wishes" },
+  { href: "/play/map", icon: "map", key: "nav.map", phoneOnly: true, slot: "map" },
+  { href: "/play/more/games", icon: "game", art: "games", key: "nav.games", slot: "games" },
+  { href: "/play/more/shop", icon: "shop", art: "shop", key: "nav.shop", slot: "shop" },
+  { href: "/play/more/room", icon: "room", art: "room", key: "nav.room", slot: "room" },
+  { href: "/play/more/badges", icon: "badge", art: "badges", key: "nav.badges", slot: "badges" },
+  { href: "/play/more/wishes", icon: "wish", art: "wishes", key: "nav.wishes", slot: "wishes" },
 ];
 
 /**
@@ -246,11 +247,9 @@ export default function LearnerShell({ learner, title, back, active, nav = true,
                   bgcolor: active === n.href ? colors.leaf.soft : "background.paper",
                 }}
               >
-                {n.art ? (
-                  <UiIcon name={n.art} on={active === n.href} size={40} />
-                ) : (
-                  <Icon name={n.icon} size={30} />
-                )}
+                <NavIcon slot={`learner.${n.slot}`} size={40}>
+                  {n.art ? <UiIcon name={n.art} on={active === n.href} size={40} /> : <Icon name={n.icon} size={30} />}
+                </NavIcon>
                 {t(n.key)}
               </Box>
             ))}
@@ -293,11 +292,9 @@ export default function LearnerShell({ learner, title, back, active, nav = true,
                 justifyContent: "center",
               }}
             >
-              {n.art ? (
-                <UiIcon name={n.art} on={active === n.href} size={30} />
-              ) : (
-                <Icon name={n.icon} size={26} />
-              )}
+              <NavIcon slot={`learner.${n.slot}`} size={30}>
+                {n.art ? <UiIcon name={n.art} on={active === n.href} size={30} /> : <Icon name={n.icon} size={26} />}
+              </NavIcon>
               {n.key === "nav.room" ? "Room" : t(n.key)}
             </Box>
           ))}

@@ -284,3 +284,46 @@ html[data-calm="1"] * {
     transition: none !important;
   }
 }
+
+/* ONB-15: the buddies hop onto the splash, and the loading view's trail stones light up in turn. */
+@keyframes splash-hop {
+  0% {
+    transform: translateY(40px) scale(0.6);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(-10px) scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+.splash-hop {
+  animation: splash-hop 0.55s ease-out both;
+}
+@keyframes stone-pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.stone-pulse {
+  animation: stone-pulse 1.2s ease-in-out infinite;
+}
+html[data-calm="1"] .splash-hop,
+html[data-calm="1"] .stone-pulse {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash-hop,
+  .stone-pulse {
+    animation: none;
+  }
+}

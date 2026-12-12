@@ -6,14 +6,16 @@ import { colors } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import Icon from "@/components/Icon";
 import Buddy from "@/components/art/Buddy";
+import NavIcon from "@/components/brand/NavIcon";
+import Wordmark from "@/components/brand/Wordmark";
 
 export const TEACH_NAV = [
-  { href: "/teach", icon: "home", key: "teach.home" },
-  { href: "/teach/class", icon: "users", key: "teach.class" },
-  { href: "/teach/assign", icon: "assign", key: "teach.assign" },
-  { href: "/teach/progress", icon: "chart", key: "teach.progress" },
-  { href: "/teach/badges", icon: "badge", key: "teach.badges" },
-  { href: "/teach/classroom", icon: "tablet", key: "teach.classroom" },
+  { href: "/teach", icon: "home", key: "teach.home", slot: "home" },
+  { href: "/teach/class", icon: "users", key: "teach.class", slot: "class" },
+  { href: "/teach/assign", icon: "assign", key: "teach.assign", slot: "assign" },
+  { href: "/teach/progress", icon: "chart", key: "teach.progress", slot: "progress" },
+  { href: "/teach/badges", icon: "badge", key: "teach.badges", slot: "badges" },
+  { href: "/teach/classroom", icon: "tablet", key: "teach.classroom", slot: "classroom" },
 ];
 
 /**
@@ -53,17 +55,9 @@ export default function TeachShell({ title, sub, active = "/teach", children }) 
           }}
         >
           <Buddy fallback="jumbo" size={34} still />
-          <Typography
-            sx={{
-              display: { xs: "none", lg: "block" },
-              fontFamily: "var(--font-display)",
-              fontWeight: 800,
-              fontSize: 21,
-              color: "primary.main",
-            }}
-          >
-            Trailbuddies
-          </Typography>
+          <Box sx={{ display: { xs: "none", lg: "block" } }}>
+            <Wordmark height={26} />
+          </Box>
         </Box>
         {TEACH_NAV.map((n) => (
           <Box
@@ -88,7 +82,9 @@ export default function TeachShell({ title, sub, active = "/teach", children }) 
               minHeight: 48,
             }}
           >
-            <Icon name={n.icon} size={24} />
+            <NavIcon slot={`teach.${n.slot}`} size={24}>
+              <Icon name={n.icon} size={24} />
+            </NavIcon>
             {t(n.key)}
           </Box>
         ))}

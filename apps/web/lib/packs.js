@@ -6,6 +6,7 @@ import { api } from "./account";
 import { useFamily } from "./store";
 import { classroomPackSubjects } from "./classWork";
 import { installVoices, syncVoices } from "./voicePacks";
+import { setProgress } from "./boot";
 
 /**
  * Content packs on this device (CNT-02, OFF-02). Downloaded packs are kept in IndexedDB and
@@ -26,9 +27,13 @@ const store = () => {
     db.version(2).stores({ packs: "subject", meta: "key" });
     // CMS-12: recordings and sound effects, by asset id, so they play offline.
     db.version(3).stores({ packs: "subject", meta: "key", audio: "id" });
+    // CMS-16: brand pictures (logo, icons, splash), by asset id, so they show offline.
+    db.version(4).stores({ packs: "subject", meta: "key", audio: "id", brand: "id" });
   }
   return db;
 };
+/** The content database (packs, meta, audio, brand pictures). */
+export const contentStore = store;
 
 /** Install every pack kept on this device. Never throws: built-in content always works. */
 export async function installStoredPacks() {
@@ -109,7 +114,10 @@ export async function syncPacks({ force = false, learners } = {}) {
   const forClass = st.mode === "class" ? classroomPackSubjects() : [];
   const wanted = [...new Set([...(forClass.length ? forClass : wantedSubjects(learners || st.learners)), ...newTrails(manifest)])];
   const plan = packPlan(manifest, cached, wanted, { free: await freeBytes(), wifi: onWifi(), force });
+  let done = 0;
+  setProgress({ packs: { done, total: plan.download.length } });
   for (const p of plan.download) {
+    setProgress({ packs: { done: done++, total: plan.download.length } });
     try {
       const pack = await api.contentPack(p.file);
       await store().packs.put({ subject: p.subject, hash: p.hash, bytes: p.bytes, pack });
@@ -118,6 +126,7 @@ export async function syncPacks({ force = false, learners } = {}) {
       if (e?.name === "QuotaExceededError" || e?.inner?.name === "QuotaExceededError") plan.noRoom.push(p);
     }
   }
+  setProgress(null);
   // The map and the badges (CMS-05, CMS-08) take effect on the next launch, like packs.
   try {
     if (manifest.map) await store().meta.put({ key: "map", value: manifest.map });

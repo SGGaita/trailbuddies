@@ -3,6 +3,8 @@ import { useEffect } from "react";
 import { useFamily } from "@/lib/store";
 import { refreshAccount, syncNow } from "@/lib/account";
 import { installStoredPacks, syncPacks } from "@/lib/packs";
+import { installBrand, syncBrand } from "@/lib/brand";
+import { setReady } from "@/lib/boot";
 import { startErrorReports } from "@/lib/errors";
 import { APP_VERSION } from "@/lib/version";
 
@@ -22,11 +24,14 @@ export default function DataBoot() {
       // OFF-06: a family that used an earlier version sees "What's new"; a new one doesn't.
       if (!st.seenVersion) st.markSeen(st.mode ? "0.6.0" : APP_VERSION);
       st.dropOverdue();
-      // Downloaded content packs first, so every screen renders with them (OFF-02).
-      await installStoredPacks();
+      // Downloaded content packs first, so every screen renders with them (OFF-02), and the
+      // published logo and icons (CMS-16).
+      await Promise.all([installStoredPacks(), installBrand()]);
       const s = useFamily.getState();
       if (s.mode) await s.loadEvents();
       else useFamily.setState({ eventsReady: true });
+      setReady(); // the splash can hand over (ONB-15)
+      syncBrand(); // everyone gets the brand pictures, signed in or not
       if (useFamily.getState().mode === "account") {
         await refreshAccount();
         syncNow();

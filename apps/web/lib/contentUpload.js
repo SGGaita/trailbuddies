@@ -11,7 +11,8 @@ import { preparePhoto } from "./media";
  * on-device image check, and waits for a reviewer or admin to approve it.
  * @param {File} file
  * @param {string} label what it shows, for the reviewer
- * @param {{ scene?: boolean }} [opts] a scene-hunt picture (LES-21) stays wide (16:10)
+ * @param {{ scene?: boolean, brand?: string }} [opts] a scene-hunt picture (LES-21) stays wide
+ *   (16:10); a brand picture (CMS-16) is shaped for its slot
  * @returns {Promise<string>} the upload's id
  */
 export async function uploadContentPicture(file, label, opts = {}) {

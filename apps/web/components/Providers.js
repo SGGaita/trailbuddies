@@ -4,6 +4,7 @@ import CssBaseline from "@mui/material/CssBaseline";
 import theme from "@/lib/theme";
 import DataBoot from "@/components/DataBoot";
 import AccessBoot from "@/components/AccessBoot";
+import Splash from "@/components/brand/Splash";
 
 export default function Providers({ children }) {
   return (
@@ -12,6 +13,7 @@ export default function Providers({ children }) {
       <DataBoot />
       <AccessBoot />
       {children}
+      <Splash />
     </ThemeProvider>
   );
 }
