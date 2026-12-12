@@ -96,7 +96,7 @@ test("staff upload brand pictures; devices show them after publishing", async ({
   await p.getByRole("button", { name: "Email me a sign-in link" }).click();
   await p.goto(`/auth/verify?token=${encodeURIComponent(srv.sent.at(-1).token)}`);
   await expect(p).toHaveURL(/\/play$/);
-  await p.reload(); // the app checks for new content when it starts
+  // No reload needed: the pictures show as soon as they have downloaded.
   await expect.poll(() => p.evaluate(() => new Promise((ok) => {
     const r = indexedDB.open("trailbuddies-content");
     r.onsuccess = () => {
