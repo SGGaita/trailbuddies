@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import LinearProgress from "@mui/material/LinearProgress";
@@ -9,10 +10,12 @@ import { t } from "@trailbuddies/i18n";
 import { colors } from "@trailbuddies/tokens";
 import { useBoot } from "@/lib/boot";
 import { useBrandImage } from "@/lib/brand";
-import { BUDDY_ART } from "@/lib/art";
 import Logo from "./Logo";
 
 const SEEN = "tb_splashed";
+// Pages people reach from a link (legal, sign-in, invites, staff) open straight away; the
+// splash is for starting the app, and keeps those pages light on slow networks.
+const NO_SPLASH = /^\/(privacy|terms|auth|admin|invite|review|delete|start\/account)(\/|$)/;
 const seenThisVisit = () => {
   try {
     return sessionStorage.getItem(SEEN) === "1";
@@ -31,6 +34,7 @@ export default function Splash() {
   const boot = useBoot();
   const [phase, setPhase] = useState(/** @type {"show" | "slow" | "leaving" | "gone"} */ ("show"));
   const art = useBrandImage("splash");
+  const path = usePathname() || "/";
 
   useEffect(() => {
     // Already shown in this visit (a reload or another page): get out of the way at once.
@@ -58,7 +62,7 @@ export default function Splash() {
     return () => clearInterval(tick);
   }, [boot.ready]);
 
-  if (phase === "gone") return null;
+  if (phase === "gone" || NO_SPLASH.test(path)) return null;
   const progress = loadProgress(boot.progress);
   return (
     <Box
@@ -77,7 +81,11 @@ export default function Splash() {
         gap: 3,
         px: 2,
         bgcolor: colors.cream,
-        background: `linear-gradient(180deg, ${colors.cream}e6, ${colors.cream}66 55%, ${colors.cream}00), url("${art || `${BUDDY_ART}/trail.webp`}") center 70% / cover no-repeat, ${colors.cream}`,
+        // The built-in look is drawn, not a picture, so the first page stays light; a splash picture
+        // published in /admin goes behind the fade.
+        background: art
+          ? `linear-gradient(180deg, ${colors.cream}e6, ${colors.cream}66 55%, ${colors.cream}00), url("${art}") center 70% / cover no-repeat, ${colors.cream}`
+          : `radial-gradient(120% 60% at 50% 110%, ${colors.leaf.soft} 0 55%, transparent 56%), linear-gradient(180deg, ${colors.cream}, ${colors.cream} 60%, ${colors.leaf.soft})`,
         opacity: phase === "leaving" ? 0 : 1,
         transition: "opacity .3s ease",
         pointerEvents: phase === "leaving" ? "none" : "auto",
