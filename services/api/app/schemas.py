@@ -745,6 +745,13 @@ class PublishIn(Strict):
     _clean = field_validator("note")(lambda v: _one_line(v))
 
 
+class HoldIn(Strict):
+    """CMS-17: hold a change back from the next release (held) or put it back in."""
+
+    group: str = Field(min_length=3, max_length=80)
+    held: bool
+
+
 class SubmitIn(Strict):
     """CMS-06: an editor sends the draft for review, saying what changed."""
 

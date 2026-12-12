@@ -32,6 +32,7 @@ from ..schemas import (
     CheckIn,
     ContentAssetIn,
     ContentImportIn,
+    HoldIn,
     MediaCompleteIn,
     NewUnitIn,
     OrderIn,
@@ -606,8 +607,8 @@ def submit(body: SubmitIn, s: Staff = Depends(staff), db: DbSession = Depends(ge
     d = open_draft(db)
     if d.status != "draft":
         raise HTTPException(409, {"code": "state", "message": "It's already waiting for review."})
-    if not cms.draft_changes(db):
-        raise HTTPException(409, {"code": "empty", "message": "The draft doesn't change anything yet."})
+    if not [c for c in cms.draft_changes(db) if not c["held"]]:
+        raise HTTPException(409, {"code": "empty", "message": "Pick at least one change to send."})
     d.status, d.note, d.submitted_by, d.submitted_at, d.review_note = (
         "submitted",
         body.note,
@@ -651,9 +652,14 @@ def review_detail(s: Staff = Depends(staff), db: DbSession = Depends(get_session
         s.need("review")
     d = open_draft(db)
     live = cms.docs(db, None)
-    docs = db.scalars(
-        select(ContentDoc).where(ContentDoc.version_id == d.id).order_by(ContentDoc.kind, ContentDoc.key)
-    )
+    held = cms.held_groups(db, d)  # CMS-17: the reviewer sees only what's going out
+    docs = [
+        x
+        for x in db.scalars(
+            select(ContentDoc).where(ContentDoc.version_id == d.id).order_by(ContentDoc.kind, ContentDoc.key)
+        )
+        if x.kind != cms.HELD[0] and cms.group_id(x.kind, x.key) not in held
+    ]
     return {
         "draft": draft_out(db, d),
         "docs": [
@@ -690,8 +696,8 @@ def publish(
             )
         if d.status not in ("draft", "submitted", "approved"):
             raise HTTPException(409, {"code": "state", "message": "There's nothing to publish."})
-        if not cms.draft_changes(db):
-            raise HTTPException(409, {"code": "empty", "message": "The draft doesn't change anything yet."})
+        if not [c for c in cms.draft_changes(db) if not c["held"]]:
+            raise HTTPException(409, {"code": "empty", "message": "Pick at least one change to publish."})
         now = utcnow()
         if not d.submitted_by:
             d.submitted_by, d.submitted_at = s.email, now
@@ -701,8 +707,12 @@ def publish(
         d.status = "approved"
     if d.status != "approved":
         raise HTTPException(409, {"code": "not_approved", "message": "A reviewer must approve it first."})
+    held = [c["id"] for c in cms.draft_changes(db) if c["held"]]
+    parked = cms.park_held(db, d)  # CMS-17: held-back changes wait for a later release
     release = ship(db, storage, cms.docs(db, None, with_draft=True), d.id)
     d.status, d.published_by, d.published_at, d.release = "published", s.email, utcnow(), release
+    if parked:
+        parked.status = "draft"
     d.note = body.note or d.note
     cms.log(
         db,
@@ -714,8 +724,25 @@ def publish(
             "note": d.note,
             "approved_by": d.approved_by,
             "self_published": d.self_published,
+            "held_back": held,
         },
     )
+    db.commit()
+    return summary(db)
+
+
+@router.post("/admin/content/hold")
+def hold(body: HoldIn, s: Staff = Depends(staff), db: DbSession = Depends(get_session)) -> dict:
+    """CMS-17: tick or untick a change for the next release. Unticked changes stay in the draft
+    for a later one. Changing the pick sends a submitted or approved draft back to draft."""
+    s.need("edit")
+    d = open_draft(db)
+    ids = {c["id"] for c in cms.draft_changes(db)}
+    if body.group not in ids:
+        raise HTTPException(404, {"code": "no_change", "message": "That change isn't in the draft."})
+    cms.reopen(db, d, s.email)
+    cms.set_held(db, d, body.group, body.held, s.email)
+    cms.log(db, s.email, "draft_hold" if body.held else "draft_include", body.group, {"version": d.id})
     db.commit()
     return summary(db)
 

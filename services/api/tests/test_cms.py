@@ -460,3 +460,58 @@ def test_an_admin_on_their_own_publishes_without_a_review_and_the_log_says_so(
     with Session(engine) as db:
         row = db.scalars(select(AdminLog).where(AdminLog.action == "content_publish")).all()[-1]
         assert row.detail["self_published"] is True
+
+
+def test_pick_what_goes_into_the_release_and_the_rest_stays_in_the_draft(client, outbox, storage):  # noqa: F811
+    """CMS-17: changes left unticked stay in the draft; a new unit and its map entry go together."""
+    staff_team(client, outbox)
+    imported(client, outbox)
+    unit = client.get("/admin/content/units/wild-animals").json()["unit"]
+    client.put("/admin/content/units/wild-animals", json={"unit": {**unit, "summary": "Lions and zebras."}})
+    farm = client.get("/admin/content/units/where-animals-live").json()["unit"]
+    client.put("/admin/content/units/where-animals-live", json={"unit": {**farm, "summary": "Farm friends."}})
+    trail = client.get("/admin/content").json()["subjects"][0]["id"]
+    new = client.post(f"/admin/content/trails/{trail}/units", json={"title": "Pond life", "band": "sprout"})
+    assert new.status_code == 201, new.text
+    uid = new.json()["unit"]
+    changes = {c["id"]: c for c in client.get("/admin/content").json()["draft"]["changes"]}
+    assert {"unit:wild-animals", "unit:where-animals-live", "catalogue:catalogue", f"unit:{uid}"} <= set(
+        changes
+    )
+    assert changes[f"unit:{uid}"]["linked"] == ["catalogue:catalogue"]
+
+    # Hold back the farm change and the new unit; holding the unit holds its map entry too.
+    r = client.post("/admin/content/hold", json={"group": "unit:where-animals-live", "held": True})
+    assert r.status_code == 200, r.text
+    changes = {
+        c["id"]: c
+        for c in client.post("/admin/content/hold", json={"group": f"unit:{uid}", "held": True}).json()[
+            "draft"
+        ]["changes"]
+    }
+    assert changes["catalogue:catalogue"]["held"] and changes[f"unit:{uid}"]["held"]
+    assert not changes["unit:wild-animals"]["held"]
+    assert client.post("/admin/content/hold", json={"group": "unit:nope", "held": True}).status_code == 404
+
+    # The reviewer sees only what's going out.
+    detail = client.get("/admin/content/review").json()["docs"]
+    assert {(d["kind"], d["key"]) for d in detail} == {("unit", "wild-animals")}
+
+    r = client.post("/admin/content/publish", json={"note": "Wild summary", "alone": True})
+    assert r.status_code == 200, r.text
+    s = r.json()
+    # Published: only the wild-animals change. The rest is the next draft, still held back.
+    assert client.get("/content/manifest").status_code == 200
+    live_wild = client.get("/admin/content/units/wild-animals").json()
+    assert live_wild["unit"]["summary"] == "Lions and zebras."
+    left = {c["id"]: c for c in s["draft"]["changes"]}
+    assert set(left) == {"unit:where-animals-live", "catalogue:catalogue", f"unit:{uid}"}
+    assert s["draft"]["status"] == "draft" and s["draft"]["version"] > s["live"]["version"]
+    assert all(
+        c["held"] for c in left.values()
+    )  # still held back: a later publish won't send them by surprise
+    versions = client.get("/admin/content/versions").json()["versions"]
+    assert versions[0]["status"] == "draft" and versions[1]["live"]
+
+    # Nothing picked: nothing to send.
+    assert client.post("/admin/content/submit", json={"note": "Nothing"}).json()["detail"]["code"] == "empty"
