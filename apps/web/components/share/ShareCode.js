@@ -20,7 +20,7 @@ export default function ShareCode({ code }) {
   useEffect(() => {
     let live = true;
     import("qrcode").then(({ default: QR }) =>
-      QR.toString(importLink(code), { type: "svg", margin: 1, color: { dark: "#263322", light: "#ffffff" } }).then(
+      QR.toString(importLink(code), { type: "svg", margin: 1, color: { dark: "#173b64", light: "#ffffff" } }).then(
         (svg) => live && setQr(svg),
       ),
     );

@@ -118,8 +118,8 @@ function Form({ existing }) {
                         gap: 1.5,
                         p: 1.25,
                         borderRadius: 4.5,
-                        border: `2px solid ${at >= 0 ? colors.leaf.main : colors.line}`,
-                        bgcolor: at >= 0 ? colors.leaf.soft : "background.paper",
+                        border: `2px solid ${at >= 0 ? colors.primary.main : colors.line}`,
+                        bgcolor: at >= 0 ? colors.primary.soft : "background.paper",
                         color: "text.primary",
                         font: "inherit",
                         textAlign: "left",
@@ -136,7 +136,7 @@ function Form({ existing }) {
                           display: "grid",
                           placeItems: "center",
                           fontWeight: 800,
-                          bgcolor: at >= 0 ? colors.leaf.deep : colors.line,
+                          bgcolor: at >= 0 ? colors.primary.deep : colors.line,
                           color: "#fff",
                         }}
                       >

@@ -414,8 +414,8 @@ function Player({ where, learner }) {
               width: { xs: 48, sm: 56 },
               height: { xs: 48, sm: 56 },
               flex: "none",
-              border: `3px solid ${colors.leaf.deep}`,
-              color: colors.leaf.deep,
+              border: `3px solid ${colors.primary.deep}`,
+              color: colors.primary.deep,
               bgcolor: "background.paper",
             }}
           >

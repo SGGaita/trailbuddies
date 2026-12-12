@@ -105,7 +105,7 @@ function SideBySide({ doc }) {
           {sides[0]}
         </Box>
         <Box sx={{ borderLeft: { sm: `2px solid ${colors.line}` }, pl: { sm: 1.5 } }}>
-          <Typography sx={{ fontSize: 12, fontWeight: 800, textTransform: "uppercase", color: colors.leaf.deep, mb: 0.5 }}>{t("cms.rv.after")}</Typography>
+          <Typography sx={{ fontSize: 12, fontWeight: 800, textTransform: "uppercase", color: colors.primary.deep, mb: 0.5 }}>{t("cms.rv.after")}</Typography>
           {sides[1]}
         </Box>
       </Box>

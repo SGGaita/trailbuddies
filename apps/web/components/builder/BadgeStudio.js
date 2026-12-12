@@ -659,8 +659,8 @@ function VoiceMessage({ voice, note, ensureConsent, onChange, onProblem, onBusy 
           width: 56,
           height: 56,
           flex: "none",
-          border: `3px solid ${recording ? colors.coral.main : colors.leaf.deep}`,
-          color: recording ? colors.coral.main : colors.leaf.deep,
+          border: `3px solid ${recording ? colors.coral.main : colors.primary.deep}`,
+          color: recording ? colors.coral.main : colors.primary.deep,
           bgcolor: recording ? colors.coral.soft : "background.paper",
           touchAction: "none",
         }}

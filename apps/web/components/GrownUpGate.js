@@ -270,7 +270,7 @@ function HoldGate({ onDone, onBack }) {
               height: 168,
               borderRadius: "50%",
               border: 0,
-              bgcolor: colors.leaf.deep,
+              bgcolor: colors.primary.deep,
               color: "#fff",
               fontFamily: "var(--font-display)",
               fontWeight: 800,

@@ -106,8 +106,8 @@ export function ChoiceChip({ on, onClick, children, ...rest }) {
       aria-pressed={on}
       onClick={onClick}
       sx={{
-        border: `2px solid ${on ? colors.leaf.deep : colors.line}`,
-        bgcolor: on ? colors.leaf.deep : "background.paper",
+        border: `2px solid ${on ? colors.primary.deep : colors.line}`,
+        bgcolor: on ? colors.primary.deep : "background.paper",
         color: on ? "#fff" : "text.primary",
         borderRadius: 999,
         px: "13px",

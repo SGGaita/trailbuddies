@@ -11,3 +11,29 @@ test("palette and touch sizes are defined", () => {
   expect(colors.leaf.deep).toMatch(/^#[0-9a-f]{6}$/);
   expect(touch.young).toBeGreaterThan(touch.min);
 });
+
+/** WCAG contrast ratio between two #rrggbb colours. */
+function contrast(a, b) {
+  const lum = (hex) => {
+    const [r, g, bl] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+  };
+  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+  return (x + 0.05) / (y + 0.05);
+}
+
+test("ACC-08: the brand palette, with readable text on it", async () => {
+  const { brand } = await import("./index.js");
+  expect(Object.keys(brand)).toHaveLength(9);
+  expect(colors.primary.main).toBe("#168be8");
+  expect(colors.ink).toBe("#173b64");
+  expect(colors.cream).toBe("#fff5e3");
+  // White text on every "deep" shade, and navy text on cream and yellow, pass WCAG AA (4.5:1).
+  for (const name of ["primary", "leaf", "coral", "berry", "sky"]) expect(contrast("#ffffff", colors[name].deep)).toBeGreaterThanOrEqual(4.5);
+  expect(contrast(colors.ink, colors.cream)).toBeGreaterThanOrEqual(4.5);
+  expect(contrast(colors.ink, colors.sun.main)).toBeGreaterThanOrEqual(4.5);
+  expect(contrast(colors.muted, colors.cream)).toBeGreaterThanOrEqual(4.5);
+  // Blue action text on every pale tint (links and outlined buttons sit on tinted cards).
+  for (const name of ["primary", "leaf", "sun", "coral", "berry"]) expect(contrast(colors.primary.deep, colors[name].soft)).toBeGreaterThanOrEqual(4.5);
+  expect(contrast(colors.primary.deep, colors.sand)).toBeGreaterThanOrEqual(4.5);
+});

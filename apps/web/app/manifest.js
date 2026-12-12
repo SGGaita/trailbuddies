@@ -11,7 +11,7 @@ export default function manifest() {
     display: "standalone",
     orientation: "any",
     background_color: colors.cream,
-    theme_color: colors.leaf.deep,
+    theme_color: colors.primary.deep,
     categories: ["education", "kids"],
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },

@@ -93,7 +93,7 @@ export default function ProfilePicker() {
         >
           <Typography
             sx={{
-              color: colors.leaf.deep,
+              color: colors.ink,
               fontFamily: "var(--font-display)",
               fontWeight: 900,
               fontSize: { xs: 23, sm: 28 },
@@ -122,7 +122,7 @@ export default function ProfilePicker() {
           pt: { xs: 3, sm: classroom ? 3 : 6, lg: classroom ? 4 : 8 },
           pb: { xs: 4, sm: 8 },
           background:
-            "linear-gradient(180deg, #fff8e8f7 0%, #fff8e8c9 37%, #fff8e829 100%), url('/buddy-picker/trail.webp') center bottom / cover no-repeat",
+            "linear-gradient(180deg, #fff5e3f7 0%, #fff5e3c9 37%, #fff5e329 100%), url('/buddy-picker/trail.webp') center bottom / cover no-repeat",
         }}
       >
         <Box
@@ -144,7 +144,7 @@ export default function ProfilePicker() {
             <Typography
               component="h1"
               sx={{
-                color: colors.leaf.deep,
+                color: colors.ink,
                 fontFamily: "var(--font-display)",
                 fontWeight: 900,
                 fontSize: {
@@ -222,7 +222,7 @@ export default function ProfilePicker() {
                     boxShadow: "0 5px 0 #71613a26, 0 10px 24px #5e58221a",
                     transition: "transform 160ms ease, border-color 160ms ease",
                     "&:hover": { borderColor: "var(--profile-color)", transform: "translateY(-2px)" },
-                    "&:focus-visible": { outline: `3px solid ${colors.leaf.deep}`, outlineOffset: 3 },
+                    "&:focus-visible": { outline: `3px solid ${colors.primary.deep}`, outlineOffset: 3 },
                     "@media (prefers-reduced-motion: reduce)": {
                       transition: "none",
                       "&:hover": { transform: "none" },
@@ -304,8 +304,8 @@ export default function ProfilePicker() {
                         width: { xs: 33, sm: 38 },
                         height: { xs: 33, sm: 38 },
                         borderRadius: "50%",
-                        bgcolor: colors.leaf.soft,
-                        color: colors.leaf.deep,
+                        bgcolor: colors.primary.soft,
+                        color: colors.primary.deep,
                         flexShrink: 0,
                       }}
                     >

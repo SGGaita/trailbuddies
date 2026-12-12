@@ -271,7 +271,7 @@ export function NameIt(props) {
     <IconButton
       onClick={() => speak(o.label, { band: props.band, enabled: props.voice })}
       aria-label={`Hear ${o.label}`}
-      sx={{ width: 48, height: 48, border: `3px solid ${colors.leaf.deep}`, color: colors.leaf.deep }}
+      sx={{ width: 48, height: 48, border: `3px solid ${colors.primary.deep}`, color: colors.primary.deep }}
     >
       <SoundIcon size={30} />
     </IconButton>
@@ -345,7 +345,7 @@ export function Count(props) {
                   width: 26,
                   height: 26,
                   borderRadius: "50%",
-                  bgcolor: colors.leaf.deep,
+                  bgcolor: colors.primary.deep,
                   color: "#fff",
                   fontSize: 15,
                   fontWeight: 800,

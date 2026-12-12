@@ -56,7 +56,7 @@ const PLACE_SX = {
   color: colors.ink,
   minWidth: 0,
   borderRadius: 3,
-  "&:focus-visible": { outline: `3px solid ${colors.leaf.deep}`, outlineOffset: 4 },
+  "&:focus-visible": { outline: `3px solid ${colors.primary.deep}`, outlineOffset: 4 },
   "&:hover .map-stop-label": { borderColor: colors.leaf.main },
 };
 

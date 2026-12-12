@@ -5,7 +5,15 @@ import Providers from "@/components/Providers";
 import RegisterSW from "@/components/RegisterSW";
 import "./globals.css";
 
-// Fonts are bundled (Baloo 2 + Nunito, SIL Open Font License) so the app works offline.
+// Fonts are bundled (Fredoka, Baloo 2 + Nunito, SIL Open Font License) so the app works offline.
+// Fredoka: big titles; Baloo 2: smaller headings, buttons, numbers; Nunito: text (ACC-08).
+const hero = localFont({
+  src: [
+    { path: "./fonts/fredoka-latin-700-normal.woff2", weight: "700" },
+  ],
+  variable: "--font-hero",
+  display: "swap",
+});
 const display = localFont({
   src: [
     { path: "./fonts/baloo-2-latin-600-normal.woff2", weight: "600" },
@@ -50,7 +58,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en" className={`${hero.variable} ${display.variable} ${body.variable}`}>
       <body>
         <AppRouterCacheProvider>
           <Providers>{children}</Providers>
