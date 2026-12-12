@@ -1,41 +1,67 @@
 /**
  * Design tokens for every Trailbuddies client. No React or MUI imports here,
  * so the same values feed the MUI theme (web) and React Native Paper (mobile).
- * The "sunny safari" palette matches the interactive prototype.
+ * Colours follow the Trailbuddies brand identity (ACC-08): Adventure Blue for actions,
+ * Sunshine Yellow, Jungle Green for progress, Coral Orange, Playful Purple, on Warm Cream
+ * with Deep Navy text.
  */
 
 /** @typedef {{ main: string, deep?: string, soft?: string }} Swatch */
 
+/** The brand palette exactly as the brand sheet gives it. */
+export const brand = {
+  adventureBlue: "#168be8",
+  sunshineYellow: "#ffc83d",
+  jungleGreen: "#43b66a",
+  coralOrange: "#ff8755",
+  playfulPurple: "#a879e8",
+  softLavender: "#c7a4f5",
+  warmCream: "#fff5e3",
+  deepNavy: "#173b64",
+  white: "#ffffff",
+};
+
+/**
+ * Working colours. `main` is the brand colour; `deep` is a darker shade that white text can sit
+ * on (WCAG AA, 4.5:1) and that reads as text on cream; `soft` is a pale tint for backgrounds.
+ */
 export const colors = {
-  sun: { main: "#ffc93c", deep: "#e0a21b", soft: "#fff1c7" },
-  leaf: { main: "#2f9e5b", deep: "#1f5b3a", soft: "#e2f3e8" },
-  sky: { main: "#3fa6dc", deep: "#1d6b93", soft: "#e1f2fb" },
-  coral: { main: "#e8664a", deep: "#a63d26", soft: "#fde6df" },
-  berry: { main: "#b5487a", deep: "#7f2d53", soft: "#f7e3ec" },
-  ink: "#263322",
-  cream: "#fff8e8",
-  sand: "#f5ebd3",
-  card: "#ffffff",
-  line: "#eadfc4",
-  muted: "#6b6955",
+  /** Actions: buttons, links, selection, focus. */
+  primary: { main: brand.adventureBlue, deep: "#1278d0", soft: "#e3f1fd" },
+  sky: { main: brand.adventureBlue, deep: "#1278d0", soft: "#e3f1fd" },
+  sun: { main: brand.sunshineYellow, deep: "#e0a21b", soft: "#fff3cf" },
+  /** Progress, done and success. */
+  leaf: { main: brand.jungleGreen, deep: "#27804a", soft: "#e3f5ea" },
+  coral: { main: brand.coralOrange, deep: "#c4521f", soft: "#ffebe1" },
+  berry: { main: brand.playfulPurple, deep: "#7a4fc4", soft: "#f1e8fd" },
+  lavender: brand.softLavender,
+  ink: brand.deepNavy,
+  cream: brand.warmCream,
+  sand: "#f8ead2",
+  card: brand.white,
+  line: "#eadcc4",
+  muted: "#5a6b85",
   warn: { main: "#a85d12", soft: "#fdeedd" },
   bad: { main: "#b3261e", soft: "#fbe9e7" },
   /** Bright celebration green (badge screen). White text only on `main` and darker. */
   cheer: { bright: "#58cc02", main: "#46a302", deep: "#2f7d0a" },
-  night: { bg: "#1c1f26", raised: "#272b34", fg: "#eef0f4", muted: "#a7acb8" },
+  /** Night colours, from Deep Navy (night mode comes later in ACC-08). */
+  night: { bg: "#0f2440", raised: brand.deepNavy, fg: "#f2f6fb", muted: "#a9b8cc" },
 };
 
 /** Avatar colours for learner profiles. */
 export const avatarColors = {
-  coral: "#e8664a",
-  sky: "#3fa6dc",
-  leaf: "#2f9e5b",
-  berry: "#b5487a",
+  coral: "#c4521f",
+  sky: "#1278d0",
+  leaf: "#27804a",
+  berry: "#7a4fc4",
   sun: "#e0a21b",
-  night: "#3b4250",
+  night: brand.deepNavy,
 };
 
 export const fonts = {
+  /** Big titles (h1-h3), like the brand sheet's rounded headings. */
+  hero: '"Fredoka", "Baloo 2", "Trebuchet MS", "Arial Rounded MT Bold", sans-serif',
   display: '"Baloo 2", "Trebuchet MS", "Arial Rounded MT Bold", sans-serif',
   body: '"Nunito", "Segoe UI", system-ui, sans-serif',
   mono: '"DM Mono", ui-monospace, Menlo, monospace',

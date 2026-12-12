@@ -180,7 +180,7 @@ export default function ModerationQueue() {
                   }}
                   sx={{
                     textAlign: "left",
-                    border: `2px solid ${on ? colors.leaf.deep : "transparent"}`,
+                    border: `2px solid ${on ? colors.primary.deep : "transparent"}`,
                     bgcolor: on ? colors.leaf.soft : "transparent",
                     borderRadius: 3.5,
                     p: 1.25,

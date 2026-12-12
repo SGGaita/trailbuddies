@@ -99,7 +99,7 @@ export default function StaffShell({ children }) {
               aria-current={on ? "page" : undefined}
               sx={{
                 textDecoration: "none",
-                color: on ? colors.leaf.deep : "text.primary",
+                color: on ? colors.primary.deep : "text.primary",
                 bgcolor: on ? colors.leaf.soft : "transparent",
                 fontWeight: on ? 800 : 600,
                 borderRadius: 4.5,

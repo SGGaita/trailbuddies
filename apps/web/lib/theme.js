@@ -4,10 +4,11 @@ import { colors, fonts, radii, breakpoints } from "@trailbuddies/tokens";
 
 // Font families come from next/font CSS variables (see app/layout.js), with the token stacks as fallback.
 const display = `var(--font-display), ${fonts.display}`;
+const hero = `var(--font-hero), ${fonts.hero}`;
 const body = `var(--font-body), ${fonts.body}`;
 
 /**
- * The "sunny safari" theme. Light only for now: the child app keeps its own look in every
+ * The Trailbuddies brand theme (ACC-08). Light only for now: the child app keeps its own look in every
  * system theme; the older-learner dark look arrives with the Explorer theme (Phase 4).
  */
 const theme = createTheme({
@@ -18,10 +19,11 @@ const theme = createTheme({
     background: { default: colors.cream, paper: colors.card },
     text: { primary: colors.ink, secondary: colors.muted },
     divider: colors.line,
-    primary: { main: colors.leaf.deep, light: colors.leaf.main, contrastText: "#fff" },
+    // Adventure Blue; buttons use its deeper shade so white text passes WCAG AA.
+    primary: { main: colors.primary.deep, light: colors.primary.main, dark: "#0E66B8", contrastText: "#fff" },
     secondary: { main: colors.sun.main, dark: colors.sun.deep, contrastText: colors.ink },
-    success: { main: colors.leaf.main },
-    info: { main: colors.sky.main },
+    success: { main: colors.leaf.deep, light: colors.leaf.main },
+    info: { main: colors.sky.deep },
     warning: { main: colors.warn.main },
     error: { main: colors.bad.main },
     sand: { main: colors.sand },
@@ -32,9 +34,9 @@ const theme = createTheme({
   typography: {
     fontFamily: body,
     fontWeightBold: 800,
-    h1: { fontFamily: display, fontWeight: 800, lineHeight: 1.05 },
-    h2: { fontFamily: display, fontWeight: 800, lineHeight: 1.05 },
-    h3: { fontFamily: display, fontWeight: 800, lineHeight: 1.1 },
+    h1: { fontFamily: hero, fontWeight: 700, lineHeight: 1.05 },
+    h2: { fontFamily: hero, fontWeight: 700, lineHeight: 1.05 },
+    h3: { fontFamily: hero, fontWeight: 700, lineHeight: 1.1 },
     h4: { fontFamily: display, fontWeight: 800, lineHeight: 1.15 },
     h5: { fontFamily: display, fontWeight: 800 },
     h6: { fontFamily: display, fontWeight: 800 },
@@ -45,11 +47,11 @@ const theme = createTheme({
       defaultProps: { disableElevation: true },
       styleOverrides: {
         root: { borderRadius: 16, minHeight: 48, paddingInline: 20, fontSize: "1rem" },
-        // Prototype `.btn.ghost`: a solid 2px dark-green outline, not MUI's faded one.
+        // Prototype `.btn.ghost`: a solid 2px outline in the action colour, not MUI's faded one.
         outlinedPrimary: {
           borderWidth: 2,
-          borderColor: colors.leaf.deep,
-          "&:hover": { borderWidth: 2, borderColor: colors.leaf.deep },
+          borderColor: colors.primary.deep,
+          "&:hover": { borderWidth: 2, borderColor: colors.primary.deep, backgroundColor: colors.primary.soft },
         },
       },
     },
@@ -67,3 +69,4 @@ const theme = createTheme({
 
 export default theme;
 export const displayFont = display;
+export const heroFont = hero;

@@ -69,7 +69,7 @@ const stoneSx = (node) => {
       bgcolor: colors.leaf.deep,
       borderColor: colors.leaf.deep,
       color: "#fff",
-      boxShadow: "0 0 0 10px rgba(47,158,91,.25)",
+      boxShadow: "0 0 0 10px rgba(67,182,106,.28)",
     });
   if (node.state === "locked") Object.assign(base, { opacity: 0.5 });
   if (node.state === "planned") Object.assign(base, { opacity: 0.4, borderStyle: "dashed" });

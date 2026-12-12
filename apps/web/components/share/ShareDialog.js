@@ -184,7 +184,7 @@ function ShareSteps({ onClose, onShared, owner, lessons, badges, start }) {
                       gap: 1.5,
                       p: 1.25,
                       borderRadius: 4.5,
-                      border: `2px solid ${on ? colors.leaf.deep : colors.line}`,
+                      border: `2px solid ${on ? colors.primary.deep : colors.line}`,
                       bgcolor: on ? colors.leaf.soft : "background.paper",
                       color: "text.primary",
                       font: "inherit",

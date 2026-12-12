@@ -171,8 +171,8 @@ function Quiz({ learner, subject, back }) {
               width: 52,
               height: 52,
               mb: 2,
-              border: `3px solid ${colors.leaf.deep}`,
-              color: colors.leaf.deep,
+              border: `3px solid ${colors.primary.deep}`,
+              color: colors.primary.deep,
               bgcolor: "background.paper",
             }}
           >

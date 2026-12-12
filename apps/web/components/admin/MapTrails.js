@@ -88,7 +88,7 @@ function StartCard({ on, title, hint, onClick, testid }) {
         cursor: "pointer",
         p: 1.5,
         borderRadius: 4.5,
-        border: `2px solid ${on ? colors.leaf.deep : colors.line}`,
+        border: `2px solid ${on ? colors.primary.deep : colors.line}`,
         bgcolor: on ? colors.leaf.soft : "background.paper",
         color: "text.primary",
         display: "flex",
@@ -96,8 +96,8 @@ function StartCard({ on, title, hint, onClick, testid }) {
         alignItems: "flex-start",
       }}
     >
-      <Box aria-hidden sx={{ mt: 0.25, width: 20, height: 20, flex: "none", borderRadius: "50%", border: `2px solid ${on ? colors.leaf.deep : colors.line}`, display: "grid", placeItems: "center" }}>
-        {on && <Box sx={{ width: 10, height: 10, borderRadius: "50%", bgcolor: colors.leaf.deep }} />}
+      <Box aria-hidden sx={{ mt: 0.25, width: 20, height: 20, flex: "none", borderRadius: "50%", border: `2px solid ${on ? colors.primary.deep : colors.line}`, display: "grid", placeItems: "center" }}>
+        {on && <Box sx={{ width: 10, height: 10, borderRadius: "50%", bgcolor: colors.primary.deep }} />}
       </Box>
       <Box sx={{ minWidth: 0 }}>
         <Box component="b" sx={{ display: "block", fontSize: 15 }}>

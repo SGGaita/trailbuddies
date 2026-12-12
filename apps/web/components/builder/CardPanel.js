@@ -345,8 +345,8 @@ export default function CardPanel({
             width: 56,
             height: 56,
             flex: "none",
-            border: `3px solid ${busy === "rec" ? colors.coral.main : colors.leaf.deep}`,
-            color: busy === "rec" ? colors.coral.main : colors.leaf.deep,
+            border: `3px solid ${busy === "rec" ? colors.coral.main : colors.primary.deep}`,
+            color: busy === "rec" ? colors.coral.main : colors.primary.deep,
             bgcolor: busy === "rec" ? colors.coral.soft : "background.paper",
             touchAction: "none",
           }}

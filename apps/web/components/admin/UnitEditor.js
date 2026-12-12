@@ -184,7 +184,7 @@ function PicturePicker({ item, manifest, onPick, onClose }) {
               sx={{
                 aspectRatio: "1",
                 borderRadius: 3.5,
-                border: `3px solid ${item.image === a.id ? colors.leaf.deep : colors.line}`,
+                border: `3px solid ${item.image === a.id ? colors.primary.deep : colors.line}`,
                 bgcolor: colors.sand,
                 backgroundImage: `url("${uploadedMediaId(a) ? api.contentAssetUrl(uploadedMediaId(a)) : assetSrc(a)}")`,
                 backgroundSize: "cover",

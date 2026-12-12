@@ -136,7 +136,7 @@ function Form({ existing }) {
                           display: "grid",
                           placeItems: "center",
                           fontWeight: 800,
-                          bgcolor: at >= 0 ? colors.leaf.deep : colors.line,
+                          bgcolor: at >= 0 ? colors.primary.deep : colors.line,
                           color: "#fff",
                         }}
                       >
