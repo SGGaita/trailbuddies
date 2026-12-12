@@ -167,7 +167,7 @@ export function reviewActions(draft, me) {
   }
   // An admin on their own (no second reviewer) can publish their own changes; marked in the log.
   if (me.role === "admin" && worked && (draft.status === "draft" || draft.status === "submitted")) {
-    out.publishAlone = (draft.changes?.length ?? 1) > 0;
+    out.publishAlone = (draft.changes ? draft.changes.filter((c) => !c.held).length : 1) > 0;
   }
   return out;
 }

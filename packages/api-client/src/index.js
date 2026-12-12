@@ -150,6 +150,8 @@ export function createClient({ baseUrl, fetch: f = (...a) => globalThis.fetch(..
       request(`/admin/content/units/${encodeURIComponent(id)}`, { method: "PUT", json: assets ? { unit, assets } : { unit } }),
     discardDraft: () => request("/admin/content/draft", { method: "DELETE" }),
     /** @param {string} note @param {{ alone?: boolean }} [opts] alone: an admin publishes their own changes unreviewed */
+    /** CMS-17: hold a change back from the next release, or put it back in. */
+    holdChange: (group, held) => post("/admin/content/hold", { group, held }),
     publishContent: (note, { alone = false } = {}) => post("/admin/content/publish", alone ? { note, alone } : { note }),
     /** CMS-06 review, CMS-07 roll back. */
     submitContent: (note) => post("/admin/content/submit", { note }),

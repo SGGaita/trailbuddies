@@ -4,6 +4,7 @@ import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
+import Checkbox from "@mui/material/Checkbox";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import { can, reviewActions, ruleText } from "@trailbuddies/domain";
@@ -114,6 +115,51 @@ function SideBySide({ doc }) {
 }
 
 /**
+ * CMS-17: tick what goes into this release. Unticked changes stay in the draft for a later
+ * one; a new unit and the map entry that adds it move together.
+ */
+function PickList({ changes, canPick, busy, onPick }) {
+  const picked = changes.filter((c) => !c.held).length;
+  const byId = new Map(changes.map((c) => [c.id, c]));
+  return (
+    <Box sx={{ border: `2px solid ${colors.line}`, borderRadius: 4.5, p: 1.5, display: "flex", flexDirection: "column", gap: 0.5 }} data-testid="pick-list">
+      <Typography sx={{ fontWeight: 800 }}>
+        {t("cms.pick.title")}{" "}
+        <Box component="span" sx={{ color: "text.secondary", fontWeight: 400, fontSize: 13 }}>
+          · {t("cms.pick.count", { n: picked, total: changes.length })}
+        </Box>
+      </Typography>
+      {canPick && <Typography sx={{ fontSize: 13, color: "text.secondary" }}>{t("cms.pick.help")}</Typography>}
+      {changes.map((c) => (
+        <Box key={c.id} component="label" sx={{ display: "flex", gap: 1, alignItems: "flex-start", opacity: c.held ? 0.6 : 1, cursor: canPick ? "pointer" : "default" }} data-change={c.id}>
+          <Checkbox
+            checked={!c.held}
+            disabled={!canPick || busy}
+            onChange={(e) => onPick(c.id, !e.target.checked)}
+            slotProps={{ input: { "aria-label": t("cms.pick.aria", { title: c.title }) } }}
+            sx={{ p: 0.5 }}
+          />
+          <Box sx={{ minWidth: 0, flex: 1, pt: 0.5 }}>
+            <Typography sx={{ fontWeight: 700, fontSize: 15 }}>
+              {c.title} {c.held && <Pill tone="sun">{t("cms.pick.held")}</Pill>}
+            </Typography>
+            <Typography sx={{ fontSize: 13, color: "text.secondary" }}>
+              {c.changes.slice(0, 3).join("; ")}
+              {c.changes.length > 3 ? ` ${t("cms.pick.more", { n: c.changes.length - 3 })}` : ""}
+            </Typography>
+            {c.linked?.length > 0 && (
+              <Typography sx={{ fontSize: 12, color: colors.primary.deep }}>
+                {t("cms.pick.together", { list: c.linked.map((id) => byId.get(id)?.title || id).join(", ") })}
+              </Typography>
+            )}
+          </Box>
+        </Box>
+      ))}
+    </Box>
+  );
+}
+
+/**
  * E05 Review & publish (CMS-06, CMS-07). An editor submits the draft; a reviewer or admin who
  * didn't work on it approves it or sends it back with a comment; an admin publishes it. Any
  * earlier version can be published again (roll back), as a new version.
@@ -163,6 +209,20 @@ export default function ReviewPublish() {
 
   const draft = data?.draft;
   const acts = reviewActions(draft, me);
+  const picked = draft ? draft.changes.filter((c) => !c.held).length : 0;
+  // CMS-17: ticking keeps whatever note is being typed.
+  const pick = async (group, held) => {
+    // Show the tick at once; the reload brings linked changes along.
+    setData((d) => ({ ...d, draft: { ...d.draft, changes: d.draft.changes.map((c) => (c.id === group ? { ...c, held } : c)) } }));
+    setBusy(true);
+    try {
+      await api.holdChange(group, held);
+      setReload((n) => n + 1);
+    } catch (e) {
+      setMsg({ tone: "error", text: e.message });
+    }
+    setBusy(false);
+  };
   const needText = (min = 3) => {
     if (text.trim().length < min) {
       setMsg({ tone: "error", text: t("cms.needNote") });
@@ -214,6 +274,7 @@ export default function ReviewPublish() {
                   {t("cms.reviewerSaid", { comment: draft.review_note })}
                 </Alert>
               )}
+              {draft.changes.length > 0 && <PickList changes={draft.changes} canPick={can(me.role, "edit")} busy={busy} onPick={pick} />}
               {(detail?.docs || []).map((d) => (
                 <SideBySide key={`${d.kind}:${d.key}`} doc={d} />
               ))}
@@ -249,12 +310,12 @@ export default function ReviewPublish() {
                   </Button>
                 )}
                 {acts.submit && (
-                  <Button variant="contained" disabled={busy || !draft.changes.length} onClick={() => needText() && run(() => api.submitContent(text.trim()), t("cms.rv.submittedMsg"))}>
+                  <Button variant="contained" disabled={busy || !picked} onClick={() => needText() && run(() => api.submitContent(text.trim()), t("cms.rv.submittedMsg"))}>
                     {t("cms.rv.submit")}
                   </Button>
                 )}
                 {acts.publishAlone && (
-                  <Button variant="outlined" disabled={busy || !draft.changes.length} onClick={() => (draft.note && !text.trim() ? true : needText()) && setAlone(true)}>
+                  <Button variant="outlined" disabled={busy || !picked} onClick={() => (draft.note && !text.trim() ? true : needText()) && setAlone(true)}>
                     {t("cms.rv.alone")}
                   </Button>
                 )}
@@ -322,6 +383,10 @@ export default function ReviewPublish() {
           }
         >
           <Typography sx={{ color: "text.secondary" }}>{t("cms.rv.aloneBody")}</Typography>
+          <Typography sx={{ fontWeight: 700, mt: 1 }}>
+            {t("cms.pick.goingOut", { n: picked, total: draft.changes.length })}
+            {picked < draft.changes.length && ` ${t("cms.pick.staying", { n: draft.changes.length - picked })}`}
+          </Typography>
         </StaffDialog>
       )}
 

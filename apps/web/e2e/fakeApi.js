@@ -118,12 +118,14 @@ function cmsChanges(srv) {
   }
   // CMS-16: brand pictures in the draft (app/cms.py diff_brand).
   const brand = srv.brandDraft ? Object.keys({ ...srv.brandDraft, ...(srv.brandLive || {}) }).filter((k) => JSON.stringify(srv.brandDraft[k] || null) !== JSON.stringify(srv.brandLive?.[k] || null)).map((k) => `changed ${k}`) : [];
+  // CMS-17: each change has an id and can be held back from the next release.
+  const held = new Set(draft.held || []);
   return [
     ...(brand.length ? [{ kind: "brand", unit: "all", title: "Logo, icons and splash", changes: brand, by: draft.created_by }] : []),
     ...(badges.length ? [{ kind: "badges", unit: "built-in", title: "Badges", changes: badges, by: draft.created_by }] : []),
     ...(map.length ? [{ kind: "catalogue", unit: "catalogue", title: "Map & trails", changes: map, by: draft.created_by }] : []),
     ...units,
-  ];
+  ].map((c) => ({ ...c, id: `${c.kind}:${c.unit}`, held: held.has(`${c.kind}:${c.unit}`), linked: [] }));
 }
 function cmsSummary(srv) {
   const { live, draft } = srv.cms;
@@ -396,8 +398,21 @@ function staffRoutes(srv, route, { path, method, body, user }) {
       ...(d.badges ? [{ kind: "badges", key: "built-in", before: live.badges, after: d.badges, by: d.created_by }] : []),
       ...(d.catalogue ? [{ kind: "catalogue", key: "catalogue", before: live.catalogue, after: d.catalogue, by: d.created_by }] : []),
       ...Object.entries(d.units).map(([id, u]) => ({ kind: "unit", key: id, before: live.units[id] || null, after: u, by: d.by[id] })),
-    ];
+    ].filter((x) => !(d.held || []).includes(`${x.kind}:${x.key}`)); // CMS-17: only what's going out
     return json(route, 200, { draft: cmsSummary(srv).draft, docs });
+  }
+  if (path === "/admin/content/hold" && method === "POST") {
+    // CMS-17 (app/routes/staff.py hold): units and the brand pictures in this fake.
+    const no = need("edit");
+    if (no) return no;
+    const d = srv.cms.draft;
+    if (!d || !cmsChanges(srv).some((c) => c.id === body.group)) return json(route, 404, { detail: { code: "no_change", message: "That change isn't in the draft." } });
+    draftFor(srv, email);
+    const held = new Set(d.held || []);
+    if (body.held) held.add(body.group);
+    else held.delete(body.group);
+    d.held = [...held];
+    return json(route, 200, cmsSummary(srv));
   }
   if (path === "/admin/content/publish" && method === "POST") {
     const no = need("publish");
@@ -411,14 +426,24 @@ function staffRoutes(srv, route, { path, method, body, user }) {
       d.submitted_by ||= email;
     }
     if (d.status !== "approved") return json(route, 409, { detail: { code: "not_approved", message: "A reviewer must approve it first." } });
+    // CMS-17: held-back changes wait in the next draft (units and brand pictures in this fake).
+    const held = d.held || [];
+    const keptUnits = {};
+    for (const id of held.filter((h) => h.startsWith("unit:")).map((h) => h.slice(5))) {
+      keptUnits[id] = d.units[id];
+      delete d.units[id];
+    }
+    const keptBrand = held.includes("brand:all") ? srv.brandDraft : null;
+    if (keptBrand) srv.brandDraft = null;
     const cur = cmsCurrent(srv);
     const blocked = assetsBlocked(cur);
     if (blocked.length) return json(route, 409, { detail: { code: "assets", message: "Some pictures aren't approved yet.", problems: blocked } });
     goLive(cur, d.version, body.note || d.note, { created_by: d.created_by, authors: d.authors, submitted_by: d.submitted_by, approved_by: d.approved_by, self_published: Boolean(d.self_published) });
-    srv.cms.draft = null;
+    srv.cms.draft = held.length ? { version: d.version + 1, units: keptUnits, assets: {}, by: {}, authors: [...d.authors], created_by: d.created_by, catalogue: null, badges: null, status: "draft", held } : null;
     if (srv.voicesDraft) [srv.voicesLive, srv.voicesDraft] = [srv.voicesDraft, null]; // CMS-10
     if (srv.soundsDraft) [srv.soundsLive, srv.soundsDraft] = [srv.soundsDraft, null]; // CMS-11
     if (srv.brandDraft) [srv.brandLive, srv.brandDraft] = [srv.brandDraft, null]; // CMS-16
+    if (keptBrand) srv.brandDraft = keptBrand;
     // CMS-12: like app/cms.py build_packs, a voices file per buddy and a sounds file.
     const man = srv.manifest.preview;
     if (man) {

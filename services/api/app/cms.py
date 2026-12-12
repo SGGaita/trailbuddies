@@ -38,6 +38,8 @@ BADGES = ("badges", "built-in")  # the built-in badges document (CMS-08)
 VOICES = ("voices", "all")  # recordings by line and buddy (CMS-10)
 SOUNDS = ("sounds", "all")  # sound effects by slot (CMS-11)
 BRAND = ("brand", "all")  # logo, wordmark, app icon, splash art and nav icons by slot (CMS-16)
+HELD = ("held", "draft")  # the draft's changes held back from the next release (CMS-17)
+PARKED = "parked"  # a version holding held-back changes while the rest is published
 NAV_ICONS = {
     "learner": ("map", "games", "shop", "room", "badges", "wishes"),
     "family": ("home", "progress", "create", "rewards", "settings"),
@@ -490,6 +492,8 @@ def draft_changes(db: DbSession) -> list[dict]:
     if not d:
         return []
     live = docs(db, None)
+    held = held_groups(db, d)
+    linked = linked_groups(db, d)
     out = []
     for doc in db.scalars(
         select(ContentDoc).where(ContentDoc.version_id == d.id).order_by(ContentDoc.kind, ContentDoc.key)
@@ -512,10 +516,94 @@ def draft_changes(db: DbSession) -> list[dict]:
         else:
             continue
         if lines:
+            gid = group_id(doc.kind, doc.key)
             out.append(
-                {"kind": doc.kind, "unit": doc.key, "title": title, "changes": lines, "by": doc.updated_by}
+                {
+                    "id": gid,
+                    "kind": doc.kind,
+                    "unit": doc.key,
+                    "title": title,
+                    "changes": lines,
+                    "by": doc.updated_by,
+                    "held": gid in held,
+                    "linked": sorted(linked.get(gid, set()) - {gid}),
+                }
             )
     return out
+
+
+# --- CMS-17: choosing what goes into the next release --------------------------------------
+
+
+def group_id(kind: str, key: str) -> str:
+    """A change in the list. A unit's picture list (assets) goes with the unit."""
+    return f"unit:{key}" if kind == "assets" else f"{kind}:{key}"
+
+
+def held_groups(db: DbSession, d: ContentVersion) -> set[str]:
+    row = db.scalar(
+        select(ContentDoc).where(
+            ContentDoc.version_id == d.id, ContentDoc.kind == HELD[0], ContentDoc.key == HELD[1]
+        )
+    )
+    return set(row.data.get("groups", [])) if row else set()
+
+
+def linked_groups(db: DbSession, d: ContentVersion) -> dict[str, set[str]]:
+    """A new unit and the map entry that adds it go out together: publishing one without the
+    other would leave a trail pointing at a unit children don't have (or the reverse)."""
+    cat = db.scalar(
+        select(ContentDoc).where(
+            ContentDoc.version_id == d.id, ContentDoc.kind == "catalogue", ContentDoc.key == "catalogue"
+        )
+    )
+    if not cat:
+        return {}
+    live = docs(db, None).get(("catalogue", "catalogue"))
+    had = {e["id"] for sub in (live.data["subjects"] if live else []) for e in sub["units"]}
+    new = {e["id"] for sub in cat.data["subjects"] for e in sub["units"]} - had
+    if not new:
+        return {}
+    group = {"catalogue:catalogue", *(f"unit:{u}" for u in new)}
+    return {g: group for g in group}
+
+
+def set_held(db: DbSession, d: ContentVersion, gid: str, held: bool, who: str) -> set[str]:
+    """Hold a change back from the next release, or put it back in. Linked changes move together."""
+    groups = held_groups(db, d)
+    together = linked_groups(db, d).get(gid, {gid})
+    groups = (groups | together) if held else (groups - together)
+    put_doc(db, d, HELD[0], HELD[1], {"groups": sorted(groups)}, who)
+    return groups
+
+
+def park_held(db: DbSession, d: ContentVersion) -> ContentVersion | None:
+    """Before publishing: move the held-back changes to a parked version, so only the rest ships.
+    After publishing, the parked version becomes the next draft, its changes still held back so
+    a later publish never sends them by surprise."""
+    groups = held_groups(db, d)
+    marker = db.scalar(
+        select(ContentDoc).where(
+            ContentDoc.version_id == d.id, ContentDoc.kind == HELD[0], ContentDoc.key == HELD[1]
+        )
+    )
+    moving = [
+        x
+        for x in db.scalars(select(ContentDoc).where(ContentDoc.version_id == d.id))
+        if x.kind != HELD[0] and group_id(x.kind, x.key) in groups
+    ]
+    if not moving:
+        if marker:
+            db.delete(marker)
+            db.flush()
+        return None
+    parked = ContentVersion(status=PARKED, created_by=d.created_by)
+    db.add(parked)
+    db.flush()
+    for x in [*moving, marker]:
+        x.version_id = parked.id
+    db.flush()
+    return parked
 
 
 # --- Content packs (CNT-02): the same shape as packages/content/scripts/packs.js ---------

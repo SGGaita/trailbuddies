@@ -117,6 +117,8 @@ describe("Sprint 13: review, trails and badges (CMS-05…08)", () => {
     expect(reviewActions({ status: "draft", authors: [ed.email], changes: [{}] }, adm).publishAlone).toBe(false); // review it instead
     expect(reviewActions({ status: "draft", authors: [ed.email], changes: [{}] }, ed).publishAlone).toBe(false);
     expect(reviewActions(ok, adm).publishAlone).toBe(false);
+    // CMS-17: nothing ticked, nothing to publish.
+    expect(reviewActions({ status: "draft", authors: [adm.email], changes: [{ held: true }] }, adm).publishAlone).toBe(false);
   });
 
   test("reordering moves one place and stops at the ends", () => {

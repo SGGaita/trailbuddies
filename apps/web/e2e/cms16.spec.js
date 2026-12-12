@@ -54,16 +54,35 @@ test("staff upload brand pictures; devices show them after publishing", async ({
   // Steve is the only one on the team: he publishes his own changes without a review, and
   // the change log says so.
   for (const v of Object.values(srv.brandDraft)) srv.contentAssets[v.asset].approval = "approved";
+  // CMS-17: a unit edit that isn't ready yet is held back; only the brand pictures go out.
+  await s.getByRole("link", { name: "Content" }).first().click();
+  await s.locator('[data-unit="wild-animals"]').click();
+  await s.getByLabel("Summary").fill("Not ready yet.");
+  await s.getByRole("button", { name: "Save to draft" }).click();
+  await expect(s.getByText("Saved to the draft", { exact: false })).toBeVisible();
   await s.getByRole("link", { name: "Review & publish" }).first().click();
+  const picks = s.getByTestId("pick-list");
+  await expect(picks).toContainText("2 of 2 changes");
+  await picks.getByRole("checkbox", { name: /Include Wild animals/ }).uncheck();
+  await expect(picks).toContainText("1 of 2 changes");
+  await expect(picks.locator('[data-change="unit:wild-animals"]')).toContainText("Held back");
+  await expect(s.locator('[data-doc="unit:wild-animals"]')).toHaveCount(0); // not in the side-by-side
+  await picks.scrollIntoViewIfNeeded();
+  await shot(s, testInfo, "cms17-pick");
   await expect(s.getByText("Logo, icons and splash").first()).toBeVisible();
   await s.getByRole("textbox", { name: "What changed" }).fill("New logo and Games icon");
   await s.getByRole("button", { name: "Publish without a review" }).click();
   const dlg = s.getByRole("dialog", { name: "Publish your own changes?" });
+  await expect(dlg).toContainText("Publishing 1 of 2 changes. 1 held back stay in the draft.");
   await shot(s, testInfo, "cms16-publish-alone");
   await dlg.getByRole("button", { name: "Publish now" }).click();
   await expect(s.getByText(/is published/)).toBeVisible();
   await expect(s.getByText(/without a review/)).toBeVisible();
   expect(srv.manifest.preview.brand?.file).toMatch(/^brand\./);
+  // The held-back unit edit is still in the next draft, still held back.
+  await expect(picks).toContainText("0 of 1 changes");
+  expect(srv.cms.live.units["wild-animals"].summary).not.toBe("Not ready yet.");
+  expect(srv.cms.draft.units["wild-animals"].summary).toBe("Not ready yet.");
   expect(s.errors).toEqual([]);
   await staff.close();
 
