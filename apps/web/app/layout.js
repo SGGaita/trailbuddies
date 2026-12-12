@@ -38,14 +38,14 @@ export const metadata = {
   applicationName: "Trailbuddies",
   appleWebApp: { capable: true, title: "Trailbuddies", statusBarStyle: "default" },
   icons: {
-    // CMS-16: the app icon published in /admin (the API falls back to the built-in ones).
+    // CMS-16: the app icon published in /admin (served by app/brand-icon, which falls back to the built-in ones).
     icon: [
       { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
-      { url: "/api/content/brand/icon/32", sizes: "32x32", type: "image/png" },
-      { url: "/api/content/brand/icon/48", sizes: "48x48", type: "image/png" },
-      { url: "/api/content/brand/icon/192", sizes: "192x192", type: "image/png" },
+      { url: "/brand-icon/32", sizes: "32x32", type: "image/png" },
+      { url: "/brand-icon/48", sizes: "48x48", type: "image/png" },
+      { url: "/brand-icon/192", sizes: "192x192", type: "image/png" },
     ],
-    apple: "/api/content/brand/icon/180",
+    apple: "/brand-icon/180",
   },
 };
 

@@ -3,6 +3,7 @@ import { useSyncExternalStore } from "react";
 import { UPLOADS_BASE } from "@trailbuddies/content";
 import { api } from "./account";
 import { CHANNEL, contentStore } from "./packs";
+import { useFamily } from "./store";
 
 /**
  * CMS-16: the brand pictures staff publish in /admin (logo, wordmark, app icon, splash art and
@@ -43,6 +44,10 @@ export async function installBrand() {
  */
 export async function syncBrand() {
   if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+  // Like content packs: only devices that talk to the server. The demo family and a
+  // first visit keep the built-in look until someone signs in.
+  const mode = useFamily.getState().mode;
+  if (mode !== "account" && mode !== "class") return;
   try {
     const db = contentStore();
     const manifest = await api.contentManifest(CHANNEL);

@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { expect, test } from "@playwright/test";
-import { demo, noSideScroll, passGate, settled, shot, watchErrors } from "./helpers.js";
-import { fakeApi, newServer } from "./fakeApi.js";
+import { noSideScroll, passGate, settled, shot, watchErrors } from "./helpers.js";
+import { fakeApi, newServer, seedServer } from "./fakeApi.js";
 
 // CMS-16: staff upload the logo, wordmark, app icon, splash art and nav icons in /admin; once
 // approved and published, every device shows them (offline too). ONB-15: the launch splash.
@@ -22,7 +22,7 @@ function publishBrand(srv) {
 }
 
 test("staff upload brand pictures; devices show them after publishing", async ({ browser }, testInfo) => {
-  const srv = newServer();
+  const srv = seedServer(newServer());
   const staff = await browser.newContext();
   await fakeApi(staff, srv);
   const s = await staff.newPage();
@@ -68,7 +68,13 @@ test("staff upload brand pictures; devices show them after publishing", async ({
   const device = await browser.newContext();
   await fakeApi(device, srv);
   const p = await device.newPage();
-  await demo(p);
+  // A signed-in family device (the demo family has no server, so keeps the built-in look).
+  await p.goto("/start/account");
+  await p.getByLabel("Email address").fill("grace@example.com");
+  await p.getByRole("button", { name: "Email me a sign-in link" }).click();
+  await p.goto(`/auth/verify?token=${encodeURIComponent(srv.sent.at(-1).token)}`);
+  await expect(p).toHaveURL(/\/play$/);
+  await p.reload(); // the app checks for new content when it starts
   await expect.poll(() => p.evaluate(() => new Promise((ok) => {
     const r = indexedDB.open("trailbuddies-content");
     r.onsuccess = () => {
@@ -79,8 +85,7 @@ test("staff upload brand pictures; devices show them after publishing", async ({
     };
     r.onerror = () => ok(0);
   })), { timeout: 15_000 }).toBe(2);
-  await p.goto("/play");
-  await p.getByRole("button", { name: /Zawadi/ }).click();
+  await p.getByRole("button", { name: /Wanjiru/ }).first().click();
   await p.goto("/play/more/badges");
   await expect(p.locator('img[data-nav-icon="learner.games"]').first()).toBeVisible();
   await shot(p, testInfo, "cms16-nav-icon");
@@ -105,6 +110,6 @@ test("the launch splash shows once per visit, then hands over (ONB-15)", async (
   await expect(splash).toHaveCount(0);
   // The installed app's icons come from the API (built-in until one is published).
   const icons = await p.evaluate(async () => (await (await fetch("/manifest.webmanifest")).json()).icons.map((i) => i.src));
-  expect(icons).toEqual(["/api/content/brand/icon/192", "/api/content/brand/icon/512", "/api/content/brand/icon/maskable-512"]);
+  expect(icons).toEqual(["/brand-icon/192", "/brand-icon/512", "/brand-icon/maskable-512"]);
   await context.close();
 });

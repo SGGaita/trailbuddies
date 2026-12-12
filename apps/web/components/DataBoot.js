@@ -31,7 +31,7 @@ export default function DataBoot() {
       if (s.mode) await s.loadEvents();
       else useFamily.setState({ eventsReady: true });
       setReady(); // the splash can hand over (ONB-15)
-      syncBrand(); // everyone gets the brand pictures, signed in or not
+      syncBrand(); // signed-in and class devices fetch the published logo and icons
       if (useFamily.getState().mode === "account") {
         await refreshAccount();
         syncNow();
