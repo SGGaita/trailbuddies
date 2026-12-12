@@ -19,7 +19,7 @@ export async function uploadContentPicture(file, label, opts = {}) {
   const check = await checkImage(blob, { faces: false });
   if (check.flagged) throw new Error(t("cms.pic.flagged"));
   const id = ulid();
-  const r = await api.startContentAsset({ id, content_type: "image/jpeg", bytes: blob.size, label: label.slice(0, 80) });
+  const r = await api.startContentAsset({ id, content_type: blob.type || "image/jpeg", bytes: blob.size, label: label.slice(0, 80) });
   if (r.upload) {
     const put = await fetch(r.upload.url, { method: "PUT", body: blob, headers: r.upload.headers });
     if (!put.ok) throw new Error(t("cms.pic.uploadFailed"));

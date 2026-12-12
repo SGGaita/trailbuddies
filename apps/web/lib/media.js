@@ -67,7 +67,8 @@ async function loadImage(file) {
 }
 
 /**
- * A photo ready to save: centre square, at most 720 px, fresh JPEG (no EXIF). A scene picture
+ * A photo ready to save: centre square, at most 720 px, a fresh file with no EXIF (JPEG, or
+ * WebP/PNG when the picture has a see-through background). A scene picture
  * (LES-21) is a 16:10 centre crop, at most 1600 px wide.
  * @param {Blob} file
  * @returns {Promise<Blob>}
@@ -85,9 +86,43 @@ export async function preparePhoto(file, { scene = false } = {}) {
   const g = canvas.getContext("2d");
   g.drawImage(img, c.sx, c.sy, c.sw, c.sh, 0, 0, c.ow, c.oh);
   img.close?.();
-  const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.85));
+  const blob = await encodePicture(canvas, g);
   if (!blob) throw new Error("Couldn't read that photo");
   return blob;
+}
+
+const toBlob = (canvas, type, quality) => new Promise((resolve) => canvas.toBlob(resolve, type, quality));
+
+/** Does any pixel let the background show through? */
+function seeThrough(g, w, h) {
+  const px = g.getImageData(0, 0, w, h).data;
+  for (let i = 3; i < px.length; i += 4) if (px[i] < 250) return true;
+  return false;
+}
+
+/**
+ * Save the canvas as a fresh file (no EXIF either way). A picture with a see-through background
+ * (a cut-out PNG or WebP) keeps it: WebP where the browser can make one, else PNG. JPEG has no
+ * transparency and turned those backgrounds black. Everything else stays a small JPEG.
+ * @param {HTMLCanvasElement} canvas @param {CanvasRenderingContext2D} g
+ */
+export async function encodePicture(canvas, g) {
+  const { width: w, height: h } = canvas;
+  if (seeThrough(g, w, h)) {
+    for (const [type, q] of [
+      ["image/webp", 0.9],
+      ["image/png", undefined],
+    ]) {
+      const b = await toBlob(canvas, type, q);
+      // A browser that can't make the type hands back a PNG; either way it must fit the limit.
+      if (b && b.type === type && b.size <= MEDIA_RULES.photo.maxBytes) return b;
+    }
+    // Too big to keep the transparency: put it on white rather than black.
+    g.globalCompositeOperation = "destination-over";
+    g.fillStyle = "#fff";
+    g.fillRect(0, 0, w, h);
+  }
+  return toBlob(canvas, "image/jpeg", 0.85);
 }
 
 /** 16-bit mono WAV from samples. */
