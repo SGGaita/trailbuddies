@@ -338,6 +338,8 @@ function staffRoutes(srv, route, { path, method, body, user }) {
     for (const sub of cur.catalogue.subjects)
       if (sub.art && !sub.archived && sub.units.some((e) => cur.units[e.id]?.status === "ready") && !ok(sub.art)) blocked.push(`${sub.id}: the island art for “${sub.name}” isn't approved yet`);
     for (const b of cur.badges || []) if (b.art && !b.retired && !ok(b.art)) blocked.push(`badge ${b.id}: the art for “${b.name}” isn't approved yet`);
+    // CMS-16
+    for (const [slot, v] of Object.entries(srv.brandDraft || srv.brandLive || {})) if (v?.asset && !ok(v.asset)) blocked.push(`brand ${slot}: the picture isn't approved yet`);
     return blocked;
   };
   const goLive = (cur, version, note, extra = {}) => {
@@ -407,6 +409,7 @@ function staffRoutes(srv, route, { path, method, body, user }) {
     srv.cms.draft = null;
     if (srv.voicesDraft) [srv.voicesLive, srv.voicesDraft] = [srv.voicesDraft, null]; // CMS-10
     if (srv.soundsDraft) [srv.soundsLive, srv.soundsDraft] = [srv.soundsDraft, null]; // CMS-11
+    if (srv.brandDraft) [srv.brandLive, srv.brandDraft] = [srv.brandDraft, null]; // CMS-16
     // CMS-12: like app/cms.py build_packs, a voices file per buddy and a sounds file.
     const man = srv.manifest.preview;
     if (man) {
@@ -426,6 +429,12 @@ function staffRoutes(srv, route, { path, method, body, user }) {
         srv.packs[`sounds.${h}.json`] = { ...body, hash: h };
         man.sounds = { hash: h, file: `sounds.${h}.json` };
       }
+      if (srv.brandLive && Object.keys(srv.brandLive).length) {
+        const body = { schema: "brand/1", brand: srv.brandLive };
+        const h = createHash("sha256").update(JSON.stringify(body)).digest("hex").slice(0, 16);
+        srv.packs[`brand.${h}.json`] = { ...body, hash: h };
+        man.brand = { hash: h, file: `brand.${h}.json` };
+      } else delete man.brand;
     }
     cmsLog(srv, email, "content_publish", `v${d.version}`, { note: body.note || d.note, approved_by: d.approved_by });
     return json(route, 200, cmsSummary(srv));
@@ -565,6 +574,29 @@ function staffRoutes(srv, route, { path, method, body, user }) {
     md.status = "ready";
     srv.contentAssets[m[1]].seconds = seconds;
     return json(route, 200, { ...assetOut(m[1]), seconds });
+  }
+  // CMS-16: logo, wordmark, app icon, splash art and nav icons; missing = built-in.
+  const brandOut = () => {
+    const draft = clone(srv.brandDraft || srv.brandLive || {});
+    const live = clone(srv.brandLive || {});
+    const ids = new Set([...Object.values(draft), ...Object.values(live)].map((v) => v?.asset).filter(Boolean));
+    return { slots: [], brand: draft, live, assets: Object.fromEntries([...ids].map((id) => [id, { approval: srv.contentAssets[id]?.approval, type: srv.media[id]?.type }])) };
+  };
+  if (path === "/admin/brand" && method === "GET") {
+    if (!canSee && !cmsCan(srv, email, "review")) return need("edit");
+    return json(route, 200, brandOut());
+  }
+  if (path === "/admin/brand/set" && method === "POST") {
+    const no = need("edit");
+    if (no) return no;
+    const cur = clone(srv.brandDraft || srv.brandLive || {});
+    if (body.asset) {
+      if (srv.contentAssets[body.asset]?.status !== "ready") return json(route, 422, { detail: { code: "invalid", message: "Upload the picture first." } });
+      if (!["image/png", "image/webp"].includes(srv.media[body.asset]?.type)) return json(route, 422, { detail: { code: "invalid", message: "Brand pictures must be PNG or WebP." } });
+      cur[body.slot] = { asset: body.asset };
+    } else delete cur[body.slot];
+    srv.brandDraft = cur;
+    return json(route, 200, brandOut());
   }
   // CMS-11: a sound per slot; missing = built-in.
   if (path === "/admin/sounds" && method === "GET") {
@@ -933,6 +965,12 @@ export async function fakeApi(context, srv) {
       const man = srv.manifest[url.searchParams.get("channel") || "production"];
       const channel = url.searchParams.get("channel") || "production";
       return json(route, 200, man || { schema: "packs/1", release: null, channel, packs: [] });
+    }
+    // CMS-16: the app icon; the real API resizes a published one, otherwise the built-in icon.
+    m0 = path.match(/^\/content\/brand\/icon\/([a-z0-9-]+)$/);
+    if (m0) {
+      const builtIn = { 32: "/icons/favicon-32.png", 48: "/icons/favicon-48.png", 180: "/icons/apple-touch-icon.png", 192: "/icons/icon-192.png", 512: "/icons/icon-512.png", "maskable-512": "/icons/icon-maskable-512.png" }[m0[1]];
+      return builtIn ? route.fulfill({ status: 307, headers: { location: builtIn } }) : json(route, 404, { detail: "Not found" });
     }
     // CMS-12: a published recording or sound (the real API redirects to storage).
     m0 = path.match(/^\/content\/assets\/([^/]+)$/);

@@ -21,11 +21,12 @@ class Rejected(Exception):
 def check_photo(data: bytes) -> str:
     """Returns the real content type, or raises Rejected."""
     try:
+        # verify() must come straight after open (PNG refuses otherwise), then reopen to read.
+        Image.open(io.BytesIO(data)).verify()
         img = Image.open(io.BytesIO(data))
         fmt = img.format
         exif = img.getexif()
         size = img.size
-        img.verify()
     except (UnidentifiedImageError, OSError, SyntaxError) as e:
         raise Rejected("bad_file", "That isn't a photo we can use.") from e
     if fmt not in IMAGE_FORMATS:

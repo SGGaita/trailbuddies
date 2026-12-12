@@ -11,11 +11,13 @@
 - ``/admin/content/assets``: uploaded pictures; reviewers or admins approve them.
 """
 
+import io
 import json
 from types import SimpleNamespace
 
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import RedirectResponse
+from PIL import Image, UnidentifiedImageError
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session as DbSession
 
@@ -26,6 +28,7 @@ from ..models import AdminLog, ContentAsset, ContentCheck, ContentDoc, ContentVe
 from ..schemas import (
     AssetDecisionIn,
     BadgeSaveIn,
+    BrandSetIn,
     CheckIn,
     ContentAssetIn,
     ContentImportIn,
@@ -1103,6 +1106,139 @@ def set_sound(body: SoundSetIn, s: Staff = Depends(staff), db: DbSession = Depen
     cms.log(db, s.email, "sound_set" if body.asset else "sound_reset", body.slot)
     db.commit()
     return sounds(s, db)
+
+
+# ---------- brand pictures (CMS-16) ----------
+
+
+def brand_doc(db: DbSession, with_draft: bool) -> dict:
+    doc = cms.docs(db, None, with_draft=with_draft).get(cms.BRAND)
+    return json.loads(json.dumps(doc.data)) if doc else {}
+
+
+def brand_assets(db: DbSession, *docs: dict) -> dict:
+    """Approval state of the pictures the brand documents use (so staff see what's waiting)."""
+    ids = {v["asset"] for d in docs for v in d.values() if v and v.get("asset")}
+    rows = db.scalars(select(ContentAsset).where(ContentAsset.id.in_(ids))) if ids else []
+    return {a.id: {"approval": a.approval, "type": a.content_type} for a in rows}
+
+
+@router.get("/admin/brand")
+def brand(s: Staff = Depends(staff), db: DbSession = Depends(get_session)) -> dict:
+    """The picture for each brand slot in the draft and what everyone sees; a missing slot uses the
+    built-in one."""
+    if not (cms.can(s.role, "edit") or cms.can(s.role, "review")):
+        s.need("edit")
+    draft, live = brand_doc(db, True), brand_doc(db, False)
+    slots = [{"id": sid, "shape": shape, "min": low} for sid, shape, low in cms.BRAND_SLOTS]
+    return {"slots": slots, "brand": draft, "live": live, "assets": brand_assets(db, draft, live)}
+
+
+@router.post("/admin/brand/set")
+def set_brand(
+    body: BrandSetIn,
+    s: Staff = Depends(staff),
+    db: DbSession = Depends(get_session),
+    storage=Depends(get_storage),
+) -> dict:
+    """Use an uploaded picture for a slot, or put the built-in one back. It shows once the draft is
+    published (and the picture is approved)."""
+    s.need("edit")
+    slot = next((x for x in cms.BRAND_SLOTS if x[0] == body.slot), None)
+    if not slot:
+        raise HTTPException(422, {"code": "invalid", "message": "Unknown slot.", "problems": ["/slot"]})
+    cur = brand_doc(db, True)
+    if body.asset:
+        a = db.get(ContentAsset, body.asset)
+        if not a or a.status != "ready":
+            raise HTTPException(
+                422, {"code": "invalid", "message": "Upload the picture first.", "problems": ["/asset"]}
+            )
+        problem = check_brand_picture(storage.get(a.id, PHOTO_MAX), slot)
+        if problem:
+            raise HTTPException(422, {"code": "invalid", "message": problem, "problems": ["/asset"]})
+        cur[body.slot] = {"asset": a.id}
+    else:
+        cur.pop(body.slot, None)
+    draft = cms.ensure_draft(db, s.email)
+    cms.put_doc(db, draft, *cms.BRAND, cur, s.email)
+    cms.log(db, s.email, "brand_set" if body.asset else "brand_reset", body.slot)
+    db.commit()
+    return brand(s, db)
+
+
+def check_brand_picture(data: bytes | None, slot: tuple) -> str | None:
+    """PNG or WebP (no SVG: it can carry scripts), big enough, and square for icons."""
+    if not data:
+        return "Upload the picture first."
+    try:
+        img = Image.open(io.BytesIO(data))
+        fmt, (w, h) = img.format, img.size
+    except (UnidentifiedImageError, OSError):
+        return "That isn't a picture we can use."
+    if fmt not in ("PNG", "WEBP"):
+        return "Brand pictures must be PNG or WebP."
+    _, shape, low = slot
+    if min(w, h) < low:
+        return f"That picture is too small: at least {low} px."
+    if shape == "square" and max(w, h) > min(w, h) * 1.25:
+        return "Icons must be square."
+    return None
+
+
+ICON_SIZES = {"32": 32, "48": 48, "180": 180, "192": 192, "512": 512, "maskable-512": 512}
+# Built-in icons when none is published (paths on the web app, same origin through /api).
+ICON_FALLBACK = {
+    "32": "/icons/favicon-32.png",
+    "48": "/icons/favicon-48.png",
+    "180": "/icons/apple-touch-icon.png",
+    "192": "/icons/icon-192.png",
+    "512": "/icons/icon-512.png",
+    "maskable-512": "/icons/icon-maskable-512.png",
+}
+
+
+@router.get("/content/brand/icon/{size}")
+def brand_icon(size: str, db: DbSession = Depends(get_session), storage=Depends(get_storage)):
+    """The published app icon at one size (browser tab, home screen, install), made from the one
+    upload and kept in storage. Without a published, approved icon it sends the built-in one."""
+    if size not in ICON_SIZES:
+        raise HTTPException(404, "Not found")
+    fallback = RedirectResponse(
+        ICON_FALLBACK[size], status_code=307, headers={"Cache-Control": "public, max-age=600"}
+    )
+    icon = (brand_doc(db, False).get("icon") or {}).get("asset")
+    a = db.get(ContentAsset, icon) if icon else None
+    if not a or a.status != "ready" or a.approval != "approved":
+        return fallback
+    key = f"{a.id}-icon-{size}"
+    if storage.get(key, 1) is None:
+        data = storage.get(a.id, PHOTO_MAX)
+        if not data:
+            return fallback
+        storage.put(key, icon_png(data, ICON_SIZES[size], maskable=size.startswith("maskable")), "image/png")
+    return RedirectResponse(
+        storage.download_url(key), status_code=307, headers={"Cache-Control": "public, max-age=600"}
+    )
+
+
+def icon_png(data: bytes, px: int, maskable: bool = False) -> bytes:
+    """A square PNG icon. Maskable icons keep the picture inside the safe circle on Warm Cream."""
+    img = Image.open(io.BytesIO(data)).convert("RGBA")
+    s = min(img.size)
+    img = img.crop(((img.width - s) // 2, (img.height - s) // 2, (img.width + s) // 2, (img.height + s) // 2))
+    if maskable:
+        inner = round(px * 0.8)
+        canvas = Image.new("RGBA", (px, px), (255, 245, 227, 255))
+        canvas.alpha_composite(
+            img.resize((inner, inner), Image.LANCZOS), ((px - inner) // 2, (px - inner) // 2)
+        )
+        img = canvas
+    else:
+        img = img.resize((px, px), Image.LANCZOS)
+    out = io.BytesIO()
+    img.save(out, "PNG", optimize=True)
+    return out.getvalue()
 
 
 # ---------- uploaded pictures (CMS-03) ----------

@@ -8,8 +8,7 @@ import {
   trimSilence,
   uploadPlan,
   afterAttempt,
-  mediaProblem,
-} from "@trailbuddies/domain";
+  mediaProblem, brandCrop } from "@trailbuddies/domain";
 import { useFamily, dbName } from "./store";
 import { familyDb } from "./db";
 import { assignmentMediaPath } from "./classWork";
@@ -73,20 +72,26 @@ async function loadImage(file) {
  * @param {Blob} file
  * @returns {Promise<Blob>}
  */
-export async function preparePhoto(file, { scene = false } = {}) {
+export async function preparePhoto(file, { scene = false, brand = "" } = {}) {
   const img = await loadImage(file);
   const w = img.width;
   const h = img.height;
-  // LES-21: a scene-hunt picture keeps its wide 16:10 shape; everything else is square.
+  // LES-21: a scene-hunt picture keeps its wide 16:10 shape; CMS-16 brand pictures follow their
+  // slot (logos and splash art whole, icons square); everything else is square.
   const sq = squareCrop(w, h);
-  const c = scene ? sceneCrop(w, h) : { sx: sq.sx, sy: sq.sy, sw: sq.s, sh: sq.s, ow: sq.out, oh: sq.out };
+  const c = brand
+    ? brandCrop(brand, w, h)
+    : scene
+      ? sceneCrop(w, h)
+      : { sx: sq.sx, sy: sq.sy, sw: sq.s, sh: sq.s, ow: sq.out, oh: sq.out };
   const canvas = document.createElement("canvas");
   canvas.width = c.ow;
   canvas.height = c.oh;
   const g = canvas.getContext("2d");
   g.drawImage(img, c.sx, c.sy, c.sw, c.sh, 0, 0, c.ow, c.oh);
   img.close?.();
-  const blob = await encodePicture(canvas, g);
+  // Brand pictures are always WebP or PNG (the API takes no JPEG for them).
+  const blob = await encodePicture(canvas, g, { lossless: !!brand });
   if (!blob) throw new Error("Couldn't read that photo");
   return blob;
 }
@@ -105,10 +110,11 @@ function seeThrough(g, w, h) {
  * (a cut-out PNG or WebP) keeps it: WebP where the browser can make one, else PNG. JPEG has no
  * transparency and turned those backgrounds black. Everything else stays a small JPEG.
  * @param {HTMLCanvasElement} canvas @param {CanvasRenderingContext2D} g
+ * @param {{ lossless?: boolean }} [opts] always WebP/PNG (brand pictures, CMS-16)
  */
-export async function encodePicture(canvas, g) {
+export async function encodePicture(canvas, g, { lossless = false } = {}) {
   const { width: w, height: h } = canvas;
-  if (seeThrough(g, w, h)) {
+  if (lossless || seeThrough(g, w, h)) {
     for (const [type, q] of [
       ["image/webp", 0.9],
       ["image/png", undefined],

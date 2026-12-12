@@ -9,13 +9,15 @@ import Icon from "@/components/Icon";
 import Buddy from "@/components/art/Buddy";
 import FeedbackButton from "@/components/FeedbackButton";
 import HelpLink from "@/components/HelpLink";
+import NavIcon from "@/components/brand/NavIcon";
+import Wordmark from "@/components/brand/Wordmark";
 
 export const FAMILY_NAV = [
-  { href: "/family", icon: "home", key: "nav.home" },
-  { href: "/family/progress", icon: "chart", key: "nav.progress" },
-  { href: "/family/create", icon: "plus", key: "nav.create" },
-  { href: "/family/rewards", icon: "wish", key: "nav.rewards" },
-  { href: "/family/settings", icon: "gear", key: "nav.settings" },
+  { href: "/family", icon: "home", key: "nav.home", slot: "home" },
+  { href: "/family/progress", icon: "chart", key: "nav.progress", slot: "progress" },
+  { href: "/family/create", icon: "plus", key: "nav.create", slot: "create" },
+  { href: "/family/rewards", icon: "wish", key: "nav.rewards", slot: "rewards" },
+  { href: "/family/settings", icon: "gear", key: "nav.settings", slot: "settings" },
 ];
 
 const navItem = (active, layout) => ({
@@ -87,17 +89,9 @@ export default function FamilyShell({
           }}
         >
           <Buddy fallback="zip" size={30} still />
-          <Typography
-            sx={{
-              display: { sm: "none", lg: "block" },
-              fontFamily: "var(--font-display)",
-              fontWeight: 800,
-              fontSize: 21,
-              color: "primary.main",
-            }}
-          >
-            Trailbuddies
-          </Typography>
+          <Box sx={{ display: { sm: "none", lg: "block" } }}>
+            <Wordmark height={26} />
+          </Box>
         </Box>
         {FAMILY_NAV.map((n) => (
           <Box
@@ -112,7 +106,9 @@ export default function FamilyShell({
               px: { sm: 0.5, lg: 1.5 },
             }}
           >
-            <Icon name={n.icon} />
+            <NavIcon slot={`family.${n.slot}`} size={24}>
+              <Icon name={n.icon} />
+            </NavIcon>
             {t(n.key)}
           </Box>
         ))}
@@ -253,7 +249,9 @@ export default function FamilyShell({
                   justifyContent: "center",
                 }}
               >
-                <Icon name={n.icon} size={24} />
+                <NavIcon slot={`family.${n.slot}`} size={24}>
+                  <Icon name={n.icon} size={24} />
+                </NavIcon>
                 {t(n.key)}
               </Box>
             ))}

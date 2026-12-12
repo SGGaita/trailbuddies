@@ -844,6 +844,14 @@ class UploadDoneIn(Strict):
     kind: Literal["voice", "sound"] = "voice"
 
 
+class BrandSetIn(Strict):
+    """CMS-16: a brand slot's picture (an uploaded content picture); no asset puts the built-in
+    one back."""
+
+    slot: str = Field(min_length=1, max_length=40)
+    asset: str | None = None
+
+
 class SoundSetIn(Strict):
     """CMS-11: a slot's sound; no asset puts the built-in sound back."""
 

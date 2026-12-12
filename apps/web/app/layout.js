@@ -38,14 +38,14 @@ export const metadata = {
   applicationName: "Trailbuddies",
   appleWebApp: { capable: true, title: "Trailbuddies", statusBarStyle: "default" },
   icons: {
-    // Browser tab: the round Numbers Mountain icon. Installed app: the rounded-square one.
+    // CMS-16: the app icon published in /admin (served by app/brand-icon, which falls back to the built-in ones).
     icon: [
       { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
-      { url: "/icons/favicon-32.png", sizes: "32x32", type: "image/png" },
-      { url: "/icons/favicon-48.png", sizes: "48x48", type: "image/png" },
-      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/brand-icon/32", sizes: "32x32", type: "image/png" },
+      { url: "/brand-icon/48", sizes: "48x48", type: "image/png" },
+      { url: "/brand-icon/192", sizes: "192x192", type: "image/png" },
     ],
-    apple: "/icons/apple-touch-icon.png",
+    apple: "/brand-icon/180",
   },
 };
 

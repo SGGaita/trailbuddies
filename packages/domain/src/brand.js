@@ -1,0 +1,99 @@
+// CMS-16 brand assets: staff upload the logo, wordmark, app icon, splash art and navigation
+// icons in /admin instead of them being built into the app. Published like units and sounds.
+
+/** Navigation icons, by area. Ids are "<area>.<item>". */
+export const NAV_ICONS = {
+  learner: ["map", "games", "shop", "room", "badges", "wishes"],
+  family: ["home", "progress", "create", "rewards", "settings"],
+  teach: ["home", "class", "assign", "progress", "badges", "classroom"],
+};
+
+/**
+ * Every brand slot. `whole`: kept whole, fitted inside `out` px; `square`: centre square of
+ * `out` px. `min`: the smallest the upload may be (the shorter side for whole pictures).
+ * @type {{ id: string, group: "brand" | "nav", shape: "whole" | "square", out: number, min: number }[]}
+ */
+export const BRAND_SLOTS = [
+  { id: "logo", group: "brand", shape: "whole", out: 1200, min: 300 },
+  { id: "wordmark", group: "brand", shape: "whole", out: 1200, min: 120 },
+  { id: "icon", group: "brand", shape: "square", out: 1024, min: 512 },
+  { id: "splash", group: "brand", shape: "whole", out: 1600, min: 600 },
+  ...Object.entries(NAV_ICONS).flatMap(([area, items]) =>
+    items.map((item) => ({ id: `${area}.${item}`, group: /** @type {"nav"} */ ("nav"), shape: /** @type {"square"} */ ("square"), out: 256, min: 96 })),
+  ),
+];
+
+/** PNG and WebP only: they keep see-through backgrounds, and can't carry scripts like SVG. */
+export const BRAND_TYPES = ["image/png", "image/webp"];
+
+/** @param {string} id */
+export const brandSlot = (id) => BRAND_SLOTS.find((s) => s.id === id) || null;
+
+/**
+ * What's wrong with a picture for a slot, as an i18n key, or null if it's fine.
+ * @param {string} slotId @param {{ type: string, width: number, height: number }} pic
+ */
+export function brandProblem(slotId, pic) {
+  const slot = brandSlot(slotId);
+  if (!slot) return "brand.err.slot";
+  if (!BRAND_TYPES.includes(pic.type)) return "brand.err.type";
+  const short = Math.min(pic.width, pic.height);
+  if (short < slot.min) return "brand.err.small";
+  // Icons are cropped to a square; a very long picture would lose too much.
+  if (slot.shape === "square" && Math.max(pic.width, pic.height) > short * 1.25) return "brand.err.square";
+  return null;
+}
+
+/**
+ * How big to draw a picture for a slot: whole pictures keep their shape inside `out`, squares
+ * are the centre square. Returns the source crop and the output size.
+ * @param {string} slotId @param {number} w @param {number} h
+ */
+export function brandCrop(slotId, w, h) {
+  const slot = brandSlot(slotId) || BRAND_SLOTS[0];
+  if (slot.shape === "square") {
+    const s = Math.min(w, h);
+    const out = Math.min(slot.out, s);
+    return { sx: Math.round((w - s) / 2), sy: Math.round((h - s) / 2), sw: s, sh: s, ow: out, oh: out };
+  }
+  const k = Math.min(1, slot.out / Math.max(w, h));
+  return { sx: 0, sy: 0, sw: w, sh: h, ow: Math.round(w * k), oh: Math.round(h * k) };
+}
+
+/** Changes between two brand documents, for the reviewer (slot ids). */
+export function brandChanges(before, after) {
+  const a = before || {};
+  const b = after || {};
+  return BRAND_SLOTS.map((s) => s.id).filter((id) => (a[id]?.asset || null) !== (b[id]?.asset || null));
+}
+
+/** ONB-15 splash timing: stays at least this long so it doesn't flash. */
+export const SPLASH_MIN_MS = 800;
+/** After this long it offers "Still getting ready…" and Try again. */
+export const SPLASH_SLOW_MS = 8000;
+
+/**
+ * Where the launch splash is: "show" while starting, "slow" when it's taking a while, "done" once
+ * the app is ready and the minimum time has passed.
+ * @param {{ ready: boolean, elapsed: number }} s
+ */
+export function splashPhase({ ready, elapsed }) {
+  if (ready && elapsed >= SPLASH_MIN_MS) return "done";
+  if (!ready && elapsed >= SPLASH_SLOW_MS) return "slow";
+  return "show";
+}
+
+/**
+ * Progress for the splash and loading view: a fraction 0-1 and what to say, from the content
+ * download (packs, then recordings), or null when there's nothing to show.
+ * @param {{ packs?: { done: number, total: number }, audio?: { done: number, total: number } } | null} p
+ */
+export function loadProgress(p) {
+  const packs = p?.packs;
+  const audio = p?.audio;
+  if (packs && packs.total > 0 && packs.done < packs.total)
+    return { value: packs.done / packs.total, key: "splash.packs", vars: { done: packs.done + 1, total: packs.total } };
+  if (audio && audio.total > 0 && audio.done < audio.total)
+    return { value: audio.done / audio.total, key: "splash.voices", vars: {} };
+  return null;
+}
