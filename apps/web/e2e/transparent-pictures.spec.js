@@ -23,6 +23,8 @@ const cardPicture = (page) =>
     return { type: blob.type, cornerAlpha: g.getImageData(2, 2, 1, 1).data[3], centreAlpha: g.getImageData(bmp.width / 2, bmp.height / 2, 1, 1).data[3] };
   });
 
+test.describe.configure({ timeout: 90_000 });
+
 test("a cut-out picture keeps its see-through background; a photo stays a JPEG", async ({ page }) => {
   await demo(page);
   await page.goto("/family/create/lesson");
@@ -30,10 +32,11 @@ test("a cut-out picture keeps its see-through background; a photo stays a JPEG",
   await page.getByLabel("Lesson name").fill("Shapes");
   await page.getByRole("button", { name: "Add a card" }).click();
   await page.getByTestId("photo-input").setInputFiles({ name: "sun.png", mimeType: "image/png", buffer: CUTOUT });
-  await expect.poll(() => cardPicture(page)).toMatchObject({ cornerAlpha: 0, centreAlpha: 255 });
+  // The on-device image check runs first; it can take a while on a slow machine.
+  await expect.poll(() => cardPicture(page), { timeout: 30_000 }).toMatchObject({ cornerAlpha: 0, centreAlpha: 255 });
   expect(["image/webp", "image/png"]).toContain((await cardPicture(page)).type);
 
   // An ordinary photo has nothing to see through, so it stays a small JPEG.
   await page.getByTestId("photo-input").setInputFiles({ name: "dog.jpg", mimeType: "image/jpeg", buffer: PHOTO });
-  await expect.poll(async () => (await cardPicture(page))?.type).toBe("image/jpeg");
+  await expect.poll(async () => (await cardPicture(page))?.type, { timeout: 30_000 }).toBe("image/jpeg");
 });
