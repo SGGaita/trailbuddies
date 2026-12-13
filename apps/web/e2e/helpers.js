@@ -31,7 +31,8 @@ export function watchErrors(page, ignore = []) {
 export async function demo(page) {
   await page.goto("/start");
   await page.getByRole("button", { name: "Try the demo family" }).click();
-  await expect(page).toHaveURL(/\/play$/);
+  // Loading the demo family writes a few hundred events; a busy CI phone can take a while.
+  await expect(page).toHaveURL(/\/play$/, { timeout: 15_000 });
 }
 
 /** Open a locked grown-up page. The same tab may already be unlocked. */

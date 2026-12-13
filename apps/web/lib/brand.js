@@ -54,8 +54,11 @@ export async function syncBrand() {
     const entry = manifest?.brand;
     const kept = (await db.meta.get("brand"))?.value;
     if (!entry) {
-      if (kept) await db.meta.delete("brand");
-      await db.brand.clear();
+      if (kept) {
+        await db.meta.delete("brand");
+        await db.brand.clear();
+        await installBrand(); // back to the built-in look straight away
+      }
       return;
     }
     const doc = kept?.hash === entry.hash ? kept.doc : await api.contentPack(entry.file);
@@ -67,6 +70,8 @@ export async function syncBrand() {
     }
     for (const id of await db.brand.toCollection().primaryKeys()) if (!want.has(String(id))) await db.brand.delete(id);
     await db.meta.put({ key: "brand", value: { hash: entry.hash, doc } });
+    // Newly published pictures show now, not only the next time the app starts.
+    if (kept?.hash !== entry.hash) await installBrand();
   } catch {
     /* offline or no room: the built-in look keeps working */
   }

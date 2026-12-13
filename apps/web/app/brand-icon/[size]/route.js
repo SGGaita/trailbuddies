@@ -20,8 +20,10 @@ export async function GET(req, { params }) {
   const origin = new URL(req.url).origin;
   if (!FALLBACK[size]) return new NextResponse(null, { status: 404 });
   try {
-    const r = await fetch(`${origin}/api/content/brand/icon/${size}`, { redirect: "manual", cache: "no-store" });
-    if (r.status === 200) {
+    // The API answers with a short-lived link to the stored icon (or to the built-in one), so
+    // follow it here on the server: the browser only ever sees this address.
+    const r = await fetch(`${origin}/api/content/brand/icon/${size}`, { redirect: "follow", cache: "no-store" });
+    if (r.ok && (r.headers.get("content-type") || "").startsWith("image/")) {
       return new NextResponse(r.body, {
         headers: { "Content-Type": r.headers.get("content-type") || "image/png", "Cache-Control": "public, max-age=600" },
       });

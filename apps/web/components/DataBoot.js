@@ -44,10 +44,17 @@ export default function DataBoot() {
     const online = () => {
       syncNow();
       syncPacks();
+      syncBrand();
     };
+    // Signing in or joining a class on this device: fetch the published logo and icons now,
+    // not only the next time the app starts.
+    const unsubMode = useFamily.subscribe((s, prev) => {
+      if (s.mode !== prev.mode && (s.mode === "account" || s.mode === "class")) syncBrand();
+    });
     window.addEventListener("online", online);
     return () => {
       unsub();
+      unsubMode();
       clearInterval(timer);
       window.removeEventListener("online", online);
     };

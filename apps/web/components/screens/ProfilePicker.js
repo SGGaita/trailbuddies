@@ -15,6 +15,8 @@ import Icon from "@/components/Icon";
 import SpeakButton from "@/components/SpeakButton";
 import LearnerAvatar from "@/components/LearnerAvatar";
 import Loading from "@/components/Loading";
+import InstallButton from "@/components/InstallButton";
+import Wordmark from "@/components/brand/Wordmark";
 import { PictureLockDialog } from "@/components/PictureLock";
 import { api } from "@/lib/account";
 import { registerClip, speakLines, stop } from "@/lib/speech";
@@ -91,17 +93,10 @@ export default function ProfilePicker() {
             gap: 1.5,
           }}
         >
-          <Typography
-            sx={{
-              color: colors.ink,
-              fontFamily: "var(--font-display)",
-              fontWeight: 900,
-              fontSize: { xs: 23, sm: 28 },
-              lineHeight: 1,
-            }}
-          >
-            {t("app.name")}
-          </Typography>
+          {/* CMS-16: the published wordmark, or the name in the brand's colours */}
+          <Wordmark height={32} sx={{ maxWidth: { xs: 130, sm: 220 }, objectFit: "contain", objectPosition: "left center" }} />
+          <Box sx={{ flex: 1 }} />
+          <InstallButton compact sx={{ borderWidth: 2, bgcolor: "#fffaf0", borderRadius: 99, flexShrink: 0, px: { xs: 1.25, sm: 2 }, minHeight: 44 }} />
           <Button
             component={Link}
             href={grownUps}
