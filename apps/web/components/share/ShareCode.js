@@ -5,6 +5,7 @@ import Button from "@mui/material/Button";
 import { normaliseShareCode } from "@trailbuddies/domain";
 import { t } from "@trailbuddies/i18n";
 import { colors, roles } from "@/lib/tokens";
+import { brand } from "@trailbuddies/tokens";
 
 /** Where a QR code takes a grown-up: Import by code, with the code filled in. */
 export const importLink = (code) =>
@@ -20,7 +21,7 @@ export default function ShareCode({ code }) {
   useEffect(() => {
     let live = true;
     import("qrcode").then(({ default: QR }) =>
-      QR.toString(importLink(code), { type: "svg", margin: 1, color: { dark: colors.ink, light: roles.surface } }).then(
+      QR.toString(importLink(code), { type: "svg", margin: 1, color: { dark: brand.deepNavy, light: brand.white } }).then(
         (svg) => live && setQr(svg),
       ),
     );
