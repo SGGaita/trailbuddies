@@ -4,7 +4,7 @@ import Box from "@mui/material/Box";
 import { t } from "@trailbuddies/i18n";
 import { planetsGame, rng } from "@trailbuddies/domain";
 import OrderBoard from "./OrderBoard";
-import { art, roles } from "@trailbuddies/tokens";
+import { art, roles } from "@/lib/tokens";
 
 const ORD = ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th"];
 

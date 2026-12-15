@@ -7,7 +7,7 @@ import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-import { colors, roles } from "@trailbuddies/tokens";
+import { colors, roles } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
 import { CHECKPOINTS, TRAIL_RULES, normaliseTrail, trailProblems } from "@trailbuddies/domain";
 import { useFamily, useHydrated } from "@/lib/store";

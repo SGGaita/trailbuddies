@@ -23,7 +23,7 @@ import {
   wallWeek,
 } from "@trailbuddies/domain";
 import { t } from "@trailbuddies/i18n";
-import { avatarColors, colors, roles } from "@trailbuddies/tokens";
+import { alpha, avatarColors, colors, roles } from "@/lib/tokens";
 import BadgeArt from "@/components/rewards/BadgeArt";
 import Loading from "@/components/Loading";
 import TeachShell from "@/components/shell/TeachShell";
@@ -492,7 +492,7 @@ function Tile({ tile, fresh, s }) {
         gap: px(10),
         minWidth: 0,
         outline: glowing ? `3px solid ${colors.sun.main}` : "3px solid transparent",
-        boxShadow: glowing ? `0 0 0 6px ${colors.sun.main}33` : "none",
+        boxShadow: glowing ? `0 0 0 6px ${alpha(colors.sun.main, 0.2)}` : "none",
         transition: "outline-color .4s, box-shadow .4s",
         "html[data-calm='1'] &": { transition: "none" },
       }}

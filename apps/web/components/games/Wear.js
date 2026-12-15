@@ -2,7 +2,7 @@
 import { useEffect, useEffectEvent, useState } from "react";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
-import { alpha, art, colors, roles } from "@trailbuddies/tokens";
+import { alpha, art, colors, roles } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
 import { WEATHERS, rng, wearGame } from "@trailbuddies/domain";
 import Buddy from "@/components/art/Buddy";

@@ -22,7 +22,7 @@ import {
   wishProblems,
 } from "@trailbuddies/domain";
 import { t } from "@trailbuddies/i18n";
-import { colors } from "@trailbuddies/tokens";
+import { colors } from "@/lib/tokens";
 import FamilyShell from "@/components/shell/FamilyShell";
 import Loading from "@/components/Loading";
 import CustomBadgeArt from "@/components/rewards/CustomBadgeArt";

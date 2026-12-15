@@ -5,7 +5,7 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Chip from "@mui/material/Chip";
 import Typography from "@mui/material/Typography";
-import { colors } from "@trailbuddies/tokens";
+import { colors } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
 import { getSubjects, getUnit, getReadyUnits } from "@trailbuddies/content";
 import { SHORTCUTS, ageFrom, isAdult } from "@trailbuddies/domain";

@@ -1,13 +1,14 @@
 "use client";
 import { createContext, useContext, useEffect, useState } from "react";
 import Link from "next/link";
+import ThemeModePicker from "@/components/ThemeModePicker";
 import { usePathname } from "next/navigation";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { can } from "@trailbuddies/domain";
 import { t } from "@trailbuddies/i18n";
-import { colors } from "@trailbuddies/tokens";
+import { colors } from "@/lib/tokens";
 import { api } from "@/lib/account";
 
 /** @type {import("react").Context<{ email: string, role: string, can: string[] } | null>} */
@@ -113,8 +114,11 @@ export default function StaffShell({ children }) {
             </Box>
           );
         })}
+        <Box sx={{ mt: { md: "auto" }, ml: { xs: "auto", md: 0 } }}>
+          <ThemeModePicker compact />
+        </Box>
         {me && (
-          <Box sx={{ mt: { md: "auto" }, ml: { xs: "auto", md: 0 }, border: { md: `2px solid ${colors.line}` }, borderRadius: 3, p: { md: 1.25 }, fontSize: 13 }}>
+          <Box sx={{ ml: { xs: 0, md: 0 }, border: { md: `2px solid ${colors.line}` }, borderRadius: 3, p: { md: 1.25 }, fontSize: 13 }}>
             <Box component="b" sx={{ display: { xs: "none", md: "block" }, overflowWrap: "anywhere" }}>
               {me.email}
             </Box>

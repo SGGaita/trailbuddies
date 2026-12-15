@@ -3,7 +3,7 @@ import Box from "@mui/material/Box";
 import LinearProgress from "@mui/material/LinearProgress";
 import { loadProgress } from "@trailbuddies/domain";
 import { t } from "@trailbuddies/i18n";
-import { colors } from "@trailbuddies/tokens";
+import { colors } from "@/lib/tokens";
 import Buddy from "@/components/art/Buddy";
 import { useBoot } from "@/lib/boot";
 

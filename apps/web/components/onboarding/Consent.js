@@ -13,7 +13,7 @@ import Radio from "@mui/material/Radio";
 import RadioGroup from "@mui/material/RadioGroup";
 import Link from "next/link";
 import { needsSignedForm, signedFormProblems, formatDate } from "@trailbuddies/domain";
-import { colors } from "@trailbuddies/tokens";
+import { colors } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
 import { api, refreshAccount, setupStep } from "@/lib/account";
 import { useFamily } from "@/lib/store";

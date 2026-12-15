@@ -2,7 +2,7 @@
 import Link from "next/link";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
-import { colors, roles } from "@trailbuddies/tokens";
+import { colors, roles } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
 import { trailState } from "@trailbuddies/domain";
 import Icon from "@/components/Icon";

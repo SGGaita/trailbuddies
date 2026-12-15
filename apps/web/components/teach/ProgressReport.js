@@ -5,7 +5,7 @@ import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
-import { alpha, colors, roles } from "@trailbuddies/tokens";
+import { alpha, colors, roles } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
 import { exportRows } from "@trailbuddies/domain";
 import { useHydrated } from "@/lib/store";

@@ -8,7 +8,7 @@ import Card from "@mui/material/Card";
 import Chip from "@mui/material/Chip";
 import LinearProgress from "@mui/material/LinearProgress";
 import Typography from "@mui/material/Typography";
-import { colors } from "@trailbuddies/tokens";
+import { colors } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
 import { getSubjects, getReadyUnits, builtInBadges } from "@trailbuddies/content";
 import { subjectProgress, hardItems, tipFor, recentLessons, isCustomId } from "@trailbuddies/domain";

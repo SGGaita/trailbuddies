@@ -1,5 +1,5 @@
 import Box from "@mui/material/Box";
-import { colors } from "@trailbuddies/tokens";
+import { colors } from "@/lib/tokens";
 
 /** The buddy's speech bubble. */
 export default function Bubble({ children, small = false, sx }) {

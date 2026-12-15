@@ -1,6 +1,9 @@
 import localFont from "next/font/local";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
-import { colors } from "@trailbuddies/tokens";
+import InitColorSchemeScript from "@mui/material/InitColorSchemeScript";
+import { colors, night } from "@trailbuddies/tokens";
+import { themeCss } from "@/lib/tokens";
+import { THEME_STORAGE_KEY } from "@/lib/themeMode";
 import Providers from "@/components/Providers";
 import RegisterSW from "@/components/RegisterSW";
 import "./globals.css";
@@ -53,13 +56,21 @@ export const viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: colors.cream,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: colors.cream },
+    { media: "(prefers-color-scheme: dark)", color: night.colors.cream },
+  ],
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${hero.variable} ${display.variable} ${body.variable}`}>
+    <html lang="en" className={`${hero.variable} ${display.variable} ${body.variable}`} suppressHydrationWarning>
+      <head>
+        {/* ACC-08: every themed colour as a CSS variable, light and night (lib/tokens.js). */}
+        <style dangerouslySetInnerHTML={{ __html: themeCss() }} />
+      </head>
       <body>
+        <InitColorSchemeScript attribute="data-theme" modeStorageKey={THEME_STORAGE_KEY} defaultMode="light" />
         <AppRouterCacheProvider>
           <Providers>{children}</Providers>
         </AppRouterCacheProvider>

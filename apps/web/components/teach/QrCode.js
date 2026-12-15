@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import QRCode from "qrcode";
-import { roles } from "@trailbuddies/tokens";
+import { roles } from "@/lib/tokens";
 
 /**
  * A QR code drawn as SVG on the device (no server, works offline, prints sharply).

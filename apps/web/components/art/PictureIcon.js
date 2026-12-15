@@ -1,4 +1,4 @@
-import { art } from "@trailbuddies/tokens";
+import { art } from "@/lib/tokens";
 
 const P = art.pictures;
 

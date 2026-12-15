@@ -161,6 +161,8 @@ export const roles = {
   projectorHover: "#333845",
   /** Dark text on a sun-soft chip. */
   onSun: "#7a5200",
+  /** Text on fills that stay dark in both themes: avatars, captions, scrims. */
+  onDark: brand.white,
   /** Dashed guides on printouts. */
   guide: "#c9c2b4",
   success: colors.leaf.deep,
@@ -253,3 +255,92 @@ export const art = {
   /** Class progress: secure, getting there, needs help. */
   progress: { secure: "#bfe6cc", getting: "#fdf0c4", help: "#f8d3c8" },
 };
+
+/**
+ * Mix two colours.
+ * @param {string} a `#rrggbb`
+ * @param {string} b `#rrggbb`
+ * @param {number} t 0 gives `a`, 1 gives `b`
+ */
+export function mix(a, b, t) {
+  const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const [x, y] = [p(a), p(b)];
+  return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join("");
+}
+
+const NIGHT_BG = "#0f2440";
+/** A dark tint of a colour for night backgrounds (the night `soft`). */
+const nightSoft = (hex) => mix(hex, NIGHT_BG, 0.74);
+/** A light shade of a colour that reads as text on every night surface (the night `deep`). */
+const nightDeep = (hex) => mix(hex, "#ffffff", 0.42);
+const nightSwatch = (s) => ({ main: s.main, deep: nightDeep(s.main), soft: nightSoft(s.main) });
+
+/**
+ * ACC-08 night mode: the Deep Navy theme. Only the colours that change are listed; art,
+ * avatars and fonts stay the same. Text on a filled colour (`roles.onAccent`) turns navy,
+ * because night fills are lighter.
+ */
+export const night = {
+  colors: {
+    primary: nightSwatch(colors.primary),
+    sky: nightSwatch(colors.sky),
+    sun: { main: colors.sun.main, deep: "#ffd56e", soft: mix(colors.sun.main, NIGHT_BG, 0.79) },
+    leaf: nightSwatch(colors.leaf),
+    coral: nightSwatch(colors.coral),
+    berry: nightSwatch(colors.berry),
+    lavender: "#4b3a7a",
+    ink: brand.warmCream,
+    cream: NIGHT_BG,
+    sand: "#1f4673",
+    card: brand.deepNavy,
+    line: "#335a8a",
+    muted: "#b3c1d6",
+    warn: { main: "#f2b26e", soft: nightSoft("#a85d12") },
+    bad: { main: "#ff9a90", soft: nightSoft("#b3261e") },
+    cheer: { bright: "#58cc02", main: "#7ed957", deep: "#9be37a" },
+  },
+  buddyColors: Object.fromEntries(Object.entries(buddyColors).map(([k, s]) => [k, nightSwatch(s)])),
+  subjectFills: Object.fromEntries(Object.entries(subjectFills).map(([k, v]) => [k, mix(v, NIGHT_BG, 0.78)])),
+  /** Deep Navy avatars would vanish on a navy card, so they lighten. */
+  avatarColors: { ...avatarColors, sun: "#9a6a00", night: "#3f6496" },
+  roles: {
+    surface: brand.deepNavy,
+    onAccent: NIGHT_BG,
+    paper: "#1a4170",
+    paperLight: "#1d4778",
+    shadow: "#000000",
+    celebrate: "#b48cf0",
+    primaryHover: "#d9c2fb",
+    lavenderHover: "#5a4890",
+    projectorHover: "#333845",
+    onSun: "#ffd56e",
+    onDark: brand.white,
+    guide: "#5f7da3",
+    success: nightDeep(colors.leaf.main),
+    warning: "#f2b26e",
+    danger: "#ff9a90",
+  },
+};
+
+/** The colour groups that change between light and night. */
+export const THEMED = ["colors", "buddyColors", "subjectFills", "avatarColors", "roles"];
+const light = { colors, buddyColors, subjectFills, avatarColors, roles };
+
+/**
+ * Flatten a theme into CSS custom properties, e.g. `--tb-colors-primary-deep`.
+ * @param {"light" | "night"} mode
+ * @returns {Record<string, string>}
+ */
+export function themeVars(mode = "light") {
+  const out = {};
+  const walk = (base, over, path) => {
+    for (const [k, v] of Object.entries(base)) {
+      const name = `${path}-${k}`;
+      const o = over && typeof over === "object" ? over[k] : undefined;
+      if (v && typeof v === "object" && !Array.isArray(v)) walk(v, o, name);
+      else if (typeof v === "string") out[`--tb${name}`] = mode === "night" && typeof o === "string" ? o : v;
+    }
+  };
+  for (const g of THEMED) walk(light[g], mode === "night" ? night[g] : undefined, `-${g}`);
+  return out;
+}

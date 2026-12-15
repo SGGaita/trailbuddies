@@ -1,4 +1,4 @@
-import { art, colors, roles } from "@trailbuddies/tokens";
+import { art, colors, roles } from "@/lib/tokens";
 
 export function Star({ on = true, size = 22 }) {
   return (

@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Box from "@mui/material/Box";
 import { hotspotBox, missLine, tapHotspot } from "@trailbuddies/domain";
-import { colors, roles } from "@trailbuddies/tokens";
+import { alpha, colors, roles } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
 import { speak } from "@/lib/speech";
 import { ItemFace } from "@/components/MediaImage";
@@ -105,11 +105,11 @@ export default function SceneHunt({ step, hint, done, onTry, e2e, band, voice, b
                 background: "transparent",
                 cursor: "pointer",
                 outline: lit ? `4px solid ${colors.sun.main}` : "none",
-                boxShadow: lit ? `0 0 0 8px ${colors.sun.main}55` : isFound ? `0 0 0 4px ${colors.leaf.main}` : "none",
+                boxShadow: lit ? `0 0 0 8px ${alpha(colors.sun.main, 0.33)}` : isFound ? `0 0 0 4px ${colors.leaf.main}` : "none",
                 animation: lit ? "tbPulse 1.1s ease-in-out infinite" : isFound ? "tbSparkle .7s ease-out" : "none",
                 "&:focus-visible": { outline: `4px solid ${colors.sky.main}` },
-                "@keyframes tbPulse": { "50%": { boxShadow: `0 0 0 14px ${colors.sun.main}22` } },
-                "@keyframes tbSparkle": { "0%": { boxShadow: `0 0 0 0 ${colors.sun.main}` }, "100%": { boxShadow: `0 0 0 18px ${colors.sun.main}00` } },
+                "@keyframes tbPulse": { "50%": { boxShadow: `0 0 0 14px ${alpha(colors.sun.main, 0.13)}` } },
+                "@keyframes tbSparkle": { "0%": { boxShadow: `0 0 0 0 ${colors.sun.main}` }, "100%": { boxShadow: `0 0 0 18px ${alpha(colors.sun.main, 0.0)}` } },
               }}
             />
           );

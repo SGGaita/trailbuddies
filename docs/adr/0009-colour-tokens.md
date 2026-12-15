@@ -28,6 +28,22 @@ pop-up. They drifted from the palette, and night mode would have had to hunt the
 ## Consequences
 
 - A new colour means a token first; contrast tests in `packages/tokens` cover text on it.
-- Night mode (next step of ACC-08) changes `roles` and the MUI theme, not screens.
+- Night mode changes token values, not screens (see "Night mode" below).
 - The art generators still carry raw colours; they draw pictures, and moving each stroke into
   tokens would add nothing a reviewer could check.
+
+## Night mode (added December 2026)
+
+- `packages/tokens` exports `night`: Deep Navy values for the colours that change (page `#0f2440`,
+  cards Deep Navy, cream text, lighter `deep` shades, dark `soft` tints, navy `onAccent`). Art,
+  fonts and the brand colours stay the same, so the painted pictures keep their daytime look.
+- `themeVars(mode)` flattens the themed groups into `--tb-*` CSS variables. `app/layout.js` writes
+  both sets (`:root` and `:root[data-theme="dark"]`); `apps/web/lib/tokens.js` hands screens the
+  same token names with `var(--tb-…)` values, and `alpha()` uses `color-mix()` on them.
+- MUI uses `colorSchemes` (light and dark palettes from the raw values) with
+  `colorSchemeSelector: "data-theme"`, so MUI and the tokens switch on the same attribute.
+  `InitColorSchemeScript` sets it before the first paint (no flash).
+- One choice per device (Light, Dark or Device), stored under `tb-theme`, set by a grown-up in
+  family Settings or from the teacher and staff side bars. It covers the children's screens on
+  that device. Default: Light.
+- Contrast tests cover text on every night surface and tint.

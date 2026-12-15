@@ -4,7 +4,7 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import { angleOf, checkClock, formatTime, handAngles, hourAt, minuteAt, stepClock } from "@trailbuddies/domain";
 import { t } from "@trailbuddies/i18n";
-import { colors, roles } from "@trailbuddies/tokens";
+import { colors, roles } from "@/lib/tokens";
 import { C, Cap, Face, Hand, HOUR_LEN, MIN_LEN } from "@/components/art/ClockArt";
 
 const gap = (a, b) => Math.min(Math.abs(a - b), 360 - Math.abs(a - b));

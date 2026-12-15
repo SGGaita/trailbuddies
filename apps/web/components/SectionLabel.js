@@ -1,6 +1,6 @@
 "use client";
 import Typography from "@mui/material/Typography";
-import { colors } from "@trailbuddies/tokens";
+import { colors } from "@/lib/tokens";
 
 /**
  * ACC-08: a section heading as a Soft Lavender pill with Deep Navy text, like the labels on the

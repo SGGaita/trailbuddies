@@ -22,7 +22,7 @@ import {
 } from "@trailbuddies/domain";
 import { t } from "@trailbuddies/i18n";
 import { ulid } from "@trailbuddies/sync";
-import { colors } from "@trailbuddies/tokens";
+import { colors } from "@/lib/tokens";
 import TeachShell from "@/components/shell/TeachShell";
 import Loading from "@/components/Loading";
 import CustomBadgeArt from "@/components/rewards/CustomBadgeArt";

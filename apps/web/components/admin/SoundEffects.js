@@ -6,7 +6,7 @@ import Card from "@mui/material/Card";
 import Typography from "@mui/material/Typography";
 import { SOUND_SLOTS, can } from "@trailbuddies/domain";
 import { t } from "@trailbuddies/i18n";
-import { colors } from "@trailbuddies/tokens";
+import { colors } from "@/lib/tokens";
 import { Pill } from "@/components/builder/parts";
 import { api } from "@/lib/account";
 import { previewBuiltIn } from "@/lib/sounds";

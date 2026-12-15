@@ -9,7 +9,7 @@ import Typography from "@mui/material/Typography";
 import { ALL_UNITS_LIST, buddyScripts } from "@trailbuddies/content";
 import { VOICE_BUDDIES, can, findLines, recordingState, voiceLines, wordsHash } from "@trailbuddies/domain";
 import { en, t } from "@trailbuddies/i18n";
-import { colors } from "@trailbuddies/tokens";
+import { colors } from "@/lib/tokens";
 import { Pill } from "@/components/builder/parts";
 import { api } from "@/lib/account";
 import { uploadRecording } from "@/lib/voiceUpload";

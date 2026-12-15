@@ -1,6 +1,6 @@
 import { uploadSrc } from "@trailbuddies/content";
 import Box from "@mui/material/Box";
-import { art as artTokens, colors } from "@trailbuddies/tokens";
+import { art as artTokens, colors } from "@/lib/tokens";
 import CustomBadgeArt from "./CustomBadgeArt";
 
 const RING = { bronze: artTokens.metals.bronze, silver: artTokens.metals.silver, gold: colors.sun.main };

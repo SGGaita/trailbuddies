@@ -13,7 +13,7 @@ import { useState } from "react";
 import { getSubjects } from "@trailbuddies/content";
 import { isStandard, moveId, normalPlan, planUnits, togglePlan } from "@trailbuddies/domain";
 import { t } from "@trailbuddies/i18n";
-import { colors } from "@trailbuddies/tokens";
+import { colors } from "@/lib/tokens";
 import { ChoiceChip, Pill } from "@/components/builder/parts";
 import LearnerAvatar from "@/components/LearnerAvatar";
 import Loading from "@/components/Loading";

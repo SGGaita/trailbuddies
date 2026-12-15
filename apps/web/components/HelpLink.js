@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import IconButton from "@mui/material/IconButton";
-import { colors } from "@trailbuddies/tokens";
+import { colors } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
 import { helpFor } from "@trailbuddies/content";
 import Icon from "@/components/Icon";

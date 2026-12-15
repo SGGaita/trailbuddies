@@ -4,7 +4,7 @@ import Box from "@mui/material/Box";
 import { useFamily } from "@/lib/store";
 import { speak } from "@/lib/speech";
 import { playSound } from "@/lib/sounds";
-import { alpha, roles } from "@trailbuddies/tokens";
+import { alpha, roles } from "@/lib/tokens";
 
 /**
  * Painted artwork for a subject place: the world map tile, the trail header and the trail

@@ -6,7 +6,7 @@ import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import { DRAW_LIMITS, GLYPHS, LIMITS, TRACE_LIBRARY, normaliseStrokes, textGlyph, traceStrokesOf, traceTolerance } from "@trailbuddies/domain";
 import { t } from "@trailbuddies/i18n";
-import { colors, roles } from "@trailbuddies/tokens";
+import { colors, roles } from "@/lib/tokens";
 import Trace from "@/components/lesson/Trace";
 import { ChoiceChip } from "./parts";
 

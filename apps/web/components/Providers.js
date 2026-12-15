@@ -2,13 +2,14 @@
 import { ThemeProvider } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
 import theme from "@/lib/theme";
+import { THEME_STORAGE_KEY } from "@/lib/themeMode";
 import DataBoot from "@/components/DataBoot";
 import AccessBoot from "@/components/AccessBoot";
 import Splash from "@/components/brand/Splash";
 
 export default function Providers({ children }) {
   return (
-    <ThemeProvider theme={theme}>
+    <ThemeProvider theme={theme} modeStorageKey={THEME_STORAGE_KEY} defaultMode="light">
       <CssBaseline />
       <DataBoot />
       <AccessBoot />

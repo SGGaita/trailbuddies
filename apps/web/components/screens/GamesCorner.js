@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
-import { colors } from "@trailbuddies/tokens";
+import { colors } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
 import { getSubject, getSubjects, getReadyUnits, getUnit, buddyLine } from "@trailbuddies/content";
 import { bestQuiz, canMaze, canQuiz, canRace, gameTopics, lessonsFor, LESSON_GAMES, QUIZ_UNITS, quizUnits, SIGNATURE_GAMES, signatureOpen } from "@trailbuddies/domain";

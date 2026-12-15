@@ -9,7 +9,7 @@ import Typography from "@mui/material/Typography";
 import { assetSrc } from "@trailbuddies/content";
 import { hotspotBox, hotspotFromCorners, hotspotFromDrag, nameHotspot, newScene, uploadAssetEntry, uploadedMediaId } from "@trailbuddies/domain";
 import { t } from "@trailbuddies/i18n";
-import { alpha, colors, roles } from "@trailbuddies/tokens";
+import { alpha, colors, roles } from "@/lib/tokens";
 import { ChoiceChip, Pill } from "@/components/builder/parts";
 import { api } from "@/lib/account";
 import { uploadContentPicture } from "@/lib/contentUpload";

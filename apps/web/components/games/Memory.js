@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import Box from "@mui/material/Box";
 import { ItemFace } from "@/components/MediaImage";
 import Typography from "@mui/material/Typography";
-import { alpha, colors, roles } from "@trailbuddies/tokens";
+import { alpha, colors, roles } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
 import { memoryDeck, rng } from "@trailbuddies/domain";
 import { playSound } from "@/lib/sounds";

@@ -10,7 +10,7 @@ import Switch from "@mui/material/Switch";
 import Typography from "@mui/material/Typography";
 import { buddyLine } from "@trailbuddies/content";
 import { t } from "@trailbuddies/i18n";
-import { alpha, art, buddyColors, colors, roles } from "@trailbuddies/tokens";
+import { alpha, art, buddyColors, colors, roles } from "@/lib/tokens";
 import { useFamily, useHydrated, useLearner } from "@/lib/store";
 import { speak, stop } from "@/lib/speech";
 import { BUDDIES, BUDDY_ART } from "@/lib/art";

@@ -4,7 +4,7 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import { normaliseShareCode } from "@trailbuddies/domain";
 import { t } from "@trailbuddies/i18n";
-import { colors, roles } from "@trailbuddies/tokens";
+import { colors, roles } from "@/lib/tokens";
 
 /** Where a QR code takes a grown-up: Import by code, with the code filled in. */
 export const importLink = (code) =>

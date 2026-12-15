@@ -5,7 +5,7 @@ import { lessonHref } from "@/lib/trail";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
-import { colors } from "@trailbuddies/tokens";
+import { colors } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
 import { getReadyUnits, buddyLine } from "@trailbuddies/content";
 import { ageFrom, isAdult } from "@trailbuddies/domain";

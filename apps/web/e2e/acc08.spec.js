@@ -24,6 +24,17 @@ test("staff style guide lists every token and the components", async ({ browser 
   await expect(s.getByRole("alert").first()).toBeVisible();
   await noSideScroll(s);
   await shot(s, testInfo, "acc08-style");
+  // Night mode: the staff side bar steps through Light, Dark and Device.
+  const toggle = s.locator("[data-theme-mode]");
+  await expect(toggle).toHaveAttribute("data-theme-mode", "light");
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("data-theme-mode", "dark");
+  await expect(s.locator("html")).toHaveAttribute("data-theme", "dark");
+  await shot(s, testInfo, "acc08-style-night");
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("data-theme-mode", "system");
+  await toggle.click();
+  await expect(s.locator("html")).toHaveAttribute("data-theme", "light");
   expect(s.errors).toEqual([]);
   await ctx.close();
 });

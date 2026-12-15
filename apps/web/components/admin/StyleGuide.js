@@ -8,7 +8,9 @@ import LinearProgress from "@mui/material/LinearProgress";
 import Switch from "@mui/material/Switch";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-import { art, brand, buddyColors, colors, roles, subjectFills } from "@trailbuddies/tokens";
+import { useColorScheme } from "@mui/material/styles";
+import { art, avatarColors, brand, buddyColors, colors, night, roles, subjectFills } from "@trailbuddies/tokens";
+import { colors as themed, roles as themedRoles } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
 import SectionLabel from "@/components/SectionLabel";
 import { Pill } from "@/components/builder/parts";
@@ -33,11 +35,22 @@ function flatten(obj, path) {
   });
 }
 
+/** Merge night values over light ones (night lists only what changes). */
+function over(base, top) {
+  if (!top) return base;
+  const out = Array.isArray(base) ? [...base] : { ...base };
+  for (const [k, v] of Object.entries(top)) out[k] = v && typeof v === "object" && !Array.isArray(v) ? over(base[k], v) : v;
+  return out;
+}
+
+const DARK_TEXT = brand.deepNavy;
+const LIGHT_TEXT = brand.warmCream;
+
 function Swatch({ name, value }) {
-  const text = ratio(colors.ink, value) >= ratio(roles.onAccent, value) ? colors.ink : roles.onAccent;
+  const text = ratio(DARK_TEXT, value) >= ratio(LIGHT_TEXT, value) ? DARK_TEXT : LIGHT_TEXT;
   const r = ratio(text, value);
   return (
-    <Box data-token={name} sx={{ border: `1px solid ${colors.line}`, borderRadius: 3.5, overflow: "hidden", bgcolor: roles.surface }}>
+    <Box data-token={name} sx={{ border: `1px solid ${themed.line}`, borderRadius: 3.5, overflow: "hidden", bgcolor: themedRoles.surface }}>
       <Box sx={{ bgcolor: value, color: text, height: 56, px: 1, display: "flex", alignItems: "flex-end", pb: 0.5, fontSize: 12, fontWeight: 700 }}>
         Aa {r.toFixed(1)}
       </Box>
@@ -68,15 +81,20 @@ function Swatches({ title, sub, list }) {
  * against text, and the shared components in each state. Staff only.
  */
 export default function StyleGuide() {
+  // Night mode (switch it in the side bar) shows the night values of the themed colours.
+  const { colorScheme } = useColorScheme();
+  const dark = colorScheme === "dark";
+  const pick = (base, key) => (dark ? over(base, night[key]) : base);
   return (
     <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
       <StaffHead title={t("style.title")} sub={t("style.sub")} />
 
       <Swatches title={t("style.brand")} list={flatten(brand, "brand")} />
-      <Swatches title={t("style.colors")} sub={t("style.colorsSub")} list={flatten(colors, "colors")} />
-      <Swatches title={t("style.roles")} sub={t("style.rolesSub")} list={flatten(roles, "roles")} />
-      <Swatches title={t("style.buddies")} list={flatten(buddyColors, "buddyColors")} />
-      <Swatches title={t("style.subjects")} list={flatten(subjectFills, "subjectFills")} />
+      <Swatches title={t("style.colors")} sub={t("style.colorsSub")} list={flatten(pick(colors, "colors"), "colors")} />
+      <Swatches title={t("style.roles")} sub={t("style.rolesSub")} list={flatten(pick(roles, "roles"), "roles")} />
+      <Swatches title={t("style.buddies")} list={flatten(pick(buddyColors, "buddyColors"), "buddyColors")} />
+      <Swatches title={t("style.avatars")} list={flatten(pick(avatarColors, "avatarColors"), "avatarColors")} />
+      <Swatches title={t("style.subjects")} list={flatten(pick(subjectFills, "subjectFills"), "subjectFills")} />
 
       <Box component="section" sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
         <SectionLabel>{t("style.components")}</SectionLabel>
