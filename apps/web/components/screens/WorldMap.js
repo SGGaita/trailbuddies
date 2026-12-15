@@ -8,7 +8,7 @@ import Typography from "@mui/material/Typography";
 import LinearProgress from "@mui/material/LinearProgress";
 import Chip from "@mui/material/Chip";
 import Snackbar from "@mui/material/Snackbar";
-import { alpha, art, colors } from "@trailbuddies/tokens";
+import { alpha, art as artTokens, colors } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import { getUnit, buddyLine } from "@trailbuddies/content";
 import {
@@ -76,12 +76,12 @@ function MapPath({ path, sectionCount }) {
         pointerEvents: "none",
       }}
     >
-      <path d={path} fill="none" stroke={alpha(art.shadows.path, 0.47)} strokeWidth="17" vectorEffect="non-scaling-stroke" />
-      <path d={path} fill="none" stroke={art.map.path} strokeWidth="15" vectorEffect="non-scaling-stroke" />
+      <path d={path} fill="none" stroke={alpha(artTokens.shadows.path, 0.47)} strokeWidth="17" vectorEffect="non-scaling-stroke" />
+      <path d={path} fill="none" stroke={artTokens.map.path} strokeWidth="15" vectorEffect="non-scaling-stroke" />
       <path
         d={path}
         fill="none"
-        stroke={art.map.pathEdge}
+        stroke={artTokens.map.pathEdge}
         strokeWidth="1.7"
         strokeDasharray="2 7"
         strokeLinecap="round"
@@ -101,7 +101,7 @@ function MapStop({ x, y, id, island, art, title, subtitle, href, onClick, childr
           small
           width="min(100%, clamp(108px, 18vw, 246px))"
           height={{ sm: "clamp(78px, 11vw, 160px)" }}
-          sx={{ filter: `drop-shadow(0 4px 4px ${alpha(art.shadows.deep, 0.3)})` }}
+          sx={{ filter: `drop-shadow(0 4px 4px ${alpha(artTokens.shadows.deep, 0.3)})` }}
         />
       ) : (
         <Island kind={island} art={art} width="min(70%, 144px)" height={88} />
@@ -109,14 +109,14 @@ function MapStop({ x, y, id, island, art, title, subtitle, href, onClick, childr
       <Box
         className="map-stop-label"
         sx={{
-          bgcolor: art.map.label,
-          border: `1px solid ${art.map.labelLine}`,
+          bgcolor: artTokens.map.label,
+          border: `1px solid ${artTokens.map.labelLine}`,
           borderRadius: 3,
           maxWidth: "100%",
           px: 1.25,
           py: 0.65,
           textAlign: "center",
-          boxShadow: `0 3px 0 ${alpha(art.shadows.parchment, 0.13)}`,
+          boxShadow: `0 3px 0 ${alpha(artTokens.shadows.parchment, 0.13)}`,
         }}
       >
         <Typography
@@ -133,7 +133,7 @@ function MapStop({ x, y, id, island, art, title, subtitle, href, onClick, childr
           sx={{
             fontWeight: 700,
             fontSize: { sm: 12, md: 13 },
-            color: art.map.labelInk,
+            color: artTokens.map.labelInk,
             mt: 0.25,
             overflowWrap: "anywhere",
           }}
@@ -204,7 +204,7 @@ function Valley({ children, sectionCount }) {
         flexDirection: "column",
         position: "relative",
         isolation: "isolate",
-        bgcolor: art.map.meadow,
+        bgcolor: artTokens.map.meadow,
         "@media (any-pointer: fine)": { cursor: "grab", userSelect: "none" },
         "&[data-dragging], &[data-dragging] *": { cursor: "grabbing" },
         "&::before": {
@@ -213,7 +213,7 @@ function Valley({ children, sectionCount }) {
           inset: 0,
           zIndex: -1,
           pointerEvents: "none",
-          background: `linear-gradient(180deg, ${alpha(art.fade.mapTop, 0.25)}, ${alpha(art.fade.mapEnd, 0.07)})`,
+          background: `linear-gradient(180deg, ${alpha(artTokens.fade.mapTop, 0.25)}, ${alpha(artTokens.fade.mapEnd, 0.07)})`,
         },
       }}
     >
@@ -299,7 +299,7 @@ function MoreTrails({ map, sectionCount }) {
         mr: 1.5,
         height: 48,
         mt: "-48px",
-        bgcolor: art.map.label,
+        bgcolor: artTokens.map.label,
       }}
     >
       {t("map.moreTrails")} ↓

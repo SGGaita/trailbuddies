@@ -1,9 +1,9 @@
 import { uploadSrc } from "@trailbuddies/content";
 import Box from "@mui/material/Box";
-import { art, colors } from "@trailbuddies/tokens";
+import { art as artTokens, colors } from "@trailbuddies/tokens";
 import CustomBadgeArt from "./CustomBadgeArt";
 
-const RING = { bronze: art.metals.bronze, silver: art.metals.silver, gold: colors.sun.main };
+const RING = { bronze: artTokens.metals.bronze, silver: artTokens.metals.silver, gold: colors.sun.main };
 
 /** A badge medal: tier ring and icon; unearned badges are silhouettes (BDG-02). Custom badges
  * (Badge Studio) are drawn by CustomBadgeArt. */
