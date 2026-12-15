@@ -1,4 +1,5 @@
 import { formatTime, handAngles } from "@trailbuddies/domain";
+import { art } from "@trailbuddies/tokens";
 
 /** Centre of the 200 x 200 face. */
 export const C = 100;
@@ -39,8 +40,8 @@ export const Face = () => <image href="/art/clock/face.webp" x={0} y={0} width={
 /** The cap over the knobs. */
 export const Cap = () => (
   <>
-    <circle cx={C} cy={C} r={5} fill="#7c3a10" />
-    <circle cx={C} cy={C} r={2.5} fill="#f5c842" />
+    <circle cx={C} cy={C} r={5} fill={art.clock.hub} />
+    <circle cx={C} cy={C} r={2.5} fill={art.clock.cap} />
   </>
 );
 

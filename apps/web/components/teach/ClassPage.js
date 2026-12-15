@@ -11,7 +11,7 @@ import Dialog from "@mui/material/Dialog";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-import { colors, avatarColors } from "@trailbuddies/tokens";
+import { avatarColors, colors, roles } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import { getSubject } from "@trailbuddies/content";
 import { parseRoster, studentName } from "@trailbuddies/domain";
@@ -42,7 +42,7 @@ const Initial = ({ s }) => (
       borderRadius: "50%",
       flex: "none",
       bgcolor: avatarColors[s.avatar_color] || colors.sand,
-      color: "#fff",
+      color: roles.onAccent,
       display: "grid",
       placeItems: "center",
       fontWeight: 800,

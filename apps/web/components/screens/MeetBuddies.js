@@ -10,7 +10,7 @@ import Switch from "@mui/material/Switch";
 import Typography from "@mui/material/Typography";
 import { buddyLine } from "@trailbuddies/content";
 import { t } from "@trailbuddies/i18n";
-import { buddyColors, colors } from "@trailbuddies/tokens";
+import { alpha, art, buddyColors, colors, roles } from "@trailbuddies/tokens";
 import { useFamily, useHydrated, useLearner } from "@/lib/store";
 import { speak, stop } from "@/lib/speech";
 import { BUDDIES, BUDDY_ART } from "@/lib/art";
@@ -26,7 +26,7 @@ const PANEL = {
   border: `1px solid ${colors.line}`,
   borderRadius: 5,
   p: { xs: 1.5, sm: 2 },
-  boxShadow: "0 4px 0 #ac87302b",
+  boxShadow: `0 4px 0 ${alpha(art.shadows.gold, 0.17)}`,
 };
 const DISPLAY = { fontFamily: "var(--font-hero), var(--font-display), sans-serif", fontWeight: 700, color: colors.ink };
 const PLAY_ACTIONS = ["talk", "walk", "wave"];
@@ -159,7 +159,7 @@ function BuddyPicker({ learner }) {
           minHeight: "calc(100dvh - 68px)",
           px: { xs: 2, sm: 3 },
           py: { xs: 3, sm: 6 },
-          background: `linear-gradient(180deg, #fff9e3aa, #fff5d744 52%, #fff4d100 75%), url("${ART}/trail.webp") center 64% / cover no-repeat`,
+          background: `linear-gradient(180deg, ${alpha(art.fade.top, 0.67)}, ${alpha(art.fade.mid, 0.27)} 52%, ${alpha(art.fade.end, 0)} 75%), url("${ART}/trail.webp") center 64% / cover no-repeat`,
         }}
       >
         <Box sx={{ maxWidth: 1130, mx: "auto" }}>
@@ -207,7 +207,7 @@ function BuddyPicker({ learner }) {
                       p: 1,
                       borderRadius: 3,
                       border: "2px solid",
-                      borderColor: key === id ? buddyColors[key].deep : "#564a3b32",
+                      borderColor: key === id ? buddyColors[key].deep : alpha(art.shadows.earth, 0.2),
                       bgcolor: TINTS[key],
                       color: colors.ink,
                       cursor: "pointer",
@@ -285,7 +285,7 @@ function BuddyPicker({ learner }) {
                     left: "12%",
                     width: "76%",
                     height: "88%",
-                    filter: "drop-shadow(0 7px 8px #302c3855)",
+                    filter: `drop-shadow(0 7px 8px ${alpha(art.shadows.dusk, 0.33)})`,
                   }}
                 />
                 <BuddyMotion id={id} gesture={action.name} replay={action.count} stage />
@@ -313,9 +313,9 @@ function BuddyPicker({ learner }) {
                     sx={{
                       px: 0.5,
                       bgcolor: name === "talk" ? colors.primary.deep : colors.primary.soft,
-                      color: name === "talk" ? "#fff" : colors.ink,
+                      color: name === "talk" ? roles.onAccent : colors.ink,
                       borderColor: colors.lavender,
-                      "&:hover": { bgcolor: name === "talk" ? "#6440a8" : "#e6d6fb" },
+                      "&:hover": { bgcolor: name === "talk" ? roles.primaryHover : roles.lavenderHover },
                     }}
                   >
                     {t(`buddies.${name}`)}

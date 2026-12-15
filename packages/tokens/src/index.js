@@ -121,3 +121,135 @@ export const subjectFills = {
   directions: "#e6f0f2",
   family: "#fde6df",
 };
+
+/**
+ * ACC-08: a colour with transparency, for shadows, scrims and glows.
+ * @param {string} hex `#rgb` or `#rrggbb`
+ * @param {number} a 0–1
+ */
+export function alpha(hex, a) {
+  let h = hex.replace("#", "");
+  if (h.length === 3) h = [...h].map((c) => c + c).join("");
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+  return `rgba(${r},${g},${b},${a})`;
+}
+
+/**
+ * ACC-08: what a colour is for, so every screen uses the same one for the same job (and night
+ * mode can swap them in one place). Screens use these and `colors`, never raw values.
+ */
+export const roles = {
+  /** Cards, sheets, inputs, tiles: the raised white surface. */
+  surface: brand.white,
+  /** Text and icons on a filled colour (buttons, badges, chips). */
+  onAccent: brand.white,
+  /** Soft paper for headers and trays above the cream background. */
+  paper: "#fffaf0",
+  /** Lighter paper for floating labels and the profile cards. */
+  paperLight: "#fffdf6",
+  /** Shadows and the dark scrim behind toasts (a deep green-black that reads warm on cream). */
+  shadow: "#263322",
+  /** Neutral shading inside illustrations and tiles. */
+  shade: "#000000",
+  /** Celebrations (badge pop-up backdrop). */
+  celebrate: "#5d3b98",
+  /** Hover on a celebrate or primary fill. */
+  primaryHover: "#6440a8",
+  /** Hover on a soft lavender fill. */
+  lavenderHover: "#e6d6fb",
+  /** Dark hover on the badge wall's projector buttons. */
+  projectorHover: "#333845",
+  /** Dark text on a sun-soft chip. */
+  onSun: "#7a5200",
+  /** Dashed guides on printouts. */
+  guide: "#c9c2b4",
+  success: colors.leaf.deep,
+  warning: colors.warn.main,
+  danger: colors.bad.main,
+};
+
+/**
+ * ACC-08: illustration colours (games, map, art drawn in code). Listed here so the whole
+ * palette lives in one place; screens never use them for buttons, text or controls.
+ */
+export const art = {
+  /** FAM-02 picture-password pictures. */
+  pictures: {
+    red: "#e53935",
+    blush: "#ff8a80",
+    pink: "#ec407a",
+    green: "#43a047",
+    brown: "#6d4c41",
+    darkBrown: "#5d4037",
+    tan: "#a1887f",
+    ink: "#212121",
+    yellow: "#fdd835",
+    gold: "#f9a825",
+    amber: "#ffc107",
+    amberLight: "#ffca28",
+    lemon: "#ffeb3b",
+    orange: "#ff9800",
+    orangeLight: "#ffa726",
+    rust: "#d84315",
+    blue: "#0288d1",
+    skyBlue: "#29b6f6",
+    indigo: "#3949ab",
+    indigoLight: "#5c6bc0",
+    white: brand.white,
+  },
+  /** Badge rings and the bronze trophy. */
+  metals: { bronze: "#c98a4b", silver: "#b8c2cc", trophy: "#b0702f" },
+  /** Coin faces when not yet earned, and the gold rim. */
+  coins: { empty: "#eadfc4", emptyRim: "#d8cba8", rim: "#c98c06" },
+  /** The world map: path, labels and the meadow. */
+  map: { path: "#f9e6b8", pathEdge: "#9a733c", label: "#fffbee", labelLine: "#dbc99d", labelInk: "#5e5743", meadow: "#e5e8b5" },
+  /** Islands without a picture. */
+  island: "#f5ebd3",
+  /** Profile cards: border and glow mixed with the learner's colour. */
+  profile: { border: "#eadfc4", glow: "#fff4d9" },
+  /** Wooden shelves and frames (order board, shape hunt window). */
+  wood: { light: "#d9a66b", dark: "#b07a43", frame: "#a4563a" },
+  /** Shape hunt window and its outlines. */
+  window: { glass: "#afe5f6", bar: "#f3fcff", outline: "#24396b", found: "#6735b5" },
+  /** The maze garden. */
+  maze: { hedgeDark: "#3f8f24", hedge: "#6cc23a", leaf: "#a6e05e", grass: "#a8dc55", sand: "#f6e4b5", petal: "#ffb3c8" },
+  /** Tangram tray pieces. */
+  tangram: {
+    circle: "#8ecae6",
+    square: "#f4a261",
+    triangle: "#e63946",
+    rectangle: "#43aa3b",
+    oval: "#ffb703",
+    star: "#ffd60a",
+    heart: "#ff8fab",
+    outline: "#264653",
+    hint: "#9a8f7a",
+  },
+  /** Planets and the sun. */
+  space: { ring: "#bfa25a", land: "#3aa35a", band: "#b87a45", sunCore: "#ffe066", sunEdge: "#f8961e", sunGlow: "#ffd60a" },
+  /** Dress-for-the-weather skies. */
+  sky: {
+    sunny: ["#ffe58a", "#fff7d6"],
+    rainy: ["#9fb4c7", "#e3ecf3"],
+    cold: ["#cfe8ff", "#f4fbff"],
+  },
+  /** Clock face centre. */
+  clock: { hub: "#7c3a10", cap: "#f5c842" },
+  /** The jigsaw board behind an emoji picture. */
+  jigsaw: "#fdf3d3",
+  /** Warm drop shadows on cream and parchment (buddies, map labels, profile cards). */
+  shadows: {
+    gold: "#ac8730",
+    earth: "#564a3b",
+    dusk: "#302c38",
+    olive: "#71613a",
+    moss: "#5e5822",
+    path: "#a68042",
+    deep: "#4d4719",
+    parchment: "#6f6132",
+  },
+  /** Sunlit fades over the trail pictures (buddy picker, map). */
+  fade: { top: "#fff9e3", mid: "#fff5d7", end: "#fff4d1", mapTop: "#fff8df", mapEnd: "#fffae3" },
+  /** Class progress: secure, getting there, needs help. */
+  progress: { secure: "#bfe6cc", getting: "#fdf0c4", help: "#f8d3c8" },
+};

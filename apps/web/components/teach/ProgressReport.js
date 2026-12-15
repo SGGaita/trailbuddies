@@ -5,7 +5,7 @@ import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
-import { colors } from "@trailbuddies/tokens";
+import { alpha, colors, roles } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import { exportRows } from "@trailbuddies/domain";
 import { useHydrated } from "@/lib/store";
@@ -43,7 +43,7 @@ export default function ProgressReport() {
   const today = new Date().toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
   const cell = { px: 1.5, py: 0.75, borderBottom: `1px solid ${colors.line}`, textAlign: "left" };
   return (
-    <Box sx={{ bgcolor: "background.default", minHeight: "100dvh", "@media print": { bgcolor: "#fff" } }}>
+    <Box sx={{ bgcolor: "background.default", minHeight: "100dvh", "@media print": { bgcolor: roles.surface } }}>
       <Box
         className="no-print"
         sx={{
@@ -68,12 +68,12 @@ export default function ProgressReport() {
       <Box
         component="article"
         sx={{
-          bgcolor: "#fff",
+          bgcolor: roles.surface,
           maxWidth: 794,
           mx: "auto",
           mb: 3,
           p: { xs: 3, sm: 6 },
-          boxShadow: "0 2px 10px rgba(0,0,0,.08)",
+          boxShadow: `0 2px 10px ${alpha(roles.shade, 0.08)}`,
           "@media print": { boxShadow: "none", p: 0 },
         }}
       >

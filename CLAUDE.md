@@ -21,6 +21,12 @@
 - Lesson screens always use the prototype header: close button (52px, 16px radius), one progress segment per step (green done, sun current, sand to come, 16px tall, 8px radius) and an "n of N" count; below it the buddy, a wide speech bubble and the speak button beside the bubble. Use `components/lesson/LessonProgress.js`, never a continuous `LinearProgress`.
 - Check every UI change against the prototype screen at 390, 1180 and 1440 px.
 
+## Colours (ACC-08)
+
+- Every colour comes from `@trailbuddies/tokens`: `colors` (palette), `roles` (what a colour is for: `surface`, `onAccent`, `paper`, `shadow`, `celebrate`…), `art` (illustration colours for games, the map and pictures drawn in code) and `alpha(token, x)` for transparency. Never type a hex, `rgb()` or `hsl()` value in a screen.
+- `pnpm lint` enforces it (`apps/web/eslint-rules/no-raw-colour.mjs`) and names the token to use. Only the SVG art generators (`lib/art.js`, `lib/itemArt.js`, `lib/scenes.js`) are allowed raw colours.
+- New colour? Add it to `packages/tokens` (with a contrast test if text sits on it). `/admin/style` shows every token and the shared components. See ADR 0009.
+
 ## Commands
 
 - `pnpm install` · `pnpm dev` (web on :3000) · `pnpm lint` · `pnpm test` · `pnpm content:validate` · `pnpm content <command>` (content CLI)

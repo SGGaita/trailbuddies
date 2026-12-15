@@ -10,7 +10,7 @@ import Dialog from "@mui/material/Dialog";
 import MenuItem from "@mui/material/MenuItem";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-import { colors } from "@trailbuddies/tokens";
+import { colors, roles } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import { CLASS_BANDS, teacherChecklist } from "@trailbuddies/domain";
 import { useFamily, useHydrated } from "@/lib/store";
@@ -131,7 +131,7 @@ function Checklist({ teacher }) {
                 placeItems: "center",
                 fontWeight: 800,
                 bgcolor: s.done ? colors.leaf.main : "background.paper",
-                color: s.done ? "#fff" : "text.primary",
+                color: s.done ? roles.onAccent : "text.primary",
                 border: `2px solid ${s.done ? colors.leaf.main : colors.line}`,
               }}
             >

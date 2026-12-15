@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import Box from "@mui/material/Box";
-import { colors } from "@trailbuddies/tokens";
+import { alpha, colors, roles } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import { buddyLine } from "@trailbuddies/content";
 import { jigsawPieces, jigsawSide, rng } from "@trailbuddies/domain";
@@ -143,7 +143,7 @@ export default function Jigsaw({ unit, learner, seed, onDone, art, side: fixedSi
               sx={{
                 position: "relative",
                 p: 0,
-                border: `1px dashed ${p ? "transparent" : "rgba(38,51,34,.25)"}`,
+                border: `1px dashed ${p ? "transparent" : alpha(roles.shadow, 0.25)}`,
                 bgcolor: "transparent",
                 cursor: sel ? "pointer" : "default",
                 "& svg": { width: "100%", height: "100%" },
@@ -188,7 +188,7 @@ export default function Jigsaw({ unit, learner, seed, onDone, art, side: fixedSi
                     pointerEvents: "none",
                     position: "relative",
                     zIndex: 5,
-                    boxShadow: "0 12px 24px rgba(38,51,34,.25)",
+                    boxShadow: `0 12px 24px ${alpha(roles.shadow, 0.25)}`,
                   }
                 : {}),
             }}

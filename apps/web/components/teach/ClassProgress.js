@@ -9,7 +9,7 @@ import Dialog from "@mui/material/Dialog";
 import MenuItem from "@mui/material/MenuItem";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-import { colors } from "@trailbuddies/tokens";
+import { art, colors, roles } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import { getUnit } from "@trailbuddies/content";
 import {
@@ -32,9 +32,9 @@ import { card, dateLabel } from "./AssignWork";
 
 /** Cell colours (prototype T04): green secure, yellow getting there, coral needs help. */
 export const HEAT = {
-  secure: "#bfe6cc",
-  getting: "#fdf0c4",
-  help: "#f8d3c8",
+  secure: art.progress.secure,
+  getting: art.progress.getting,
+  help: art.progress.help,
   started: colors.sky.soft,
   none: colors.sand,
 };
@@ -138,7 +138,7 @@ function Cell({ s, a, cell, onOpen }) {
               px: 0.5,
               borderRadius: 999,
               bgcolor: colors.bad.main,
-              color: "#fff",
+              color: roles.onAccent,
               fontSize: 12,
               display: "grid",
               placeItems: "center",

@@ -2,7 +2,7 @@
 import { useEffect, useEffectEvent, useState } from "react";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
-import { colors } from "@trailbuddies/tokens";
+import { alpha, art, colors, roles } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import { WEATHERS, rng, wearGame } from "@trailbuddies/domain";
 import Buddy from "@/components/art/Buddy";
@@ -15,7 +15,7 @@ const isE2e = () => {
     return false;
   }
 };
-const SKY = { sunny: "linear-gradient(#ffe58a, #fff7d6)", rainy: "linear-gradient(#9fb4c7, #e3ecf3)", cold: "linear-gradient(#cfe8ff, #f4fbff)" };
+const SKY = Object.fromEntries(Object.entries(art.sky).map(([k, [a, b]]) => [k, `linear-gradient(${a}, ${b})`]));
 
 /**
  * GAM-08 What to wear (Weather Valley): dress your buddy for the weather. Tap clothes; the ones
@@ -93,7 +93,7 @@ export default function Wear({ learner, seed, say, onDone }) {
           <Buddy id={learner.buddy} outfit={learner.outfit} mood={ready ? "cheer" : "happy"} size={170} still />
           <Box data-worn sx={{ position: "absolute", bottom: 8, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 1 }}>
             {worn.map((id) => (
-              <Box key={id} className="popin" sx={{ fontSize: 40, bgcolor: "rgba(255,255,255,.8)", borderRadius: 3, px: 0.75 }}>
+              <Box key={id} className="popin" sx={{ fontSize: 40, bgcolor: alpha(roles.surface, 0.8), borderRadius: 3, px: 0.75 }}>
                 {byId[id].emoji}
               </Box>
             ))}

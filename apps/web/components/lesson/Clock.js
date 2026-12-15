@@ -4,7 +4,7 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import { angleOf, checkClock, formatTime, handAngles, hourAt, minuteAt, stepClock } from "@trailbuddies/domain";
 import { t } from "@trailbuddies/i18n";
-import { colors } from "@trailbuddies/tokens";
+import { colors, roles } from "@trailbuddies/tokens";
 import { C, Cap, Face, Hand, HOUR_LEN, MIN_LEN } from "@/components/art/ClockArt";
 
 const gap = (a, b) => Math.min(Math.abs(a - b), 360 - Math.abs(a - b));
@@ -94,8 +94,8 @@ export default function Clock({ step, hint, done, onTry, e2e }) {
               <Hand which="m" deg={goal.minute} />
             </g>
           )}
-          <Hand which="h" deg={angles.hour} data-hand="hour" style={{ filter: hand === "h" ? "drop-shadow(0 0 3px #fff)" : undefined }} />
-          <Hand which="m" deg={angles.minute} data-hand="minute" style={{ filter: hand === "m" ? "drop-shadow(0 0 3px #fff)" : undefined }} />
+          <Hand which="h" deg={angles.hour} data-hand="hour" style={{ filter: hand === "h" ? `drop-shadow(0 0 3px ${roles.surface})` : undefined }} />
+          <Hand which="m" deg={angles.minute} data-hand="minute" style={{ filter: hand === "m" ? `drop-shadow(0 0 3px ${roles.surface})` : undefined }} />
           <Cap />
         </Box>
       </Box>

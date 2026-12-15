@@ -4,7 +4,7 @@ import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
-import { colors } from "@trailbuddies/tokens";
+import { colors, roles } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import { useFamily } from "@/lib/store";
 import { refreshUploadStatus } from "@/lib/media";
@@ -108,7 +108,7 @@ export function ChoiceChip({ on, onClick, children, ...rest }) {
       sx={{
         border: `2px solid ${on ? colors.primary.deep : colors.line}`,
         bgcolor: on ? colors.primary.deep : "background.paper",
-        color: on ? "#fff" : "text.primary",
+        color: on ? roles.onAccent : "text.primary",
         borderRadius: 999,
         px: "13px",
         py: "7px",
@@ -128,7 +128,7 @@ export function ChoiceChip({ on, onClick, children, ...rest }) {
 const PILL = {
   ok: [colors.leaf.soft, colors.leaf.deep],
   sky: [colors.sky.soft, colors.sky.deep],
-  sun: [colors.sun.soft, "#7a5200"],
+  sun: [colors.sun.soft, roles.onSun],
   bad: [colors.bad.soft, colors.bad.main],
 };
 /** Prototype `.pill`: small capitals in a soft tag (Chosen, Soon). tone: ok, sky, sun, bad or sand. */

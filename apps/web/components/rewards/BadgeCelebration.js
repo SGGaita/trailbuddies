@@ -3,7 +3,7 @@ import { useEffect, useEffectEvent, useState } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
-import { colors } from "@trailbuddies/tokens";
+import { alpha, colors, roles } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import { buddyLine } from "@trailbuddies/content";
 import { isSecret } from "@trailbuddies/domain";
@@ -15,8 +15,8 @@ import BadgeArt from "./BadgeArt";
 import CountUp from "./CountUp";
 
 /** The darkest reward purple: text shadows and button edges on the celebration. */
-const REWARD_DARK = "#5d3b98";
-const CONFETTI_COLOURS = [colors.sun.main, colors.coral.main, colors.sky.main, colors.berry.main, "#ffffff"];
+const REWARD_DARK = roles.celebrate;
+const CONFETTI_COLOURS = [colors.sun.main, colors.coral.main, colors.sky.main, colors.berry.main, roles.surface];
 /** Fixed confetti layout (no Math.random in render), spread evenly with a little jitter. */
 const CONFETTI = Array.from({ length: 36 }, (_, n) => ({
   left: ((n * 37) % 100) + (n % 3) * 0.7,
@@ -77,7 +77,7 @@ export default function BadgeCelebration({ badges, learner, voice, onDone }) {
         p: 2,
         overflowY: "auto",
         overflowX: "hidden",
-        color: "#fff",
+        color: roles.onAccent,
         // A solid celebration green, so the screen underneath never shows through: bright
         // behind the badge, deeper where the white text sits.
         // ACC-08: rewards are Playful Purple, like the brand sheet's Buddy Badge.
@@ -115,7 +115,7 @@ export default function BadgeCelebration({ badges, learner, voice, onDone }) {
         <Typography
           variant="h4"
           component="h2"
-          sx={{ color: "#fff", letterSpacing: ".04em", textShadow: `0 3px 0 ${REWARD_DARK}` }}
+          sx={{ color: roles.onAccent, letterSpacing: ".04em", textShadow: `0 3px 0 ${REWARD_DARK}` }}
         >
           {heading}
         </Typography>
@@ -127,7 +127,7 @@ export default function BadgeCelebration({ badges, learner, voice, onDone }) {
             fontFamily: "var(--font-display)",
             fontWeight: 800,
             fontSize: 28,
-            color: "#fff",
+            color: roles.onAccent,
             textShadow: `0 2px 0 ${REWARD_DARK}`,
           }}
         >
@@ -137,7 +137,7 @@ export default function BadgeCelebration({ badges, learner, voice, onDone }) {
         {(badge.how || message) && (
           <Typography
             sx={{
-              bgcolor: "#fff",
+              bgcolor: roles.surface,
               color: colors.ink,
               borderRadius: 5.5,
               px: 2.5,
@@ -152,7 +152,7 @@ export default function BadgeCelebration({ badges, learner, voice, onDone }) {
         {badge.payout > 0 && (
           <Box
             sx={{
-              bgcolor: "#fff",
+              bgcolor: roles.surface,
               color: colors.ink,
               border: `2px solid ${colors.sun.main}`,
               borderRadius: 999,
@@ -173,7 +173,7 @@ export default function BadgeCelebration({ badges, learner, voice, onDone }) {
             width: 118,
             height: 118,
             borderRadius: "50%",
-            bgcolor: "rgba(255,255,255,.28)",
+            bgcolor: alpha(roles.surface, 0.28),
           }}
         >
           <Box key={`${badge.id}-dance`} className={secret ? "buddy-dance" : undefined} data-dance={secret ? "yes" : undefined}>
@@ -187,7 +187,7 @@ export default function BadgeCelebration({ badges, learner, voice, onDone }) {
           autoFocus
           sx={{
             minWidth: 200,
-            bgcolor: "#fff",
+            bgcolor: roles.surface,
             color: colors.berry.deep,
             boxShadow: `0 4px 0 ${REWARD_DARK}`,
             "&:hover": { bgcolor: colors.berry.soft, boxShadow: `0 4px 0 ${REWARD_DARK}` },

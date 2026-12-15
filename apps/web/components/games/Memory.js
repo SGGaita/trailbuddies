@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import Box from "@mui/material/Box";
 import { ItemFace } from "@/components/MediaImage";
 import Typography from "@mui/material/Typography";
-import { colors } from "@trailbuddies/tokens";
+import { alpha, colors, roles } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import { memoryDeck, rng } from "@trailbuddies/domain";
 import { playSound } from "@/lib/sounds";
@@ -83,7 +83,7 @@ export default function Memory({ unit, learner, seed, say, onDone }) {
                 bgcolor: open ? (found.includes(card.pairId) ? colors.leaf.soft : "background.paper") : colors.sky.main,
                 backgroundImage: open
                   ? "none"
-                  : "repeating-linear-gradient(45deg, rgba(255,255,255,.18) 0 10px, transparent 10px 20px)",
+                  : `repeating-linear-gradient(45deg, ${alpha(roles.surface, 0.18)} 0 10px, transparent 10px 20px)`,
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",

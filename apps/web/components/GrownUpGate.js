@@ -5,7 +5,7 @@ import Link from "next/link";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
-import { colors } from "@trailbuddies/tokens";
+import { colors, roles } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import { gateQuestion, gatePasses, checkPin, GATE_MAX_TRIES, GATE_LOCK_MS } from "@trailbuddies/domain";
 import { useFamily, useHydrated } from "@/lib/store";
@@ -271,7 +271,7 @@ function HoldGate({ onDone, onBack }) {
               borderRadius: "50%",
               border: 0,
               bgcolor: colors.primary.deep,
-              color: "#fff",
+              color: roles.onAccent,
               fontFamily: "var(--font-display)",
               fontWeight: 800,
               fontSize: 24,

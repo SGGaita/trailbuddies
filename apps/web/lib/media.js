@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { ulid } from "@trailbuddies/sync";
+import { roles } from "@trailbuddies/tokens";
 import {
   MEDIA_RULES,
   squareCrop,
@@ -125,7 +126,7 @@ export async function encodePicture(canvas, g, { lossless = false } = {}) {
     }
     // Too big to keep the transparency: put it on white rather than black.
     g.globalCompositeOperation = "destination-over";
-    g.fillStyle = "#fff";
+    g.fillStyle = roles.surface;
     g.fillRect(0, 0, w, h);
   }
   return toBlob(canvas, "image/jpeg", 0.85);

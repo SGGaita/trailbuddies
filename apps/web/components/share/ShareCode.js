@@ -4,7 +4,7 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import { normaliseShareCode } from "@trailbuddies/domain";
 import { t } from "@trailbuddies/i18n";
-import { colors } from "@trailbuddies/tokens";
+import { colors, roles } from "@trailbuddies/tokens";
 
 /** Where a QR code takes a grown-up: Import by code, with the code filled in. */
 export const importLink = (code) =>
@@ -20,7 +20,7 @@ export default function ShareCode({ code }) {
   useEffect(() => {
     let live = true;
     import("qrcode").then(({ default: QR }) =>
-      QR.toString(importLink(code), { type: "svg", margin: 1, color: { dark: "#173b64", light: "#ffffff" } }).then(
+      QR.toString(importLink(code), { type: "svg", margin: 1, color: { dark: colors.ink, light: roles.surface } }).then(
         (svg) => live && setQr(svg),
       ),
     );
@@ -62,7 +62,7 @@ export default function ShareCode({ code }) {
       <Box
         role="img"
         aria-label={t("share.qr")}
-        sx={{ width: 168, height: 168, bgcolor: "#fff", borderRadius: 3.5, overflow: "hidden", "& svg": { width: "100%", height: "100%" } }}
+        sx={{ width: 168, height: 168, bgcolor: roles.surface, borderRadius: 3.5, overflow: "hidden", "& svg": { width: "100%", height: "100%" } }}
         dangerouslySetInnerHTML={{ __html: qr }}
       />
       <Button variant="outlined" onClick={copy}>

@@ -2,7 +2,7 @@
 import { useEffect, useEffectEvent, useState } from "react";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
-import { colors } from "@trailbuddies/tokens";
+import { alpha, colors, roles } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import { PAINTS, mixPaints, mixerGame, recipeFor, rng } from "@trailbuddies/domain";
 import { playSound } from "@/lib/sounds";
@@ -24,8 +24,8 @@ const Blob = ({ colour, size }) => (
       height: size,
       borderRadius: "50%",
       bgcolor: PAINTS[colour] || colors.sand,
-      border: `4px solid ${colour === "white" || colour === "light yellow" ? colors.line : "rgba(0,0,0,.08)"}`,
-      boxShadow: "inset -8px -10px 0 rgba(0,0,0,.08)",
+      border: `4px solid ${colour === "white" || colour === "light yellow" ? colors.line : alpha(roles.shade, 0.08)}`,
+      boxShadow: `inset -8px -10px 0 ${alpha(roles.shade, 0.08)}`,
     }}
   />
 );
@@ -104,7 +104,7 @@ export default function Mixer({ learner, seed, say, onDone }) {
           borderRadius: "0 0 120px 120px",
           border: `5px solid ${colors.ink}`,
           borderTop: "none",
-          bgcolor: "#fffaf0",
+          bgcolor: roles.paper,
           overflow: "hidden",
           display: "flex",
           alignItems: "flex-end",

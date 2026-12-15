@@ -1,6 +1,6 @@
 "use client";
 import { createTheme } from "@mui/material/styles";
-import { colors, fonts, radii, breakpoints } from "@trailbuddies/tokens";
+import { breakpoints, colors, fonts, radii, roles } from "@trailbuddies/tokens";
 
 // Font families come from next/font CSS variables (see app/layout.js), with the token stacks as fallback.
 const display = `var(--font-display), ${fonts.display}`;
@@ -20,7 +20,7 @@ const theme = createTheme({
     text: { primary: colors.ink, secondary: colors.muted },
     divider: colors.line,
     // Playful Purple; buttons use its deeper shade so white text passes WCAG AA.
-    primary: { main: colors.primary.deep, light: colors.primary.main, dark: "#6440a8", contrastText: "#fff" },
+    primary: { main: colors.primary.deep, light: colors.primary.main, dark: roles.primaryHover, contrastText: roles.onAccent },
     secondary: { main: colors.sun.main, dark: colors.sun.deep, contrastText: colors.ink },
     success: { main: colors.leaf.deep, light: colors.leaf.main },
     info: { main: colors.sky.deep },

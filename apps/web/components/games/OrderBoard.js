@@ -2,7 +2,7 @@
 import { useEffect, useEffectEvent, useState } from "react";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
-import { colors } from "@trailbuddies/tokens";
+import { alpha, art, colors, roles } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import { placeNext } from "@trailbuddies/domain";
 import { playSound } from "@/lib/sounds";
@@ -84,11 +84,11 @@ export default function OrderBoard({ order, tray, face, slotLabel, factOf, ask, 
           py: 0.5,
           borderRadius: 4,
           border: `3px ${filled ? "solid" : "dashed"} ${i === placed.length ? colors.sun.main : colors.line}`,
-          bgcolor: filled ? "background.paper" : "rgba(255,255,255,.5)",
+          bgcolor: filled ? "background.paper" : alpha(roles.surface, 0.5),
           // On the ladder each step sits on a wooden rung.
           ...(layout === "ladder" && {
             position: "relative",
-            "&::after": { content: '""', position: "absolute", left: -14, right: -14, bottom: -12, height: 7, borderRadius: 2, bgcolor: "#d9a66b", zIndex: -1 },
+            "&::after": { content: '""', position: "absolute", left: -14, right: -14, bottom: -12, height: 7, borderRadius: 2, bgcolor: art.wood.light, zIndex: -1 },
           }),
         }}
       >
@@ -124,8 +124,8 @@ export default function OrderBoard({ order, tray, face, slotLabel, factOf, ask, 
               flex: 1,
               position: "relative",
               zIndex: 0,
-              borderLeft: "10px solid #b07a43",
-              borderRight: "10px solid #b07a43",
+              borderLeft: `10px solid ${art.wood.dark}`,
+              borderRight: `10px solid ${art.wood.dark}`,
               borderRadius: 3,
             }}
           >

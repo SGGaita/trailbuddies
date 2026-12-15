@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
-import { colors } from "@trailbuddies/tokens";
+import { alpha, colors, roles } from "@trailbuddies/tokens";
 import { useFamily } from "@/lib/store";
 import { onSpeech } from "@/lib/speech";
 
@@ -63,8 +63,8 @@ export default function AccessBoot() {
         px: 2,
         py: 1,
         borderRadius: 3.5,
-        bgcolor: "rgba(38,51,34,.88)",
-        color: "#fff",
+        bgcolor: alpha(roles.shadow, 0.88),
+        color: roles.onAccent,
         fontWeight: 700,
         fontSize: { xs: 15, sm: 18 },
         lineHeight: 1.35,

@@ -4,7 +4,7 @@ import Box from "@mui/material/Box";
 import IconButton from "@mui/material/IconButton";
 import Icon from "@/components/Icon";
 import { SoundIcon } from "@/components/art/UiIcon";
-import { colors } from "@trailbuddies/tokens";
+import { alpha, colors, roles } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import { speak } from "@/lib/speech";
 import { ItemFace } from "@/components/MediaImage";
@@ -346,7 +346,7 @@ export function Count(props) {
                   height: 26,
                   borderRadius: "50%",
                   bgcolor: colors.primary.deep,
-                  color: "#fff",
+                  color: roles.onAccent,
                   fontSize: 15,
                   fontWeight: 800,
                   display: "grid",
@@ -562,7 +562,7 @@ export function Match({ step, hint, done, onTry, e2e, faces, onPair, band, voice
                     pointerEvents: "none",
                     zIndex: 5,
                     position: "relative",
-                    boxShadow: "0 12px 24px rgba(38,51,34,.25)",
+                    boxShadow: `0 12px 24px ${alpha(roles.shadow, 0.25)}`,
                   }
                 : {}),
             }}
@@ -632,7 +632,7 @@ function useDrag(onDrop) {
           pointerEvents: "none",
           zIndex: 5,
           position: "relative",
-          boxShadow: "0 12px 24px rgba(38,51,34,.25)",
+          boxShadow: `0 12px 24px ${alpha(roles.shadow, 0.25)}`,
         }
       : {};
   return { start, clicked, style, dragging: drag?.id || null };

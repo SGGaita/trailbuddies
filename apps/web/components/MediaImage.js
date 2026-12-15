@@ -6,6 +6,7 @@ import { timeFor } from "@trailbuddies/domain";
 import ClockArt from "@/components/art/ClockArt";
 import ItemArt from "@/components/art/ItemArt";
 import UnitImage from "@/components/art/UnitImage";
+import { alpha, roles } from "@trailbuddies/tokens";
 
 /**
  * A grown-up's photo (from this device, or a short-lived link to the family's copy).
@@ -26,7 +27,7 @@ export default function MediaImage({ id, alt = "", sx }) {
         height: "1.3em",
         borderRadius: 3,
         flex: "none",
-        bgcolor: "rgba(38,51,34,.08)",
+        bgcolor: alpha(roles.shadow, 0.08),
         backgroundImage: url ? `url("${url}")` : "none",
         backgroundSize: "cover",
         backgroundPosition: "center",

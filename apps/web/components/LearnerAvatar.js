@@ -1,4 +1,4 @@
-import { avatarColors } from "@trailbuddies/tokens";
+import { avatarColors, roles } from "@trailbuddies/tokens";
 
 /** Round initial avatar in the learner's colour. */
 export default function LearnerAvatar({ learner, size = 44 }) {
@@ -10,7 +10,7 @@ export default function LearnerAvatar({ learner, size = 44 }) {
         height: size,
         borderRadius: "50%",
         background: avatarColors[learner.color] || avatarColors.leaf,
-        color: "#fff",
+        color: roles.onAccent,
         display: "grid",
         placeItems: "center",
         fontFamily: "var(--font-display), sans-serif",

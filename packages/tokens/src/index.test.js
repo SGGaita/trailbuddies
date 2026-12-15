@@ -39,3 +39,16 @@ test("ACC-08: the brand palette, with readable text on it", async () => {
   for (const name of ["primary", "leaf", "sun", "coral", "berry"]) expect(contrast(colors.primary.deep, colors[name].soft)).toBeGreaterThanOrEqual(4.5);
   expect(contrast(colors.primary.deep, colors.sand)).toBeGreaterThanOrEqual(4.5);
 });
+
+test("ACC-08: alpha, roles and the illustration palette", async () => {
+  const { alpha, roles, art } = await import("./index.js");
+  expect(alpha("#fff", 0.5)).toBe("rgba(255,255,255,0.5)");
+  expect(alpha("#263322", 0.08)).toBe("rgba(38,51,34,0.08)");
+  const hex = /^#[0-9a-f]{6}$/;
+  const walk = (o) => Object.values(o).flatMap((v) => (typeof v === "string" ? [v] : Array.isArray(v) ? v : walk(v)));
+  for (const v of [...walk(roles), ...walk(art)]) expect(v).toMatch(hex);
+  // White text on the celebrate backdrop and on a primary hover stays readable.
+  expect(contrast(roles.onAccent, roles.celebrate)).toBeGreaterThanOrEqual(4.5);
+  expect(contrast(roles.onAccent, roles.primaryHover)).toBeGreaterThanOrEqual(4.5);
+  expect(contrast(roles.onSun, colors.sun.soft)).toBeGreaterThanOrEqual(4.5);
+});

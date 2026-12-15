@@ -6,7 +6,7 @@ import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import { DRAW_LIMITS, GLYPHS, LIMITS, TRACE_LIBRARY, normaliseStrokes, textGlyph, traceStrokesOf, traceTolerance } from "@trailbuddies/domain";
 import { t } from "@trailbuddies/i18n";
-import { colors } from "@trailbuddies/tokens";
+import { colors, roles } from "@trailbuddies/tokens";
 import Trace from "@/components/lesson/Trace";
 import { ChoiceChip } from "./parts";
 
@@ -93,7 +93,7 @@ export default function TraceMaker({ value, label, onChange }) {
             onPointerMove={move}
             onPointerUp={up}
             onPointerCancel={up}
-            sx={{ width: { xs: 240, sm: 280 }, height: { xs: 240, sm: 280 }, bgcolor: "#fff", border: `2px dashed ${colors.line}`, borderRadius: 4.5, touchAction: "none", cursor: "crosshair" }}
+            sx={{ width: { xs: 240, sm: 280 }, height: { xs: 240, sm: 280 }, bgcolor: roles.surface, border: `2px dashed ${colors.line}`, borderRadius: 4.5, touchAction: "none", cursor: "crosshair" }}
           >
             {[...raw, ...(pen ? [pen] : [])].map((s, i) => (
               <path key={i} d={pathD(s)} fill="none" stroke={colors.sky.main} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
@@ -101,7 +101,7 @@ export default function TraceMaker({ value, label, onChange }) {
             {raw.map((s, i) => (
               <g key={`n${i}`}>
                 <circle cx={s[0][0]} cy={s[0][1]} r={3.5} fill={colors.leaf.main} />
-                <text x={s[0][0]} y={s[0][1] + 1.4} fontSize={4} textAnchor="middle" fill="#fff" fontWeight="bold">
+                <text x={s[0][0]} y={s[0][1] + 1.4} fontSize={4} textAnchor="middle" fill={roles.onAccent} fontWeight="bold">
                   {i + 1}
                 </text>
               </g>
@@ -136,7 +136,7 @@ export default function TraceMaker({ value, label, onChange }) {
                   onChange({ shape: name });
                   setTries((n) => n + 1);
                 }}
-                sx={{ p: 0.5, bgcolor: "#fff", border: `3px solid ${on ? colors.leaf.main : colors.line}`, borderRadius: 4, cursor: "pointer", display: "grid", placeItems: "center" }}
+                sx={{ p: 0.5, bgcolor: roles.surface, border: `3px solid ${on ? colors.leaf.main : colors.line}`, borderRadius: 4, cursor: "pointer", display: "grid", placeItems: "center" }}
               >
                 <Strokes strokes={s} size={52} />
               </Box>
@@ -173,7 +173,7 @@ export default function TraceMaker({ value, label, onChange }) {
           <Box sx={{ display: "flex", gap: 0.5, flexWrap: "wrap" }}>
             {[...value.text].map((ch, i) =>
               GLYPHS[ch] || GLYPHS[ch.toUpperCase()] ? (
-                <Box key={i} sx={{ bgcolor: "#fff", border: `2px solid ${colors.line}`, borderRadius: 3, p: 0.25 }}>
+                <Box key={i} sx={{ bgcolor: roles.surface, border: `2px solid ${colors.line}`, borderRadius: 3, p: 0.25 }}>
                   <Strokes strokes={GLYPHS[ch] || GLYPHS[ch.toUpperCase()]} size={44} />
                 </Box>
               ) : null,
