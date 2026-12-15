@@ -2,7 +2,7 @@
 import { useRouter } from "next/navigation";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import { colors } from "@trailbuddies/tokens";
+import { colors } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
 import { useSetupGuard } from "@/lib/guard";
 import Loading from "@/components/Loading";

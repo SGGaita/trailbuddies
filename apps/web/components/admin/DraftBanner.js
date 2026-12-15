@@ -5,7 +5,7 @@ import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
 import Typography from "@mui/material/Typography";
 import { t } from "@trailbuddies/i18n";
-import { colors } from "@trailbuddies/tokens";
+import { colors } from "@/lib/tokens";
 import { Pill } from "@/components/builder/parts";
 
 export const STATUS_TONE = { draft: "sun", submitted: "sky", approved: "ok" };

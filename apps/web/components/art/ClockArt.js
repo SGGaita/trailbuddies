@@ -1,5 +1,5 @@
 import { formatTime, handAngles } from "@trailbuddies/domain";
-import { art } from "@trailbuddies/tokens";
+import { art } from "@/lib/tokens";
 
 /** Centre of the 200 x 200 face. */
 export const C = 100;

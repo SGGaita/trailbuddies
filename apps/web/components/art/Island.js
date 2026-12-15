@@ -1,5 +1,5 @@
 import { ISL } from "@/lib/art";
-import { alpha, art as artTokens, roles, subjectFills } from "@trailbuddies/tokens";
+import { alpha, art as artTokens, roles, subjectFills } from "@/lib/tokens";
 import { uploadSrc } from "@trailbuddies/content";
 
 /**

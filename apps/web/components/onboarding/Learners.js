@@ -9,7 +9,7 @@ import TextField from "@mui/material/TextField";
 import MenuItem from "@mui/material/MenuItem";
 import Typography from "@mui/material/Typography";
 import Alert from "@mui/material/Alert";
-import { avatarColors, colors, roles } from "@trailbuddies/tokens";
+import { avatarColors, colors, roles } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
 import { ageFrom, MIN_AGE, bandForAge, isAdult, firstNameOnly } from "@trailbuddies/domain";
 import { useFamily } from "@/lib/store";

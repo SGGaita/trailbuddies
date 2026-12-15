@@ -5,7 +5,7 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
-import { colors } from "@trailbuddies/tokens";
+import { colors } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
 import { getReadyUnits, getUnit } from "@trailbuddies/content";
 import {

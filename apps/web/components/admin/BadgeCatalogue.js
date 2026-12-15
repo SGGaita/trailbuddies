@@ -11,7 +11,7 @@ import Typography from "@mui/material/Typography";
 import { validate } from "@trailbuddies/content-schema";
 import { BADGE_METRICS, BADGE_RULES, can, newId, ruleText } from "@trailbuddies/domain";
 import { t } from "@trailbuddies/i18n";
-import { colors } from "@trailbuddies/tokens";
+import { colors } from "@/lib/tokens";
 import { Field, Pill, inputSx } from "@/components/builder/parts";
 import { api } from "@/lib/account";
 import { uploadContentPicture } from "@/lib/contentUpload";

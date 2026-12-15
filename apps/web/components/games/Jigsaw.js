@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import Box from "@mui/material/Box";
-import { alpha, colors, roles } from "@trailbuddies/tokens";
+import { alpha, colors, roles } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
 import { buddyLine } from "@trailbuddies/content";
 import { jigsawPieces, jigsawSide, rng } from "@trailbuddies/domain";

@@ -7,7 +7,7 @@ import Button from "@mui/material/Button";
 import IconButton from "@mui/material/IconButton";
 import LinearProgress from "@mui/material/LinearProgress";
 import Chip from "@mui/material/Chip";
-import { colors } from "@trailbuddies/tokens";
+import { colors } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
 import { ageFrom, bandForAge, grownUpQueue, isAdult, totalStars, weekSummary } from "@trailbuddies/domain";
 import { builtInBadges } from "@trailbuddies/content";

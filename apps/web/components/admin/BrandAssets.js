@@ -6,7 +6,7 @@ import Card from "@mui/material/Card";
 import Typography from "@mui/material/Typography";
 import { BRAND_SLOTS, BRAND_TYPES, brandProblem, can } from "@trailbuddies/domain";
 import { t } from "@trailbuddies/i18n";
-import { colors, roles } from "@trailbuddies/tokens";
+import { colors, roles } from "@/lib/tokens";
 import { Pill } from "@/components/builder/parts";
 import SectionLabel from "@/components/SectionLabel";
 import { api } from "@/lib/account";

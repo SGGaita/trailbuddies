@@ -10,7 +10,7 @@ import Dialog from "@mui/material/Dialog";
 import MenuItem from "@mui/material/MenuItem";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-import { colors, roles } from "@trailbuddies/tokens";
+import { colors, roles } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
 import { CLASS_BANDS, teacherChecklist } from "@trailbuddies/domain";
 import { useFamily, useHydrated } from "@/lib/store";

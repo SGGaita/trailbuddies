@@ -52,3 +52,41 @@ test("ACC-08: alpha, roles and the illustration palette", async () => {
   expect(contrast(roles.onAccent, roles.primaryHover)).toBeGreaterThanOrEqual(4.5);
   expect(contrast(roles.onSun, colors.sun.soft)).toBeGreaterThanOrEqual(4.5);
 });
+
+test("ACC-08 night mode: readable text on every night surface", async () => {
+  const { night, themeVars } = await import("./index.js");
+  const c = night.colors;
+  const r = night.roles;
+  const surfaces = { page: c.cream, card: c.card, paper: r.paper, paperLight: r.paperLight, sand: c.sand };
+  const fails = [];
+  const need = (fg, bg, label, min = 4.5) => {
+    const v = contrast(fg, bg);
+    if (v < min) fails.push(`${label} ${v.toFixed(2)}`);
+  };
+  for (const [s, bg] of Object.entries(surfaces)) {
+    need(c.ink, bg, `ink on ${s}`);
+    need(c.muted, bg, `muted on ${s}`);
+    for (const n of ["primary", "sky", "leaf", "coral", "berry", "sun"]) need(c[n].deep, bg, `${n}.deep on ${s}`);
+    need(c.warn.main, bg, `warn on ${s}`);
+    need(c.bad.main, bg, `bad on ${s}`);
+  }
+  for (const n of ["primary", "sky", "leaf", "coral", "berry", "sun"]) {
+    need(c.ink, c[n].soft, `ink on ${n}.soft`);
+    need(c.primary.deep, c[n].soft, `primary.deep on ${n}.soft`);
+    // Filled buttons and chips: navy text on the light night shades and the brand colours.
+    need(r.onAccent, c[n].deep, `onAccent on ${n}.deep`);
+  }
+  need(c.ink, c.lavender, "ink on lavender");
+  for (const [k, v] of Object.entries(night.avatarColors)) need(r.onDark, v, `onDark on avatar ${k}`, 3);
+  need(night.avatarColors.night, c.card, "night avatar on a card", 1.5);
+  need(r.onAccent, r.celebrate, "onAccent on celebrate");
+  need(r.onAccent, r.primaryHover, "onAccent on primaryHover");
+  need(r.onSun, c.sun.soft, "onSun on sun.soft");
+  expect(fails).toEqual([]);
+  const vars = themeVars("night");
+  expect(vars["--tb-colors-cream"]).toBe(c.cream);
+  expect(vars["--tb-colors-primary-deep"]).toBe(c.primary.deep);
+  expect(themeVars("light")["--tb-colors-cream"]).toBe("#fff5e3");
+  // Night lists only colours that exist in light.
+  expect(Object.keys(vars).sort()).toEqual(Object.keys(themeVars("light")).sort());
+});

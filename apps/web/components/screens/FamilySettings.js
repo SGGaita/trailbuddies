@@ -16,7 +16,7 @@ import Card from "@mui/material/Card";
 import Typography from "@mui/material/Typography";
 import ToggleButton from "@mui/material/ToggleButton";
 import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
-import { colors } from "@trailbuddies/tokens";
+import { colors } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
 import { getSubjects, getReadyUnits } from "@trailbuddies/content";
 import { DIFFICULTY_SETTINGS, describeLevel, formatDate } from "@trailbuddies/domain";
@@ -31,6 +31,7 @@ import { FamilySettingsForm, PinSetup } from "@/components/SettingsForm";
 import { CountrySection, DevicesSection, OfflineSection, SubjectLocks } from "@/components/screens/SettingsSections";
 import SectionLabel from "@/components/SectionLabel";
 import InstallButton from "@/components/InstallButton";
+import ThemeModePicker from "@/components/ThemeModePicker";
 import { useInstall } from "@/lib/install";
 
 const Section = ({ title, sub, children }) => (
@@ -359,6 +360,9 @@ export default function FamilySettings() {
       <Box sx={{ display: "flex", flexDirection: "column", gap: 2, maxWidth: 760 }}>
         <AccountSection />
         <InstallSection />
+        <Section title={t("theme.title")} sub={t("theme.sub")}>
+          <ThemeModePicker />
+        </Section>
         {viewer && <Alert severity="info">{t("settings.viewerNote")}</Alert>}
         {!viewer && (
           <>

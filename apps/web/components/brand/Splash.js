@@ -7,7 +7,7 @@ import LinearProgress from "@mui/material/LinearProgress";
 import Typography from "@mui/material/Typography";
 import { loadProgress, splashPhase } from "@trailbuddies/domain";
 import { t } from "@trailbuddies/i18n";
-import { colors } from "@trailbuddies/tokens";
+import { alpha, colors } from "@/lib/tokens";
 import { useBoot } from "@/lib/boot";
 import { useBrandImage } from "@/lib/brand";
 import Logo from "./Logo";
@@ -84,7 +84,7 @@ export default function Splash() {
         // The built-in look is drawn, not a picture, so the first page stays light; a splash picture
         // published in /admin goes behind the fade.
         background: art
-          ? `linear-gradient(180deg, ${colors.cream}e6, ${colors.cream}66 55%, ${colors.cream}00), url("${art}") center 70% / cover no-repeat, ${colors.cream}`
+          ? `linear-gradient(180deg, ${alpha(colors.cream, 0.9)}, ${alpha(colors.cream, 0.4)} 55%, ${alpha(colors.cream, 0.0)}), url("${art}") center 70% / cover no-repeat, ${colors.cream}`
           : `radial-gradient(120% 60% at 50% 110%, ${colors.leaf.soft} 0 55%, transparent 56%), linear-gradient(180deg, ${colors.cream}, ${colors.cream} 60%, ${colors.leaf.soft})`,
         opacity: phase === "leaving" ? 0 : 1,
         transition: "opacity .3s ease",

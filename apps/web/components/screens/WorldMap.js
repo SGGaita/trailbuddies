@@ -8,7 +8,7 @@ import Typography from "@mui/material/Typography";
 import LinearProgress from "@mui/material/LinearProgress";
 import Chip from "@mui/material/Chip";
 import Snackbar from "@mui/material/Snackbar";
-import { alpha, art as artTokens, colors } from "@trailbuddies/tokens";
+import { alpha, art as artTokens, colors } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
 import { getUnit, buddyLine } from "@trailbuddies/content";
 import {

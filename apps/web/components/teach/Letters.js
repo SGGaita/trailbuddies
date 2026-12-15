@@ -12,7 +12,7 @@ import { useFamily, useHydrated } from "@/lib/store";
 import { api } from "@/lib/account";
 import Loading from "@/components/Loading";
 import QrCode, { joinUrl } from "./QrCode";
-import { alpha, roles } from "@trailbuddies/tokens";
+import { alpha, roles } from "@/lib/tokens";
 
 /**
  * CLS-03: one A4 page per child for their parents, with the class code, a QR code and a

@@ -2,7 +2,7 @@
 import { useEffect, useEffectEvent, useState } from "react";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
-import { art, colors } from "@trailbuddies/tokens";
+import { art, colors } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
 import { fitShape, rng, tangramGame } from "@trailbuddies/domain";
 import { playSound } from "@/lib/sounds";

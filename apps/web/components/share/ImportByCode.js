@@ -8,7 +8,7 @@ import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import { formatShareCode, normaliseShareCode, validShareCode } from "@trailbuddies/domain";
 import { t } from "@trailbuddies/i18n";
-import { colors } from "@trailbuddies/tokens";
+import { colors } from "@/lib/tokens";
 import CustomBadgeArt from "@/components/rewards/CustomBadgeArt";
 import { api } from "@/lib/account";
 

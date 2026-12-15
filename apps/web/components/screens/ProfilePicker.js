@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
-import { alpha, art, avatarColors, colors, roles } from "@trailbuddies/tokens";
+import { alpha, art, avatarColors, colors, roles } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
 import { ageFrom, bandForAge, isAdult } from "@trailbuddies/domain";
 import { useFamily } from "@/lib/store";

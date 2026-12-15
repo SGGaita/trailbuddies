@@ -8,7 +8,7 @@ import Typography from "@mui/material/Typography";
 import ToggleButton from "@mui/material/ToggleButton";
 import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import Alert from "@mui/material/Alert";
-import { colors } from "@trailbuddies/tokens";
+import { colors } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
 import { hashPin, pinProblem, needsPin, ageFrom, BREAK_CHOICES } from "@trailbuddies/domain";
 import { economy } from "@trailbuddies/content";

@@ -8,7 +8,7 @@ import Dialog from "@mui/material/Dialog";
 import MenuItem from "@mui/material/MenuItem";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-import { avatarColors, colors, roles } from "@trailbuddies/tokens";
+import { avatarColors, colors, roles } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
 import { LEGAL } from "@trailbuddies/content";
 import {

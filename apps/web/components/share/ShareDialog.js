@@ -16,7 +16,7 @@ import {
   shareProblems,
 } from "@trailbuddies/domain";
 import { t } from "@trailbuddies/i18n";
-import { colors } from "@trailbuddies/tokens";
+import { colors } from "@/lib/tokens";
 import { ChoiceChip } from "@/components/builder/parts";
 import MediaImage from "@/components/MediaImage";
 import { api } from "@/lib/account";

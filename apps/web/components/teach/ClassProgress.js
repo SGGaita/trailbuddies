@@ -9,7 +9,7 @@ import Dialog from "@mui/material/Dialog";
 import MenuItem from "@mui/material/MenuItem";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-import { art, colors, roles } from "@trailbuddies/tokens";
+import { art, colors, roles } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
 import { getUnit } from "@trailbuddies/content";
 import {

@@ -9,7 +9,7 @@ import Typography from "@mui/material/Typography";
 import { bundledContent } from "@trailbuddies/content";
 import { can, checkList, checkOf, nextToCheck } from "@trailbuddies/domain";
 import { t } from "@trailbuddies/i18n";
-import { colors } from "@trailbuddies/tokens";
+import { colors } from "@/lib/tokens";
 import { ChoiceChip, Pill } from "@/components/builder/parts";
 import { api } from "@/lib/account";
 import DraftBanner from "./DraftBanner";

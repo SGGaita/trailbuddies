@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import Box from "@mui/material/Box";
 import { checkStroke } from "@trailbuddies/domain";
 import { t } from "@trailbuddies/i18n";
-import { colors } from "@trailbuddies/tokens";
+import { colors } from "@/lib/tokens";
 
 const pathD = (pts) => pts.map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join(" ");
 

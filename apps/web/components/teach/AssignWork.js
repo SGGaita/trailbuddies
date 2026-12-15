@@ -9,7 +9,7 @@ import TextField from "@mui/material/TextField";
 import ToggleButton from "@mui/material/ToggleButton";
 import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import Typography from "@mui/material/Typography";
-import { colors } from "@trailbuddies/tokens";
+import { colors } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
 import { getSubjects, getReadyUnits } from "@trailbuddies/content";
 import { assignmentStatus, studentName, targetLabel, targetsOf, isOverdue } from "@trailbuddies/domain";

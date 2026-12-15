@@ -6,7 +6,7 @@ import Card from "@mui/material/Card";
 import Typography from "@mui/material/Typography";
 import { getReadyUnits, getSubjects, getUnit } from "@trailbuddies/content";
 import { t } from "@trailbuddies/i18n";
-import { colors } from "@trailbuddies/tokens";
+import { colors } from "@/lib/tokens";
 import FamilyShell from "@/components/shell/FamilyShell";
 import Loading from "@/components/Loading";
 import { useFamily, useHydrated } from "@/lib/store";

@@ -1,6 +1,6 @@
 "use client";
 import IconButton from "@mui/material/IconButton";
-import { colors } from "@trailbuddies/tokens";
+import { colors } from "@/lib/tokens";
 import { SoundIcon } from "@/components/art/UiIcon";
 import { speak, speakLines } from "@/lib/speech";
 import { useFamily } from "@/lib/store";

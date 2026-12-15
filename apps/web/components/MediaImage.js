@@ -6,7 +6,7 @@ import { timeFor } from "@trailbuddies/domain";
 import ClockArt from "@/components/art/ClockArt";
 import ItemArt from "@/components/art/ItemArt";
 import UnitImage from "@/components/art/UnitImage";
-import { alpha, roles } from "@trailbuddies/tokens";
+import { alpha, roles } from "@/lib/tokens";
 
 /**
  * A grown-up's photo (from this device, or a short-lived link to the family's copy).

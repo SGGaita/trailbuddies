@@ -2,7 +2,7 @@
 import Box from "@mui/material/Box";
 import Jigsaw from "@/components/games/Jigsaw";
 import { useMediaUrl } from "@/lib/media";
-import { art } from "@trailbuddies/tokens";
+import { art } from "@/lib/tokens";
 
 const esc = (s) =>
   String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);

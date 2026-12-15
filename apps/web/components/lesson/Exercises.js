@@ -4,7 +4,7 @@ import Box from "@mui/material/Box";
 import IconButton from "@mui/material/IconButton";
 import Icon from "@/components/Icon";
 import { SoundIcon } from "@/components/art/UiIcon";
-import { alpha, colors, roles } from "@trailbuddies/tokens";
+import { alpha, colors, roles } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
 import { speak } from "@/lib/speech";
 import { ItemFace } from "@/components/MediaImage";

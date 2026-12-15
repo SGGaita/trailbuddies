@@ -1,6 +1,6 @@
 "use client";
 import Box from "@mui/material/Box";
-import { alpha, colors, roles } from "@trailbuddies/tokens";
+import { alpha, colors, roles } from "@/lib/tokens";
 import { useBrandImage } from "@/lib/brand";
 import { buddySrc } from "@/lib/art";
 

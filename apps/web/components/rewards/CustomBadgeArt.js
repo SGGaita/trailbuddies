@@ -2,7 +2,7 @@
 import { useEffect, useRef } from "react";
 import Box from "@mui/material/Box";
 import { ICON_EMOJI } from "@trailbuddies/domain";
-import { colors } from "@trailbuddies/tokens";
+import { colors } from "@/lib/tokens";
 import { useMediaUrl } from "@/lib/media";
 
 /** Badge Studio shapes, as clip paths. */

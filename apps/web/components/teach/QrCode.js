@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import QRCode from "qrcode";
-import { roles } from "@trailbuddies/tokens";
+import { brand } from "@trailbuddies/tokens";
 
 /**
  * A QR code drawn as SVG on the device (no server, works offline, prints sharply).
@@ -28,7 +28,8 @@ export default function QrCode({ value, size = 140, label }) {
         width: size,
         height: size,
         flex: "none",
-        bgcolor: roles.surface,
+        // Dark on white in both themes, so every phone camera can read it.
+        bgcolor: brand.white,
         "& svg": { width: "100%", height: "100%", display: "block" },
       }}
       dangerouslySetInnerHTML={{ __html: svg }}

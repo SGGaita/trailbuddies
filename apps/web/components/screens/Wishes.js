@@ -10,7 +10,7 @@ import { economy } from "@trailbuddies/content";
 import { wishCards } from "@trailbuddies/domain";
 import { t } from "@trailbuddies/i18n";
 import { createEvent } from "@trailbuddies/sync";
-import { colors } from "@trailbuddies/tokens";
+import { colors } from "@/lib/tokens";
 import LearnerShell from "@/components/shell/LearnerShell";
 import Loading from "@/components/Loading";
 import { OUTFITS } from "@/lib/art";

@@ -9,7 +9,7 @@ import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import { moderationQueue } from "@trailbuddies/domain";
 import { t } from "@trailbuddies/i18n";
-import { colors } from "@trailbuddies/tokens";
+import { colors } from "@/lib/tokens";
 import { ChoiceChip, Pill } from "@/components/builder/parts";
 import { api } from "@/lib/account";
 import { StaffHead } from "./StaffShell";

@@ -6,7 +6,7 @@ import { speak, stop } from "@/lib/speech";
 import { useFamily } from "@/lib/store";
 import { levels, shapes, streetObjects } from "./activities";
 import styles from "./shape-hunt.module.css";
-import { art } from "@trailbuddies/tokens";
+import { art } from "@/lib/tokens";
 
 const corners = [
   [65, 52],

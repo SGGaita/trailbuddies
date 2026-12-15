@@ -26,7 +26,7 @@ import {
   ruleSummary,
 } from "@trailbuddies/domain";
 import { t } from "@trailbuddies/i18n";
-import { colors } from "@trailbuddies/tokens";
+import { colors } from "@/lib/tokens";
 import ReportShare from "@/components/share/ReportShare";
 import FamilyShell from "@/components/shell/FamilyShell";
 import Loading from "@/components/Loading";

@@ -11,7 +11,7 @@ import Dialog from "@mui/material/Dialog";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-import { avatarColors, colors, roles } from "@trailbuddies/tokens";
+import { avatarColors, colors, roles } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
 import { getSubject } from "@trailbuddies/content";
 import { parseRoster, studentName } from "@trailbuddies/domain";

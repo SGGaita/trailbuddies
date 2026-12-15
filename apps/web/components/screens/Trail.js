@@ -9,7 +9,7 @@ import Button from "@mui/material/Button";
 import LinearProgress from "@mui/material/LinearProgress";
 import Dialog from "@mui/material/Dialog";
 import Snackbar from "@mui/material/Snackbar";
-import { alpha, art as artTokens, colors, roles, subjectFills } from "@trailbuddies/tokens";
+import { alpha, art as artTokens, colors, roles, subjectFills } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
 import { getSubject, getUnit, getReadyUnits, buddyLine, buddySays } from "@trailbuddies/content";
 import { layoutTrail, smoothPathData, subjectProgress, currentUnit, newlyOpened, nodesNear, legendaryOpen, legendaryId } from "@trailbuddies/domain";

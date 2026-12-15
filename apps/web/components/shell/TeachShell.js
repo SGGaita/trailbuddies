@@ -1,8 +1,9 @@
 "use client";
 import Link from "next/link";
+import ThemeModePicker from "@/components/ThemeModePicker";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
-import { colors } from "@trailbuddies/tokens";
+import { colors } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
 import Icon from "@/components/Icon";
 import Buddy from "@/components/art/Buddy";
@@ -88,6 +89,9 @@ export default function TeachShell({ title, sub, active = "/teach", children }) 
             {t(n.key)}
           </Box>
         ))}
+        <Box sx={{ mt: { lg: "auto" }, display: "flex", justifyContent: "center", pt: 1 }}>
+          <ThemeModePicker compact />
+        </Box>
       </Box>
       <Box
         component="main"
