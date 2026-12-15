@@ -23,7 +23,7 @@ import {
   wallWeek,
 } from "@trailbuddies/domain";
 import { t } from "@trailbuddies/i18n";
-import { avatarColors, colors } from "@trailbuddies/tokens";
+import { avatarColors, colors, roles } from "@trailbuddies/tokens";
 import BadgeArt from "@/components/rewards/BadgeArt";
 import Loading from "@/components/Loading";
 import TeachShell from "@/components/shell/TeachShell";
@@ -428,7 +428,7 @@ const pager = {
   bgcolor: night.raised,
   fontSize: 28,
   lineHeight: 1,
-  "&:hover": { bgcolor: "#333845" },
+  "&:hover": { bgcolor: roles.projectorHover },
 };
 
 const visuallyHidden = {
@@ -509,7 +509,7 @@ function Tile({ tile, fresh, s }) {
             placeItems: "center",
             bgcolor: avatarColors[tile.colour] || avatarColors.leaf,
             border: `3px solid ${night.fg}`,
-            color: "#fff",
+            color: roles.onAccent,
             fontFamily: "var(--font-display)",
             fontWeight: 800,
             fontSize: px(26),

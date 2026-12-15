@@ -9,7 +9,7 @@ import Button from "@mui/material/Button";
 import LinearProgress from "@mui/material/LinearProgress";
 import Dialog from "@mui/material/Dialog";
 import Snackbar from "@mui/material/Snackbar";
-import { colors, subjectFills } from "@trailbuddies/tokens";
+import { alpha, art as artTokens, colors, roles, subjectFills } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import { getSubject, getUnit, getReadyUnits, buddyLine, buddySays } from "@trailbuddies/content";
 import { layoutTrail, smoothPathData, subjectProgress, currentUnit, newlyOpened, nodesNear, legendaryOpen, legendaryId } from "@trailbuddies/domain";
@@ -68,8 +68,8 @@ const stoneSx = (node) => {
     Object.assign(base, {
       bgcolor: colors.leaf.deep,
       borderColor: colors.leaf.deep,
-      color: "#fff",
-      boxShadow: "0 0 0 10px rgba(67,182,106,.28)",
+      color: roles.onAccent,
+      boxShadow: `0 0 0 10px ${alpha(colors.leaf.main, 0.28)}`,
     });
   if (node.state === "locked") Object.assign(base, { opacity: 0.5 });
   if (node.state === "planned") Object.assign(base, { opacity: 0.4, borderStyle: "dashed" });
@@ -77,7 +77,7 @@ const stoneSx = (node) => {
 };
 
 /** Bronze stars mark units a placement skipped (ADP-05, ONB-09). */
-const BRONZE = "#b0702f";
+const BRONZE = artTokens.metals.trophy;
 
 /** C05 Subject trail. Units are stages, lessons are stones, each unit ends with a trophy. */
 export default function Trail({ subjectId }) {
@@ -347,7 +347,7 @@ export default function Trail({ subjectId }) {
               <path
                 d={smoothPathData(trail.path)}
                 fill="none"
-                stroke="#fff"
+                stroke={roles.surface}
                 strokeWidth="26"
                 strokeLinecap="round"
                 strokeLinejoin="round"

@@ -12,6 +12,7 @@ import { useFamily, useHydrated } from "@/lib/store";
 import { api } from "@/lib/account";
 import Loading from "@/components/Loading";
 import QrCode, { joinUrl } from "./QrCode";
+import { alpha, roles } from "@trailbuddies/tokens";
 
 /**
  * CLS-03: one A4 page per child for their parents, with the class code, a QR code and a
@@ -39,7 +40,7 @@ export default function Letters() {
   };
   return (
     <Box
-      sx={{ bgcolor: { xs: "background.default" }, minHeight: "100dvh", "@media print": { bgcolor: "#fff" } }}
+      sx={{ bgcolor: { xs: "background.default" }, minHeight: "100dvh", "@media print": { bgcolor: roles.surface } }}
     >
       <Box
         className="no-print"
@@ -70,13 +71,13 @@ export default function Letters() {
           key={s.id}
           data-letter={studentName(s)}
           sx={{
-            bgcolor: "#fff",
+            bgcolor: roles.surface,
             maxWidth: 794, // A4 at 96 dpi
             minHeight: { sm: 1000 },
             mx: "auto",
             mb: 3,
             p: { xs: 3, sm: 6 },
-            boxShadow: "0 2px 10px rgba(0,0,0,.08)",
+            boxShadow: `0 2px 10px ${alpha(roles.shade, 0.08)}`,
             display: "flex",
             flexDirection: "column",
             gap: 2,
@@ -110,7 +111,7 @@ export default function Letters() {
               gap: 3,
               alignItems: "center",
               flexWrap: "wrap",
-              border: "2px dashed #c9c2b4",
+              border: `2px dashed ${roles.guide}`,
               borderRadius: 4.5,
               p: 2.5,
             }}

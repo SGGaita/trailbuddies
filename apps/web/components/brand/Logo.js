@@ -1,6 +1,6 @@
 "use client";
 import Box from "@mui/material/Box";
-import { colors } from "@trailbuddies/tokens";
+import { alpha, colors, roles } from "@trailbuddies/tokens";
 import { useBrandImage } from "@/lib/brand";
 import { buddySrc } from "@/lib/art";
 
@@ -25,7 +25,7 @@ export default function Logo({ width = 320, hop = false }) {
             alt=""
             className={hop ? "splash-hop" : undefined}
             style={{ animationDelay: `${i * 120}ms` }}
-            sx={{ width: b, height: b, objectFit: "contain", mx: -0.5, filter: "drop-shadow(0 4px 4px #17306433)" }}
+            sx={{ width: b, height: b, objectFit: "contain", mx: -0.5, filter: `drop-shadow(0 4px 4px ${alpha(colors.ink, 0.2)})` }}
           />
         ))}
       </Box>
@@ -35,7 +35,7 @@ export default function Logo({ width = 320, hop = false }) {
           fontWeight: 700,
           fontSize: width / 6.4,
           lineHeight: 1,
-          color: "#fff",
+          color: roles.onAccent,
           WebkitTextStroke: `${Math.max(3, width / 60)}px ${colors.ink}`,
           paintOrder: "stroke fill",
           textShadow: `0 4px 0 ${colors.ink}`,

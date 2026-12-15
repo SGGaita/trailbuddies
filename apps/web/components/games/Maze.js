@@ -2,7 +2,7 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
-import { colors } from "@trailbuddies/tokens";
+import { art, colors, roles } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import { exitAt, extendPath, mazeGame, rng, solveMaze } from "@trailbuddies/domain";
 import { ItemFace } from "@/components/MediaImage";
@@ -13,9 +13,9 @@ const CELL = 100;
 const SIDE = 46; // grass beside the maze
 const TOP = 160; // room above the maze for the answer bubbles
 const BOTTOM = 130; // room below for the buddy at the entrance
-const HEDGE = { dark: "#3f8f24", main: "#6cc23a", leaf: "#a6e05e" };
-const GRASS = "#a8dc55";
-const SAND = "#f6e4b5";
+const HEDGE = { dark: art.maze.hedgeDark, main: art.maze.hedge, leaf: art.maze.leaf };
+const GRASS = art.maze.grass;
+const SAND = art.maze.sand;
 const words = (it) => it.say || it.label;
 const isE2e = () => {
   try {
@@ -218,7 +218,7 @@ export default function Maze({ unit, learner, seed, say, onDone }) {
   const flower = (x, y, k) => (
     <g key={k} transform={`translate(${x} ${y})`}>
       {[0, 72, 144, 216, 288].map((a) => (
-        <circle key={a} cx={9 * Math.sin((a * Math.PI) / 180)} cy={-9 * Math.cos((a * Math.PI) / 180)} r={7} fill={k % 2 ? "#ffb3c8" : "#ffffff"} />
+        <circle key={a} cx={9 * Math.sin((a * Math.PI) / 180)} cy={-9 * Math.cos((a * Math.PI) / 180)} r={7} fill={k % 2 ? art.maze.petal : roles.surface} />
       ))}
       <circle r={5} fill={colors.sun.main} />
     </g>
@@ -305,9 +305,9 @@ export default function Maze({ unit, learner, seed, say, onDone }) {
               <g key={e.side}>
                 {Array.from({ length: 14 }, (_, k) => {
                   const a = (k / 14) * 2 * Math.PI;
-                  return <circle key={k} cx={cx + rr * Math.cos(a)} cy={cy + rr * Math.sin(a)} r={rr * 0.24} fill="#fff" stroke={colors.sun.main} strokeWidth="5" />;
+                  return <circle key={k} cx={cx + rr * Math.cos(a)} cy={cy + rr * Math.sin(a)} r={rr * 0.24} fill={roles.surface} stroke={colors.sun.main} strokeWidth="5" />;
                 })}
-                <circle cx={cx} cy={cy} r={rr} fill="#fff" />
+                <circle cx={cx} cy={cy} r={rr} fill={roles.surface} />
               </g>
             );
           })}

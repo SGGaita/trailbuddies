@@ -7,7 +7,7 @@ import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-import { colors } from "@trailbuddies/tokens";
+import { colors, roles } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import { CHECKPOINTS, TRAIL_RULES, normaliseTrail, trailProblems } from "@trailbuddies/domain";
 import { useFamily, useHydrated } from "@/lib/store";
@@ -137,7 +137,7 @@ function Form({ existing }) {
                           placeItems: "center",
                           fontWeight: 800,
                           bgcolor: at >= 0 ? colors.primary.deep : colors.line,
-                          color: "#fff",
+                          color: roles.onAccent,
                         }}
                       >
                         {at >= 0 ? at + 1 : ""}

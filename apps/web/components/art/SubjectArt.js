@@ -4,6 +4,7 @@ import Box from "@mui/material/Box";
 import { useFamily } from "@/lib/store";
 import { speak } from "@/lib/speech";
 import { playSound } from "@/lib/sounds";
+import { alpha, roles } from "@trailbuddies/tokens";
 
 /**
  * Painted artwork for a subject place: the world map tile, the trail header and the trail
@@ -173,12 +174,12 @@ export default function SubjectArt({
               bgcolor: "transparent",
               cursor: "pointer",
               WebkitTapHighlightColor: "transparent",
-              "&:focus-visible": { outline: "4px solid #fff", outlineOffset: 2 },
+              "&:focus-visible": { outline: `4px solid ${roles.surface}`, outlineOffset: 2 },
               ...(hop === p.label && {
                 animation: "art-hop .55s ease-out",
                 "@keyframes art-hop": {
-                  "0%": { boxShadow: "0 0 0 0 rgba(255,255,255,.9)" },
-                  "100%": { boxShadow: "0 0 0 22px rgba(255,255,255,0)" },
+                  "0%": { boxShadow: `0 0 0 0 ${alpha(roles.surface, 0.9)}` },
+                  "100%": { boxShadow: `0 0 0 22px ${alpha(roles.surface, 0)}` },
                 },
               }),
             }}

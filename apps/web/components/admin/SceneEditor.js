@@ -9,7 +9,7 @@ import Typography from "@mui/material/Typography";
 import { assetSrc } from "@trailbuddies/content";
 import { hotspotBox, hotspotFromCorners, hotspotFromDrag, nameHotspot, newScene, uploadAssetEntry, uploadedMediaId } from "@trailbuddies/domain";
 import { t } from "@trailbuddies/i18n";
-import { colors } from "@trailbuddies/tokens";
+import { alpha, colors, roles } from "@trailbuddies/tokens";
 import { ChoiceChip, Pill } from "@/components/builder/parts";
 import { api } from "@/lib/account";
 import { uploadContentPicture } from "@/lib/contentUpload";
@@ -26,8 +26,8 @@ function srcFor(imageId, manifest) {
 
 /** The outline of a hotspot, drawn over the picture (viewBox in %). */
 function Outline({ h, on }) {
-  const stroke = on ? colors.sun.deep : "#fff";
-  const common = { fill: on ? `${colors.sun.main}55` : "#ffffff33", stroke, strokeWidth: 0.5, vectorEffect: "non-scaling-stroke" };
+  const stroke = on ? colors.sun.deep : roles.surface;
+  const common = { fill: on ? alpha(colors.sun.main, 0.33) : alpha(roles.surface, 0.2), stroke, strokeWidth: 0.5, vectorEffect: "non-scaling-stroke" };
   if (h.shape === "polygon") return <polygon points={h.points.map((p) => p.join(",")).join(" ")} {...common} style={{ strokeWidth: 3 }} />;
   const b = hotspotBox(h);
   if (h.shape === "circle") return <ellipse cx={b.left + b.width / 2} cy={b.top + b.height / 2} rx={b.width / 2} ry={b.height / 2} {...common} style={{ strokeWidth: 3 }} />;

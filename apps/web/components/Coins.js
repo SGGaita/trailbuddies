@@ -1,12 +1,12 @@
-import { colors } from "@trailbuddies/tokens";
+import { art, colors, roles } from "@trailbuddies/tokens";
 
 export function Star({ on = true, size = 22 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" style={{ flex: "none" }}>
       <path
         d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.5l1.3-6.6L2.5 9.3l6.6-.8z"
-        fill={on ? colors.sun.main : "#eadfc4"}
-        stroke={on ? "#c98c06" : "#d8cba8"}
+        fill={on ? colors.sun.main : art.coins.empty}
+        stroke={on ? art.coins.rim : art.coins.emptyRim}
         strokeWidth="1.2"
       />
     </svg>
@@ -37,7 +37,7 @@ export function Coin({ kind, value, compact = false }) {
         fontFamily: "var(--font-display), sans-serif",
         fontWeight: 800,
         fontSize: compact ? 16 : 20,
-        background: "#fff",
+        background: roles.surface,
         fontVariantNumeric: "tabular-nums",
       }}
     >

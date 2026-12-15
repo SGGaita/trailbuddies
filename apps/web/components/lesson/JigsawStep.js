@@ -2,6 +2,7 @@
 import Box from "@mui/material/Box";
 import Jigsaw from "@/components/games/Jigsaw";
 import { useMediaUrl } from "@/lib/media";
+import { art } from "@trailbuddies/tokens";
 
 const esc = (s) =>
   String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -10,7 +11,7 @@ const esc = (s) =>
 function cardArt(item, url) {
   if (url)
     return `<image href="${esc(url)}" x="0" y="0" width="600" height="600" preserveAspectRatio="xMidYMid slice"/>`;
-  return `<rect width="600" height="600" fill="#fdf3d3"/><text x="300" y="400" font-size="320" text-anchor="middle">${esc(item.emoji || "⭐")}</text>`;
+  return `<rect width="600" height="600" fill="${art.jigsaw}"/><text x="300" y="400" font-size="320" text-anchor="middle">${esc(item.emoji || "⭐")}</text>`;
 }
 
 /**

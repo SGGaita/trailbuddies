@@ -1,5 +1,5 @@
 import { ISL } from "@/lib/art";
-import { subjectFills } from "@trailbuddies/tokens";
+import { alpha, art as artTokens, roles, subjectFills } from "@trailbuddies/tokens";
 import { uploadSrc } from "@trailbuddies/content";
 
 /**
@@ -15,11 +15,11 @@ export default function Island({ kind, art = null, width = 180, height = 120 }) 
         width,
         height,
         borderRadius: "50% 50% 46% 54% / 60% 60% 40% 40%",
-        background: src ? `#f5ebd3 url("${src}") center / cover` : subjectFills[kind] || "#f5ebd3",
+        background: src ? `${artTokens.island} url("${src}") center / cover` : subjectFills[kind] || artTokens.island,
         display: "grid",
         placeItems: "center",
-        border: "4px solid rgba(0,0,0,.08)",
-        boxShadow: "0 10px 0 -2px rgba(0,0,0,.08)",
+        border: `4px solid ${alpha(roles.shade, 0.08)}`,
+        boxShadow: `0 10px 0 -2px ${alpha(roles.shade, 0.08)}`,
         flex: "none",
       }}
     >

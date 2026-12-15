@@ -6,6 +6,7 @@ import { speak, stop } from "@/lib/speech";
 import { useFamily } from "@/lib/store";
 import { levels, shapes, streetObjects } from "./activities";
 import styles from "./shape-hunt.module.css";
+import { art } from "@trailbuddies/tokens";
 
 const corners = [
   [65, 52],
@@ -188,16 +189,16 @@ function TraceWindow({ say, onComplete }) {
           onPointerCancel={end}
           onLostPointerCapture={end}
         >
-          <rect x="58" y="45" width="244" height="140" rx="5" fill="#a4563a" />
-          <rect x="65" y="52" width="230" height="126" fill="#afe5f6" />
-          <path d="M180 52V178M65 115H295" stroke="#f3fcff" strokeWidth="5" />
+          <rect x="58" y="45" width="244" height="140" rx="5" fill={art.wood.frame} />
+          <rect x="65" y="52" width="230" height="126" fill={art.window.glass} />
+          <path d="M180 52V178M65 115H295" stroke={art.window.bar} strokeWidth="5" />
           <rect
             x="65"
             y="52"
             width="230"
             height="126"
             fill="none"
-            stroke="#24396b"
+            stroke={art.window.outline}
             strokeWidth="3"
             strokeDasharray="5 6"
           />
@@ -206,7 +207,7 @@ function TraceWindow({ say, onComplete }) {
               key={index}
               points={stroke.map((pair) => pair.join(",")).join(" ")}
               fill="none"
-              stroke="#6735b5"
+              stroke={art.window.found}
               strokeWidth="6"
               strokeLinecap="round"
               strokeLinejoin="round"

@@ -5,7 +5,7 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
-import { colors } from "@trailbuddies/tokens";
+import { alpha, colors, roles } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import Icon from "@/components/Icon";
 import Buddy from "@/components/art/Buddy";
@@ -64,7 +64,7 @@ export default function OnboardingShell({
           bgcolor: { xs: "transparent", sm: "background.paper" },
           border: { xs: 0, sm: `2px solid ${colors.line}` },
           borderRadius: { xs: 0, sm: 5.5 },
-          boxShadow: { xs: "none", sm: "0 12px 40px rgba(38,51,34,.08)" },
+          boxShadow: { xs: "none", sm: `0 12px 40px ${alpha(roles.shadow, 0.08)}` },
           px: { xs: 2, sm: 4.5 },
           pt: { xs: "calc(env(safe-area-inset-top, 0px) + 12px)", sm: 3.5 },
           pb: { xs: "calc(env(safe-area-inset-bottom, 0px) + 20px)", sm: 4 },

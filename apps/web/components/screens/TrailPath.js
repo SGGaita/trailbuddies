@@ -2,7 +2,7 @@
 import Link from "next/link";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
-import { colors } from "@trailbuddies/tokens";
+import { colors, roles } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import { trailState } from "@trailbuddies/domain";
 import Icon from "@/components/Icon";
@@ -62,7 +62,7 @@ export default function TrailPath({ trail, lessons, learner }) {
           <path
             d={d}
             fill="none"
-            stroke="#fff"
+            stroke={roles.surface}
             strokeWidth="3"
             strokeDasharray="2 12"
             strokeLinecap="round"

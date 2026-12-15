@@ -2,7 +2,7 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
-import { colors } from "@trailbuddies/tokens";
+import { alpha, colors, roles } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import { raceFall, raceRound, raceStep, rng } from "@trailbuddies/domain";
 import { ItemFace } from "@/components/MediaImage";
@@ -167,7 +167,7 @@ export default function Race({ unit, learner, seed, say, onDone }) {
                 borderRadius: 4.5,
                 bgcolor: "background.paper",
                 border: `3px solid ${colors.sun.main}`,
-                boxShadow: "0 6px 14px rgba(38,51,34,.15)",
+                boxShadow: `0 6px 14px ${alpha(roles.shadow, 0.15)}`,
                 fontSize: { xs: 52, sm: 64 },
                 cursor: held ? "grabbing" : "grab",
                 userSelect: "none",

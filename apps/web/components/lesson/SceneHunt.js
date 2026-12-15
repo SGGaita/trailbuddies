@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Box from "@mui/material/Box";
 import { hotspotBox, missLine, tapHotspot } from "@trailbuddies/domain";
-import { colors } from "@trailbuddies/tokens";
+import { colors, roles } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import { speak } from "@/lib/speech";
 import { ItemFace } from "@/components/MediaImage";
@@ -149,7 +149,7 @@ export default function SceneHunt({ step, hint, done, onTry, e2e, band, voice, b
                 px: 1.25,
                 py: 0.75,
                 borderRadius: 4.5,
-                bgcolor: got ? colors.leaf.soft : "#fff",
+                bgcolor: got ? colors.leaf.soft : roles.surface,
                 border: `3px solid ${now ? colors.sun.main : got ? colors.leaf.main : colors.sand}`,
                 fontWeight: 700,
                 fontSize: { xs: 14, sm: 16 },

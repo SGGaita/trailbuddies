@@ -9,7 +9,7 @@ import TextField from "@mui/material/TextField";
 import MenuItem from "@mui/material/MenuItem";
 import Typography from "@mui/material/Typography";
 import Alert from "@mui/material/Alert";
-import { colors, avatarColors } from "@trailbuddies/tokens";
+import { avatarColors, colors, roles } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import { ageFrom, MIN_AGE, bandForAge, isAdult, firstNameOnly } from "@trailbuddies/domain";
 import { useFamily } from "@/lib/store";
@@ -215,7 +215,7 @@ export default function Learners() {
                     height: 40,
                     borderRadius: "50%",
                     bgcolor: avatarColors[c],
-                    border: `3px solid ${form.color === c ? colors.ink : "#fff"}`,
+                    border: `3px solid ${form.color === c ? colors.ink : roles.surface}`,
                     boxShadow: form.color === c ? `0 0 0 2px ${avatarColors[c]}` : "none",
                     cursor: "pointer",
                   }}

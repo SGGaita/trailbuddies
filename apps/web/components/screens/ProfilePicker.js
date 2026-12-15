@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
-import { avatarColors, colors } from "@trailbuddies/tokens";
+import { alpha, art, avatarColors, colors, roles } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import { ageFrom, bandForAge, isAdult } from "@trailbuddies/domain";
 import { useFamily } from "@/lib/store";
@@ -79,7 +79,7 @@ export default function ProfilePicker() {
 
   return (
     <Box sx={{ minHeight: "100dvh", bgcolor: colors.cream, color: colors.ink }}>
-      <Box component="header" sx={{ bgcolor: "#fffaf0", borderBottom: `1px solid ${colors.line}` }}>
+      <Box component="header" sx={{ bgcolor: roles.paper, borderBottom: `1px solid ${colors.line}` }}>
         <Box
           sx={{
             maxWidth: 1240,
@@ -96,13 +96,13 @@ export default function ProfilePicker() {
           {/* CMS-16: the published wordmark, or the name in the brand's colours */}
           <Wordmark height={32} sx={{ maxWidth: { xs: 130, sm: 220 }, objectFit: "contain", objectPosition: "left center" }} />
           <Box sx={{ flex: 1 }} />
-          <InstallButton compact sx={{ borderWidth: 2, bgcolor: "#fffaf0", borderRadius: 99, flexShrink: 0, px: { xs: 1.25, sm: 2 }, minHeight: 44 }} />
+          <InstallButton compact sx={{ borderWidth: 2, bgcolor: roles.paper, borderRadius: 99, flexShrink: 0, px: { xs: 1.25, sm: 2 }, minHeight: 44 }} />
           <Button
             component={Link}
             href={grownUps}
             variant="outlined"
             startIcon={<Icon name="lock" size={17} />}
-            sx={{ borderWidth: 2, bgcolor: "#fffaf0", borderRadius: 99, flexShrink: 0 }}
+            sx={{ borderWidth: 2, bgcolor: roles.paper, borderRadius: 99, flexShrink: 0 }}
           >
             {t("learner.grownUps")}
           </Button>
@@ -117,7 +117,7 @@ export default function ProfilePicker() {
           pt: { xs: 3, sm: classroom ? 3 : 6, lg: classroom ? 4 : 8 },
           pb: { xs: 4, sm: 8 },
           background:
-            "linear-gradient(180deg, #fff5e3f7 0%, #fff5e3c9 37%, #fff5e329 100%), url('/buddy-picker/trail.webp') center bottom / cover no-repeat",
+            `linear-gradient(180deg, ${alpha(colors.cream, 0.97)} 0%, ${alpha(colors.cream, 0.79)} 37%, ${alpha(colors.cream, 0.16)} 100%), url('/buddy-picker/trail.webp') center bottom / cover no-repeat`,
         }}
       >
         <Box
@@ -209,12 +209,12 @@ export default function ProfilePicker() {
                     flexDirection: { xs: "row", sm: classroom ? "row" : "column" },
                     alignItems: { xs: "center", sm: classroom ? "center" : "stretch" },
                     color: colors.ink,
-                    bgcolor: "#fffdf6",
+                    bgcolor: roles.paperLight,
                     textAlign: "left",
                     cursor: "pointer",
-                    border: "2px solid color-mix(in srgb, var(--profile-color) 30%, #eadfc4)",
+                    border: `2px solid color-mix(in srgb, var(--profile-color) 30%, ${art.profile.border})`,
                     borderRadius: 5.5,
-                    boxShadow: "0 5px 0 #71613a26, 0 10px 24px #5e58221a",
+                    boxShadow: `0 5px 0 ${alpha(art.shadows.olive, 0.15)}, 0 10px 24px ${alpha(art.shadows.moss, 0.1)}`,
                     transition: "transform 160ms ease, border-color 160ms ease",
                     "&:hover": { borderColor: "var(--profile-color)", transform: "translateY(-2px)" },
                     "&:focus-visible": { outline: `3px solid ${colors.primary.deep}`, outlineOffset: 3 },
@@ -239,7 +239,7 @@ export default function ProfilePicker() {
                       width: { xs: 66, sm: classroom ? 70 : "100%" },
                       minHeight: { xs: 66, sm: classroom ? 70 : 152 },
                       background:
-                        "radial-gradient(ellipse at 50% 65%, #ffffffa8, transparent 70%), color-mix(in srgb, var(--profile-color) 23%, #fff4d9)",
+                        `radial-gradient(ellipse at 50% 65%, ${alpha(roles.surface, 0.66)}, transparent 70%), color-mix(in srgb, var(--profile-color) 23%, ${art.profile.glow})`,
                       "& .profile-avatar": { display: { xs: "grid", sm: classroom ? "grid" : "none" } },
                       "& .profile-scene": { display: { xs: "none", sm: classroom ? "none" : "flex" } },
                     }}

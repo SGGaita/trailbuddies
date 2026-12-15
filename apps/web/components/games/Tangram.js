@@ -2,7 +2,7 @@
 import { useEffect, useEffectEvent, useState } from "react";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
-import { colors } from "@trailbuddies/tokens";
+import { art, colors } from "@trailbuddies/tokens";
 import { t } from "@trailbuddies/i18n";
 import { fitShape, rng, tangramGame } from "@trailbuddies/domain";
 import { playSound } from "@/lib/sounds";
@@ -43,7 +43,7 @@ export function ShapeSvg({ shape, x, y, w, h, dir, ...rest }) {
   return null;
 }
 
-const TRAY_COLOUR = { circle: "#8ecae6", square: "#f4a261", triangle: "#e63946", rectangle: "#43aa3b", oval: "#ffb703", star: "#ffd60a", heart: "#ff8fab" };
+const TRAY_COLOUR = art.tangram;
 const DIMS = { circle: [70, 70], square: [70, 70], triangle: [76, 70], rectangle: [86, 52], oval: [86, 56], star: [76, 76], heart: [72, 68] };
 
 /**
@@ -129,7 +129,7 @@ export default function Tangram({ learner, seed, say, onDone }) {
                 data-filled={on ? "1" : undefined}
                 className={!on && hintShape && i === nextIdx ? "glow" : undefined}
                 fill={on ? p.colour : "none"}
-                stroke={on ? "#264653" : "#9a8f7a"}
+                stroke={on ? art.tangram.outline : art.tangram.hint}
                 strokeWidth={on ? 1.2 : 1.6}
                 strokeDasharray={on ? undefined : "3 2.5"}
               />
@@ -153,7 +153,7 @@ export default function Tangram({ learner, seed, say, onDone }) {
                 sx={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 0.5, p: 1, borderRadius: 4.5, border: `3px solid ${glow ? colors.sun.main : colors.line}`, bgcolor: "background.paper", cursor: "pointer", font: "inherit", color: "text.primary" }}
               >
                 <svg viewBox="0 0 100 100" width="56" height="56" aria-hidden="true">
-                  <ShapeSvg shape={shape} x={(100 - w) / 2} y={(100 - h) / 2} w={w} h={h} fill={TRAY_COLOUR[shape]} stroke="#264653" strokeWidth={3} />
+                  <ShapeSvg shape={shape} x={(100 - w) / 2} y={(100 - h) / 2} w={w} h={h} fill={TRAY_COLOUR[shape]} stroke={art.tangram.outline} strokeWidth={3} />
                 </svg>
                 <Box component="span" sx={{ fontWeight: 800, fontSize: { xs: 14, sm: 16 } }}>
                   {shape}

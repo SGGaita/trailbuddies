@@ -6,7 +6,7 @@ import Card from "@mui/material/Card";
 import Typography from "@mui/material/Typography";
 import { BRAND_SLOTS, BRAND_TYPES, brandProblem, can } from "@trailbuddies/domain";
 import { t } from "@trailbuddies/i18n";
-import { colors } from "@trailbuddies/tokens";
+import { colors, roles } from "@trailbuddies/tokens";
 import { Pill } from "@/components/builder/parts";
 import SectionLabel from "@/components/SectionLabel";
 import { api } from "@/lib/account";
@@ -109,7 +109,7 @@ export default function BrandAssets() {
                         display: "grid",
                         placeItems: "center",
                         // A checkerboard shows which parts are see-through.
-                        background: `repeating-conic-gradient(${colors.sand} 0 25%, #fff 0 50%) 50% / 16px 16px`,
+                        background: `repeating-conic-gradient(${colors.sand} 0 25%, ${roles.surface} 0 50%) 50% / 16px 16px`,
                         border: `1px solid ${colors.line}`,
                         overflow: "hidden",
                       }}
