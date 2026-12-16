@@ -194,7 +194,7 @@ test("parent home", async ({ page }, testInfo) => {
   await expect(page.getByRole("heading", { name: "Difficulty" })).toBeVisible();
 });
 
-test("teacher and placeholder screens", async ({ page }, testInfo) => {
+test("teacher screens", async ({ page }, testInfo) => {
   // Teacher home is real since Sprint 9 (sprint9.spec.js); later teacher screens are placeholders.
   await demo(page);
   await page.goto("/teach/assign");
@@ -202,9 +202,7 @@ test("teacher and placeholder screens", async ({ page }, testInfo) => {
   await expect(page.getByRole("heading", { level: 1, name: "Assign work" })).toBeVisible();
   await noSideScroll(page);
   await shot(page, testInfo, "6-teach");
-  await page.goto("/play/more/room");
-  await expect(page.getByRole("heading", { name: "Treasure room" }).first()).toBeVisible();
-  await noSideScroll(page);
+  // The treasure room is real since RWD-06 (rwd06.spec.js).
 });
 
 test("service worker and manifest are served", async ({ request }) => {
