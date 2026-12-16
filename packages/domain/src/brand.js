@@ -34,10 +34,50 @@ export const ROOM_ART = [
   "floor-tiles",
 ];
 
+/** RWD-07: stickers staff can replace with a picture ("sticker.<id>"); same ids as economy.json's albums. */
+export const STICKER_ART = [
+  "ocean-fish",
+  "ocean-octopus",
+  "ocean-whale",
+  "ocean-crab",
+  "ocean-starfish",
+  "ocean-turtle",
+  "ocean-jellyfish",
+  "ocean-shell",
+  "ocean-dolphin",
+  "ocean-seahorse",
+  "ocean-shark",
+  "ocean-boat",
+  "safari-lion",
+  "safari-elephant",
+  "safari-giraffe",
+  "safari-zebra",
+  "safari-hippo",
+  "safari-monkey",
+  "safari-rhino",
+  "safari-cheetah",
+  "safari-parrot",
+  "safari-tree",
+  "safari-tent",
+  "safari-sun",
+  "space-rocket",
+  "space-moon",
+  "space-planet",
+  "space-star",
+  "space-comet",
+  "space-astronaut",
+  "space-alien",
+  "space-ufo",
+  "space-satellite",
+  "space-telescope",
+  "space-earth",
+  "space-meteor",
+];
+
 /**
  * Every brand slot. `whole`: kept whole, fitted inside `out` px; `square`: centre square of
  * `out` px. `min`: the smallest the upload may be (the shorter side for whole pictures).
- * @type {{ id: string, group: "brand" | "nav" | "room", shape: "whole" | "square", out: number, min: number }[]}
+ * @type {{ id: string, group: "brand" | "nav" | "room" | "stickers", shape: "whole" | "square", out: number, min: number }[]}
  */
 export const BRAND_SLOTS = [
   { id: "logo", group: "brand", shape: "whole", out: 1200, min: 300 },
@@ -48,6 +88,7 @@ export const BRAND_SLOTS = [
     items.map((item) => ({ id: `${area}.${item}`, group: /** @type {"nav"} */ ("nav"), shape: /** @type {"square"} */ ("square"), out: 256, min: 96 })),
   ),
   ...ROOM_ART.map((id) => ({ id: `room.${id}`, group: /** @type {"room"} */ ("room"), shape: /** @type {"square"} */ ("square"), out: 512, min: 128 })),
+  ...STICKER_ART.map((id) => ({ id: `sticker.${id}`, group: /** @type {"stickers"} */ ("stickers"), shape: /** @type {"square"} */ ("square"), out: 256, min: 96 })),
 ];
 
 /** PNG and WebP only: they keep see-through backgrounds, and can't carry scripts like SVG. */

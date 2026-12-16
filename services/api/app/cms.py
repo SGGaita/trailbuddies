@@ -67,6 +67,45 @@ ROOM_ART = (
     "floor-carpet",
     "floor-tiles",
 )
+# RWD-07: stickers staff can replace with a picture (same as economy.json's albums).
+STICKER_ART = (
+    "ocean-fish",
+    "ocean-octopus",
+    "ocean-whale",
+    "ocean-crab",
+    "ocean-starfish",
+    "ocean-turtle",
+    "ocean-jellyfish",
+    "ocean-shell",
+    "ocean-dolphin",
+    "ocean-seahorse",
+    "ocean-shark",
+    "ocean-boat",
+    "safari-lion",
+    "safari-elephant",
+    "safari-giraffe",
+    "safari-zebra",
+    "safari-hippo",
+    "safari-monkey",
+    "safari-rhino",
+    "safari-cheetah",
+    "safari-parrot",
+    "safari-tree",
+    "safari-tent",
+    "safari-sun",
+    "space-rocket",
+    "space-moon",
+    "space-planet",
+    "space-star",
+    "space-comet",
+    "space-astronaut",
+    "space-alien",
+    "space-ufo",
+    "space-satellite",
+    "space-telescope",
+    "space-earth",
+    "space-meteor",
+)
 # Same as packages/domain/src/brand.js: (slot, shape, smallest side).
 BRAND_SLOTS = (
     ("logo", "whole", 300),
@@ -75,6 +114,7 @@ BRAND_SLOTS = (
     ("splash", "whole", 600),
     *((f"{area}.{item}", "square", 96) for area, items in NAV_ICONS.items() for item in items),
     *((f"room.{item}", "square", 128) for item in ROOM_ART),
+    *((f"sticker.{item}", "square", 96) for item in STICKER_ART),
 )
 BRAND_SLOT_IDS = tuple(s[0] for s in BRAND_SLOTS)
 SOUND_SLOTS = (
