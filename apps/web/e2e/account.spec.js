@@ -160,6 +160,7 @@ test("a parent signs up, sets up the family in 7 steps and hands over", async ({
       "picture_lock",
       "placement",
       "removing_at",
+      "room", // RWD-06: thing ids in spots, wallpaper and floor only
       "updated_at",
       "wish",
     ].sort(),
