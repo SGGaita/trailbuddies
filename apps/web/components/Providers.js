@@ -6,6 +6,7 @@ import { THEME_STORAGE_KEY } from "@/lib/themeMode";
 import DataBoot from "@/components/DataBoot";
 import AccessBoot from "@/components/AccessBoot";
 import Splash from "@/components/brand/Splash";
+import LearnerTheme from "@/components/LearnerTheme";
 
 export default function Providers({ children }) {
   return (
@@ -13,6 +14,7 @@ export default function Providers({ children }) {
       <CssBaseline />
       <DataBoot />
       <AccessBoot />
+      <LearnerTheme />
       {children}
       <Splash />
     </ThemeProvider>

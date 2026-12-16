@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import IconButton from "@mui/material/IconButton";
@@ -34,7 +34,7 @@ const MONTHS = [
   "December",
 ];
 
-const blank = (color = "coral") => ({ name: "", month: "", year: "", color });
+const blank = (color = "coral") => ({ name: "", month: "", year: "", color, adult: false });
 
 /** Step 4: who's learning? First name or nickname, birth month and year, a colour. */
 export default function Learners() {
@@ -47,7 +47,11 @@ export default function Learners() {
   const unlockGate = useFamily((s) => s.unlockGate);
   const family = useFamily((s) => s.family);
   const viewer = family?.role === "viewer";
-  const [form, setForm] = useState(blank());
+  // ONB-08: /start/learners?me=1 (from family Settings) opens straight on "Add me too".
+  const me = useSearchParams().get("me") === "1";
+  const [edited, setForm] = useState(/** @type {ReturnType<typeof blank> | null} */ (null));
+  // Until the form is touched, ?me=1 (from family Settings) shows "Add me too" ready to save.
+  const form = edited ?? (me ? { ...blank("night"), name: user?.name || "", adult: true } : blank());
   const [error, setError] = useState("");
   const yearRef = useRef(null);
   if (!ok) return <Loading />;
@@ -64,6 +68,13 @@ export default function Learners() {
     if (full) return;
     const name = nick.name;
     if (!name) return setError(t("start.learnerName"));
+    if (form.adult) {
+      // ONB-08: an adult needs no birth date; the profile is simply "Adult learner".
+      addLearner({ name, birth: null, color: form.color });
+      setForm(blank());
+      setError("");
+      return;
+    }
     if (!form.month || !form.year) return setError(`${t("start.birthMonth")} · ${t("start.birthYear")}`);
     const birth = { year: Number(form.year), month: Number(form.month) };
     if (ageFrom(birth) < MIN_AGE) return setError(t("start.tooYoung"));
@@ -73,8 +84,8 @@ export default function Learners() {
     setForm(blank(colours[(learners.length + 1) % colours.length]));
   };
   const addMe = () => {
-    setForm({ ...blank("night"), name: user?.name || "" });
-    setTimeout(() => yearRef.current?.focus(), 0);
+    setForm({ ...blank("night"), name: user?.name || "", adult: true });
+    setError("");
   };
 
   return (
@@ -168,33 +179,44 @@ export default function Learners() {
               slotProps={{ htmlInput: { maxLength: 40 } }}
               helperText={nick.trimmed ? t("start.nicknameEnough", { name: nick.name }) : " "}
             />
-            <TextField
-              select
-              label={t("start.birthMonth")}
-              value={form.month}
-              onChange={(e) => setForm({ ...form, month: e.target.value })}
-              sx={{ bgcolor: "background.paper", borderRadius: 3.5 }}
-            >
-              {MONTHS.map((m, i) => (
-                <MenuItem key={m} value={String(i + 1)}>
-                  {m}
-                </MenuItem>
-              ))}
-            </TextField>
-            <TextField
-              select
-              label={t("start.birthYear")}
-              value={form.year}
-              inputRef={yearRef}
-              onChange={(e) => setForm({ ...form, year: e.target.value })}
-              sx={{ bgcolor: "background.paper", borderRadius: 3.5 }}
-            >
-              {years.map((y) => (
-                <MenuItem key={y} value={String(y)}>
-                  {y}
-                </MenuItem>
-              ))}
-            </TextField>
+            {form.adult ? (
+              <Box sx={{ gridColumn: { xs: "1 / -1", sm: "span 2" }, display: "flex", flexDirection: "column", justifyContent: "center", gap: 0.5 }} data-adult-form="">
+                <Typography sx={{ fontWeight: 800 }}>{t("start.adultNoBirth")}</Typography>
+                <Button size="small" sx={{ alignSelf: "flex-start", minHeight: 36, px: 1 }} onClick={() => setForm({ ...form, adult: false })}>
+                  {t("start.adultUseBirth")}
+                </Button>
+              </Box>
+            ) : (
+              <>
+              <TextField
+                select
+                label={t("start.birthMonth")}
+                value={form.month}
+                onChange={(e) => setForm({ ...form, month: e.target.value })}
+                sx={{ bgcolor: "background.paper", borderRadius: 3.5 }}
+              >
+                {MONTHS.map((m, i) => (
+                  <MenuItem key={m} value={String(i + 1)}>
+                    {m}
+                  </MenuItem>
+                ))}
+              </TextField>
+              <TextField
+                select
+                label={t("start.birthYear")}
+                value={form.year}
+                inputRef={yearRef}
+                onChange={(e) => setForm({ ...form, year: e.target.value })}
+                sx={{ bgcolor: "background.paper", borderRadius: 3.5 }}
+              >
+                {years.map((y) => (
+                  <MenuItem key={y} value={String(y)}>
+                    {y}
+                  </MenuItem>
+                ))}
+              </TextField>
+              </>
+            )}
             <Box
               role="radiogroup"
               aria-label={t("start.colour")}
@@ -223,7 +245,7 @@ export default function Learners() {
               ))}
             </Box>
             <Button type="submit" variant="contained" sx={{ gridColumn: "1 / -1" }}>
-              {t("start.addLearner")}
+              {form.adult ? t("start.addMeSave") : t("start.addLearner")}
             </Button>
           </Box>
           <Button variant="outlined" sx={{ borderWidth: 2, alignSelf: "flex-start" }} onClick={addMe}>

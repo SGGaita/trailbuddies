@@ -86,7 +86,9 @@ test("a parent signs up, sets up the family in 7 steps and hands over", async ({
   await expect(page.getByText("Age 6 · sprout")).toBeVisible();
   await page.getByRole("button", { name: "Add me too" }).click();
   await expect(page.getByLabel("First name or nickname")).toHaveValue("Grace");
-  await addChild("Grace", "April", "1985");
+  // ONB-08: an adult needs no birth date.
+  await expect(page.getByText("Adult learner (18 or over), no birth date needed")).toBeVisible();
+  await page.getByRole("button", { name: "Add me as a learner" }).click();
   await expect(page.getByText("Adult learner")).toBeVisible();
   await noSideScroll(page);
   await shot(page, testInfo, "o5-learners");

@@ -34,10 +34,10 @@ test("older learners get the coach tone and can make their buddy quiet; young on
   await expect(page.locator('svg[data-style="playful"]:visible').first()).toBeVisible();
   await expect(page.locator("[data-ask-buddy]")).toHaveCount(0);
 
-  // Joseph (an adult): the same Kiki, calmer, greeting him in the coach's words.
+  // Joseph (an adult): the same Kiki, calmer, greeting him as a study partner (ONB-08).
   await as(page, "Joseph");
   await page.goto("/play/map");
-  const greeting = /^(Last time: .+\. Up next: .+\.|You finished .+\. .+ is next if you're up for it\.|Welcome back\.|Back again, nice\.|Welcome back\. Ready when you are\.|Good to see you again\. Let's pick up where we left off\.)$/;
+  const greeting = /^(Last time we did .+\. .+ is next\.|We finished .+\. Ready for .+\?|Back for more, nice\.|Welcome back\.|Good to see you\. Shall we carry on\?|Welcome back\. Let's pick up where we stopped\.)$/;
   await expect(page.getByText(greeting).first()).toBeVisible();
   await expect(page.locator('svg[aria-label="Kiki the turtle"]:visible').first()).toHaveAttribute("data-style", "coach");
   await shot(page, testInfo, "bud10-coach-map");

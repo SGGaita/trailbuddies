@@ -124,7 +124,7 @@ export default function LessonComplete({ lesson, outcome, learner, goal, back, p
         {legendary ? t("legendary.title") : trophy ? t("done.trophy") : review ? t("done.review") : t("done.title")}
       </Typography>
       {(trophy || legendary) && (
-        <Box aria-hidden="true" className="starpop" sx={{ fontSize: 72, lineHeight: 1 }}>
+        <Box aria-hidden="true" className={learner.adult ? undefined : "starpop"} sx={{ fontSize: 72, lineHeight: 1 }}>
           {legendary ? "👑" : "🏆"}
         </Box>
       )}
@@ -136,7 +136,8 @@ export default function LessonComplete({ lesson, outcome, learner, goal, back, p
         {[1, 2, 3].map((n) => (
           <Box
             key={n}
-            className={n <= outcome.stars ? "starpop" : undefined}
+            // ONB-08: adults see the stars without the pop.
+            className={n <= outcome.stars && !learner.adult ? "starpop" : undefined}
             sx={{
               fontSize: { xs: 56, sm: 72 },
               lineHeight: 1,

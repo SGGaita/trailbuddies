@@ -65,6 +65,25 @@ def test_learner_data_is_minimal_and_validated(client, outbox):
     assert client.put(f"/families/{fam['id']}/learners/not-a-ulid", json=learner_body()).status_code == 422
 
 
+def test_adult_added_with_add_me_too_may_skip_the_birth_date(client, outbox):
+    """ONB-08: an adult may give no birth date; a learner never has half of one."""
+    fam = family_with_consent(client, outbox)
+    url = f"/families/{fam['id']}/learners/{LEARNER}"
+    r = client.put(url, json=learner_body(name="Grace", birth_year=None, birth_month=None))
+    assert r.status_code == 200, r.text
+    assert r.json()["birth_year"] is None and r.json()["birth_month"] is None
+    learner = client.get(f"/families/{fam['id']}").json()["learners"][0]
+    assert learner["birth_year"] is None
+    assert (
+        client.put(url, json=learner_body(birth_year=2018, birth_month=None, updated_at=LATER)).status_code
+        == 422
+    )
+    assert (
+        client.put(url, json=learner_body(birth_year=None, birth_month=4, updated_at=LATER)).status_code
+        == 422
+    )
+
+
 def test_family_settings_and_pin_last_edit_wins(client, outbox):
     fam = family_with_consent(client, outbox)
     url = f"/families/{fam['id']}"

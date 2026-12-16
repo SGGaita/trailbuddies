@@ -1,0 +1,102 @@
+{
+  "schema": "buddy-script/1",
+  "buddy": "partner",
+  "lang": "en",
+  "events": {
+    "greet.first": [
+      "Hi, I'm your study partner. Let's learn something together."
+    ],
+    "greet.back": [
+      "Good to see you. Shall we carry on?",
+      "Welcome back. Let's pick up where we stopped."
+    ],
+    "greet.again": [
+      "Back for more, nice.",
+      "Welcome back."
+    ],
+    "greet.today": [
+      "Last time we did {last}. {next} is next.",
+      "We finished {last}. Ready for {next}?"
+    ],
+    "greet.today-new": [
+      "Hi, I'm your study partner. Let's learn something together."
+    ],
+    "map.pick": [
+      "What shall we study today?"
+    ],
+    "trail.start": [
+      "Our next lesson is ready when you are."
+    ],
+    "trail.locked": [
+      "This part opens after the trophy lesson."
+    ],
+    "lesson.correct": [
+      "That's it.",
+      "Yes, exactly.",
+      "Right."
+    ],
+    "lesson.repeat": [
+      "Let's hear it once more."
+    ],
+    "lesson.eliminate": [
+      "Nearly. I've crossed one option out for us."
+    ],
+    "lesson.reveal": [
+      "This one's the answer. Tap it and we'll keep going."
+    ],
+    "lesson.done": [
+      "Lesson done. Nice work."
+    ],
+    "lesson.kept-going": [
+      "That was a tough one and you kept at it. That's how it sticks."
+    ],
+    "lesson.goal": [
+      "That's your goal for today. Well done."
+    ],
+    "lesson.trophy": [
+      "Trophy lesson done. The next stretch is open."
+    ],
+    "lesson.leave": [
+      "Taking a break? Your answers are saved."
+    ],
+    "lesson.perfect": [
+      "Every answer right first time. Great session."
+    ],
+    "trail.unlocked": [
+      "We've opened the next part of the trail."
+    ],
+    "badge.earned": [
+      "You earned a badge: {badge}."
+    ],
+    "badge.secret": [
+      "You found a hidden badge: {badge}."
+    ],
+    "game.done": [
+      "Good game."
+    ],
+    "games.pick": [
+      "Pick a game, then a topic we've covered."
+    ],
+    "rest.goodbye": [
+      "That's the time you set for today. See you next time."
+    ],
+    "island.hello": [
+      "Here's what your family has shared with you."
+    ],
+    "shop.need-more": [
+      "{n} more treasures and it's yours."
+    ],
+    "shop.bought": [
+      "The {item} suits you."
+    ],
+    "trail.trophy": [
+      "Trail finished. The trophy's yours."
+    ],
+    "trail.next": [
+      "The next stop is the highlighted one."
+    ],
+    "calm.oops": [
+      "Something went wrong. Let's try that again."
+    ]
+  }
+}
