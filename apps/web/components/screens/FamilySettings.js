@@ -430,6 +430,9 @@ export default function FamilySettings() {
               <Button component={Link} href="/start/learners" variant="outlined" sx={{ borderWidth: 2 }}>
                 {t("start.addLearner")}
               </Button>
+              <Button component={Link} href="/start/learners?me=1" variant="outlined" sx={{ borderWidth: 2 }}>
+                {t("start.addMe")}
+              </Button>
               <Button component={Link} href="/start/interests">
                 {t("start.interestsTitle")}
               </Button>

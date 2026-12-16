@@ -162,3 +162,11 @@ test("BUD-10: older learners hear the coach tone, from every buddy, and the rest
   for (const lines of Object.values(buddyScripts().coach.events))
     for (const l of lines) expect(l).not.toMatch(/\{name\}|friend|Hooray|Wow/);
 });
+
+test("ONB-08: adults hear the study-partner tone, falling back to the coach and the buddy", () => {
+  expect(buddyLine("lesson.correct", {}, 0, "zip:partner")).toBe("That's it.");
+  expect(buddyLine("badge.earned", { badge: "Counter" }, 0, "kiki:partner")).toBe("You earned a badge: Counter.");
+  expect(linesFor("buddy.intro", { buddy: "zip:partner" })[0]).toMatch(/Zip the robot/);
+  for (const lines of Object.values(buddyScripts().partner.events))
+    for (const line of lines) expect(line).not.toMatch(/\{name\}|little|yay|super ?star/i);
+});

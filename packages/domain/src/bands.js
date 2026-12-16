@@ -16,12 +16,17 @@ export const BANDS = /** @type {const} */ ([
 /** Youngest age the app is for. */
 export const MIN_AGE = 3;
 
+/** ONB-08: adults ("Add me too") may skip their birth date; they count as this age. */
+export const ADULT_AGE = 18;
+
 /**
- * Whole years between a birth month/year and a date.
- * @param {{ year: number, month: number }} birth month is 1–12
+ * Whole years between a birth month/year and a date. No birth date means an adult who chose
+ * not to give one ("Add me too", ONB-08).
+ * @param {{ year: number, month: number } | null | undefined} birth month is 1–12
  * @param {Date} [on]
  */
 export function ageFrom(birth, on = new Date()) {
+  if (!birth || !birth.year) return ADULT_AGE;
   let age = on.getFullYear() - birth.year;
   if (on.getMonth() + 1 < birth.month) age -= 1;
   return age;
@@ -41,19 +46,27 @@ export function bandForAge(age) {
 }
 
 /** @param {number} age */
-export const isAdult = (age) => age >= 18;
+export const isAdult = (age) => age >= ADULT_AGE;
 
 /** BUD-10: from 8 the buddy talks like a coach (grown-up tone, calmer movement). */
 export const COACH_AGE = 8;
 /** BUD-10: teens and adults can set their buddy to quiet. */
 export const QUIET_AGE = 13;
-/** "coach" from 8, otherwise "playful". @param {number} age */
-export const buddyStyle = (age) => (age >= COACH_AGE ? "coach" : "playful");
 /**
- * The key buddy lines are looked up by: the buddy, with ":coach" from 8 (BUD-10).
+ * "partner" for adults (ONB-08, a study partner), "coach" from 8 (BUD-10), otherwise "playful".
+ * @param {number} age
+ */
+export const buddyStyle = (age) => (age >= ADULT_AGE ? "partner" : age >= COACH_AGE ? "coach" : "playful");
+/**
+ * The key buddy lines are looked up by: the buddy, with ":coach" from 8 (BUD-10) and
+ * ":partner" from 18 (ONB-08).
  * @param {string | null | undefined} buddy @param {number} age
  */
-export const buddyVoice = (buddy, age) => (buddy ? (age >= COACH_AGE ? `${buddy}:coach` : buddy) : age >= COACH_AGE ? "zip:coach" : null);
+export const buddyVoice = (buddy, age) => {
+  const style = buddyStyle(age);
+  if (style === "playful") return buddy || null;
+  return `${buddy || "zip"}:${style}`;
+};
 /** Quiet buddy (BUD-10): a teen or adult who chose it. @param {number} age @param {string | null | undefined} mode */
 export const buddyQuiet = (age, mode) => age >= QUIET_AGE && mode === "quiet";
 

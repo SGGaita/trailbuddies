@@ -16,8 +16,9 @@ const get = () => useFamily.getState();
 /** Store learner ↔ API learner. Children's records hold only these fields. */
 export const learnerToApi = (l) => ({
   name: l.name,
-  birth_year: l.birth.year,
-  birth_month: l.birth.month,
+  // ONB-08: an adult added with "Add me too" may have no birth date.
+  birth_year: l.birth?.year ?? null,
+  birth_month: l.birth?.month ?? null,
   avatar_color: l.color,
   buddy: l.buddy || null,
   outfit: l.outfit || {},
@@ -36,7 +37,7 @@ export const learnerToApi = (l) => ({
 export const learnerFromApi = (a) => ({
   id: a.id,
   name: a.name,
-  birth: { year: a.birth_year, month: a.birth_month },
+  birth: a.birth_year ? { year: a.birth_year, month: a.birth_month } : null,
   color: a.avatar_color,
   buddy: a.buddy,
   outfit: a.outfit,

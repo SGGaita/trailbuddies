@@ -179,8 +179,8 @@ class LessonPlan(Strict):
 
 class LearnerIn(Strict):
     name: str = Field(min_length=1, max_length=40)
-    birth_year: int = Field(ge=1900)
-    birth_month: int = Field(ge=1, le=12)
+    birth_year: int | None = Field(default=None, ge=1900, description="null only for an adult (ONB-08)")
+    birth_month: int | None = Field(default=None, ge=1, le=12)
     avatar_color: AvatarColor = "leaf"
     buddy: BuddyId | None = None
     outfit: dict[str, str] = Field(default_factory=dict, max_length=6)
@@ -218,10 +218,17 @@ class LearnerIn(Strict):
 
     @field_validator("birth_year")
     @classmethod
-    def not_future(cls, v: int) -> int:
-        if v > datetime.now(UTC).year:
+    def not_future(cls, v: int | None) -> int | None:
+        if v is not None and v > datetime.now(UTC).year:
             raise ValueError("birth year is in the future")
         return v
+
+    @model_validator(mode="after")
+    def birth_both_or_neither(self):
+        """A child has a birth month and year; an adult (ONB-08) may give neither, never just one."""
+        if (self.birth_year is None) != (self.birth_month is None):
+            raise ValueError("give both birth month and year, or neither for an adult")
+        return self
 
 
 class InviteIn(Strict):

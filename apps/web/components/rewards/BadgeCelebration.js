@@ -38,6 +38,8 @@ export default function BadgeCelebration({ badges, learner, voice, onDone }) {
   const upgrade = Boolean(badge?.previousTier);
   // BDG-05: a secret badge gets its own heading, line and the buddy's special dance.
   const secret = !upgrade && isSecret(badge);
+  // ONB-08: adults get a calm card, no rays or confetti.
+  const calm = Boolean(learner.adult);
   const heading = t(upgrade ? "badges.upgraded" : secret ? "badges.secret" : "badges.new");
   const name = upgrade ? `${badge.name} · ${t(`badges.${badge.tier}`)}` : badge?.name;
   const message = badge?.custom?.note || "";
@@ -85,8 +87,8 @@ export default function BadgeCelebration({ badges, learner, voice, onDone }) {
         backgroundImage: `radial-gradient(circle at 50% 34%, ${colors.lavender} 0%, ${colors.berry.main} 30%, ${colors.berry.deep} 70%, ${REWARD_DARK} 100%)`,
       }}
     >
-      {!upgrade && <Box className="badge-rays" aria-hidden="true" />}
-      <Box className="conf" aria-hidden="true">
+      {!upgrade && !calm && <Box className="badge-rays" aria-hidden="true" />}
+      <Box className="conf" aria-hidden="true" sx={calm ? { display: "none" } : undefined}>
         {(upgrade ? CONFETTI.slice(0, 8) : CONFETTI).map((c, n) => (
           <i
             key={n}

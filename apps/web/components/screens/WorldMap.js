@@ -125,6 +125,8 @@ function MapStop({ x, y, id, island, art, title, subtitle, href, onClick, childr
             fontWeight: 800,
             fontSize: { sm: 16, md: 20 },
             lineHeight: 1.1,
+            // The parchment label stays light at night, so its title stays navy.
+            color: artTokens.map.labelTitle,
           }}
         >
           {title}
@@ -300,6 +302,7 @@ function MoreTrails({ map, sectionCount }) {
         height: 48,
         mt: "-48px",
         bgcolor: artTokens.map.label,
+        color: artTokens.map.labelTitle,
       }}
     >
       {t("map.moreTrails")} ↓

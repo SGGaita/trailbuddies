@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { hashPin } from "@trailbuddies/domain";
 import { newServer, fakeApi, seedServer } from "./fakeApi.js";
 import { shot, noSideScroll, watchErrors, demo, passGate } from "./helpers.js";
-import { PRAISE } from "./helpers.js";
+import { PRAISE, settled } from "./helpers.js";
 
 // Sprint 2: sign-up, onboarding (all 7 steps), the parent gate, and sync across devices.
 // Network status lines ("Failed to load resource") are expected when a test goes offline.
@@ -86,7 +86,9 @@ test("a parent signs up, sets up the family in 7 steps and hands over", async ({
   await expect(page.getByText("Age 6 · sprout")).toBeVisible();
   await page.getByRole("button", { name: "Add me too" }).click();
   await expect(page.getByLabel("First name or nickname")).toHaveValue("Grace");
-  await addChild("Grace", "April", "1985");
+  // ONB-08: an adult needs no birth date.
+  await expect(page.getByText("Adult learner (18 or over), no birth date needed")).toBeVisible();
+  await page.getByRole("button", { name: "Add me as a learner" }).click();
   await expect(page.getByText("Adult learner")).toBeVisible();
   await noSideScroll(page);
   await shot(page, testInfo, "o5-learners");
@@ -263,6 +265,9 @@ test("offline: progress waits on the device and is saved when back online", asyn
   await expect(page.getByRole("status")).toContainText(PRAISE);
   await page.getByRole("button", { name: "Stop the lesson" }).click();
   await page.getByRole("button", { name: "Stop", exact: true }).click();
+  // Let the answer reach the device's store before the page reloads (a full load drops
+  // writes still in flight; slow CI runners hit this).
+  await settled(page);
   await page.goto("/family/settings");
   await passGate(page);
   await expect(page.getByText(/Offline\./)).toBeVisible({ timeout: 10_000 });

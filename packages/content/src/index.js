@@ -11,6 +11,7 @@ import tumiEn from "./buddy/en.tumi.json" with { type: "json" };
 import jumboEn from "./buddy/en.jumbo.json" with { type: "json" };
 import kikiEn from "./buddy/en.kiki.json" with { type: "json" };
 import coachEn from "./buddy/en.coach.json" with { type: "json" };
+import partnerEn from "./buddy/en.partner.json" with { type: "json" };
 import builtInBadges from "./badges/built-in.json" with { type: "json" };
 import economy from "./economy.json" with { type: "json" };
 
@@ -194,8 +195,9 @@ export function lessonIds(entry) {
 }
 
 /** Buddy script table (BUD-08): lines by language, buddy and event. Writers add lines in JSON. */
-// BUD-10: "coach" lines are the grown-up tone every buddy uses with learners aged 8 and up.
-const SCRIPTS = { en: { all: buddyEn, zip: zipEn, tumi: tumiEn, jumbo: jumboEn, kiki: kikiEn, coach: coachEn } };
+// BUD-10: "coach" lines are the grown-up tone every buddy uses with learners aged 8 to 17.
+// ONB-08: "partner" lines are the study-partner tone for adult learners (18 and up).
+const SCRIPTS = { en: { all: buddyEn, zip: zipEn, tumi: tumiEn, jumbo: jumboEn, kiki: kikiEn, coach: coachEn, partner: partnerEn } };
 
 /** CMS-09: the buddy scripts for a language, for the voice lines list in /admin. */
 export const buddyScripts = (lang = "en") => SCRIPTS[lang] || SCRIPTS.en;
@@ -209,7 +211,7 @@ const warn = (msg) => {
  * Every line for an event: the buddy's own lines first, then the shared ones, then the
  * generic fallback (with a development warning).
  * @param {string} event
- * @param {{ buddy?: string | null, lang?: string }} [opts] buddy may carry a style: "zip:coach"
+ * @param {{ buddy?: string | null, lang?: string }} [opts] buddy may carry a style: "zip:coach" or "zip:partner"
  * @returns {string[]}
  */
 export function linesFor(event, { buddy, lang = "en" } = {}) {
@@ -217,7 +219,10 @@ export function linesFor(event, { buddy, lang = "en" } = {}) {
   // BUD-10: "zip:coach" is Zip speaking in the coach tone; coach lines come first.
   const [who, style] = String(buddy || "").split(":");
   buddy = who || null;
-  const coach = style === "coach" && table.coach?.events[event];
+  // ONB-08: the partner tone falls back to the coach tone before the buddy's own lines.
+  const partner = style === "partner" && table.partner?.events[event];
+  if (partner?.length) return partner;
+  const coach = (style === "coach" || style === "partner") && table.coach?.events[event];
   if (coach?.length) return coach;
   const own = buddy && table[buddy]?.events[event];
   if (own?.length) return own;

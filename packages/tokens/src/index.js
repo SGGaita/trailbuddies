@@ -204,7 +204,7 @@ export const art = {
   /** Coin faces when not yet earned, and the gold rim. */
   coins: { empty: "#eadfc4", emptyRim: "#d8cba8", rim: "#c98c06" },
   /** The world map: path, labels and the meadow. */
-  map: { path: "#f9e6b8", pathEdge: "#9a733c", label: "#fffbee", labelLine: "#dbc99d", labelInk: "#5e5743", meadow: "#e5e8b5" },
+  map: { path: "#f9e6b8", pathEdge: "#9a733c", label: "#fffbee", labelLine: "#dbc99d", labelInk: "#5e5743", labelTitle: "#173b64", meadow: "#e5e8b5" },
   /** Islands without a picture. */
   island: "#f5ebd3",
   /** Profile cards: border and glow mixed with the learner's colour. */

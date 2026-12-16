@@ -107,8 +107,9 @@ class Learner(Timestamped, Base):
     id: Mapped[str] = mapped_column(ULID, primary_key=True)
     family_id: Mapped[str] = mapped_column(ForeignKey("families.id", ondelete="CASCADE"), index=True)
     name: Mapped[str] = mapped_column(String(40))
-    birth_year: Mapped[int] = mapped_column(Integer)
-    birth_month: Mapped[int] = mapped_column(Integer)
+    # ONB-08: null for an adult added with "Add me too" who skipped the birth date.
+    birth_year: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    birth_month: Mapped[int | None] = mapped_column(Integer, nullable=True)
     avatar_color: Mapped[str] = mapped_column(String(16), default="leaf")
     buddy: Mapped[str | None] = mapped_column(String(16), nullable=True)
     outfit: Mapped[dict] = mapped_column(JSON, default=dict)
