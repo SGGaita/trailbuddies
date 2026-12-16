@@ -110,6 +110,13 @@
     ],
     "calm.oops": [
       "Something went wrong there. Let's try again."
+    ],
+    "birthday": [
+      "Happy birthday. {age} now, nice.",
+      "Happy birthday! {age} today."
+    ],
+    "birthday.stage": [
+      "Happy birthday. At {age} you reach the {band} stage: new subjects start there."
     ]
   }
 }

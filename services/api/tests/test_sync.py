@@ -70,3 +70,11 @@ def test_game_events_sync(client, outbox):
         json={"family_id": fid, "events": [ev(1, type_="game_finished", game="memory", unitId="u")]},
     )
     assert r.json()["accepted"] == [ev(1)["id"]]
+
+
+def test_birthday_events_sync(client, outbox):
+    """FAM-04: a celebrated birthday syncs, so other devices don't celebrate it again."""
+    fid = setup(client, outbox)
+    e = ev(1, type_="birthday_celebrated", age=7, band="explorer", newStage=True)
+    r = client.post("/sync/events", json={"family_id": fid, "events": [e]})
+    assert r.json()["accepted"] == [e["id"]]

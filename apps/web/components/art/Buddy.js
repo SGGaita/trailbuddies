@@ -30,7 +30,8 @@ export default function Buddy({
   // BUD-10: with a learner of 8 or more playing, the same buddy moves more calmly.
   const coach = useFamily((s) => {
     const l = s.learners.find((x) => x.id === s.activeId);
-    return !!l?.birth && ageFrom(l.birth) >= COACH_AGE;
+    // No birth date means an adult (ONB-08).
+    return !!l && ageFrom(l.birth) >= COACH_AGE;
   });
   const candidate = id || selected || fallback;
   const key = Object.hasOwn(BUDDIES, candidate) ? candidate : "zip";

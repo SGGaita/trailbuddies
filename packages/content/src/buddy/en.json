@@ -214,6 +214,13 @@
     "lesson.explain-false": [
       "Right, that's not true! {why}",
       "Good thinking, it's not true! {why}"
+    ],
+    "birthday": [
+      "Happy birthday! You're {age} now. Hooray!",
+      "It's your birthday! {age} years old. Let's celebrate!"
+    ],
+    "birthday.stage": [
+      "Happy birthday! You're {age} now. Welcome to the {band} stage! New trails start there."
     ]
   }
 }

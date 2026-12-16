@@ -7,9 +7,10 @@ import Button from "@mui/material/Button";
 import IconButton from "@mui/material/IconButton";
 import LinearProgress from "@mui/material/LinearProgress";
 import Chip from "@mui/material/Chip";
+import Alert from "@mui/material/Alert";
 import { colors } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
-import { ageFrom, bandForAge, grownUpQueue, isAdult, totalStars, weekSummary } from "@trailbuddies/domain";
+import { ageFrom, bandForAge, birthdayNotes, grownUpQueue, isAdult, totalStars, weekSummary } from "@trailbuddies/domain";
 import { builtInBadges } from "@trailbuddies/content";
 import { useFamily, useHydrated, useLearners } from "@/lib/store";
 import FamilyShell from "@/components/shell/FamilyShell";
@@ -65,6 +66,22 @@ export default function ParentHome() {
       <WhatsNew />
       <FirstSteps />
       <WaitingForYou learners={learners} wishes={s.wishes} />
+      {/* FAM-04: a learner moved up an age stage on their birthday (shown for two weeks). */}
+      {birthdayNotes(learners, s.events).map((n) => (
+        <Alert
+          key={n.learnerId}
+          severity="info"
+          icon={<span aria-hidden="true">🎂</span>}
+          data-birthday-note={n.learnerId}
+          action={
+            <Button component={Link} href="/family/settings" color="inherit" size="small">
+              {t("nav.settings")}
+            </Button>
+          }
+        >
+          {t("birthday.note", { name: n.name, band: BAND[n.band] || n.band })}
+        </Alert>
+      ))}
 
       <Box
         sx={{
