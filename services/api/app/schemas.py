@@ -178,6 +178,16 @@ class LessonPlan(Strict):
     ] = Field(default_factory=dict, max_length=60)
 
 
+class Room(Strict):
+    """RWD-06: what's where in the buddy's treasure room. Ids of things from the shop."""
+
+    spots: dict[
+        Annotated[str, Field(pattern=r"^[0-5]$")], Annotated[str, Field(max_length=60, pattern=ID)]
+    ] = Field(default_factory=dict, max_length=6)
+    wallpaper: Annotated[str, Field(max_length=60, pattern=ID)] | None = None
+    floor: Annotated[str, Field(max_length=60, pattern=ID)] | None = None
+
+
 class LearnerIn(Strict):
     name: str = Field(min_length=1, max_length=40)
     birth_year: int | None = Field(default=None, ge=1900, description="null only for an adult (ONB-08)")
@@ -200,6 +210,7 @@ class LearnerIn(Strict):
     )
     picture_lock: PictureLock | None = None
     buddy_mode: Literal["quiet"] | None = Field(default=None, description="BUD-10: quiet buddy")
+    room: Room = Field(default_factory=lambda: Room(), description="RWD-06 treasure room layout")
     lesson_plan: LessonPlan = Field(default_factory=LessonPlan)
     updated_at: datetime
 

@@ -72,5 +72,115 @@
       "slot": "hat",
       "price": 250
     }
+  ],
+  "room": [
+    {
+      "id": "rug",
+      "kind": "furniture",
+      "place": "floor",
+      "price": 30
+    },
+    {
+      "id": "plant",
+      "kind": "furniture",
+      "place": "floor",
+      "price": 35
+    },
+    {
+      "id": "lamp",
+      "kind": "furniture",
+      "place": "floor",
+      "price": 40
+    },
+    {
+      "id": "painting",
+      "kind": "furniture",
+      "place": "wall",
+      "price": 45
+    },
+    {
+      "id": "beanbag",
+      "kind": "furniture",
+      "place": "floor",
+      "price": 50
+    },
+    {
+      "id": "clock",
+      "kind": "furniture",
+      "place": "wall",
+      "price": 55
+    },
+    {
+      "id": "toybox",
+      "kind": "furniture",
+      "place": "floor",
+      "price": 60
+    },
+    {
+      "id": "bookshelf",
+      "kind": "furniture",
+      "place": "floor",
+      "price": 70
+    },
+    {
+      "id": "bed",
+      "kind": "furniture",
+      "place": "floor",
+      "price": 90
+    },
+    {
+      "id": "fish",
+      "kind": "pet",
+      "place": "floor",
+      "price": 80
+    },
+    {
+      "id": "bunny",
+      "kind": "pet",
+      "place": "floor",
+      "price": 110
+    },
+    {
+      "id": "kitten",
+      "kind": "pet",
+      "place": "floor",
+      "price": 120
+    },
+    {
+      "id": "puppy",
+      "kind": "pet",
+      "place": "floor",
+      "price": 140
+    },
+    {
+      "id": "wall-stripes",
+      "kind": "wallpaper",
+      "price": 40
+    },
+    {
+      "id": "wall-stars",
+      "kind": "wallpaper",
+      "price": 60
+    },
+    {
+      "id": "wall-leaves",
+      "kind": "wallpaper",
+      "price": 70
+    },
+    {
+      "id": "floor-grass",
+      "kind": "floor",
+      "price": 40
+    },
+    {
+      "id": "floor-carpet",
+      "kind": "floor",
+      "price": 45
+    },
+    {
+      "id": "floor-tiles",
+      "kind": "floor",
+      "price": 50
+    }
   ]
 }

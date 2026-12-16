@@ -45,6 +45,28 @@ NAV_ICONS = {
     "family": ("home", "progress", "create", "rewards", "settings"),
     "teach": ("home", "class", "assign", "progress", "badges", "classroom"),
 }
+# RWD-06: treasure room things staff can replace with a picture (same as economy.json's room list).
+ROOM_ART = (
+    "rug",
+    "plant",
+    "lamp",
+    "painting",
+    "beanbag",
+    "clock",
+    "toybox",
+    "bookshelf",
+    "bed",
+    "fish",
+    "bunny",
+    "kitten",
+    "puppy",
+    "wall-stripes",
+    "wall-stars",
+    "wall-leaves",
+    "floor-grass",
+    "floor-carpet",
+    "floor-tiles",
+)
 # Same as packages/domain/src/brand.js: (slot, shape, smallest side).
 BRAND_SLOTS = (
     ("logo", "whole", 300),
@@ -52,6 +74,7 @@ BRAND_SLOTS = (
     ("icon", "square", 512),
     ("splash", "whole", 600),
     *((f"{area}.{item}", "square", 96) for area, items in NAV_ICONS.items() for item in items),
+    *((f"room.{item}", "square", 128) for item in ROOM_ART),
 )
 BRAND_SLOT_IDS = tuple(s[0] for s in BRAND_SLOTS)
 SOUND_SLOTS = (

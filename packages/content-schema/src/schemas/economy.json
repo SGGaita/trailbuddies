@@ -133,6 +133,43 @@
           }
         }
       }
+    },
+    "room": {
+      "description": "RWD-06 treasure room things: furniture and pets go in spots; wallpaper and floors change the whole room",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "price"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.json#/$defs/id"
+          },
+          "kind": {
+            "enum": [
+              "furniture",
+              "pet",
+              "wallpaper",
+              "floor"
+            ]
+          },
+          "place": {
+            "enum": [
+              "wall",
+              "floor"
+            ]
+          },
+          "price": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2000
+          }
+        }
+      }
     }
   }
 }
