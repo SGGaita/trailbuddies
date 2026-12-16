@@ -18,20 +18,39 @@ import { playSound } from "@/lib/sounds";
 import { OUTFITS } from "@/lib/art";
 import { ROOM_THINGS } from "@/lib/roomThings";
 import RoomThingArt from "@/components/rewards/RoomThingArt";
+import StickerArt from "@/components/rewards/StickerArt";
+import { PACKS, stickerName } from "@/lib/albums";
+import { packCompletesAlbum } from "@trailbuddies/domain";
 import LearnerShell from "@/components/shell/LearnerShell";
 import Buddy from "@/components/art/Buddy";
 import Loading from "@/components/Loading";
 
-const TABS = ["hat", "eyes", "neck", "room", "mine"];
+const TABS = ["hat", "eyes", "neck", "room", "stickers", "mine"];
 const ITEMS = economy.shop.filter((i) => OUTFITS[i.id]).map((i) => ({ ...i, name: OUTFITS[i.id].name }));
 // RWD-06: room things are sold here too, under "Room"; they go in the treasure room, not on the buddy.
 const ROOM = ROOM_THINGS.map((r) => ({ ...r, slot: "room", room: true }));
-const byId = Object.fromEntries([...ITEMS, ...ROOM].map((i) => [i.id, i]));
+// RWD-07: sticker packs, each showing exactly which stickers are inside (no random draws).
+const byId = Object.fromEntries([...ITEMS, ...ROOM, ...PACKS].map((i) => [i.id, i]));
+
+/** A pack's stickers in a little grid (on its card and, larger, in the preview). */
+function PackArt({ pack, size = 120 }) {
+  const s = Math.round(size / 2.3);
+  return (
+    <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 0.5, p: 0.5 }} data-pack={pack.id}>
+      {pack.stickers.map((id) => (
+        <Box key={id} title={stickerName(id)} data-sticker={id}>
+          <StickerArt id={id} size={s} />
+        </Box>
+      ))}
+    </Box>
+  );
+}
 
 /** An outfit drawn on its own for the item card (same art the buddy wears), or a room thing. */
 function ItemArt({ id, size = 120 }) {
   const it = byId[id];
   if (it.room) return <RoomThingArt id={id} size={Math.round(size * 0.62)} />;
+  if (it.pack) return <PackArt pack={it} size={size} />;
   const svg = OUTFITS[id].svg({ hatY: it.slot === "hat" ? 92 : 0, eyeY: 60, neckY: 60, headW: 104 });
   return (
     <svg
@@ -77,7 +96,8 @@ export default function Shop() {
   const updateLearner = useFamily((s) => s.updateLearner);
   const router = useRouter();
   // ?tab=room from the treasure room's "Shop for room things".
-  const [tab, setTab] = useState(useSearchParams().get("tab") === "room" ? "room" : "hat");
+  const asked = useSearchParams().get("tab");
+  const [tab, setTab] = useState(asked === "room" || asked === "stickers" ? asked : "hat");
   const [tryOn, setTryOn] = useState(/** @type {string | null} */ (null));
   const editable = useFamily(canEdit);
   const [dialog, setDialog] = useState(/** @type {null | "buy" | "need"} */ (null));
@@ -88,11 +108,16 @@ export default function Shop() {
 
   const say = (text) => speak(text, { band: learner.band, buddy: learner.buddy, enabled: voice });
   const items =
-    tab === "mine" ? learner.owned.map((id) => byId[id]).filter(Boolean) : tab === "room" ? ROOM : ITEMS.filter((i) => i.slot === tab);
+    tab === "mine" ? learner.owned.map((id) => byId[id]).filter(Boolean) : tab === "room"
+        ? ROOM
+        : tab === "stickers"
+          ? PACKS
+          : ITEMS.filter((i) => i.slot === tab);
   const sel = tryOn && byId[tryOn];
   const owned = sel && learner.owned.includes(sel.id);
-  const wearing = sel && !sel.room && learner.outfit[sel.slot] === sel.id;
-  const preview = { ...learner.outfit, ...(sel && !sel.room ? { [sel.slot]: sel.id } : {}) };
+  const notOutfit = sel && (sel.room || sel.pack);
+  const wearing = sel && !notOutfit && learner.outfit[sel.slot] === sel.id;
+  const preview = { ...learner.outfit, ...(sel && !notOutfit ? { [sel.slot]: sel.id } : {}) };
   const need = sel ? sel.price - learner.treasures : 0;
 
   const pick = (it) => {
@@ -107,15 +132,18 @@ export default function Shop() {
     setDialog("buy");
   };
   const confirmBuy = () => {
-    record([createEvent("treasure_spent", learner.id, { amount: sel.price, itemId: sel.id, kind: sel.room ? "room" : "outfit" })]);
+    const finishes = sel.pack && packCompletesAlbum(economy.albums || [], learner.owned, sel.id);
+    record([
+      createEvent("treasure_spent", learner.id, { amount: sel.price, itemId: sel.id, kind: sel.room ? "room" : sel.pack ? "stickers" : "outfit" }),
+    ]);
     updateLearner(learner.id, {
-      // A room thing waits in "My things" in the treasure room; an outfit goes on straight away.
-      ...(sel.room ? {} : { outfit: { ...learner.outfitChosen, [sel.slot]: sel.id } }),
+      // Room things wait in "My things" and stickers go in their album; an outfit goes on straight away.
+      ...(notOutfit ? {} : { outfit: { ...learner.outfitChosen, [sel.slot]: sel.id } }),
       ...(learner.wish === sel.id ? { wish: null } : {}),
     });
     setDialog(null);
     playSound("done");
-    say(buddyLine("shop.bought", { item: sel.name }, 0, learner.voice));
+    say(finishes ? t("album.completeSay") : buddyLine("shop.bought", { item: sel.name }, 0, learner.voice));
   };
   const wear = () => {
     const outfit = { ...learner.outfitChosen };
@@ -159,7 +187,11 @@ export default function Shop() {
             borderRadius: 7,
           }}
         >
-          {sel?.room ? (
+          {sel?.pack ? (
+            <Box sx={{ width: { xs: 110, sm: 200 }, flex: "none" }}>
+              <PackArt pack={sel} size={200} />
+            </Box>
+          ) : sel?.room ? (
             <Box sx={{ width: { xs: 96, sm: 180 }, "& > *": { width: "100% !important", height: "auto !important" } }}>
               <RoomThingArt id={sel.id} size={180} />
             </Box>
@@ -180,7 +212,17 @@ export default function Shop() {
                   {sel.name}
                 </Typography>
                 <Typography sx={{ fontWeight: 800, fontSize: 18 }}>💎 {sel.price}</Typography>
-                {owned && sel.room ? (
+                {sel.pack && (
+                  // RWD-07: every sticker named before buying; no random draws.
+                  <Typography sx={{ color: "text.secondary", fontSize: 14, textAlign: { sm: "center" } }} data-pack-contents="">
+                    {t("album.packHas", { stickers: sel.stickers.map(stickerName).join(", ") })}
+                  </Typography>
+                )}
+                {owned && sel.pack ? (
+                  <Button variant="contained" component={Link} href="/play/more/room#albums">
+                    {t("album.see")}
+                  </Button>
+                ) : owned && sel.room ? (
                   <Button variant="contained" component={Link} href="/play/more/room">
                     {t("shop.toRoom")}
                   </Button>
@@ -219,7 +261,7 @@ export default function Shop() {
                 }}
                 sx={{ borderRadius: 999, borderWidth: 2, minHeight: 48 }}
               >
-                {k === "mine" ? t("shop.wardrobe") : k === "room" ? t("shop.slot.room") : t(`shop.slot.${k}`)}
+                {k === "mine" ? t("shop.wardrobe") : t(`shop.slot.${k}`)}
               </Button>
             ))}
           </Box>
@@ -241,7 +283,7 @@ export default function Shop() {
                   component="button"
                   type="button"
                   onClick={() => pick(it)}
-                  aria-label={t(it.room ? "shop.look" : "shop.tryOn", { item: it.name })}
+                  aria-label={t(it.room || it.pack ? "shop.look" : "shop.tryOn", { item: it.name })}
                   aria-pressed={tryOn === it.id}
                   sx={{
                     display: "flex",
@@ -261,7 +303,7 @@ export default function Shop() {
                   <Typography sx={{ fontWeight: 800 }}>{it.name}</Typography>
                   {own ? (
                     <Box component="span" sx={{ px: 1.25, borderRadius: 999, bgcolor: colors.leaf.soft, color: colors.leaf.deep, fontWeight: 800, fontSize: 14 }}>
-                      {!it.room && learner.outfit[it.slot] === it.id ? t("shop.wearing") : t("shop.owned")}
+                      {!it.room && !it.pack && learner.outfit[it.slot] === it.id ? t("shop.wearing") : t("shop.owned")}
                     </Box>
                   ) : (
                     <Typography sx={{ fontWeight: 800, fontSize: 15 }}>

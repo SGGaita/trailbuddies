@@ -182,5 +182,154 @@
       "kind": "floor",
       "price": 50
     }
+  ],
+  "albums": [
+    {
+      "id": "ocean",
+      "stickers": [
+        "ocean-fish",
+        "ocean-octopus",
+        "ocean-whale",
+        "ocean-crab",
+        "ocean-starfish",
+        "ocean-turtle",
+        "ocean-jellyfish",
+        "ocean-shell",
+        "ocean-dolphin",
+        "ocean-seahorse",
+        "ocean-shark",
+        "ocean-boat"
+      ],
+      "packs": [
+        {
+          "id": "ocean-pack-1",
+          "price": 20,
+          "stickers": [
+            "ocean-fish",
+            "ocean-octopus",
+            "ocean-whale",
+            "ocean-crab"
+          ]
+        },
+        {
+          "id": "ocean-pack-2",
+          "price": 25,
+          "stickers": [
+            "ocean-starfish",
+            "ocean-turtle",
+            "ocean-jellyfish",
+            "ocean-shell"
+          ]
+        },
+        {
+          "id": "ocean-pack-3",
+          "price": 30,
+          "stickers": [
+            "ocean-dolphin",
+            "ocean-seahorse",
+            "ocean-shark",
+            "ocean-boat"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "safari",
+      "stickers": [
+        "safari-lion",
+        "safari-elephant",
+        "safari-giraffe",
+        "safari-zebra",
+        "safari-hippo",
+        "safari-monkey",
+        "safari-rhino",
+        "safari-cheetah",
+        "safari-parrot",
+        "safari-tree",
+        "safari-tent",
+        "safari-sun"
+      ],
+      "packs": [
+        {
+          "id": "safari-pack-1",
+          "price": 20,
+          "stickers": [
+            "safari-lion",
+            "safari-elephant",
+            "safari-giraffe",
+            "safari-zebra"
+          ]
+        },
+        {
+          "id": "safari-pack-2",
+          "price": 25,
+          "stickers": [
+            "safari-hippo",
+            "safari-monkey",
+            "safari-rhino",
+            "safari-cheetah"
+          ]
+        },
+        {
+          "id": "safari-pack-3",
+          "price": 30,
+          "stickers": [
+            "safari-parrot",
+            "safari-tree",
+            "safari-tent",
+            "safari-sun"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "space",
+      "stickers": [
+        "space-rocket",
+        "space-moon",
+        "space-planet",
+        "space-star",
+        "space-comet",
+        "space-astronaut",
+        "space-alien",
+        "space-ufo",
+        "space-satellite",
+        "space-telescope",
+        "space-earth",
+        "space-meteor"
+      ],
+      "packs": [
+        {
+          "id": "space-pack-1",
+          "price": 20,
+          "stickers": [
+            "space-rocket",
+            "space-moon",
+            "space-planet",
+            "space-star"
+          ]
+        },
+        {
+          "id": "space-pack-2",
+          "price": 25,
+          "stickers": [
+            "space-comet",
+            "space-astronaut",
+            "space-alien",
+            "space-ufo"
+          ]
+        },
+        {
+          "id": "space-pack-3",
+          "price": 30,
+          "stickers": [
+            "space-satellite",
+            "space-telescope",
+            "space-earth",
+            "space-meteor"
+          ]
+        }
+      ]
+    }
   ]
 }

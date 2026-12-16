@@ -19,6 +19,7 @@ import LearnerShell from "@/components/shell/LearnerShell";
 import Buddy from "@/components/art/Buddy";
 import Loading from "@/components/Loading";
 import RoomThingArt from "@/components/rewards/RoomThingArt";
+import StickerAlbums from "@/components/rewards/StickerAlbums";
 
 const byId = Object.fromEntries(ROOM_THINGS.map((r) => [r.id, r]));
 
@@ -247,6 +248,8 @@ export default function TreasureRoom() {
           <Typography sx={{ color: "text.secondary", fontSize: 14 }}>{t("room.how")}</Typography>
         </Box>
       </Box>
+      {/* RWD-07: sticker albums, under the room. */}
+      <StickerAlbums owned={learner.owned} />
       {drag && (
         <Box aria-hidden="true" sx={{ position: "fixed", left: drag.x - 36, top: drag.y - 36, zIndex: 2000, pointerEvents: "none", opacity: 0.9 }}>
           <RoomThingArt id={drag.id} size={72} />

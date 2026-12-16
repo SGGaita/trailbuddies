@@ -53,3 +53,4 @@ export * from "./trails.js";
 export * from "./voices.js";
 export * from "./birthday.js";
 export * from "./room.js";
+export * from "./albums.js";

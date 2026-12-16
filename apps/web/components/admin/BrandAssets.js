@@ -13,6 +13,7 @@ import { api } from "@/lib/account";
 import { uploadContentPicture } from "@/lib/contentUpload";
 import { StaffHead, useStaff } from "./StaffShell";
 import { roomThingSvg, surfaceSwatchSvg } from "@/lib/roomArt";
+import { stickerSvg } from "@/lib/stickerArt";
 
 /** The size of a picture file before it's prepared, to say early if it's too small. */
 async function measure(file) {
@@ -71,6 +72,8 @@ export default function BrandAssets() {
     { key: "teach", ids: BRAND_SLOTS.filter((s) => s.id.startsWith("teach.")).map((s) => s.id) },
     // RWD-06: replace a drawn room thing with a picture.
     { key: "room", ids: BRAND_SLOTS.filter((s) => s.id.startsWith("room.")).map((s) => s.id) },
+    // RWD-07: replace a drawn sticker with a picture.
+    { key: "stickers", ids: BRAND_SLOTS.filter((s) => s.id.startsWith("sticker.")).map((s) => s.id) },
   ];
 
   return (
@@ -119,6 +122,8 @@ export default function BrandAssets() {
                     >
                       {cur ? (
                         <Box component="img" src={api.contentAssetUrl(cur.asset)} alt="" sx={{ width: "100%", height: "100%", minHeight: 0, objectFit: "contain", display: "block" }} />
+                      ) : slot.startsWith("sticker.") ? (
+                        <Box component="svg" viewBox="0 0 100 100" aria-hidden="true" sx={{ width: 64, height: 64 }} dangerouslySetInnerHTML={{ __html: stickerSvg(slot.slice(8)) }} />
                       ) : slot.startsWith("room.") ? (
                         // The drawn picture that shows until one is uploaded.
                         <Box component="svg" viewBox="0 0 100 100" aria-hidden="true" sx={{ width: 64, height: 64 }} dangerouslySetInnerHTML={{ __html: roomThingSvg(slot.slice(5)) || surfaceSwatchSvg(slot.slice(5)) }} />
@@ -166,4 +171,5 @@ export default function BrandAssets() {
 }
 
 /** "logo" → "Logo"; "learner.games" → "Games" (its area is the section heading). */
-const slotName = (slot) => (slot.startsWith("room.") ? t(`room.thing.${slot.slice(5)}`) : t(`brand.slot.${slot}`));
+const slotName = (slot) =>
+  slot.startsWith("room.") ? t(`room.thing.${slot.slice(5)}`) : slot.startsWith("sticker.") ? t(`sticker.${slot.slice(8)}`) : t(`brand.slot.${slot}`);
