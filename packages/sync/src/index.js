@@ -7,7 +7,7 @@ import { ulid } from "./ulid.js";
 
 export { ulid };
 
-/** @typedef {"lesson_completed" | "item_answered" | "treasure_earned" | "treasure_spent" | "badge_awarded" | "game_finished" | "wish_requested" | "wish_approved" | "wish_declined" | "wish_delivered" | "reward_delivered" | "badge_hidden"} EventType */
+/** @typedef {"lesson_completed" | "item_answered" | "treasure_earned" | "treasure_spent" | "badge_awarded" | "game_finished" | "wish_requested" | "wish_approved" | "wish_declined" | "wish_delivered" | "reward_delivered" | "badge_hidden" | "birthday_celebrated"} EventType */
 /**
  * @typedef {object} ProgressEvent
  * @property {string} id ULID
@@ -33,6 +33,8 @@ export const EVENT_TYPES = [
   "reward_delivered",
   // A grown-up hid (or showed again) a badge in the badge book; badges are never taken away (BDG-07).
   "badge_hidden",
+  // FAM-04: the buddy wished a happy birthday ({ age, band, newStage }), so it isn't said twice.
+  "birthday_celebrated",
 ];
 
 /**

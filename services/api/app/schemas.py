@@ -26,6 +26,7 @@ EventType = Literal[
     "wish_delivered",
     "reward_delivered",
     "badge_hidden",
+    "birthday_celebrated",
 ]
 
 

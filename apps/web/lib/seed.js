@@ -1,5 +1,5 @@
 import { createEvent } from "@trailbuddies/sync";
-import { badgeSnapshot } from "@trailbuddies/domain";
+import { ageFrom, badgeSnapshot, bandForAge, BIRTHDAY_EVENT } from "@trailbuddies/domain";
 
 /**
  * Demo family used until accounts arrive in Sprint 2. Profiles hold only what a
@@ -103,6 +103,13 @@ export function seedEvents(now = new Date()) {
       day(1, 18),
     ),
     createEvent("treasure_earned", "amani", { amount: 10, reason: "badge", badgeId: "demo-kind-helper" }, day(1, 18)),
+
+    // FAM-04: this year's birthday is already celebrated, so the demo never opens on a
+    // birthday dialog whatever the date.
+    ...seedProfiles().map((p) => {
+      const age = ageFrom(p.birth, now);
+      return createEvent(BIRTHDAY_EVENT, p.id, { age, band: bandForAge(age), newStage: false }, day(7, 9));
+    }),
   ];
 }
 

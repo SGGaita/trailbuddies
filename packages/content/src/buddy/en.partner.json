@@ -97,6 +97,12 @@
     ],
     "calm.oops": [
       "Something went wrong. Let's try that again."
+    ],
+    "birthday": [
+      "Happy birthday! Here's to another year of learning."
+    ],
+    "birthday.stage": [
+      "Happy birthday! Here's to another year of learning."
     ]
   }
 }
