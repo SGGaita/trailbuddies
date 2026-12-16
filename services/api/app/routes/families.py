@@ -106,6 +106,7 @@ def learner_out(lr: Learner) -> dict:
         "removing_at": aware(lr.removing_at).isoformat() if lr.removing_at else None,
         "picture_lock": lr.picture_lock,
         "buddy_mode": lr.buddy_mode,
+        "room": {"spots": {}, "wallpaper": None, "floor": None, **(lr.room or {})},
         "purge_after": aware(lr.removing_at + timedelta(days=UNDO_DAYS)).isoformat()
         if lr.removing_at
         else None,

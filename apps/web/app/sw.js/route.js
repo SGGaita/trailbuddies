@@ -4,7 +4,6 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { getSubjects, ALL_ASSETS, ART_BASE, HELP_ARTICLES } from "@trailbuddies/content";
-import { PLAY_MORE } from "@/lib/placeholders";
 
 export const dynamic = "force-static";
 
@@ -16,7 +15,7 @@ const PAGES = [
   "/play/buddies",
   "/start",
   ...getSubjects().map((s) => `/play/trail/${s.id}`),
-  ...Object.keys(PLAY_MORE).map((k) => `/play/more/${k}`),
+  "/play/more/room",
   "/play/more/shop",
   "/play/more/badges",
   "/play/more/games",

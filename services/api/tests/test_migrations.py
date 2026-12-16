@@ -53,6 +53,7 @@ def test_upgrade_creates_tables_and_downgrade_removes_them(tmp_path):
         "removing_at",
         "picture_lock",
         "buddy_mode",
+        "room",
         "created_at",
         "updated_at",
     }

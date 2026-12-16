@@ -84,6 +84,27 @@ def test_adult_added_with_add_me_too_may_skip_the_birth_date(client, outbox):
     )
 
 
+def test_treasure_room_layout_saves_and_is_checked(client, outbox):
+    """RWD-06: the room layout syncs with the learner; odd spots or ids are refused."""
+    fam = family_with_consent(client, outbox)
+    url = f"/families/{fam['id']}/learners/{LEARNER}"
+    assert client.put(url, json=learner_body()).json()["room"] == {
+        "spots": {},
+        "wallpaper": None,
+        "floor": None,
+    }
+    room = {"spots": {"1": "painting", "2": "kitten"}, "wallpaper": "wall-stars", "floor": None}
+    r = client.put(url, json=learner_body(room=room, updated_at=LATER))
+    assert r.status_code == 200, r.text
+    assert client.get(f"/families/{fam['id']}").json()["learners"][0]["room"] == room
+    assert (
+        client.put(url, json=learner_body(room={"spots": {"9": "rug"}}, updated_at=LATER)).status_code == 422
+    )
+    assert (
+        client.put(url, json=learner_body(room={"spots": {"1": "<b>"}}, updated_at=LATER)).status_code == 422
+    )
+
+
 def test_family_settings_and_pin_last_edit_wins(client, outbox):
     fam = family_with_consent(client, outbox)
     url = f"/families/{fam['id']}"

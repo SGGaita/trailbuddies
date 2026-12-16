@@ -9,9 +9,35 @@ export const NAV_ICONS = {
 };
 
 /**
+ * RWD-06: treasure room things staff can replace with an uploaded picture ("room.<id>"); same ids
+ * as economy.json's room list. Without one, the drawn picture is used.
+ */
+export const ROOM_ART = [
+  "rug",
+  "plant",
+  "lamp",
+  "painting",
+  "beanbag",
+  "clock",
+  "toybox",
+  "bookshelf",
+  "bed",
+  "fish",
+  "bunny",
+  "kitten",
+  "puppy",
+  "wall-stripes",
+  "wall-stars",
+  "wall-leaves",
+  "floor-grass",
+  "floor-carpet",
+  "floor-tiles",
+];
+
+/**
  * Every brand slot. `whole`: kept whole, fitted inside `out` px; `square`: centre square of
  * `out` px. `min`: the smallest the upload may be (the shorter side for whole pictures).
- * @type {{ id: string, group: "brand" | "nav", shape: "whole" | "square", out: number, min: number }[]}
+ * @type {{ id: string, group: "brand" | "nav" | "room", shape: "whole" | "square", out: number, min: number }[]}
  */
 export const BRAND_SLOTS = [
   { id: "logo", group: "brand", shape: "whole", out: 1200, min: 300 },
@@ -21,6 +47,7 @@ export const BRAND_SLOTS = [
   ...Object.entries(NAV_ICONS).flatMap(([area, items]) =>
     items.map((item) => ({ id: `${area}.${item}`, group: /** @type {"nav"} */ ("nav"), shape: /** @type {"square"} */ ("square"), out: 256, min: 96 })),
   ),
+  ...ROOM_ART.map((id) => ({ id: `room.${id}`, group: /** @type {"room"} */ ("room"), shape: /** @type {"square"} */ ("square"), out: 512, min: 128 })),
 ];
 
 /** PNG and WebP only: they keep see-through backgrounds, and can't carry scripts like SVG. */

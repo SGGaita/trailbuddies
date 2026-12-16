@@ -32,6 +32,8 @@ export const learnerToApi = (l) => ({
   removing_at: l.removing_at || null,
   picture_lock: l.picture_lock || null,
   buddy_mode: l.buddyMode || null,
+  // RWD-06: the treasure room layout.
+  room: { spots: {}, wallpaper: null, floor: null, ...(l.room || {}) },
   updated_at: l.updated_at,
 });
 export const learnerFromApi = (a) => ({
@@ -51,6 +53,7 @@ export const learnerFromApi = (a) => ({
   removing_at: a.removing_at || null,
   picture_lock: a.picture_lock || null,
   buddyMode: a.buddy_mode || null,
+  room: a.room || { spots: {}, wallpaper: null, floor: null },
   updated_at: a.updated_at,
 });
 
