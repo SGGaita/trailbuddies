@@ -54,4 +54,5 @@ export * from "./voices.js";
 export * from "./birthday.js";
 export * from "./room.js";
 export * from "./looks.js";
+export * from "./library.js";
 export * from "./albums.js";

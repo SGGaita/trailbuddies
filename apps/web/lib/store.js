@@ -37,6 +37,8 @@ export const DEFAULT_SETTINGS = {
   captions: true,
   calm: "device",
   emails: { digest: true, badges: false, wishes: false },
+  /** BLD-13: the lesson library's categories and order (packages/domain library.js). */
+  library: /** @type {null | import("@trailbuddies/domain").Library} */ (null),
 };
 
 const empty = () => ({

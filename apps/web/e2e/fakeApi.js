@@ -880,6 +880,7 @@ const defaultSettings = () => ({
   captions: true,
   calm: "device",
   emails: { digest: true, badges: false, wishes: false },
+  library: null,
 });
 
 

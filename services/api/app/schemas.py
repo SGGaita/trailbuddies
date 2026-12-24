@@ -75,6 +75,27 @@ class Emails(Strict):
     wishes: bool = Field(default=False, description="an email when a child asks for a wish")
 
 
+class LibraryCategory(Strict):
+    """BLD-13: a group of the family's own lessons, in order."""
+
+    id: str = Field(min_length=26, max_length=26, pattern=r"^[0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{26}$")
+    name: str = Field(min_length=1, max_length=40)
+    lessons: list[Annotated[str, Field(max_length=26, pattern=r"^[0-9A-Za-z_-]+$")]] = Field(
+        default_factory=list, max_length=500
+    )
+
+    _clean = field_validator("name")(lambda v: " ".join(v.split()))
+
+
+class Library(Strict):
+    """BLD-13: how a grown-up organised their lessons. Lesson ids only."""
+
+    categories: list[LibraryCategory] = Field(default_factory=list, max_length=20)
+    loose: list[Annotated[str, Field(max_length=26, pattern=r"^[0-9A-Za-z_-]+$")]] = Field(
+        default_factory=list, max_length=500, description="lessons without a category, in order"
+    )
+
+
 class FamilySettings(Strict):
     goal: int = Field(default=2, ge=1, le=5, description="lessons a day")
     limit: int = Field(default=20, ge=0, le=180, description="minutes a day; 0 = no limit")
@@ -93,6 +114,7 @@ class FamilySettings(Strict):
         default="device", description="reduced motion: follow the device, or always on/off (ACC-02)"
     )
     emails: Emails = Emails()
+    library: Library | None = Field(default=None, description="BLD-13; null keeps what is stored")
 
 
 class Pin(Strict):
