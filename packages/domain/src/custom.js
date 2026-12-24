@@ -33,12 +33,17 @@ import { DRAW_LIMITS, GLYPHS, TRACE_LIBRARY, textGlyph } from "./trace.js";
  * @property {number} [activities]  3-8 activities after the intro
  * @property {"full" | "light" | "none"} [hints]
  * @property {string[]} [games]     games corner games this lesson's cards unlock
+ * @property {QuizQuestion[]} [quiz] the questions of a Quiz lesson, in order (BLD-05)
+ */
+/**
+ * @typedef {{ id: string, q: string, answers: string[], right: string }} QuizQuestion
+ * A question with 2-4 of the lesson's cards as answers; `right` is the card id of the right one.
  */
 /**
  * @typedef {object} CustomLesson
  * @property {string} id
  * @property {string} title
- * @property {"learn" | "sort" | "puzzle"} template
+ * @property {"learn" | "sort" | "puzzle" | "order" | "count" | "spell" | "quiz"} template
  * @property {Card[]} cards
  * @property {string[]} assigned  learner ids
  * @property {string} [question]  picture puzzle: asked after the jigsaw
@@ -47,10 +52,14 @@ import { DRAW_LIMITS, GLYPHS, TRACE_LIBRARY, textGlyph } from "./trace.js";
  * @property {LessonOptions} [options]
  */
 
-export const TEMPLATES = /** @type {const} */ (["learn", "sort", "puzzle"]);
+export const TEMPLATES = /** @type {const} */ (["learn", "sort", "puzzle", "order", "count", "spell", "quiz"]);
 export const CARD_LIMITS = { min: 3, max: 12 };
 export const LIMITS = { title: 60, label: 40, question: 80, group: 24, fact: 120, traceText: 12 };
 export const NUMBER_MAX = 20;
+/** BLD-05 quiz: questions per lesson and answers per question. */
+export const QUIZ = { max: 10, answers: { min: 2, max: 4 } };
+/** BLD-05 spelling: letters only, short enough to build with tiles on a phone. */
+export const canSpell = (/** @type {string} */ word) => /^[a-z]{2,10}$/i.test(String(word || "").trim());
 export const ACTIVITIES = { min: 3, max: 8 };
 export const HINTS = /** @type {const} */ (["full", "light", "none"]);
 export const LESSON_GAMES = ["memory", "jigsaw"];
@@ -67,6 +76,7 @@ export function normaliseOptions(o = {}) {
   const n = Math.round(Number(o.activities));
   if (Number.isFinite(n) && n >= ACTIVITIES.min && n <= ACTIVITIES.max) out.activities = n;
   if (HINTS.includes(o.hints)) out.hints = o.hints;
+  if (Array.isArray(o.quiz) && o.quiz.length) out.quiz = o.quiz;
   if (Array.isArray(o.games)) out.games = LESSON_GAMES.filter((g) => o.games.includes(g));
   return out;
 }
@@ -125,14 +135,62 @@ export function groupsOf(cards) {
   return [...seen.values()];
 }
 
+/** A card that says how many things are in its picture (1-20). */
+const countable = (c) => c.number !== "" && c.number !== null && Number.isInteger(Number(c.number)) && Number(c.number) >= 1 && Number(c.number) <= NUMBER_MAX;
+
+/**
+ * BLD-05: the finished questions of a quiz, tidied: trimmed text, answers that are still cards
+ * in the lesson, and a right answer among them. Unfinished questions are left out.
+ * @param {QuizQuestion[] | undefined} quiz @param {{ id: string }[]} cards
+ * @returns {QuizQuestion[]}
+ */
+export function cleanQuiz(quiz, cards) {
+  const ids = new Set(cards.map((c) => c.id));
+  return (quiz || [])
+    .slice(0, QUIZ.max)
+    .map((x) => ({
+      id: x.id,
+      q: clean(x.q, LIMITS.question),
+      answers: [...new Set(x.answers || [])].filter((a) => ids.has(a)).slice(0, QUIZ.answers.max),
+      right: x.right,
+    }))
+    .filter((x) => x.id && x.q && x.answers.length >= QUIZ.answers.min && x.answers.includes(x.right));
+}
+
+/**
+ * BLD-05: a typed spelling list as cards, one word per line (or separated by commas). Repeats are
+ * dropped, also of words that already have a card.
+ * @param {string} text @param {() => string} makeId @param {{ label: string }[]} [have] cards already in the lesson
+ * @returns {{ cards: Card[], left: number }} left: words that didn't fit
+ */
+export function wordsToCards(text, makeId, have = []) {
+  const seen = new Set(have.map((c) => c.label.toLowerCase()));
+  const words = String(text || "")
+    .split(/[\n,;]+/)
+    .map((w) => clean(w, LIMITS.label))
+    .filter((w) => w && !seen.has(w.toLowerCase()) && seen.add(w.toLowerCase()));
+  const room = Math.max(0, CARD_LIMITS.max - have.length);
+  return { cards: words.slice(0, room).map((label) => ({ id: makeId(), label })), left: Math.max(0, words.length - room) };
+}
+
+/** Move a card up (-1) or down (+1); the list order is the answer in Put in order. */
+export function moveCard(cards, index, by) {
+  const to = index + by;
+  if (!cards[index] || to < 0 || to >= cards.length) return cards;
+  const out = [...cards];
+  [out[index], out[to]] = [out[to], out[index]];
+  return out;
+}
+
 /**
  * Can this template be played with these cards? Returns null when it can, or what's missing
  * so the builder can say what to add (BLD-04 scenario 2).
  * @param {Card[]} cards
  * @param {string} template
- * @returns {null | { need: "cards" | "groups" | "photo" | "group-each", n: number }}
+ * @param {QuizQuestion[]} [quiz]
+ * @returns {null | { need: "cards" | "groups" | "photo" | "group-each" | "number-each" | "spell-each" | "questions" | "question-each", n: number }}
  */
-export function templateProblem(cards, template) {
+export function templateProblem(cards, template, quiz = []) {
   if (cards.length < CARD_LIMITS.min) return { need: "cards", n: CARD_LIMITS.min - cards.length };
   if (template === "sort") {
     const groups = groupsOf(cards);
@@ -141,6 +199,19 @@ export function templateProblem(cards, template) {
     if (missing) return { need: "group-each", n: missing };
   }
   if (template === "puzzle" && !cards.some((c) => c.photo)) return { need: "photo", n: 1 };
+  if (template === "count") {
+    const missing = cards.filter((c) => !countable(c)).length;
+    if (missing) return { need: "number-each", n: missing };
+  }
+  if (template === "spell") {
+    const bad = cards.filter((c) => !canSpell(c.label)).length;
+    if (bad) return { need: "spell-each", n: bad };
+  }
+  if (template === "quiz") {
+    if (!quiz?.length) return { need: "questions", n: 1 };
+    const unfinished = quiz.length - cleanQuiz(quiz, cards).length;
+    if (unfinished) return { need: "question-each", n: unfinished };
+  }
   return null;
 }
 
@@ -174,6 +245,8 @@ export function normaliseLesson(lesson) {
     .slice(0, CARD_LIMITS.max);
   const template = TEMPLATES.includes(lesson.template) ? lesson.template : "learn";
   const photoCards = cards.filter((c) => c.photo);
+  const { quiz: asked, ...options } = normaliseOptions(lesson.options);
+  const quiz = template === "quiz" ? cleanQuiz(asked, cards) : [];
   const puzzleCard =
     template === "puzzle"
       ? (photoCards.find((c) => c.id === lesson.puzzleCard) || photoCards[0])?.id
@@ -188,7 +261,7 @@ export function normaliseLesson(lesson) {
       ? { question: clean(lesson.question, LIMITS.question) || "What is this?", puzzleCard }
       : {}),
     version: lesson.version || 1,
-    options: normaliseOptions(lesson.options),
+    options: { ...options, ...(quiz.length ? { quiz } : {}) },
   };
 }
 
@@ -302,6 +375,8 @@ export function buildCustomLesson(lesson, { level: childLevel, band: childBand, 
     };
   }
 
+  if (BUILDERS[lesson.template]) return { ...base, steps: BUILDERS[lesson.template](lesson, { id, all, level, r, n: opts.activities }) };
+
   // Explore every card first (up to 6 at once so the intro stays short).
   const intro = shuffle(all, r).slice(0, Math.min(all.length, 6));
   let queue = shuffle(all, r);
@@ -331,6 +406,127 @@ export function buildCustomLesson(lesson, { level: childLevel, band: childBand, 
   ];
   return { ...base, steps: steps.flatMap(spellTrace) };
 }
+
+const NUMBER_NAMES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
+const ALPHABET = [..."abcdefghijklmnopqrstuvwxyz"];
+/** A card without a picture shows its word, never the stand-in star. */
+const plain = (item, cards) => {
+  const c = cards.find((x) => x.id === item.id);
+  const out = { ...item, emoji: c?.emoji || "" };
+  delete out.number;
+  return out;
+};
+/** `n` entries of a list, going round again when it's short. */
+const cycle = (list, n) => Array.from({ length: n }, (_, i) => list[i % list.length]);
+
+/** BLD-05 Put in order: the cards' own order is the answer. Meet them in order, then rebuild it. */
+function orderSteps(lesson, { id, all, level, r, n = 4 }) {
+  const items = all.map((i) => plain(i, lesson.cards));
+  const met = items.slice(0, 6);
+  const biggest = Math.min(items.length, level + 3, 6);
+  const say = "Put them in order. What comes first?";
+  return [
+    {
+      id: `${id}-intro`,
+      type: "intro",
+      prompt: "This is the order. Tap each one!",
+      say: `This is the order. ${met.map((i) => i.say).join(", then ")}. Tap each one to hear it!`,
+      items: met,
+      itemIds: met.map((i) => i.id),
+    },
+    ...Array.from({ length: n }, (_, k) => {
+      const size = Math.min(biggest, 3 + k);
+      // Any cards, but always in the grown-up's order.
+      const picked = new Set(shuffle(items, r).slice(0, size).map((i) => i.id));
+      const chosen = items.filter((i) => picked.has(i.id));
+      let options = shuffle(chosen, r);
+      if (options.every((o, i) => o === chosen[i])) options = [...options.slice(1), options[0]];
+      return { id: `${id}-ex${k + 1}`, type: "sequence", prompt: say, say, items: chosen, options, itemIds: chosen.map((i) => i.id), extra: { mode: "cards" } };
+    }),
+  ];
+}
+
+/** BLD-05 Count: how many are in each card's picture? */
+function countSteps(lesson, { id, all, level, r, n }) {
+  const items = shuffle(all.filter((i) => countable(i)), r);
+  return cycle(items, n || Math.max(4, Math.min(items.length, 8))).map((item, k) => {
+    const right = item.number;
+    const near = shuffle([1, 2, 3, -1, -2, -3], r).map((d) => right + d).filter((x) => x >= 1 && x <= NUMBER_MAX);
+    const choices = [right, ...near.slice(0, Math.min(3, level + 1) - (level === 1 ? 1 : 0))].sort((a, b) => a - b);
+    const options = choices.map((x) => ({ id: `n-${x}`, label: String(x), say: NUMBER_NAMES[x], number: x }));
+    return {
+      id: `${id}-ex${k + 1}`,
+      type: "count",
+      prompt: `${item.label}: how many?`,
+      say: item.photo ? `${item.say}. How many can you count?` : `${item.say}. How many are there? Tap each one to count.`,
+      target: options.find((o) => o.number === right),
+      options,
+      itemIds: [item.id],
+      // A photo already shows all of them; a library picture is drawn once for each.
+      extra: { emoji: item.emoji, ...(item.photo ? { photo: item.photo } : {}) },
+    };
+  });
+}
+
+/** BLD-05 Spelling list: build each word from its letters, and blend sounds into a word. */
+function spellSteps(lesson, { id, all, level, r, n }) {
+  const words = shuffle(all.map((i) => plain(i, lesson.cards)).filter((i) => canSpell(i.label)), r);
+  return cycle(words, n || Math.max(5, words.length)).map((target, k) => {
+    const letters = [...target.label.trim().toLowerCase()];
+    const tile = (ch, i) => ({ id: `${target.id}-${i}`, letter: ch, label: ch, say: ch });
+    // Every third activity blends; going round again, a word gets the other kind.
+    const blend = (k + Math.floor(k / words.length)) % 3 === 1 && words.length > 1;
+    if (blend) {
+      const others = shuffle(words.filter((w) => w.id !== target.id), r).slice(0, Math.min(3, level));
+      const options = shuffle([target, ...others], r);
+      const pictures = options.every((o) => o.photo || o.emoji);
+      return {
+        id: `${id}-ex${k + 1}`,
+        type: "blend",
+        prompt: "Tap the sounds. Which word do they make?",
+        say: "Tap the sounds. Which word do they make?",
+        target,
+        options,
+        items: letters.map(tile),
+        itemIds: [target.id],
+        extra: { pictures },
+        explain: { event: "lesson.word-done", vars: { word: target.say } },
+      };
+    }
+    const slots = letters.map(tile);
+    const spare = shuffle(ALPHABET.filter((ch) => !letters.includes(ch)), r)
+      .slice(0, Math.max(0, Math.min(2, level - 1)))
+      .map((ch, i) => ({ id: `${target.id}-x${i}`, letter: ch, label: ch, say: ch }));
+    return {
+      id: `${id}-ex${k + 1}`,
+      type: "build-word",
+      prompt: "Listen, then spell the word.",
+      say: target.say, // just the word, so a recording of it plays
+      target,
+      items: slots,
+      options: shuffle([...slots, ...spare], r),
+      itemIds: [target.id],
+      extra: { mode: "listen" },
+      explain: { event: "lesson.word-done", vars: { word: target.say } },
+    };
+  });
+}
+
+/** BLD-05 Quiz: the grown-up's own questions, in their order; only the answers are shuffled. */
+function quizSteps(lesson, { id, all, r }) {
+  const items = all.map((i) => plain(i, lesson.cards));
+  return cleanQuiz(lesson.options?.quiz, lesson.cards).map((x) => ({
+    id: `${id}-${x.id}`,
+    type: "listen-tap",
+    prompt: x.q,
+    say: x.q,
+    target: items.find((i) => i.id === x.right),
+    options: shuffle(x.answers.map((a) => items.find((i) => i.id === a)), r),
+    itemIds: [x.right],
+  }));
+}
+
+const BUILDERS = { order: orderSteps, count: countSteps, spell: spellSteps, quiz: quizSteps };
 
 /**
  * BLD-17: a name or word is traced one full-size letter at a time, in order, and read out

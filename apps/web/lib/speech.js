@@ -78,6 +78,9 @@ export const clearTextClips = () => textClips.clear();
 export const clipFor = (text, clip, buddy) =>
   chooseClip(text, clip, { parent: textClips, pack: clips }) || (buddy && buddyVoices.get(buddy)?.get(voiceKey(text))) || null;
 
+/** BLD-05: has this buddy a published recording of exactly these words? */
+export const hasBuddyVoice = (text, buddy) => !!buddyVoices.get(buddy)?.has(voiceKey(text));
+
 /** CMS-12: each buddy's published recordings, by their words (voicePacks.js fills these in). */
 const buddyVoices = new Map();
 /** @param {string} buddy @param {Map<string, string>} byWords words → playable URL */

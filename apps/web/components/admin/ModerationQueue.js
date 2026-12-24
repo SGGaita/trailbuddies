@@ -265,7 +265,7 @@ export default function ModerationQueue() {
               </Box>
               {item.share?.package?.lessons?.length > 0 && (
                 <Typography sx={{ color: "text.secondary" }}>
-                  {item.share.package.lessons.map((l) => `${l.title}: ${l.cards.map((c) => c.label).join(", ")}`).join(" · ")}
+                  {item.share.package.lessons.map((l) => `${l.title}: ${[...l.cards.map((c) => c.label), ...(l.options?.quiz || []).map((x) => x.q)].join(", ")}`).join(" · ")}
                 </Typography>
               )}
               {item.photos.length > 0 && (

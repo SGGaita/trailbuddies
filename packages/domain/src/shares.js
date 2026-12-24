@@ -31,7 +31,7 @@ export { normaliseCode as normaliseShareCode };
 
 const LESSON_FIELDS = ["title", "template", "question", "puzzle_card"];
 const CARD_FIELDS = ["id", "label", "emoji", "photo", "voice", "group", "fact", "number"];
-const OPTION_FIELDS = ["band", "activities", "hints", "games"];
+const OPTION_FIELDS = ["band", "activities", "hints", "games", "quiz"];
 
 const pick = (obj, keys) =>
   Object.fromEntries(keys.filter((k) => obj?.[k] !== undefined && obj[k] !== null).map((k) => [k, obj[k]]));

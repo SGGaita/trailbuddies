@@ -265,7 +265,7 @@ class EventsIn(Strict):
 
 
 MediaKind = Literal["photo", "voice"]
-Template = Literal["learn", "sort", "puzzle"]
+Template = Literal["learn", "sort", "puzzle", "order", "count", "spell", "quiz"]
 ULID_RE = r"^[0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{26}$"
 
 
@@ -339,6 +339,23 @@ class CardIn(Strict):
     _clean = field_validator("label", "group", "fact")(lambda v: _one_line(v))
 
 
+class QuizQuestion(Strict):
+    """BLD-05: a grown-up's question; its answers are cards of the same lesson."""
+
+    id: str = Field(min_length=1, max_length=26, pattern=r"^[0-9A-Za-z_-]+$")
+    q: str = Field(min_length=1, max_length=80)
+    answers: list[Annotated[str, Field(max_length=26)]] = Field(min_length=2, max_length=4)
+    right: str = Field(max_length=26)
+
+    _clean = field_validator("q")(lambda v: _one_line(v))
+
+    @model_validator(mode="after")
+    def _right_is_an_answer(self):
+        if self.right not in self.answers or len(set(self.answers)) != len(self.answers):
+            raise ValueError("the right answer must be one of the answers, each given once")
+        return self
+
+
 class LessonOptions(Strict):
     """A grown-up's settings for a custom lesson (BLD-06)."""
 
@@ -346,6 +363,7 @@ class LessonOptions(Strict):
     activities: int | None = Field(default=None, ge=3, le=8)
     hints: Literal["full", "light", "none"] | None = None
     games: list[Literal["memory", "jigsaw"]] | None = Field(default=None, max_length=2)
+    quiz: list[QuizQuestion] | None = Field(default=None, max_length=10)
 
 
 class CustomLessonIn(Strict):
@@ -360,6 +378,13 @@ class CustomLessonIn(Strict):
     updated_at: datetime
 
     _clean = field_validator("title", "question")(lambda v: _one_line(v))
+
+    @model_validator(mode="after")
+    def _quiz_uses_its_cards(self):
+        ids = {c.id for c in self.cards}
+        if any(a not in ids for x in self.options.quiz or [] for a in x.answers):
+            raise ValueError("quiz answers must be cards of this lesson")
+        return self
 
 
 BadgeShape = Literal["circle", "square", "diamond", "arch"]

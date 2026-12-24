@@ -18,7 +18,6 @@ import { useTeacherWork, assignmentHref } from "@/lib/classWork";
 import { getUnit } from "@trailbuddies/content";
 import TrailPath from "./TrailPath";
 
-const KIND = { learn: "builder.tpl.learn", sort: "builder.tpl.sort", puzzle: "builder.tpl.puzzle" };
 
 /** C22 Family & Class Island (MAP-06): lessons grown-ups made, new ones glowing. */
 export default function FamilyIsland() {
@@ -109,7 +108,7 @@ export default function FamilyIsland() {
                     </Typography>
                     <Typography sx={{ color: "text.secondary", fontSize: 14 }}>
                       {l.by ? `${t("builder.by", { name: l.by })} · ` : ""}
-                      {t("builder.cardsN", { n: l.cards.length })} · {t(KIND[l.template])}
+                      {t("builder.cardsN", { n: l.cards.length })} · {t(`builder.tpl.${l.template}`)}
                     </Typography>
                     {stars ? (
                       <Box

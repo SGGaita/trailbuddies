@@ -14,7 +14,6 @@ import Loading from "@/components/Loading";
 import { CardPic, UploadBanner } from "./parts";
 import SectionLabel from "@/components/SectionLabel";
 
-const TEMPLATE = { learn: "builder.tpl.learn", sort: "builder.tpl.sort", puzzle: "builder.tpl.puzzle" };
 
 /** P10 Lesson Builder home: make a lesson, and the family's lessons to edit. */
 export default function BuilderHome() {
@@ -170,7 +169,7 @@ export default function BuilderHome() {
                       {l.title}
                     </Typography>
                     <Typography sx={{ color: "text.secondary", fontSize: 14 }}>
-                      {t("builder.cardsN", { n: l.cards.length })} · {t(TEMPLATE[l.template])}
+                      {t("builder.cardsN", { n: l.cards.length })} · {t(`builder.tpl.${l.template}`)}
                     </Typography>
                     <Typography sx={{ color: "text.secondary", fontSize: 14 }} noWrap>
                       {names.length
