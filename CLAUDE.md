@@ -24,7 +24,7 @@
 ## Colours (ACC-08)
 
 - Every colour comes from `@trailbuddies/tokens`: `colors` (palette), `roles` (what a colour is for: `surface`, `onAccent`, `paper`, `shadow`, `celebrate`…), `art` (illustration colours for games, the map and pictures drawn in code) and `alpha(token, x)` for transparency. Never type a hex, `rgb()` or `hsl()` value in a screen.
-- `pnpm lint` enforces it (`apps/web/eslint-rules/no-raw-colour.mjs`) and names the token to use. Only the SVG art generators (`lib/art.js`, `lib/itemArt.js`, `lib/scenes.js`, `lib/roomArt.js`, `lib/stickerArt.js`) are allowed raw colours.
+- `pnpm lint` enforces it (`apps/web/eslint-rules/no-raw-colour.mjs`) and names the token to use. Only the SVG art generators (`lib/art.js`, `lib/itemArt.js`, `lib/scenes.js`, `lib/roomArt.js`, `lib/stickerArt.js`, `lib/lookArt.js`) are allowed raw colours.
 - New colour? Add it to `packages/tokens` (with a contrast test if text sits on it). `/admin/style` shows every token and the shared components. See ADR 0009.
 - Night mode: screens import tokens from `@/lib/tokens`, where `colors`, `roles`, `buddyColors`, `subjectFills` and `avatarColors` are CSS variables that switch with `<html data-theme>`. Night values live in `night` in `packages/tokens` (Deep Navy) with contrast tests. Use the raw `@trailbuddies/tokens` only where a real hex is needed (MUI palette, canvas, manifest). Text on a filled colour is `roles.onAccent` (white by day, navy at night); text on fills that stay dark is `roles.onDark`.
 

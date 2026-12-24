@@ -12,7 +12,7 @@ import Snackbar from "@mui/material/Snackbar";
 import { alpha, art as artTokens, colors, roles, subjectFills } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
 import { getSubject, getUnit, getReadyUnits, buddyLine, buddySays } from "@trailbuddies/content";
-import { layoutTrail, smoothPathData, subjectProgress, currentUnit, newlyOpened, nodesNear, legendaryOpen, legendaryId } from "@trailbuddies/domain";
+import { layoutTrail, smoothPathData, subjectProgress, currentUnit, newlyOpened, nodesNear, legendaryOpen, legendaryId, decorationSpots, lookInUse } from "@trailbuddies/domain";
 import { useFamily, useHydrated, useLearner } from "@/lib/store";
 import { childSubjects, childTrail, lessonHref } from "@/lib/trail";
 import { speak } from "@/lib/speech";
@@ -20,6 +20,8 @@ import { playSound } from "@/lib/sounds";
 import { readMemory, writeMemory } from "@/lib/memory";
 import LearnerShell from "@/components/shell/LearnerShell";
 import Buddy from "@/components/art/Buddy";
+import LookArt from "@/components/rewards/LookArt";
+import { LOOKS } from "@/lib/looks";
 import SubjectArt, { SUBJECT_ART, artWidth } from "@/components/art/SubjectArt";
 import Bubble from "@/components/Bubble";
 import Loading from "@/components/Loading";
@@ -106,6 +108,9 @@ export default function Trail({ subjectId }) {
     () => layoutTrail(units, progress, { width: W, review, start, skipped }),
     [units, progress, review, start, skipped],
   );
+
+  // RWD-10: places beside the path for the decoration in use.
+  const decorSpots = useMemo(() => decorationSpots(trail), [trail]);
 
   // PAR-09: a trail a grown-up hid for this child isn't reachable from an old link either.
   const hiddenHere = !!learner?.lessonPlan?.hidden?.includes(subjectId);
@@ -207,7 +212,10 @@ export default function Trail({ subjectId }) {
 
   const sp = subjectProgress(units, learner.progress);
   const keep = [trail.next?.id, pointAt, focusUnit && `${focusUnit}-banner`].filter(Boolean);
-  const shown = nodesNear(trail.nodes, { ...(win || { top: 0, bottom: 1600 }), margin: 600, keep });
+  const near = { ...(win || { top: 0, bottom: 1600 }), margin: 600 };
+  const shown = nodesNear(trail.nodes, { ...near, keep });
+  const decoration = lookInUse(learner.room, "trail", learner.owned, LOOKS);
+  const decor = decoration ? nodesNear(decorSpots, near) : [];
   const art = SUBJECT_ART[subjectId];
   const unit = currentUnit(units, learner.progress, start) || units[0];
   const content = getUnit(unit.id);
@@ -362,6 +370,24 @@ export default function Trail({ subjectId }) {
                 strokeLinejoin="round"
               />
             </svg>
+            {decor.map((s) => (
+              <Box
+                key={s.id}
+                aria-hidden="true"
+                data-decoration={decoration}
+                sx={{
+                  position: "absolute",
+                  left: `${(s.x / W) * 100}%`,
+                  top: `${(s.y / trail.height) * 100}%`,
+                  width: `${(46 / W) * 100}%`,
+                  aspectRatio: "1",
+                  transform: "translate(-50%, -50%)",
+                  pointerEvents: "none",
+                }}
+              >
+                <LookArt id={decoration} size="100%" />
+              </Box>
+            ))}
             {shown.map((node) => {
               const pos = { left: `${(node.x / W) * 100}%`, top: `${(node.y / trail.height) * 100}%` };
               // ADP-07: a finished unit's banner offers a Legendary replay.

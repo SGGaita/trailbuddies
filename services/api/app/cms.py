@@ -106,6 +106,17 @@ STICKER_ART = (
     "space-earth",
     "space-meteor",
 )
+# RWD-10: memory card backs and trail decorations (same as economy.json's looks).
+LOOK_ART = (
+    "cards-ocean",
+    "cards-jungle",
+    "cards-space",
+    "cards-candy",
+    "trail-flowers",
+    "trail-flags",
+    "trail-balloons",
+    "trail-lanterns",
+)
 # Same as packages/domain/src/brand.js: (slot, shape, smallest side).
 BRAND_SLOTS = (
     ("logo", "whole", 300),
@@ -115,6 +126,7 @@ BRAND_SLOTS = (
     *((f"{area}.{item}", "square", 96) for area, items in NAV_ICONS.items() for item in items),
     *((f"room.{item}", "square", 128) for item in ROOM_ART),
     *((f"sticker.{item}", "square", 96) for item in STICKER_ART),
+    *((f"look.{item}", "square", 128) for item in LOOK_ART),
 )
 BRAND_SLOT_IDS = tuple(s[0] for s in BRAND_SLOTS)
 SOUND_SLOTS = (

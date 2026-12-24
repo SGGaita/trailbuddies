@@ -19,18 +19,22 @@ import { OUTFITS } from "@/lib/art";
 import { ROOM_THINGS } from "@/lib/roomThings";
 import RoomThingArt from "@/components/rewards/RoomThingArt";
 import StickerArt from "@/components/rewards/StickerArt";
+import LookArt from "@/components/rewards/LookArt";
 import { PACKS, stickerName } from "@/lib/albums";
-import { packCompletesAlbum } from "@trailbuddies/domain";
+import { LOOKS } from "@/lib/looks";
+import { lookInUse, packCompletesAlbum, withLook } from "@trailbuddies/domain";
 import LearnerShell from "@/components/shell/LearnerShell";
 import Buddy from "@/components/art/Buddy";
 import Loading from "@/components/Loading";
 
-const TABS = ["hat", "eyes", "neck", "room", "stickers", "mine"];
+const TABS = ["hat", "eyes", "neck", "room", "stickers", "looks", "mine"];
 const ITEMS = economy.shop.filter((i) => OUTFITS[i.id]).map((i) => ({ ...i, name: OUTFITS[i.id].name }));
 // RWD-06: room things are sold here too, under "Room"; they go in the treasure room, not on the buddy.
 const ROOM = ROOM_THINGS.map((r) => ({ ...r, slot: "room", room: true }));
 // RWD-07: sticker packs, each showing exactly which stickers are inside (no random draws).
-const byId = Object.fromEntries([...ITEMS, ...ROOM, ...PACKS].map((i) => [i.id, i]));
+// RWD-10: memory card backs and trail decorations; one of each is in use at a time.
+const EXTRAS = LOOKS.map((l) => ({ ...l, slot: "looks", look: true }));
+const byId = Object.fromEntries([...ITEMS, ...ROOM, ...PACKS, ...EXTRAS].map((i) => [i.id, i]));
 
 /** A pack's stickers in a little grid (on its card and, larger, in the preview). */
 function PackArt({ pack, size = 120 }) {
@@ -51,6 +55,7 @@ function ItemArt({ id, size = 120 }) {
   const it = byId[id];
   if (it.room) return <RoomThingArt id={id} size={Math.round(size * 0.62)} />;
   if (it.pack) return <PackArt pack={it} size={size} />;
+  if (it.look) return <LookArt id={id} size={Math.round(size * 0.62)} sx={{ borderRadius: 3 }} />;
   const svg = OUTFITS[id].svg({ hatY: it.slot === "hat" ? 92 : 0, eyeY: 60, neckY: 60, headW: 104 });
   return (
     <svg
@@ -97,7 +102,7 @@ export default function Shop() {
   const router = useRouter();
   // ?tab=room from the treasure room's "Shop for room things".
   const asked = useSearchParams().get("tab");
-  const [tab, setTab] = useState(asked === "room" || asked === "stickers" ? asked : "hat");
+  const [tab, setTab] = useState(["room", "stickers", "looks"].includes(asked) ? asked : "hat");
   const [tryOn, setTryOn] = useState(/** @type {string | null} */ (null));
   const editable = useFamily(canEdit);
   const [dialog, setDialog] = useState(/** @type {null | "buy" | "need"} */ (null));
@@ -112,10 +117,13 @@ export default function Shop() {
         ? ROOM
         : tab === "stickers"
           ? PACKS
-          : ITEMS.filter((i) => i.slot === tab);
+          : tab === "looks"
+            ? EXTRAS
+            : ITEMS.filter((i) => i.slot === tab);
   const sel = tryOn && byId[tryOn];
   const owned = sel && learner.owned.includes(sel.id);
-  const notOutfit = sel && (sel.room || sel.pack);
+  const notOutfit = sel && (sel.room || sel.pack || sel.look);
+  const inUse = (it) => it.look && lookInUse(learner.room, it.kind, learner.owned, LOOKS) === it.id;
   const wearing = sel && !notOutfit && learner.outfit[sel.slot] === sel.id;
   const preview = { ...learner.outfit, ...(sel && !notOutfit ? { [sel.slot]: sel.id } : {}) };
   const need = sel ? sel.price - learner.treasures : 0;
@@ -134,22 +142,29 @@ export default function Shop() {
   const confirmBuy = () => {
     const finishes = sel.pack && packCompletesAlbum(economy.albums || [], learner.owned, sel.id);
     record([
-      createEvent("treasure_spent", learner.id, { amount: sel.price, itemId: sel.id, kind: sel.room ? "room" : sel.pack ? "stickers" : "outfit" }),
+      createEvent("treasure_spent", learner.id, { amount: sel.price, itemId: sel.id, kind: sel.room ? "room" : sel.pack ? "stickers" : sel.look ? sel.kind : "outfit" }),
     ]);
     updateLearner(learner.id, {
+      // A card back or trail decoration is in use straight away, like an outfit (RWD-10).
+      ...(sel.look ? { room: withLook(learner.room, sel.kind, sel.id) } : {}),
       // Room things wait in "My things" and stickers go in their album; an outfit goes on straight away.
       ...(notOutfit ? {} : { outfit: { ...learner.outfitChosen, [sel.slot]: sel.id } }),
       ...(learner.wish === sel.id ? { wish: null } : {}),
     });
     setDialog(null);
     playSound("done");
-    say(finishes ? t("album.completeSay") : buddyLine("shop.bought", { item: sel.name }, 0, learner.voice));
+    say(finishes ? t("album.completeSay") : notOutfit ? t("shop.boughtThing", { item: sel.name }) : buddyLine("shop.bought", { item: sel.name }, 0, learner.voice));
   };
   const wear = () => {
     const outfit = { ...learner.outfitChosen };
     if (wearing) delete outfit[sel.slot];
     else outfit[sel.slot] = sel.id;
     updateLearner(learner.id, { outfit });
+  };
+  /** RWD-10: use a card back or trail decoration, or go back to the built-in look. */
+  const toggleLook = () => {
+    updateLearner(learner.id, { room: withLook(learner.room, sel.kind, inUse(sel) ? null : sel.id) });
+    playSound("tap");
   };
   const saveFor = () => {
     updateLearner(learner.id, { wish: sel.id });
@@ -191,6 +206,10 @@ export default function Shop() {
             <Box sx={{ width: { xs: 110, sm: 200 }, flex: "none" }}>
               <PackArt pack={sel} size={200} />
             </Box>
+          ) : sel?.look ? (
+            <Box sx={{ width: { xs: 96, sm: 180 }, aspectRatio: "1", flex: "none" }}>
+              <LookArt id={sel.id} size="100%" sx={{ borderRadius: 5 }} />
+            </Box>
           ) : sel?.room ? (
             <Box sx={{ width: { xs: 96, sm: 180 }, "& > *": { width: "100% !important", height: "auto !important" } }}>
               <RoomThingArt id={sel.id} size={180} />
@@ -218,7 +237,16 @@ export default function Shop() {
                     {t("album.packHas", { stickers: sel.stickers.map(stickerName).join(", ") })}
                   </Typography>
                 )}
-                {owned && sel.pack ? (
+                {sel.look && (
+                  <Typography sx={{ color: "text.secondary", fontSize: 14, textAlign: { sm: "center" } }}>{t(`look.${sel.kind}Hint`)}</Typography>
+                )}
+                {owned && sel.look ? (
+                  editable && (
+                    <Button variant="contained" onClick={toggleLook}>
+                      {t(inUse(sel) ? "look.stop" : "look.use")}
+                    </Button>
+                  )
+                ) : owned && sel.pack ? (
                   <Button variant="contained" component={Link} href="/play/more/room#albums">
                     {t("album.see")}
                   </Button>
@@ -283,7 +311,7 @@ export default function Shop() {
                   component="button"
                   type="button"
                   onClick={() => pick(it)}
-                  aria-label={t(it.room || it.pack ? "shop.look" : "shop.tryOn", { item: it.name })}
+                  aria-label={t(it.room || it.pack || it.look ? "shop.look" : "shop.tryOn", { item: it.name })}
                   aria-pressed={tryOn === it.id}
                   sx={{
                     display: "flex",
@@ -303,7 +331,7 @@ export default function Shop() {
                   <Typography sx={{ fontWeight: 800 }}>{it.name}</Typography>
                   {own ? (
                     <Box component="span" sx={{ px: 1.25, borderRadius: 999, bgcolor: colors.leaf.soft, color: colors.leaf.deep, fontWeight: 800, fontSize: 14 }}>
-                      {!it.room && !it.pack && learner.outfit[it.slot] === it.id ? t("shop.wearing") : t("shop.owned")}
+                      {inUse(it) ? t("look.using") : !it.room && !it.pack && !it.look && learner.outfit[it.slot] === it.id ? t("shop.wearing") : t("shop.owned")}
                     </Box>
                   ) : (
                     <Typography sx={{ fontWeight: 800, fontSize: 15 }}>

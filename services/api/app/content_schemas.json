@@ -1196,6 +1196,35 @@
       }
      }
     }
+   },
+   "looks": {
+    "description": "RWD-10 memory card backs (cards) and trail decorations (trail); one of each in use at a time",
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "id",
+      "kind",
+      "price"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "$ref": "common.json#/$defs/id"
+      },
+      "kind": {
+       "enum": [
+        "cards",
+        "trail"
+       ]
+      },
+      "price": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 2000
+      }
+     }
+    }
    }
   }
  }
