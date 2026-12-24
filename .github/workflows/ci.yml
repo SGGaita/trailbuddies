@@ -13,11 +13,13 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+env:
+  NEXT_TELEMETRY_DISABLED: 1
+
 jobs:
-  web-and-packages:
-    runs-on: ubuntu-24.04  # Playwright 1.5x has no Chromium for ubuntu-latest (26.04) yet
-    env:
-      NEXT_TELEMETRY_DISABLED: 1
+  # Fast checks: lint, unit tests and content.
+  checks:
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -34,12 +36,51 @@ jobs:
         run: pnpm content:validate
       - name: Production content gate (approved units and assets only)
         run: pnpm content validate --prod && pnpm content packs:build --channel production --release 0000.00.0 --out /tmp/packs
+
+  # Every Playwright test still runs at all three sizes, split over 8 machines. On one machine
+  # they took over 30 minutes. Each machine builds the app itself (about 30 seconds).
+  e2e:
+    runs-on: ubuntu-24.04  # Playwright 1.5x has no Chromium for ubuntu-latest (26.04) yet
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
       - name: Build web app
         run: pnpm --filter @trailbuddies/web build
       - name: Install Playwright browser
         run: pnpm --filter @trailbuddies/web exec playwright install --with-deps chromium
-      - name: End-to-end at phone, tablet and desktop sizes
-        run: pnpm --filter @trailbuddies/web e2e
+      - name: End-to-end at phone, tablet and desktop sizes (part ${{ matrix.shard }} of 8)
+        run: pnpm --filter @trailbuddies/web exec playwright test --shard=${{ matrix.shard }}/8
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots-${{ matrix.shard }}
+          path: apps/web/e2e/screenshots
+          if-no-files-found: ignore
+
+  lighthouse:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build web app
+        run: pnpm --filter @trailbuddies/web build
+      - name: Install Playwright browser
+        run: pnpm --filter @trailbuddies/web exec playwright install --with-deps chromium
       - name: Lighthouse budgets (mobile, 4x CPU throttling)
         working-directory: apps/web
         # Misses show as PR warnings and fail the job (budgets tuned to GitHub runners, Sprint 7).
@@ -55,13 +96,19 @@ jobs:
           name: lighthouse
           path: apps/web/lighthouse
           if-no-files-found: ignore
-      - name: Upload screenshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: screenshots
-          path: apps/web/e2e/screenshots
-          if-no-files-found: ignore
+
+  # One result for all the web jobs, under the name pull requests have always waited for.
+  web-and-packages:
+    if: always()
+    needs: [checks, e2e, lighthouse]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Every web job passed
+        run: |
+          echo "checks: ${{ needs.checks.result }}, e2e: ${{ needs.e2e.result }}, lighthouse: ${{ needs.lighthouse.result }}"
+          test "${{ needs.checks.result }}" = success
+          test "${{ needs.e2e.result }}" = success
+          test "${{ needs.lighthouse.result }}" = success
 
   api:
     runs-on: ubuntu-latest
