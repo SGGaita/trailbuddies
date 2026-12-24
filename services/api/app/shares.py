@@ -20,7 +20,7 @@ REPORT_THRESHOLD = 3
 REVIEW_HOURS = 24
 LESSON_FIELDS = ("title", "template", "question", "puzzle_card")
 CARD_FIELDS = ("id", "label", "emoji", "photo", "voice", "group", "fact", "number")
-OPTION_FIELDS = ("band", "activities", "hints", "games")
+OPTION_FIELDS = ("band", "activities", "hints", "games", "quiz")
 PORTABLE = {"count", "streak", "assignment"}
 REASONS = {
     "child-photo": "a photo of a child",

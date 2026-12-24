@@ -7,7 +7,7 @@ import { SoundIcon } from "@/components/art/UiIcon";
 import { alpha, colors, roles } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
 import { speak } from "@/lib/speech";
-import { ItemFace } from "@/components/MediaImage";
+import MediaImage, { ItemFace } from "@/components/MediaImage";
 import JigsawStep from "./JigsawStep";
 import Clock from "./Clock";
 import Trace from "./Trace";
@@ -303,6 +303,16 @@ export function Count(props) {
     speak(NUMBER_WORDS[counted] || String(counted + 1), { band, enabled: voice });
   };
   const options = step.options.map((it) => ({ id: it.id, label: words(it), face: it.label }));
+  // BLD-05: a grown-up's photo already shows all of them, so it's counted by looking.
+  if (step.extra.photo)
+    return (
+      <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", gap: { xs: 2, sm: 3 } }}>
+        <Box data-count-photo sx={{ width: { xs: 220, sm: 300 }, height: { xs: 220, sm: 300 } }}>
+          <MediaImage id={step.extra.photo} sx={{ width: "100%", height: "100%", borderRadius: 5 }} />
+        </Box>
+        <SingleChoice {...props} options={options} answerId={step.target.id} />
+      </Box>
+    );
   return (
     <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", gap: { xs: 2, sm: 3 } }}>
       <Box
@@ -674,7 +684,8 @@ const Slot = ({ filled, ok, label, children, drop, onClick, sx }) => (
 export function Sequence({ step, hint, done, onTry, e2e }) {
   // CNT-12: word families and endings start with the word's other letters in place.
   const [slots, setSlots] = useState(() => step.items.map((x) => (x.given ? x.id : null)));
-  const mode = step.extra?.mode;
+  // BLD-05: a grown-up's own cards show their pictures and words.
+  const pictured = step.extra?.mode === "cards";
   const [locked, setLocked] = useState(/** @type {number[]} */ ([]));
   const [shakeId, shake] = useShake();
   const byId = Object.fromEntries(step.options.map((o) => [o.id, o]));
@@ -717,8 +728,9 @@ export function Sequence({ step, hint, done, onTry, e2e }) {
             ok={locked.includes(i)}
             label={id ? `Place ${i + 1}: ${words(byId[id])}` : `Place ${i + 1}: empty`}
             onClick={() => takeOut(i)}
+            sx={pictured ? { width: { xs: 84, sm: 112 }, height: { xs: 84, sm: 112 }, px: 0.5 } : undefined}
           >
-            {id ? byId[id].label : ""}
+            {id ? pictured ? <OrderFace it={byId[id]} small /> : byId[id].label : ""}
           </Slot>
         ))}
       </Row>
@@ -736,13 +748,27 @@ export function Sequence({ step, hint, done, onTry, e2e }) {
             }}
             sx={{ touchAction: "none", userSelect: "none", ...drag.style(it.id) }}
           >
-            {it.label}
+            {pictured ? <OrderFace it={it} /> : it.label}
           </Tile>
         ))}
       </Row>
     </Box>
   );
 }
+
+/** BLD-05: a card to put in order: its picture (when it has one) and its words. */
+const OrderFace = ({ it, small = false }) => (
+  <Box component="span" sx={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 0.5, maxWidth: small ? "100%" : 130 }}>
+    {(it.photo || it.emoji) && (
+      <Box component="span" sx={{ fontSize: small ? { xs: 28, sm: 36 } : { xs: 44, sm: 56 }, lineHeight: 1 }}>
+        <ItemFace it={it} />
+      </Box>
+    )}
+    <Box component="span" sx={{ fontSize: small ? { xs: 11, sm: 13 } : { xs: 15, sm: 18 }, lineHeight: 1.1, overflowWrap: "anywhere", textAlign: "center" }}>
+      {it.label}
+    </Box>
+  </Box>
+);
 
 /**
  * "Sort into baskets" (LES-08): drag each item into a basket, or tap it then a basket.
@@ -918,7 +944,9 @@ export function BuildWord({ step, hint, done, onTry, e2e, band, voice, buddy }) 
       sx={{ display: "flex", flexDirection: "column", alignItems: "center", gap: { xs: 2, sm: 3 } }}
       {...(e2e ? { "data-word": step.target.label } : {})}
     >
-      <BuildPicture step={step} mode={mode} done={done} />
+      {(mode !== "listen" || step.target.photo || step.target.emoji) && <BuildPicture step={step} mode={mode} done={done} />}
+      {/* BLD-05: a typed spelling word has no picture: hear it as often as you like. */}
+      {mode === "listen" && <HearWord word={words(step.target)} band={band} buddy={buddy} voice={voice} big />}
       <Row sx={{ gap: { xs: 1, sm: 1.5 } }}>
         {slots.map((id, i) => (
           <Slot
@@ -955,6 +983,53 @@ export function BuildWord({ step, hint, done, onTry, e2e, band, voice, buddy }) 
           </Tile>
         ))}
       </Row>
+    </Box>
+  );
+}
+
+/** A speaker button that says one word. */
+const HearWord = ({ word, band, buddy, voice, big = false }) => (
+  <IconButton
+    onClick={() => speak(word, { band, buddy, enabled: voice })}
+    aria-label={big ? t("spell.hear") : t("spell.hearWord", { word })}
+    sx={{ width: big ? 84 : 48, height: big ? 84 : 48, border: `3px solid ${colors.primary.deep}`, color: colors.primary.deep }}
+  >
+    <SoundIcon size={big ? 48 : 30} />
+  </IconButton>
+);
+
+/**
+ * BLD-05 "Blend the sounds": tap each sound, then pick the word they make. With pictures the
+ * letters show and the answers are pictures; without, the letters stay hidden so the child
+ * listens and finds the written word.
+ */
+export function Blend(props) {
+  const { step, done, band, buddy, voice } = props;
+  const { pictures } = step.extra;
+  const options = step.options.map((it) => ({ id: it.id, label: words(it), face: pictures ? <ItemFace it={it} /> : it.label }));
+  return (
+    <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", gap: { xs: 2.5, sm: 4 } }} data-blend="">
+      <Row sx={{ gap: { xs: 1, sm: 1.5 } }}>
+        {step.items.map((x, i) => (
+          <Slot
+            key={x.id}
+            filled
+            ok={done}
+            label={t("spell.sound", { n: i + 1 })}
+            onClick={() => speak(x.say, { band, buddy, enabled: voice })}
+            sx={{ cursor: "pointer", textTransform: "lowercase", ...(step.items.length > 5 ? { width: { xs: 50, sm: 84 }, height: { xs: 50, sm: 84 } } : {}) }}
+          >
+            {pictures || done ? x.label : <SoundIcon size={32} />}
+          </Slot>
+        ))}
+      </Row>
+      <SingleChoice
+        {...props}
+        options={options}
+        answerId={step.target.id}
+        tileSx={pictures ? undefined : { fontSize: { xs: 26, sm: 34 }, px: 2 }}
+        below={(o) => <HearWord word={o.label} band={band} buddy={buddy} voice={voice} />}
+      />
     </Box>
   );
 }
@@ -1098,6 +1173,7 @@ export const EXERCISES = {
   "case-match": CaseMatch,
   sort: Sort,
   "build-word": BuildWord,
+  blend: Blend,
   trace: Trace,
   clock: Clock,
   "true-false": TrueFalse,

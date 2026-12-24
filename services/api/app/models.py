@@ -308,7 +308,7 @@ class CustomLesson(Base):
     assigned: Mapped[list] = mapped_column(JSON, default=list, doc="learner ids")
     version: Mapped[int] = mapped_column(Integer, default=1)
     options: Mapped[dict] = mapped_column(
-        JSON, default=dict, doc="lesson settings: band, activities, hints, games (BLD-06)"
+        JSON, default=dict, doc="lesson settings: band, activities, hints, games (BLD-06), quiz (BLD-05)"
     )
     source_share: Mapped[str | None] = mapped_column(
         ULID, nullable=True, doc="imported from this share (SHR-02), so it can be reported (SHR-05)"

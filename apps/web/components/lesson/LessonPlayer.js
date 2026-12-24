@@ -24,7 +24,7 @@ import { planLesson, completionEvents } from "@/lib/session";
 import { assignedLessons, isAssignedUnit } from "@/lib/classWork";
 import { setSalvage, clearSalvageSoon } from "@/lib/salvage";
 import { payable, badgeEvents } from "@/lib/rewards";
-import { speak, stop, registerTextClip, clearTextClips } from "@/lib/speech";
+import { speak, stop, registerTextClip, clearTextClips, hasBuddyVoice } from "@/lib/speech";
 import { mediaUrl } from "@/lib/media";
 import { playSound } from "@/lib/sounds";
 import Buddy from "@/components/art/Buddy";
@@ -161,7 +161,10 @@ function Player({ where, learner }) {
     let live = true;
     const made = [];
     const clips = [
-      ...(plan.custom?.cards || []).filter((c) => c.voice).map((c) => ({ text: c.label, media: c.voice })),
+      ...(plan.custom?.cards || [])
+        // BLD-05: a spelling word is said by the buddy's own recording when there is one.
+        .filter((c) => c.voice && !(plan.custom.template === "spell" && hasBuddyVoice(c.label, buddy)))
+       .map((c) => ({ text: c.label, media: c.voice })),
       ...soundLines(Object.values(UNITS), useFamily.getState().sounds || {}),
     ];
     clips.forEach((c) =>
@@ -176,7 +179,7 @@ function Player({ where, learner }) {
       clearTextClips();
       made.filter((u) => u.startsWith("blob:")).forEach((u) => URL.revokeObjectURL(u));
     };
-  }, [plan]);
+  }, [plan, buddy]);
 
   const finish = () => {
     if (preview) {

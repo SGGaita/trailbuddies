@@ -19,6 +19,7 @@ import {
   HINTS,
   LESSON_GAMES,
   groupsOf,
+  moveCard,
   remixUnit,
   templateProblem,
 } from "@trailbuddies/domain";
@@ -34,6 +35,8 @@ import Buddy from "@/components/art/Buddy";
 import Icon from "@/components/Icon";
 import Loading from "@/components/Loading";
 import CardPanel from "./CardPanel";
+import QuizMaker from "./QuizMaker";
+import WordList from "./WordList";
 import { useMediaConsent } from "./useMediaConsent";
 import { CardPic, ChoiceChip, Field, Pill, UploadBanner, inputSx } from "./parts";
 
@@ -86,6 +89,7 @@ function Editor({ id, remix }) {
   const [editing, setEditing] = useState(/** @type {null | { index: number, card: any }} */ (null));
   const [published, setPublished] = useState(/** @type {any} */ (null));
   const [deleting, setDeleting] = useState(false);
+  const [typing, setTyping] = useState(false);
   const [error, setError] = useState("");
   const { ensureConsent, dialog: consentDialog } = useMediaConsent(setError);
   const editable = canEdit(s);
@@ -137,8 +141,14 @@ function Editor({ id, remix }) {
     router.push(`/family/create/preview?id=${saved.id}&learner=${who}`);
   };
 
+  /** Each step starts at the top, however long the card list was. */
+  const goTo = (to) => {
+    setStep(to);
+    window.scrollTo(0, 0);
+  };
+
   const needed = CARD_LIMITS.min - draft.cards.length;
-  const problem = templateProblem(draft.cards, draft.template);
+  const problem = templateProblem(draft.cards, draft.template, draft.options?.quiz);
   const photoCards = draft.cards.filter((c) => c.photo);
   const title = existing ? existing.title : t("builder.title");
   const playTitle = draft.title.trim() || t("builder.untitled");
@@ -171,12 +181,12 @@ function Editor({ id, remix }) {
   return (
     <FamilyShell
       title={cardsStep ? title : playTitle}
-      {...(cardsStep ? { back: "/family/create" } : { onBack: () => setStep("cards") })}
+      {...(cardsStep ? { back: "/family/create" } : { onBack: () => goTo("cards") })}
       family={s.family}
       active="/family/create"
       foot={
         cardsStep ? (
-          <Button key="next" variant="contained" disabled={needed > 0} onClick={() => setStep("play")}>
+          <Button key="next" variant="contained" disabled={needed > 0} onClick={() => goTo("play")}>
             {t("builder.toPlay")}
           </Button>
         ) : (
@@ -260,6 +270,20 @@ function Editor({ id, remix }) {
                         {c.fact ? ` · ${c.fact}` : ""}
                       </Typography>
                     </Box>
+                    {draft.cards.length > 1 &&
+                      [-1, 1].map((by) => (
+                        <IconButton
+                          key={by}
+                          aria-label={t(by < 0 ? "builder.moveUp" : "builder.moveDown", { label: c.label })}
+                          disabled={by < 0 ? i === 0 : i === draft.cards.length - 1}
+                          onClick={() => set({ cards: moveCard(draft.cards, i, by) })}
+                          sx={{ width: 40, height: 40, mx: -0.5, color: "text.primary", "&.Mui-disabled": { opacity: 0.25 } }}
+                        >
+                          <Box component="span" sx={{ display: "flex", transform: `rotate(${by < 0 ? 90 : -90}deg)` }}>
+                            <Icon name="back" size={18} />
+                          </Box>
+                        </IconButton>
+                      ))}
                     <IconButton
                       aria-label={t("builder.removeCard", { label: c.label })}
                       onClick={() => set({ cards: draft.cards.filter((x) => x.id !== c.id) })}
@@ -286,6 +310,22 @@ function Editor({ id, remix }) {
             >
               {t("builder.addCard")}
             </Button>
+          )}
+          {draft.cards.length < CARD_LIMITS.max && (
+            <Button variant="outlined" onClick={() => setTyping(true)} startIcon={<Icon name="book" size={20} />} sx={{ borderWidth: 2, minHeight: 52, fontSize: 17 }}>
+              {t("wordList.open")}
+            </Button>
+          )}
+          {typing && (
+            <WordList
+              have={draft.cards}
+              onClose={() => setTyping(false)}
+              onAdd={(cards) => {
+                // A lesson that starts from typed words is most likely this week's spellings.
+                set({ cards: [...draft.cards, ...cards], ...(draft.cards.length ? {} : { template: "spell" }) });
+                setTyping(false);
+              }}
+            />
           )}
           <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1.25 }}>
             {TILES.map((tile) => (
@@ -361,7 +401,7 @@ function Editor({ id, remix }) {
           </Typography>
           <Card role="radiogroup" aria-label={t("builder.how")} sx={{ px: 1.75, py: 0.25, gap: 0 }}>
             {TEMPLATES.map((tp, i) => {
-              const p = templateProblem(draft.cards, tp);
+              const p = templateProblem(draft.cards, tp, draft.options?.quiz);
               const on = draft.template === tp;
               return (
                 <Box
@@ -404,6 +444,9 @@ function Editor({ id, remix }) {
               );
             })}
           </Card>
+          {draft.template === "quiz" && (
+            <QuizMaker cards={draft.cards} quiz={draft.options?.quiz || []} onChange={(quiz) => setOption("quiz", quiz.length ? quiz : undefined)} />
+          )}
           {draft.template === "puzzle" && photoCards.length > 0 && (
             <Card sx={{ p: 1.75, display: "flex", flexDirection: "column", gap: 1.5 }}>
               <Field label={t("builder.question")} id="puzzle-question">
@@ -467,7 +510,10 @@ function Editor({ id, remix }) {
                 title: t("builder.hints"),
                 items: HINTS.map((h) => [h === "full" ? "" : h, t(`builder.hints.${h}`)]),
               },
-            ].map((row) => (
+            ]
+              // A quiz has one activity for each question.
+              .filter((row) => !(row.key === "activities" && draft.template === "quiz"))
+              .map((row) => (
               <Box key={row.key} sx={{ display: "flex", flexDirection: "column", gap: 0.75 }}>
                 <Typography sx={{ fontWeight: 700, fontSize: 14 }}>{row.title}</Typography>
                 <Box role="group" aria-label={row.title} sx={{ display: "flex", gap: 0.75, flexWrap: "wrap" }}>
