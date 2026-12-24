@@ -186,6 +186,9 @@ class Room(Strict):
     ] = Field(default_factory=dict, max_length=6)
     wallpaper: Annotated[str, Field(max_length=60, pattern=ID)] | None = None
     floor: Annotated[str, Field(max_length=60, pattern=ID)] | None = None
+    # RWD-10: the memory card back and trail decoration in use.
+    cards: Annotated[str, Field(max_length=60, pattern=ID)] | None = None
+    trail: Annotated[str, Field(max_length=60, pattern=ID)] | None = None
 
 
 class LearnerIn(Strict):

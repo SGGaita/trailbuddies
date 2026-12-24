@@ -331,5 +331,47 @@
         }
       ]
     }
+  ],
+  "looks": [
+    {
+      "id": "cards-ocean",
+      "kind": "cards",
+      "price": 40
+    },
+    {
+      "id": "cards-jungle",
+      "kind": "cards",
+      "price": 50
+    },
+    {
+      "id": "cards-space",
+      "kind": "cards",
+      "price": 60
+    },
+    {
+      "id": "cards-candy",
+      "kind": "cards",
+      "price": 70
+    },
+    {
+      "id": "trail-flowers",
+      "kind": "trail",
+      "price": 45
+    },
+    {
+      "id": "trail-flags",
+      "kind": "trail",
+      "price": 55
+    },
+    {
+      "id": "trail-balloons",
+      "kind": "trail",
+      "price": 75
+    },
+    {
+      "id": "trail-lanterns",
+      "kind": "trail",
+      "price": 90
+    }
   ]
 }

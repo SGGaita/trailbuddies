@@ -142,7 +142,7 @@ class Learner(Timestamped, Base):
         DateTime(timezone=True), nullable=True, doc="removal asked for; deleted 7 days later (FAM-03)"
     )
     room: Mapped[dict] = mapped_column(
-        JSON, default=dict, doc="RWD-06 treasure room: {spots: {spot: thing}, wallpaper, floor}"
+        JSON, default=dict, doc="RWD-06 treasure room: {spots: {spot: thing}, wallpaper, floor, cards, trail}"
     )
     buddy_mode: Mapped[str | None] = mapped_column(
         String(8), nullable=True, doc="BUD-10: 'quiet' keeps the buddy away until asked (teens and adults)"

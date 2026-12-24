@@ -74,10 +74,22 @@ export const STICKER_ART = [
   "space-meteor",
 ];
 
+/** RWD-10: memory card backs and trail decorations staff can replace ("look.<id>"); same ids as economy.json's looks. */
+export const LOOK_ART = [
+  "cards-ocean",
+  "cards-jungle",
+  "cards-space",
+  "cards-candy",
+  "trail-flowers",
+  "trail-flags",
+  "trail-balloons",
+  "trail-lanterns",
+];
+
 /**
  * Every brand slot. `whole`: kept whole, fitted inside `out` px; `square`: centre square of
  * `out` px. `min`: the smallest the upload may be (the shorter side for whole pictures).
- * @type {{ id: string, group: "brand" | "nav" | "room" | "stickers", shape: "whole" | "square", out: number, min: number }[]}
+ * @type {{ id: string, group: "brand" | "nav" | "room" | "stickers" | "looks", shape: "whole" | "square", out: number, min: number }[]}
  */
 export const BRAND_SLOTS = [
   { id: "logo", group: "brand", shape: "whole", out: 1200, min: 300 },
@@ -89,6 +101,7 @@ export const BRAND_SLOTS = [
   ),
   ...ROOM_ART.map((id) => ({ id: `room.${id}`, group: /** @type {"room"} */ ("room"), shape: /** @type {"square"} */ ("square"), out: 512, min: 128 })),
   ...STICKER_ART.map((id) => ({ id: `sticker.${id}`, group: /** @type {"stickers"} */ ("stickers"), shape: /** @type {"square"} */ ("square"), out: 256, min: 96 })),
+  ...LOOK_ART.map((id) => ({ id: `look.${id}`, group: /** @type {"looks"} */ ("looks"), shape: /** @type {"square"} */ ("square"), out: 512, min: 128 })),
 ];
 
 /** PNG and WebP only: they keep see-through backgrounds, and can't carry scripts like SVG. */

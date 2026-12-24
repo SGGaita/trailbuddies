@@ -92,8 +92,11 @@ def test_treasure_room_layout_saves_and_is_checked(client, outbox):
         "spots": {},
         "wallpaper": None,
         "floor": None,
+        "cards": None,
+        "trail": None,
     }
     room = {"spots": {"1": "painting", "2": "kitten"}, "wallpaper": "wall-stars", "floor": None}
+    room |= {"cards": "cards-space", "trail": "trail-flags"}  # RWD-10
     r = client.put(url, json=learner_body(room=room, updated_at=LATER))
     assert r.status_code == 200, r.text
     assert client.get(f"/families/{fam['id']}").json()["learners"][0]["room"] == room

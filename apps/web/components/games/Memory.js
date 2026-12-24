@@ -5,14 +5,21 @@ import { ItemFace } from "@/components/MediaImage";
 import Typography from "@mui/material/Typography";
 import { alpha, colors, roles } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
-import { memoryDeck, rng } from "@trailbuddies/domain";
+import { cardBacks, lookInUse, memoryDeck, rng, withLook } from "@trailbuddies/domain";
 import { playSound } from "@/lib/sounds";
+import { useFamily } from "@/lib/store";
+import { canEdit } from "@/lib/account";
+import { LOOKS } from "@/lib/looks";
+import LookArt from "@/components/rewards/LookArt";
 
+/** The built-in card back. */
+const PLAIN = `repeating-linear-gradient(45deg, ${alpha(roles.surface, 0.18)} 0 10px, transparent 10px 20px)`;
 const words = (it) => it.say || it.label;
 
 /**
  * Memory flip (GAM-03): 6 / 8 / 12 cards by band. A match stays face up and the word is
- * said; two that don't match flip back after a second.
+ * said; two that don't match flip back after a second. Card backs bought in the shop can be
+ * picked above the cards (RWD-10).
  */
 export default function Memory({ unit, learner, seed, say, onDone }) {
   const [deck] = useState(() => memoryDeck(unit.items, learner.band, rng(seed)));
@@ -27,6 +34,15 @@ export default function Memory({ unit, learner, seed, say, onDone }) {
     }
   })();
   const pairs = deck.length / 2;
+  const updateLearner = useFamily((s) => s.updateLearner);
+  const editable = useFamily(canEdit);
+  const backs = cardBacks(learner.owned || [], LOOKS);
+  const back = lookInUse(learner.room, "cards", learner.owned || [], LOOKS);
+  const pickBack = (id) => {
+    updateLearner(learner.id, { room: withLook(learner.room, "cards", id) });
+    playSound("tap");
+    say(id ? t(`look.${id}`) : t("look.plainCards"));
+  };
 
   const flip = (card) => {
     if (busy.current || up.includes(card.key) || found.includes(card.pairId)) return;
@@ -53,6 +69,37 @@ export default function Memory({ unit, learner, seed, say, onDone }) {
 
   return (
     <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 1.5, width: "100%" }}>
+      {editable && backs.length > 0 && (
+        <Box role="group" aria-label={t("look.pickCards")} sx={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: 1 }}>
+          <Typography aria-hidden="true" sx={{ fontWeight: 800, width: { xs: "100%", sm: "auto" }, textAlign: "center" }}>
+            {t("look.pickCards")}
+          </Typography>
+          {[{ id: null, name: t("look.plainCards") }, ...backs].map((b) => (
+            <Box
+              key={b.id || "plain"}
+              component="button"
+              type="button"
+              data-card-back={b.id || "plain"}
+              aria-label={b.name}
+              aria-pressed={back === b.id}
+              onClick={() => pickBack(b.id)}
+              sx={{
+                width: 56,
+                height: 56,
+                p: 0,
+                overflow: "hidden",
+                cursor: "pointer",
+                borderRadius: 4,
+                border: `4px solid ${back === b.id ? colors.primary.deep : colors.line}`,
+                bgcolor: colors.sky.main,
+                backgroundImage: PLAIN,
+              }}
+            >
+              {b.id && <LookArt id={b.id} size="100%" />}
+            </Box>
+          ))}
+        </Box>
+      )}
       <Typography role="status" sx={{ fontWeight: 800, color: "text.secondary" }}>
         {t("games.flipped", { n: found.length, total: pairs })}
       </Typography>
@@ -83,7 +130,7 @@ export default function Memory({ unit, learner, seed, say, onDone }) {
                 bgcolor: open ? (found.includes(card.pairId) ? colors.leaf.soft : "background.paper") : colors.sky.main,
                 backgroundImage: open
                   ? "none"
-                  : `repeating-linear-gradient(45deg, ${alpha(roles.surface, 0.18)} 0 10px, transparent 10px 20px)`,
+                  : PLAIN,
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",
@@ -91,9 +138,12 @@ export default function Memory({ unit, learner, seed, say, onDone }) {
                 cursor: "pointer",
                 color: "text.primary",
                 transition: "background-color .2s",
-                p: 0.5,
+                p: open || !back ? 0.5 : 0,
+                overflow: "hidden",
               }}
+              data-back={open ? undefined : back || "plain"}
             >
+              {!open && back && <LookArt id={back} size="100%" />}
               {open && (
                 <>
                   <Box component="span" sx={{ fontSize: { xs: 38, sm: 52 }, lineHeight: 1 }}>

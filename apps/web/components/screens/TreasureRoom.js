@@ -58,7 +58,8 @@ export default function TreasureRoom() {
 
   const save = (next) => {
     if (!editable) return;
-    updateLearner(learner.id, { room: next });
+    // Keep what else is stored with the room (RWD-10 card back and trail decoration).
+    updateLearner(learner.id, { room: { ...learner.room, ...next } });
   };
   /** Put a thing in a spot (from My things, or moved from another spot). */
   const put = (id, spotId) => {
