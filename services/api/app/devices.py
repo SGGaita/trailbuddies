@@ -1,14 +1,8 @@
-"""Signed-in devices (FAM-08): Free 2, Family 6 at once. Signing in on one more still works;
-the grown-up is then asked to sign out an old device from Settings. Device names keep only
+"""Signed-in devices (FAM-08): as many at once as the plan allows, app/plans.py. Signing in on one
+more still works; the grown-up is then asked to sign out an old device from Settings. Device names keep only
 the browser and system (\"Chrome on Android\"), mirroring packages/domain/src/devices.js."""
 
 import re
-
-DEVICE_LIMITS = {"free": 2, "family": 6}
-
-
-def device_limit(plan: str) -> int:
-    return DEVICE_LIMITS.get(plan, DEVICE_LIMITS["free"])
 
 
 def device_name(ua: str | None) -> str:

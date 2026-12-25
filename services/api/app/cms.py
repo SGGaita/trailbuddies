@@ -28,7 +28,7 @@ from .packs import manifest_key
 from .settings import get_settings
 
 ROLE_CAN = {
-    "admin": {"edit", "review", "publish", "approve-asset", "roles", "moderate"},
+    "admin": {"edit", "review", "publish", "approve-asset", "roles", "moderate", "plans"},
     "editor": {"edit"},
     "reviewer": {"review", "approve-asset"},
     "moderator": {"moderate"},

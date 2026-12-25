@@ -25,6 +25,7 @@ const NAV = [
   { href: "/admin/voices", key: "voices", show: content },
   { href: "/admin/brand", key: "brand", show: content },
   { href: "/admin/style", key: "style", show: content },
+  { href: "/admin/plans", key: "plans", show: (r) => can(r, "plans") },
   { href: "/admin/staff", key: "staff", show: (r) => can(r, "roles") },
   { href: "/admin/moderation", key: "moderation", show: (r) => can(r, "moderate") },
 ];

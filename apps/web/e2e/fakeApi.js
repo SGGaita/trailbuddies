@@ -9,6 +9,9 @@ import {
   REPORT_THRESHOLD,
   ROLE_CAN,
   diffUnit,
+  discountProblem,
+  discountRuns,
+  planProblem,
   newId,
   newUnit,
   syncEntry,
@@ -67,8 +70,72 @@ export function newServer() {
     staff: {}, // S12 CMS-01: email -> { role, invited_by, seen_at }
     cms: { live: null, draft: null, log: [], versions: [] }, // S12 CMS-02: { version, catalogue, units, assets, by }
     contentAssets: {}, // S12 CMS-03: id -> { status, approval, uploaded_by, label }
+    plans: startPlans(), // PAY-01, as migration 0022 leaves them
+    discounts: [],
     seq: 0,
   };
+}
+
+const startPlans = () => {
+  const plan = (id, audience, name, limits) => ({ id, audience, name, blurb: "", free: id === "free", prices: [], trial_days: 0, limits, features: [], status: "draft" });
+  return [
+    plan("free", "family", "Free", { learners: 1, devices: 2, lessons: null, cards: null }),
+    plan("family", "family", "Family", { learners: 6, devices: 6, lessons: null, cards: null }),
+    plan("classroom", "classroom", "Classroom", { teachers: 1, classes: null, students: null }),
+  ];
+};
+const planRow = (srv, id) => srv.plans.find((p) => p.id === id && p.status !== "draft");
+
+/** PAY-01: plans and prices, following services/api/app/routes/plans.py. */
+function planRoutes(srv, route, { path, method, body, email }) {
+  const no = (status, message) => json(route, status, { detail: { code: "plan", message } });
+  const log = (action, target, name) => cmsLog(srv, email, action, target, { name });
+  if (path === "/admin/plans" && method === "GET") {
+    const on = (id) => Object.values(srv.families).filter((f) => f.plan === id).length;
+    return json(route, 200, { plans: srv.plans.map((p) => ({ ...p, families: on(p.id), keep: ["free", "family"].includes(p.id) })), discounts: srv.discounts });
+  }
+  if (path === "/admin/plans" && method === "POST") {
+    const p = { ...body, id: body.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"), status: "draft" };
+    if (planProblem(p)) return no(422, planProblem(p));
+    srv.plans.push(p);
+    log("plan_add", p.id, p.name);
+    return json(route, 201, p);
+  }
+  if (path === "/admin/plans/order") {
+    srv.plans.sort((a, b) => body.ids.indexOf(a.id) - body.ids.indexOf(b.id));
+    return json(route, 200, body);
+  }
+  let m = path.match(/^\/admin\/plans\/([^/]+)(\/status)?$/);
+  if (m) {
+    const p = srv.plans.find((x) => x.id === m[1]);
+    if (!p) return json(route, 404, { detail: "Plan not found" });
+    if (method === "DELETE") {
+      srv.plans.splice(srv.plans.indexOf(p), 1);
+      log("plan_delete", p.id, p.name);
+      return json(route, 204);
+    }
+    const next = { ...p, ...body };
+    const why = planProblem(next, { live: next.status === "live" });
+    if (why) return no(422, why);
+    Object.assign(p, body);
+    log(m[2] ? (p.status === "live" ? "plan_live" : "plan_archive") : "plan_save", p.id, p.name);
+    return json(route, 200, p);
+  }
+  if (path === "/admin/discounts" && method === "POST") {
+    const d = { ...body, id: `D${++srv.seq}` };
+    const why = discountProblem(d, srv.plans, srv.discounts);
+    if (why) return no(422, why);
+    srv.discounts.unshift(d);
+    log("discount_save", d.id, d.name);
+    return json(route, 201, d);
+  }
+  m = path.match(/^\/admin\/discounts\/([^/]+)$/);
+  const d = m && srv.discounts.find((x) => x.id === m[1]);
+  if (!d) return json(route, 404, { detail: "Discount not found" });
+  if (method === "DELETE") srv.discounts.splice(srv.discounts.indexOf(d), 1);
+  else Object.assign(d, body);
+  log(method === "DELETE" ? "discount_delete" : "discount_save", d.id, d.name);
+  return method === "DELETE" ? json(route, 204) : json(route, 200, d);
 }
 
 const staffRole = (srv, email) => (srv.admins.includes(email) ? "admin" : srv.staff[email]?.role || null);
@@ -162,6 +229,7 @@ function staffRoutes(srv, route, { path, method, body, user }) {
   const need = (a) => (cmsCan(srv, email, a) ? null : json(route, 403, { detail: { code: "role", message: "Your role can't do that." } }));
   let m;
   if (path === "/admin/me") return json(route, 200, { email, role, can: [...ROLE_CAN[role]].sort() });
+  if (/^\/admin\/(plans|discounts)/.test(path)) return need("plans") || planRoutes(srv, route, { path, method, body, email });
   if (path === "/admin/staff" && method === "GET")
     return (
       need("roles") ||
@@ -705,8 +773,9 @@ const json = (route, status, body) =>
 const familyOut = (srv, fam, role = "owner") => ({
   ...fam,
   role,
-  learner_limit: LIMITS[fam.plan] ?? 1,
-  device_limit: deviceLimit(fam.plan),
+  plan_name: planRow(srv, fam.plan)?.name || (fam.plan === "free" ? "Free" : "Family"),
+  learner_limit: planRow(srv, fam.plan)?.limits.learners ?? LIMITS[fam.plan] ?? 1,
+  device_limit: planRow(srv, fam.plan)?.limits.devices ?? deviceLimit(fam.plan),
   region: countryRules(fam.country).region,
   consent: srv.consents[fam.id] || null,
   cohorts: fam.cohorts || [],
@@ -1085,6 +1154,10 @@ export async function fakeApi(context, srv) {
       for (const [k, v] of Object.entries(srv.sessions)) if (v === userId) delete srv.sessions[k];
       sessionId = null;
       return json(route, 200, { ok: true });
+    }
+    if (path === "/plans" && method === "GET") {
+      const today = new Date().toISOString().slice(0, 10);
+      return json(route, 200, { plans: srv.plans.filter((p) => p.status === "live"), discounts: srv.discounts.filter((d) => !d.code && discountRuns(d, today)) });
     }
     if (path === "/me" && method === "GET")
       return json(route, 200, {

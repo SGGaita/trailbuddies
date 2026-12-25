@@ -131,6 +131,17 @@ export function createClient({ baseUrl, fetch: f = (...a) => globalThis.fetch(..
     /** The safety team's queue (MOD-01…03): admins and moderators. */
     moderation: () => request("/admin/moderation"),
     moderate: (itemId, body) => post(`/admin/moderation/${encodeURIComponent(itemId)}`, body),
+    /** PAY-01: the published plans and today's discounts. */
+    plans: () => request("/plans"),
+    adminPlans: () => request("/admin/plans"),
+    addPlan: (body) => post("/admin/plans", body),
+    savePlan: (id, body) => request(`/admin/plans/${encodeURIComponent(id)}`, { method: "PUT", json: body }),
+    setPlanStatus: (id, status) => post(`/admin/plans/${encodeURIComponent(id)}/status`, { status }),
+    deletePlan: (id) => request(`/admin/plans/${encodeURIComponent(id)}`, { method: "DELETE" }),
+    orderPlans: (ids) => request("/admin/plans/order", { method: "PUT", json: { ids } }),
+    addDiscount: (body) => post("/admin/discounts", body),
+    saveDiscount: (id, body) => request(`/admin/discounts/${encodeURIComponent(id)}`, { method: "PUT", json: body }),
+    deleteDiscount: (id) => request(`/admin/discounts/${encodeURIComponent(id)}`, { method: "DELETE" }),
     /** The staff area (CMS-01…04). */
     staffMe: () => request("/admin/me"),
     staff: () => request("/admin/staff"),

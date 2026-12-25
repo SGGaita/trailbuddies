@@ -965,3 +965,55 @@ class VoiceSetIn(Strict):
 class AssetDecisionIn(Strict):
     approve: bool
     reason: str | None = Field(default=None, max_length=300)
+
+
+# ---------- plans and prices (PAY-01) ----------
+
+Money = Annotated[int, Field(ge=1, le=100_000_000_000)]
+Currency = Literal["KES", "UGX", "TZS", "RWF", "NGN", "ZAR", "USD", "GBP", "EUR"]
+
+
+class PriceIn(Strict):
+    """In the currency's smallest unit; null when the plan isn't sold that way."""
+
+    currency: Currency
+    month: Money | None = None
+    year: Money | None = None
+
+
+class PlanIn(Strict):
+    audience: Literal["family", "classroom"]
+    name: str = Field(min_length=1, max_length=30)
+    blurb: str = Field(default="", max_length=120)
+    free: bool = False
+    prices: list[PriceIn] = Field(default_factory=list, max_length=9)
+    trial_days: int = Field(default=0, ge=0, le=60)
+    limits: dict[Annotated[str, Field(max_length=12)], int | None] = Field(default_factory=dict, max_length=6)
+    features: list[Annotated[str, Field(min_length=1, max_length=80)]] = Field(
+        default_factory=list, max_length=10
+    )
+
+    _clean = field_validator("name", "blurb")(lambda v: _one_line(v))
+
+
+class PlanStatusIn(Strict):
+    status: Literal["live", "archived"]
+
+
+class PlanOrderIn(Strict):
+    ids: list[Annotated[str, Field(max_length=32)]] = Field(max_length=100)
+
+
+class DiscountIn(Strict):
+    name: str = Field(min_length=1, max_length=60)
+    code: str | None = Field(default=None, pattern=r"^[A-Z0-9-]{3,20}$")
+    kind: Literal["percent", "amount"]
+    value: Money
+    currency: Currency | None = None
+    plans: list[Annotated[str, Field(max_length=32)]] = Field(default_factory=list, max_length=50)
+    period: Literal["any", "month", "year"] = "any"
+    starts_on: date | None = None
+    ends_on: date | None = None
+    active: bool = True
+
+    _clean = field_validator("name")(lambda v: _one_line(v))

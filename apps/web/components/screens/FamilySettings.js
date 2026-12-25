@@ -174,6 +174,9 @@ function PlanSection() {
       <Typography sx={{ fontWeight: 800 }}>
         {t("settings.planLine", { plan: family?.plan || "Family", limit: family?.learner_limit ?? 6 })}
       </Typography>
+      <Button component={Link} href="/family/plans" variant="outlined" sx={{ mt: 1.5 }}>
+        {t("start.seePlans")}
+      </Button>
     </Section>
   );
 }

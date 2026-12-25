@@ -43,6 +43,13 @@ function logLine(x) {
     asset_upload: () => t("staff.log.upload"),
     asset_approved: () => t("staff.log.approved"),
     asset_refused: () => t("staff.log.refused"),
+    plan_add: () => t("staff.log.planAdd", { name: d.name }),
+    plan_save: () => t("staff.log.planSave", { name: d.name }),
+    plan_live: () => t("staff.log.planLive", { name: d.name }),
+    plan_archive: () => t("staff.log.planArchive", { name: d.name }),
+    plan_delete: () => t("staff.log.planDelete", { name: d.name }),
+    discount_save: () => t("staff.log.discountSave", { name: d.name }),
+    discount_delete: () => t("staff.log.discountDelete", { name: d.name }),
   }[x.action];
   return text ? text() : x.action;
 }

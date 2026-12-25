@@ -19,6 +19,7 @@ const SCREENS = [
   { name: "games", path: "/play/more/games", learner: true },
   { name: "parent home", path: "/family", gate: true },
   { name: "settings", path: "/family/settings", gate: true },
+  { name: "plans", path: "/family/plans", gate: true },
   { name: "progress", path: "/family/progress", gate: true },
   { name: "privacy", path: "/privacy" },
 ];

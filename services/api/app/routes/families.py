@@ -9,10 +9,10 @@ from sqlalchemy.orm import Session as DbSession
 
 from .. import mailer
 from ..db import get_session, utcnow
-from ..devices import device_limit
 from ..flags import code_usable, flags_for, redeem
 from ..ids import is_ulid, ulid
 from ..models import Consent, EditHistory, Family, FamilyDeletion, FamilyMember, Learner, Session, User
+from ..plans import limit_for, plan_name
 from ..privacy import UNDO_DAYS, purge_learner, touch_family
 from ..regions import region_for
 from ..schemas import ConsentIn, FamilyIn, FamilyPatch, FamilySettings, LearnerIn
@@ -21,8 +21,6 @@ from ..settings import get_settings
 
 router = APIRouter()
 
-# Learner profiles per plan (concept report §13.1). Children and adults both count.
-PLAN_LIMITS = {"free": 1, "family": 6}
 HISTORY_DAYS = 30
 
 
@@ -135,8 +133,9 @@ def family_out(db: DbSession, fam: Family, role: str) -> dict:
         "name": fam.name,
         "country": fam.country,
         "plan": fam.plan,
-        "learner_limit": PLAN_LIMITS.get(fam.plan, 1),
-        "device_limit": device_limit(fam.plan),
+        "plan_name": plan_name(db, fam.plan),
+        "learner_limit": limit_for(db, fam.plan, "learners"),
+        "device_limit": limit_for(db, fam.plan, "devices"),
         "region": region_for(fam.country),
         "role": role,
         "settings": FamilySettings(**(fam.settings or {})).model_dump(),
@@ -348,7 +347,7 @@ def put_learner(
                 select(Learner.id).where(Learner.family_id == family_id, Learner.removing_at.is_(None))
             ).all()
         )
-        limit = PLAN_LIMITS.get(fam.plan, 1)
+        limit = limit_for(db, fam.plan, "learners")  # children and adults both count
         if count >= limit:
             raise HTTPException(
                 402, {"code": "plan_limit", "limit": limit, "message": f"Your plan allows {limit} learners."}
@@ -413,10 +412,11 @@ def list_devices(
     ).all()
     current = getattr(request.state, "session_id", None)
     devices = [device_out(s, u, current) for s, u in rows]
+    limit = limit_for(db, fam.plan, "devices")
     return {
         "devices": devices,
-        "limit": device_limit(fam.plan),
-        "over": max(0, len(devices) - device_limit(fam.plan)),
+        "limit": limit,
+        "over": max(0, len(devices) - limit),
     }
 
 
