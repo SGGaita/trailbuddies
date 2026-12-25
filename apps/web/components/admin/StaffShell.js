@@ -8,6 +8,7 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { can } from "@trailbuddies/domain";
 import { t } from "@trailbuddies/i18n";
+import "@trailbuddies/i18n/staff"; // the staff wording, which families never download
 import { colors } from "@/lib/tokens";
 import { api } from "@/lib/account";
 

@@ -18,6 +18,11 @@ export function t(key, vars = {}, lang = "en") {
   return s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? `{${k}}`));
 }
 
+/** Add wording that only part of the app needs, e.g. the staff area. @param {Record<string, string>} words */
+export function addWords(words) {
+  Object.assign(en, words);
+}
+
 /** Languages with a UI table. */
 export const LANGUAGES = Object.keys(TABLES);
 export { en };

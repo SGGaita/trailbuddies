@@ -43,7 +43,7 @@ export default function FamilyPlans() {
       {failed ? (
         <Alert severity="warning">{t("pricing.failed")}</Alert>
       ) : !data ? (
-        <Typography>{t("staff.loading")}</Typography>
+        <Loading />
       ) : !plans.length ? (
         <Alert severity="info">{t("pricing.none")}</Alert>
       ) : (
