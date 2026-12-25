@@ -21,6 +21,7 @@ from .routes import (
     members,
     moderation,
     ops,
+    plans,
     privacy,
     rewards,
     shares,
@@ -116,6 +117,7 @@ def create_app() -> FastAPI:
         shares.router,
         moderation.router,
         staff.router,
+        plans.router,
     ):
         app.include_router(r)
 

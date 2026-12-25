@@ -144,7 +144,7 @@ export default function Learners() {
         <Alert
           severity="info"
           action={
-            <Button component={Link} href="/family/settings" color="inherit">
+            <Button component={Link} href="/family/plans" color="inherit">
               {t("start.seePlans")}
             </Button>
           }

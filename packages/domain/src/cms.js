@@ -10,7 +10,7 @@
 /** CMS-01: what each staff role may do. The first admin comes from TB_ADMIN_EMAILS. */
 export const STAFF_ROLES = ["admin", "editor", "reviewer", "moderator"];
 export const ROLE_CAN = {
-  admin: ["edit", "review", "publish", "approve-asset", "roles", "moderate"],
+  admin: ["edit", "review", "publish", "approve-asset", "roles", "moderate", "plans"],
   editor: ["edit"],
   reviewer: ["review", "approve-asset"],
   moderator: ["moderate"],

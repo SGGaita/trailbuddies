@@ -8,6 +8,7 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { can } from "@trailbuddies/domain";
 import { t } from "@trailbuddies/i18n";
+import "@trailbuddies/i18n/staff"; // the staff wording, which families never download
 import { colors } from "@/lib/tokens";
 import { api } from "@/lib/account";
 
@@ -25,6 +26,7 @@ const NAV = [
   { href: "/admin/voices", key: "voices", show: content },
   { href: "/admin/brand", key: "brand", show: content },
   { href: "/admin/style", key: "style", show: content },
+  { href: "/admin/plans", key: "plans", show: (r) => can(r, "plans") },
   { href: "/admin/staff", key: "staff", show: (r) => can(r, "roles") },
   { href: "/admin/moderation", key: "moderation", show: (r) => can(r, "moderate") },
 ];

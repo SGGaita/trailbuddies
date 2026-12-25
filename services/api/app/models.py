@@ -748,6 +748,49 @@ class AdminLog(Base):
     at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)
 
 
+class Plan(Base):
+    """PAY-01: a plan staff made in /admin. `families.plan` holds its id. Prices are in the
+    currency's smallest unit. Only a family plan can be free."""
+
+    __tablename__ = "plans"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    audience: Mapped[str] = mapped_column(String(10), doc="family or classroom")
+    name: Mapped[str] = mapped_column(String(30))
+    blurb: Mapped[str] = mapped_column(String(120), default="", server_default="")
+    free: Mapped[bool] = mapped_column(Boolean, default=False)
+    prices: Mapped[list] = mapped_column(JSON, default=list, doc="[{currency, month, year}]")
+    trial_days: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    limits: Mapped[dict] = mapped_column(JSON, default=dict, doc="see app/plans.py; null = no limit")
+    features: Mapped[list] = mapped_column(JSON, default=list, doc="lines shown on the plans page")
+    status: Mapped[str] = mapped_column(String(10), default="draft", doc="draft, live or archived")
+    position: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    updated_by: Mapped[str | None] = mapped_column(String(320), nullable=True)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    __table_args__ = (
+        CheckConstraint("NOT (audience = 'classroom' AND free)", name="ck_plans_classroom_not_free"),
+    )
+
+
+class PlanDiscount(Base):
+    """PAY-01: money off, for everyone (no code) or with a code at checkout."""
+
+    __tablename__ = "plan_discounts"
+    id: Mapped[str] = mapped_column(ULID, primary_key=True)
+    name: Mapped[str] = mapped_column(String(60))
+    code: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    kind: Mapped[str] = mapped_column(String(8), doc="percent or amount")
+    value: Mapped[int] = mapped_column(Integer)
+    currency: Mapped[str | None] = mapped_column(String(3), nullable=True)
+    plans: Mapped[list] = mapped_column(JSON, default=list, doc="plan ids; empty = every paid plan")
+    period: Mapped[str] = mapped_column(String(5), default="any", doc="any, month or year")
+    starts_on: Mapped[date | None] = mapped_column(Date, nullable=True)
+    ends_on: Mapped[date | None] = mapped_column(Date, nullable=True, doc="the last day, included")
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+    updated_by: Mapped[str | None] = mapped_column(String(320), nullable=True)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    __table_args__ = (UniqueConstraint("code", name="uq_plan_discounts_code"),)
+
+
 class ContentVersion(Base):
     """CMS-02: a version of the built-in content. Version 1 is the import of the files in the
     code; each publish makes the next. At most one draft at a time, holding only what changed."""

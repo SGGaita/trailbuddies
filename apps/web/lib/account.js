@@ -195,6 +195,9 @@ async function pushList(field, removedField, put, del, toApi) {
 }
 
 /** Merge the server's copy into the store: dirty local edits win only if they are newer. */
+/** The plan's id, and the name staff gave it (PAY-01). */
+const planOf = (fam) => ({ plan_id: fam.plan, plan: fam.plan_name || (fam.plan === "free" ? "Free" : fam.plan === "family" ? "Family" : fam.plan) });
+
 function applyMe(me) {
   const s = get();
   const fam = me.families[0] || null;
@@ -219,6 +222,7 @@ function applyMe(me) {
           ...s.family,
           consent: fam.consent,
           role: fam.role,
+          ...planOf(fam),
           learner_limit: fam.learner_limit,
           device_limit: fam.device_limit,
           region: fam.region,
@@ -231,7 +235,7 @@ function applyMe(me) {
           id: fam.id,
           name: fam.name,
           country: fam.country,
-          plan: fam.plan === "free" ? "Free" : fam.plan === "family" ? "Family" : fam.plan,
+          ...planOf(fam),
           learner_limit: fam.learner_limit,
           device_limit: fam.device_limit,
           region: fam.region,
