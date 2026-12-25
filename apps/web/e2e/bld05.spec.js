@@ -18,7 +18,7 @@ test.afterEach(async ({ page }) => {
 
 async function card(page, picture, name, number) {
   await page.getByRole("button", { name: "Add a card" }).click();
-  await page.getByRole("button", { name: "Picture" }).click();
+  await page.getByRole("button", { name: "Picture", exact: true }).click();
   await page.getByLabel("Search pictures").fill(picture);
   await page.getByRole("button", { name: picture, exact: true }).first().click();
   await page.getByLabel("Name on the card").fill(name);

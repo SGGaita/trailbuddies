@@ -21,7 +21,7 @@ test("remix Where animals live: add camel, take out cow; the copy is in the libr
   await page.getByRole("button", { name: "Remove cow" }).click();
   await expect(page.getByRole("button", { name: "Remove cow" })).toHaveCount(0);
   await page.getByRole("button", { name: "Add a card" }).click();
-  await page.getByRole("button", { name: "Picture" }).click();
+  await page.getByRole("button", { name: "Picture", exact: true }).click();
   await page.getByLabel("Search pictures").fill("camel");
   await page.getByRole("button", { name: "camel", exact: true }).click();
   await page.getByLabel("Name on the card").fill("camel");

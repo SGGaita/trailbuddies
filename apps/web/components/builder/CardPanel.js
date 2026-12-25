@@ -1,6 +1,6 @@
 "use client";
 import TraceMaker from "./TraceMaker";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -23,14 +23,27 @@ import { ChoiceChip, Field, inputSx } from "./parts";
 /** Suggested groups for sorting games (prototype P11); the grown-up can type their own too. */
 const SUGGESTED = ["land", "water", "air", "home", "outside"];
 
+/** An edited card as it's kept: trimmed, without empty extras. @param {any} card */
+export const tidyCard = (card) => ({
+  ...card,
+  label: String(card.label || "").trim(),
+  group: String(card.group || "").trim() || undefined,
+  fact: String(card.fact || "").trim() || undefined,
+  number: card.number === "" || card.number === undefined || card.number === null ? undefined : Number(card.number),
+});
+
 /**
  * P11 Add a card (BLD-01, BLD-02): a photo (camera or upload) or a library picture, the word,
  * an optional fun fact, an optional group for sorting, and the grown-up's own voice (hold to
  * record). Its own screen: the back arrow cancels, Save card sits in the pinned footer.
- * @param {{ title: string, family: any, card: any, groups: string[], ensureConsent: (scope: "photos" | "voice") => Promise<boolean>, onSave: (card: any) => void, onCancel: () => void, children?: React.ReactNode }} props
+ * On a laptop (BLD-14) it sits beside the card list instead (`beside`), and `onChange` hears every
+ * edit, so moving to another card keeps them.
+ * @param {{ title: string, beside?: boolean, onChange?: (card: any) => void, family: any, card: any, groups: string[], ensureConsent: (scope: "photos" | "voice") => Promise<boolean>, onSave: (card: any) => void, onCancel: () => void, children?: React.ReactNode }} props
  */
 export default function CardPanel({
   title,
+  beside = false,
+  onChange,
   family,
   card: start,
   groups,
@@ -49,6 +62,7 @@ export default function CardPanel({
   const rec = useRef(/** @type {ReturnType<typeof createRecorder> | null} */ (null));
   const file = useRef(/** @type {HTMLInputElement | null} */ (null));
   const set = (patch) => setCard((c) => ({ ...c, ...patch }));
+  useEffect(() => onChange?.(card), [card, onChange]);
   // A group typed by hand stays in the box; picking a chip clears it.
   const [typed, setTyped] = useState(() =>
     start.group && !SUGGESTED.concat(groups).some((g) => g.toLowerCase() === start.group.toLowerCase())
@@ -119,13 +133,7 @@ export default function CardPanel({
   const save = () => {
     const label = String(card.label || "").trim();
     if (!label) return setProblem("name");
-    onSave({
-      ...card,
-      label,
-      group: String(card.group || "").trim() || undefined,
-      fact: String(card.fact || "").trim() || undefined,
-      number: card.number === "" || card.number === undefined || card.number === null ? undefined : Number(card.number),
-    });
+    onSave(tidyCard(card));
   };
 
   const pics = library ? searchLibrary(query).slice(0, 48) : [];
@@ -135,18 +143,8 @@ export default function CardPanel({
     (g, i, all) => all.findIndex((x) => x.toLowerCase() === g.toLowerCase()) === i,
   );
 
-  return (
-    <FamilyShell
-      title={title}
-      onBack={onCancel}
-      family={family}
-      active="/family/create"
-      foot={
-        <Button variant="contained" onClick={save} disabled={!!busy}>
-          {t("builder.saveCard")}
-        </Button>
-      }
-    >
+  const body = (
+    <>
       <Box
         sx={{
           height: 200,
@@ -400,6 +398,29 @@ export default function CardPanel({
         </Alert>
       )}
       {children}
+    </>
+  );
+  const saveButton = (
+    <Button variant="contained" onClick={save} disabled={!!busy}>
+      {t("builder.saveCard")}
+    </Button>
+  );
+  if (beside)
+    return (
+      <Card component="section" aria-label={title} sx={{ flex: "none", p: 2, display: "flex", flexDirection: "column", gap: 1.75 }}>
+        <Typography component="h2" variant="h6">
+          {title}
+        </Typography>
+        {body}
+        <Box sx={{ display: "flex", justifyContent: "flex-end", gap: 1.25 }}>
+          <Button onClick={onCancel}>{t("builder.cancel")}</Button>
+          {saveButton}
+        </Box>
+      </Card>
+    );
+  return (
+    <FamilyShell title={title} onBack={onCancel} family={family} active="/family/create" foot={saveButton}>
+      {body}
     </FamilyShell>
   );
 }
