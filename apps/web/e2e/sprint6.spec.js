@@ -238,7 +238,7 @@ test("lesson settings and card numbers (BLD-03, BLD-06)", async ({ page }, testI
   await page.getByLabel("Lesson name").fill("Counting fruit");
   for (const [q, name, n] of [["banana", "Bananas", 3], ["apple", "Apples", 2], ["orange", "Oranges", 4]]) {
     await page.getByRole("button", { name: "Add a card" }).click();
-    await page.getByRole("button", { name: "Picture" }).click();
+    await page.getByRole("button", { name: "Picture", exact: true }).click();
     await page.getByLabel("Search pictures").fill(q);
     await page.getByRole("button", { name: q, exact: true }).click();
     await page.getByLabel("Name on the card").fill(name);

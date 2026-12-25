@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import Alert from "@mui/material/Alert";
@@ -10,6 +10,7 @@ import Dialog from "@mui/material/Dialog";
 import IconButton from "@mui/material/IconButton";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
+import useMediaQuery from "@mui/material/useMediaQuery";
 import { colors } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
 import {
@@ -22,6 +23,7 @@ import {
   moveCard,
   remixUnit,
   templateProblem,
+  unnamed,
 } from "@trailbuddies/domain";
 import { getUnit } from "@trailbuddies/content";
 
@@ -34,7 +36,8 @@ import FamilyShell from "@/components/shell/FamilyShell";
 import Buddy from "@/components/art/Buddy";
 import Icon from "@/components/Icon";
 import Loading from "@/components/Loading";
-import CardPanel from "./CardPanel";
+import CardPanel, { tidyCard } from "./CardPanel";
+import DropPhotos from "./DropPhotos";
 import QuizMaker from "./QuizMaker";
 import WordList from "./WordList";
 import { useMediaConsent } from "./useMediaConsent";
@@ -91,6 +94,24 @@ function Editor({ id, remix }) {
   const [deleting, setDeleting] = useState(false);
   const [typing, setTyping] = useState(false);
   const [error, setError] = useState("");
+  // BLD-14: on a laptop the card being edited sits beside the list.
+  const laptop = useMediaQuery((theme) => theme.breakpoints.up("lg"), { noSsr: true });
+  const live = useRef(/** @type {any} */ (null));
+  const keepLive = useCallback((card) => {
+    live.current = card;
+  }, []);
+  // A picture dropped where it can't be used mustn't make the browser open it and lose the lesson.
+  useEffect(() => {
+    const stop = (e) => {
+      if ([...(e.dataTransfer?.types || [])].includes("Files")) e.preventDefault();
+    };
+    window.addEventListener("dragover", stop);
+    window.addEventListener("drop", stop);
+    return () => {
+      window.removeEventListener("dragover", stop);
+      window.removeEventListener("drop", stop);
+    };
+  }, []);
   const { ensureConsent, dialog: consentDialog } = useMediaConsent(setError);
   const editable = canEdit(s);
   const kids = s.learners;
@@ -115,11 +136,28 @@ function Editor({ id, remix }) {
 
   /** Photos and recordings need the family's optional consent (account families only). */
   const saveCard = (card) => {
-    const cards = [...draft.cards];
-    if (editing.index >= 0) cards[editing.index] = card;
-    else cards.push(card);
-    set({ cards });
+    putCard(card);
     setEditing(null);
+  };
+  const putCard = (card) =>
+    setDraft((d) => ({
+      ...d,
+      cards: d.cards.some((c) => c.id === card.id)
+        ? d.cards.map((c) => (c.id === card.id ? card : c))
+        : d.cards.length < CARD_LIMITS.max
+          ? [...d.cards, card]
+          : d.cards,
+    }));
+  /** Beside the list, going to another card (or on to the games) keeps what was typed. */
+  const keepEdits = () => {
+    if (!editing || !live.current || live.current.id !== editing.card.id) return;
+    const card = tidyCard(live.current);
+    if (card.label) putCard(card);
+  };
+  const openCard = (next) => {
+    keepEdits();
+    live.current = null;
+    setEditing(next);
   };
   const save = (assigned = draft.assigned) => {
     const saved = useFamily.getState().saveLesson({
@@ -143,11 +181,14 @@ function Editor({ id, remix }) {
 
   /** Each step starts at the top, however long the card list was. */
   const goTo = (to) => {
+    keepEdits();
+    setEditing(null);
     setStep(to);
     window.scrollTo(0, 0);
   };
 
   const needed = CARD_LIMITS.min - draft.cards.length;
+  const nameless = unnamed(draft.cards);
   const problem = templateProblem(draft.cards, draft.template, draft.options?.quiz);
   const photoCards = draft.cards.filter((c) => c.photo);
   const title = existing ? existing.title : t("builder.title");
@@ -161,20 +202,23 @@ function Editor({ id, remix }) {
       </FamilyShell>
     );
 
-  if (editing)
-    return (
-      <CardPanel
-        title={editing.index >= 0 ? t("builder.editCard") : t("builder.addCard")}
-        family={s.family}
-        card={editing.card}
-        groups={groups}
-        ensureConsent={ensureConsent}
-        onSave={saveCard}
-        onCancel={() => setEditing(null)}
-      >
-        {consentDialog}
-      </CardPanel>
-    );
+  const panel = editing && (
+    <CardPanel
+      key={editing.card.id}
+      title={editing.index >= 0 ? t("builder.editCard") : t("builder.addCard")}
+      beside={laptop}
+      onChange={keepLive}
+      family={s.family}
+      card={editing.card}
+      groups={groups}
+      ensureConsent={ensureConsent}
+      onSave={saveCard}
+      onCancel={() => setEditing(null)}
+    >
+      {!laptop && consentDialog}
+    </CardPanel>
+  );
+  if (editing && !laptop) return panel;
 
   const names = draft.assigned.map(nameOf).filter(Boolean);
   const cardsStep = step === "cards";
@@ -184,9 +228,10 @@ function Editor({ id, remix }) {
       {...(cardsStep ? { back: "/family/create" } : { onBack: () => goTo("cards") })}
       family={s.family}
       active="/family/create"
+      wide={cardsStep && laptop}
       foot={
         cardsStep ? (
-          <Button key="next" variant="contained" disabled={needed > 0} onClick={() => goTo("play")}>
+          <Button key="next" variant="contained" disabled={needed > 0 || nameless > 0} onClick={() => goTo("play")}>
             {t("builder.toPlay")}
           </Button>
         ) : (
@@ -206,7 +251,9 @@ function Editor({ id, remix }) {
           ? needed === 1
             ? t("builder.needOne")
             : t("builder.needMore", { n: needed })
-          : null
+          : cardsStep && nameless > 0
+            ? t(nameless === 1 ? "drop.needsNameOne" : "drop.needsNames", { n: nameless })
+            : null
       }
     >
       <UploadBanner />
@@ -217,8 +264,10 @@ function Editor({ id, remix }) {
         </Alert>
       )}
       {error && <Alert severity="warning">{error}</Alert>}
+      {consentDialog}
       {cardsStep ? (
-        <>
+        <Box sx={laptop ? { display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)", gap: 3, alignItems: "start" } : { display: "contents" }}>
+        <Box sx={{ display: "flex", flexDirection: "column", gap: 1.75, minWidth: 0 }}>
           <Field label={t("builder.name")} id="lesson-name">
             <TextField
               id="lesson-name"
@@ -243,12 +292,21 @@ function Editor({ id, remix }) {
             >
               {draft.cards.map((c, i) => (
                 <li key={c.id}>
-                  <Card sx={{ p: 1.75, display: "flex", alignItems: "center", gap: 1.5 }}>
+                  <Card
+                    sx={{
+                      p: 1.75,
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 1.5,
+                      ...(editing?.card.id === c.id ? { borderColor: colors.primary.deep, bgcolor: colors.primary.soft } : {}),
+                    }}
+                  >
                     <CardPic card={c} size={56} />
                     <Box
                       component="button"
                       type="button"
-                      onClick={() => setEditing({ index: i, card: c })}
+                      aria-current={editing?.card.id === c.id || undefined}
+                      onClick={() => openCard({ index: i, card: c })}
                       sx={{
                         flex: 1,
                         minWidth: 0,
@@ -261,8 +319,8 @@ function Editor({ id, remix }) {
                         font: "inherit",
                       }}
                     >
-                      <Typography sx={{ fontWeight: 800 }} noWrap>
-                        {c.label}
+                      <Typography sx={{ fontWeight: 800, ...(c.label ? {} : { color: colors.bad.main }) }} noWrap>
+                        {c.label || t("drop.nameIt")}
                       </Typography>
                       <Typography sx={{ color: "text.secondary", fontSize: 13 }} noWrap>
                         {c.voice ? t("builder.yourVoice") : t("builder.deviceVoice")}
@@ -274,7 +332,7 @@ function Editor({ id, remix }) {
                       [-1, 1].map((by) => (
                         <IconButton
                           key={by}
-                          aria-label={t(by < 0 ? "builder.moveUp" : "builder.moveDown", { label: c.label })}
+                          aria-label={t(by < 0 ? "builder.moveUp" : "builder.moveDown", { label: c.label || t("drop.cardN", { n: i + 1 }) })}
                           disabled={by < 0 ? i === 0 : i === draft.cards.length - 1}
                           onClick={() => set({ cards: moveCard(draft.cards, i, by) })}
                           sx={{ width: 40, height: 40, mx: -0.5, color: "text.primary", "&.Mui-disabled": { opacity: 0.25 } }}
@@ -285,8 +343,11 @@ function Editor({ id, remix }) {
                         </IconButton>
                       ))}
                     <IconButton
-                      aria-label={t("builder.removeCard", { label: c.label })}
-                      onClick={() => set({ cards: draft.cards.filter((x) => x.id !== c.id) })}
+                      aria-label={t("builder.removeCard", { label: c.label || t("drop.cardN", { n: i + 1 }) })}
+                      onClick={() => {
+                        if (editing?.card.id === c.id) setEditing(null);
+                        set({ cards: draft.cards.filter((x) => x.id !== c.id) });
+                      }}
                       sx={{
                         width: 40,
                         height: 40,
@@ -304,7 +365,7 @@ function Editor({ id, remix }) {
           {draft.cards.length < CARD_LIMITS.max && (
             <Button
               variant="outlined"
-              onClick={() => setEditing({ index: -1, card: { id: ulid() } })}
+              onClick={() => openCard({ index: -1, card: { id: ulid() } })}
               startIcon={<Icon name="plus" size={20} />}
               sx={{ borderWidth: 2, minHeight: 52, fontSize: 17 }}
             >
@@ -316,6 +377,16 @@ function Editor({ id, remix }) {
               {t("wordList.open")}
             </Button>
           )}
+          <DropPhotos
+            count={draft.cards.length}
+            ensureConsent={ensureConsent}
+            onCard={putCard}
+            onDone={(cards) => {
+              // Straight to the first photo whose file name said nothing, ready to be named.
+              const first = cards.find((c) => !c.label);
+              if (laptop && first) setEditing((now) => now || { index: 0, card: first });
+            }}
+          />
           {typing && (
             <WordList
               have={draft.cards}
@@ -327,7 +398,19 @@ function Editor({ id, remix }) {
               }}
             />
           )}
-          <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1.25 }}>
+        </Box>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            gap: 1.75,
+            minWidth: 0,
+            // The card being edited stays on screen however far down the list it is.
+            ...(panel ? { position: "sticky", top: 92, maxHeight: "calc(100dvh - 220px)", overflowY: "auto", borderRadius: 4.5 } : {}),
+          }}
+        >
+          {panel}
+          <Box sx={{ display: panel ? "none" : "grid", gridTemplateColumns: "1fr 1fr", gap: 1.25 }}>
             {TILES.map((tile) => (
               <Card
                 key={tile.key}
@@ -342,7 +425,7 @@ function Editor({ id, remix }) {
               </Card>
             ))}
           </Box>
-          {others.length > 0 && (
+          {!panel && others.length > 0 && (
             <>
               <Typography component="h2" sx={label}>
                 {t("builder.mine")}
@@ -393,7 +476,8 @@ function Editor({ id, remix }) {
               {t("builder.delete")}
             </Button>
           )}
-        </>
+        </Box>
+        </Box>
       ) : (
         <>
           <Typography component="h2" sx={label}>

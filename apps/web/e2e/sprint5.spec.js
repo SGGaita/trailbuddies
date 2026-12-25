@@ -101,7 +101,7 @@ async function playThrough(page, { stopAfter } = {}) {
 /** Add a card from the picture library. */
 async function libraryCard(page, query, name, group) {
   await page.getByRole("button", { name: "Add a card" }).click();
-  await page.getByRole("button", { name: "Picture" }).click();
+  await page.getByRole("button", { name: "Picture", exact: true }).click();
   await page.getByLabel("Search pictures").fill(query);
   // CNT-05: more than one picture can share a name (☀️ and 🌞 are both "sun").
   await page.getByRole("button", { name: query, exact: true }).first().click();
@@ -394,7 +394,7 @@ test("offline: a photo card works at once, waits to upload, and uploads on Retry
   await page.getByLabel("Lesson name").fill("Our dog");
   await page.getByRole("button", { name: "Add a card" }).click();
   // Photos need the family's permission first.
-  await page.getByRole("button", { name: "Photo" }).click();
+  await page.getByRole("button", { name: "Photo", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Allow photos in lessons?" })).toBeVisible();
   const chooser = page.waitForEvent("filechooser");
   await page.getByRole("button", { name: "Allow" }).click();
