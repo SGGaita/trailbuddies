@@ -7,7 +7,7 @@ const DONE = /Lesson done|Well done/;
 
 async function card(page, name, query, trace) {
   await page.getByRole("button", { name: "Add a card" }).click();
-  await page.getByRole("button", { name: "Picture" }).click();
+  await page.getByRole("button", { name: "Picture", exact: true }).click();
   await page.getByLabel("Search pictures").fill(query);
   await page.getByRole("button", { name: query, exact: true }).first().click();
   await page.getByLabel("Name on the card").fill(name);
