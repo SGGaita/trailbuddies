@@ -58,7 +58,13 @@ async function play(page, each = async () => {}) {
       const n = await page.locator("[data-order]").count();
       for (let k = 0; k < n; k++) await page.locator(`[data-order="${k}"]`).click();
     } else if (await page.locator('[data-answer="yes"]').isVisible()) {
-      await first((await page.locator("[data-blend]").isVisible()) ? "blend" : "choice");
+      // Looked up in one go: the step can change between two separate checks.
+      const kind = await page.evaluate(() => {
+        const el = document.querySelector('[data-answer="yes"]');
+        return el && (el.closest("[data-blend]") ? "blend" : "choice");
+      });
+      if (!kind) continue;
+      await first(kind);
       await page.locator('[data-answer="yes"]').click({ timeout: 4000 }).catch(() => {});
     }
     await page.waitForTimeout(350);

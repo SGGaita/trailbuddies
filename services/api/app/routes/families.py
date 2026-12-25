@@ -237,7 +237,11 @@ def patch_family(
                 c.region = region_for(fam.country)
             fam.country = FamilyIn(name=fam.name, country=body.country).country
         if body.settings is not None:
-            fam.settings = body.settings.model_dump()
+            new = body.settings.model_dump()
+            # BLD-13: an app from before categories doesn't send them; it mustn't wipe them.
+            if new["library"] is None:
+                new["library"] = (fam.settings or {}).get("library")
+            fam.settings = new
         if body.clear_pin:
             fam.pin = None
         elif body.pin is not None:

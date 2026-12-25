@@ -191,3 +191,28 @@ def test_a_quiet_buddy_is_kept_and_nothing_else_is_accepted(client, outbox):
         client.put(url, json=body | {"buddy_mode": "loud", "updated_at": "2031-01-01T00:00:00Z"}).status_code
         == 422
     )
+
+
+def test_library_categories_save_and_old_apps_keep_them(client, outbox):
+    """BLD-13: categories sync with the settings; an app that doesn't know them can't wipe them."""
+    fam = family_with_consent(client, outbox)
+    url = f"/families/{fam['id']}"
+    a, b = "01JB0000000000000000000AAA", "01JB0000000000000000000BBB"
+    library = {
+        "categories": [{"id": "01JB0000000000000000000CCC", "name": "Term 1", "lessons": [b]}],
+        "loose": [a],
+    }
+    r = client.patch(url, json={"settings": {"library": library}, "updated_at": LATER})
+    assert r.status_code == 200, r.text
+    assert client.get(url).json()["settings"]["library"] == library
+    later = "2099-01-01T00:00:00+00:00"
+    r = client.patch(url, json={"settings": {"goal": 3}, "updated_at": later})
+    assert (r.json()["settings"]["goal"], r.json()["settings"]["library"]) == (3, library)
+    for bad in (
+        {"categories": [{**library["categories"][0], "name": ""}], "loose": []},
+        {"categories": [{**library["categories"][0], "name": "x" * 41}], "loose": []},
+        {"categories": [], "loose": ["<b>"]},
+        {"categories": library["categories"] * 21, "loose": []},
+    ):
+        r = client.patch(url, json={"settings": {"library": bad}, "updated_at": "2099-01-02T00:00:00+00:00"})
+        assert r.status_code == 422, bad

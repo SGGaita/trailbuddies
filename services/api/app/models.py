@@ -49,7 +49,9 @@ class Family(Timestamped, Base):
     )
     plan: Mapped[str] = mapped_column(String(32), default="free")
     settings: Mapped[dict] = mapped_column(
-        JSON, default=dict, doc="goal, limit, bedtime, voice, voice_rate, sound (see schemas.FamilySettings)"
+        JSON,
+        default=dict,
+        doc="goal, limit, bedtime, voice, voice_rate, sound, library: schemas.FamilySettings",
     )
     pin: Mapped[dict | None] = mapped_column(
         JSON,

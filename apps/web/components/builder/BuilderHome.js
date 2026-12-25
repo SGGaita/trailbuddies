@@ -11,7 +11,8 @@ import { canEdit } from "@/lib/account";
 import FamilyShell from "@/components/shell/FamilyShell";
 import Icon from "@/components/Icon";
 import Loading from "@/components/Loading";
-import { CardPic, UploadBanner } from "./parts";
+import LessonLibrary from "./LessonLibrary";
+import { UploadBanner } from "./parts";
 import SectionLabel from "@/components/SectionLabel";
 
 
@@ -22,7 +23,6 @@ export default function BuilderHome() {
   if (!ready) return <Loading />;
   const editable = canEdit(s);
   const nameOf = (id) => s.learners.find((l) => l.id === id)?.name;
-  const lessons = [...s.lessons].reverse();
 
   return (
     <FamilyShell title={t("builder.title")} family={s.family} active="/family/create" wide>
@@ -128,64 +128,7 @@ export default function BuilderHome() {
         </>
       )}
 
-      <SectionLabel>
-        {t("builder.mine")}
-      </SectionLabel>
-      {lessons.length === 0 ? (
-        <Card sx={{ p: 2, bgcolor: colors.sun.soft, borderColor: colors.sun.main }}>
-          <Typography>{t("builder.none")}</Typography>
-        </Card>
-      ) : (
-        <Box
-          component="ul"
-          sx={{
-            listStyle: "none",
-            m: 0,
-            p: 0,
-            display: "grid",
-            gap: 1.5,
-            gridTemplateColumns: { xs: "1fr", md: "repeat(2, minmax(0, 1fr))" },
-          }}
-        >
-          {lessons.map((l) => {
-            const names = l.assigned.map(nameOf).filter(Boolean);
-            return (
-              <li key={l.id}>
-                <Card
-                  component={Link}
-                  href={`/family/create/lesson?id=${l.id}`}
-                  sx={{
-                    p: 1.5,
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 1.5,
-                    textDecoration: "none",
-                    color: "text.primary",
-                  }}
-                >
-                  <CardPic card={l.cards[0]} size={64} />
-                  <Box sx={{ flex: 1, minWidth: 0 }}>
-                    <Typography sx={{ fontWeight: 800, fontSize: 17 }} noWrap>
-                      {l.title}
-                    </Typography>
-                    <Typography sx={{ color: "text.secondary", fontSize: 14 }}>
-                      {t("builder.cardsN", { n: l.cards.length })} · {t(`builder.tpl.${l.template}`)}
-                    </Typography>
-                    <Typography sx={{ color: "text.secondary", fontSize: 14 }} noWrap>
-                      {names.length
-                        ? t("builder.forWho", { names: names.join(", ") })
-                        : t("builder.forNobody")}
-                    </Typography>
-                  </Box>
-                  <Box sx={{ transform: "scaleX(-1)", display: "flex" }}>
-                    <Icon name="back" size={20} />
-                  </Box>
-                </Card>
-              </li>
-            );
-          })}
-        </Box>
-      )}
+      <LessonLibrary />
     </FamilyShell>
   );
 }

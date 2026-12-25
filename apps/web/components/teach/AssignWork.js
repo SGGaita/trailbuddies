@@ -12,7 +12,7 @@ import Typography from "@mui/material/Typography";
 import { colors } from "@/lib/tokens";
 import { t } from "@trailbuddies/i18n";
 import { getSubjects, getReadyUnits } from "@trailbuddies/content";
-import { assignmentStatus, studentName, targetLabel, targetsOf, isOverdue } from "@trailbuddies/domain";
+import { assignmentStatus, studentName, targetLabel, targetsOf, isOverdue, librarySections } from "@trailbuddies/domain";
 import { useFamily, useHydrated } from "@/lib/store";
 import { api } from "@/lib/account";
 import { lessonsTotal } from "@/lib/classWork";
@@ -61,6 +61,8 @@ export default function AssignWork() {
   const lessons = useFamily((s) => s.lessons);
   const mode = useFamily((s) => s.mode);
   const myLessons = mode === "account" ? lessons : NONE;
+  const library = useFamily((s) => s.settings.library);
+  const sections = librarySections(myLessons, library).filter((x) => x.lessons.length);
   const [work, setWork] = useState(
     /** @type {null | { kind: "unit" | "custom", id: string, title: string }} */ (null),
   );
@@ -206,36 +208,46 @@ export default function AssignWork() {
                 {t("teach.myLessonsNone")}
               </Typography>
             )}
-            <Box
-              sx={{
-                display: "grid",
-                gap: 1,
-                gridTemplateColumns: {
-                  xs: "1fr",
-                  sm: "repeat(2, minmax(0, 1fr))",
-                  lg: "repeat(3, minmax(0, 1fr))",
-                },
-              }}
-            >
-              {myLessons.map((l) => {
-                const on = work?.kind === "custom" && work.id === l.id;
-                return (
-                  <Box
-                    key={l.id}
-                    component="button"
-                    type="button"
-                    aria-pressed={on}
-                    onClick={() => setWork({ kind: "custom", id: l.id, title: l.title })}
-                    sx={pickSx(on)}
-                  >
-                    <Typography sx={{ fontWeight: 800 }}>{l.title}</Typography>
-                    <Typography sx={{ fontSize: 13, color: "text.secondary" }}>
-                      {t("builder.cardsN", { n: l.cards.length })}
-                    </Typography>
-                  </Box>
-                );
-              })}
-            </Box>
+            {/* BLD-13: in the same categories and order as the Lesson Builder. */}
+            {sections.map((sec) => (
+              <Box key={sec.id || "none"} sx={{ mb: 1.5 }}>
+                {sections.length > 1 && (
+                  <Typography component="h3" sx={{ fontWeight: 800, fontSize: 14, color: "text.secondary", mb: 0.5 }}>
+                    {sec.name || t("library.none")}
+                  </Typography>
+                )}
+                <Box
+                  sx={{
+                    display: "grid",
+                    gap: 1,
+                    gridTemplateColumns: {
+                      xs: "1fr",
+                      sm: "repeat(2, minmax(0, 1fr))",
+                      lg: "repeat(3, minmax(0, 1fr))",
+                    },
+                  }}
+                >
+                  {sec.lessons.map((l) => {
+                    const on = work?.kind === "custom" && work.id === l.id;
+                    return (
+                      <Box
+                        key={l.id}
+                        component="button"
+                        type="button"
+                        aria-pressed={on}
+                        onClick={() => setWork({ kind: "custom", id: l.id, title: l.title })}
+                        sx={pickSx(on)}
+                      >
+                        <Typography sx={{ fontWeight: 800 }}>{l.title}</Typography>
+                        <Typography sx={{ fontSize: 13, color: "text.secondary" }}>
+                          {t("builder.cardsN", { n: l.cards.length })}
+                        </Typography>
+                      </Box>
+                    );
+                  })}
+                </Box>
+              </Box>
+            ))}
           </Box>
         </Box>
 
